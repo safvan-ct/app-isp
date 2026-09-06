@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\HadithBookController;
 use App\Http\Controllers\Api\HadithChapterController;
 use App\Http\Controllers\Api\HadithVerseController;
@@ -18,4 +19,8 @@ Route::middleware('throttle:api')->prefix('v1')->group(function () {
     Route::get('/hadith/books/{book_slug}/chapters', [HadithChapterController::class, 'index']);
     Route::get('/hadith/books/{book_slug}/chapters/{chapter_slug}/hadiths', [HadithVerseController::class, 'index']);
     Route::get('/hadith/books/{book_slug}/hadiths/{hadees_number}', [HadithVerseController::class, 'show'])->whereNumber('hadees_number');
+
+    // Course API Routes
+    Route::get('/courses', [CourseController::class, 'index']);
+    Route::get('/courses/{slug}', [CourseController::class, 'show']);
 });

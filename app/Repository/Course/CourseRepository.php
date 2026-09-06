@@ -46,7 +46,7 @@ class CourseRepository implements CourseInterface
         return $course->update($data);
     }
 
-    public function status(Course|string $course): bool
+    public function status(Course | string $course): bool
     {
         if (! $course instanceof Course) {
             $course = Course::findOrFail($course);
@@ -69,5 +69,113 @@ class CourseRepository implements CourseInterface
     public function getTypes(): array
     {
         return CourseType::cases();
+    }
+
+    public function getPaginatedCoursesWithFilters(array $filters, int $perPage = 15)
+    {
+        $lang   = $filters['translation'] ?? app()->getLocale();
+        $active = isset($filters['active']) ? filter_var($filters['active'], FILTER_VALIDATE_BOOLEAN) : true;
+
+        $query = Course::query()
+            ->select(['id', 'slug', 'type', 'sort', 'status', 'coming_soon'])
+            ->where('status', $active)
+            ->whereHas('translations', function ($q) use ($lang) {
+                $q->where('lang', $lang)->where('status', true);
+            });
+
+        if (! empty($filters['type'])) {
+            $query->where('type', $filters['type']);
+        }
+
+        if (! empty($filters['search'])) {
+            $search = $filters['search'];
+            $query->where(function ($q) use ($search) {
+                $q->where('slug', 'like', '%' . $search . '%')
+                    ->orWhereHas('translations', function ($tq) use ($search) {
+                        $tq->where('title', 'like', '%' . $search . '%')
+                            ->orWhere('desc', 'like', '%' . $search . '%');
+                    });
+            });
+        }
+
+        $langsToLoad = array_unique([$lang, 'ar']);
+
+        $query->with([
+            'translations' => function ($q) use ($langsToLoad) {
+                $q->select(['id', 'course_id', 'lang', 'title', 'desc', 'duration', 'author_id', 'status'])
+                    ->whereIn('lang', $langsToLoad)
+                    ->where('status', true)
+                    ->with(['author' => function ($aq) {
+                        $aq->select(['id', 'name']);
+                    }]);
+            },
+        ]);
+
+        $query->withCount([
+            'chapters' => function ($q) {
+                $q->where('status', true);
+            },
+        ]);
+
+        $query->orderBy('sort', 'asc')->orderBy('id', 'asc');
+
+        if (! empty($filters['all'])) {
+            return $query->get();
+        }
+
+        return $query->cursorPaginate($perPage);
+    }
+
+    public function getBySlugWithDetails(string $slug, string $lang): Course
+    {
+        $langsToLoad = array_unique([$lang, 'ar']);
+
+        return Course::query()
+            ->select(['id', 'slug', 'type', 'sort', 'status', 'coming_soon'])
+            ->where('slug', $slug)
+            ->where('status', true)
+            ->whereHas('translations', function ($q) use ($lang) {
+                $q->where('lang', $lang)->where('status', true);
+            })
+            ->withCount([
+                'chapters' => function ($q) {
+                    $q->where('status', true);
+                },
+            ])
+            ->with([
+                'translations' => function ($q) use ($langsToLoad) {
+                    $q->select(['id', 'course_id', 'lang', 'title', 'desc', 'objectives', 'key_points', 'duration', 'author_id', 'status'])
+                        ->whereIn('lang', $langsToLoad)
+                        ->where('status', true)
+                        ->with(['author' => function ($aq) {
+                            $aq->select(['id', 'name', 'certification', 'desc']);
+                        }]);
+                },
+                'chapters'     => function ($q) use ($lang) {
+                    $q->select(['id', 'course_id', 'slug', 'sort', 'status'])
+                        ->where('status', true)
+                        ->orderBy('sort', 'asc')
+                        ->with([
+                            'translations' => function ($tq) use ($lang) {
+                                $tq->select(['id', 'chapter_id', 'lang', 'title', 'status'])
+                                    ->where('lang', $lang)
+                                    ->where('status', true);
+                            },
+                            'lessons'      => function ($lq) use ($lang) {
+                                $lq->select(['id', 'chapter_id', 'slug', 'sort', 'status'])
+                                    ->where('status', true)
+                                    ->orderBy('sort', 'asc')
+                                    ->with([
+                                        'translations' => function ($ltq) use ($lang) {
+                                            $ltq->select(['id', 'lesson_id', 'lang', 'title', 'desc', 'status'])
+                                                ->where('lang', $lang)
+                                                ->where('status', true);
+                                        },
+                                    ]);
+                            },
+                        ]);
+                },
+            ])
+            ->firstOrFail();
     }
 }

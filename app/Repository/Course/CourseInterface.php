@@ -12,4 +12,7 @@ interface CourseInterface
     public function status(Course|string $course): bool;
     public function sort(array $data): void;
     public function getTypes(): array;
+    public function getPaginatedCoursesWithFilters(array $filters, int $perPage = 15);
+    public function getBySlugWithDetails(string $slug, string $lang): Course;
 }
+

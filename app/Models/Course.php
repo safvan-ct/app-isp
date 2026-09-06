@@ -30,12 +30,12 @@ class Course extends Model
 
     public function getTranslationAttribute()
     {
-        return $this->translations->first();
+        return $this->translations->firstWhere('lang', app()->getLocale()) ?? $this->translations->first();
     }
 
     public function translations(): HasMany
     {
-        return $this->hasMany(CourseTranslation::class)->active()->lang();
+        return $this->hasMany(CourseTranslation::class)->active();
     }
 
     public function allTranslations(): HasMany
