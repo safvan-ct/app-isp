@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\HadithBookController;
 use App\Http\Controllers\Api\HadithChapterController;
 use App\Http\Controllers\Api\HadithVerseController;
+use App\Http\Controllers\Api\LessonController;
 use App\Http\Controllers\Api\QuranChapterController;
 use App\Http\Controllers\Api\QuranVerseController;
 use Illuminate\Support\Facades\Route;
@@ -23,4 +24,7 @@ Route::middleware('throttle:api')->prefix('v1')->group(function () {
     // Course API Routes
     Route::get('/courses', [CourseController::class, 'index']);
     Route::get('/courses/{slug}', [CourseController::class, 'show']);
+
+    // Lesson API Routes
+    Route::get('/lessons/{slug}', [LessonController::class, 'show']);
 });

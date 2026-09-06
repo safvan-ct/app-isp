@@ -110,4 +110,84 @@ class LessonRepository implements LessonInterface
             }
         });
     }
+
+    public function getBySlugWithDetails(string $slug, string $lang): Lesson
+    {
+        return Lesson::query()
+            ->select(['id', 'chapter_id', 'slug', 'sort', 'status'])
+            ->where('slug', $slug)
+            ->where('status', true)
+            ->whereHas('translations', function ($q) use ($lang) {
+                $q->where('lang', $lang)->where('status', true);
+            })
+            ->with([
+                'translations' => function ($q) use ($lang) {
+                    $q->select(['id', 'lesson_id', 'lang', 'title', 'desc', 'status'])
+                        ->where('lang', $lang)
+                        ->where('status', true);
+                },
+                'contents'     => function ($q) use ($lang) {
+                    $q->select(['id', 'lesson_id', 'lang', 'notes', 'key_notes', 'status'])
+                        ->where('lang', $lang)
+                        ->where('status', true);
+                },
+                'chapter'      => function ($q) use ($lang) {
+                    $q->select(['id', 'course_id', 'slug', 'sort', 'status'])
+                        ->where('status', true)
+                        ->with([
+                            'translations' => function ($tq) use ($lang) {
+                                $tq->select(['id', 'chapter_id', 'lang', 'title', 'status'])
+                                    ->where('lang', $lang)
+                                    ->where('status', true);
+                            },
+                            'course'       => function ($cq) use ($lang) {
+                                $cq->select(['id', 'slug', 'type', 'status'])
+                                    ->where('status', true)
+                                    ->with([
+                                        'translations' => function ($ctq) use ($lang) {
+                                            $ctq->select(['id', 'course_id', 'lang', 'title', 'status'])
+                                                ->where('lang', $lang)
+                                                ->where('status', true);
+                                        },
+                                    ]);
+                            },
+                        ]);
+                },
+                'references'   => function ($q) use ($lang) {
+                    $q->select(['id', 'lesson_id', 'title', 'simplified', 'translations', 'status'])
+                        ->where('status', true)
+                        ->with([
+                            'quranReferences'  => function ($qq) {
+                                $qq->select(['id', 'lesson_reference_id', 'surah_id', 'verse_no', 'status'])
+                                    ->where('status', true);
+                            },
+                            'hadithReferences' => function ($hq) use ($lang) {
+                                $hq->select(['id', 'lesson_reference_id', 'hadith_verse_id', 'verse_no', 'status'])
+                                    ->where('status', true)
+                                    ->with([
+                                        'hadithVerse' => function ($hvq) use ($lang) {
+                                            $hvq->select(['id', 'hadith_book_id', 'hadith_number', 'is_active'])
+                                                ->where('is_active', 1)
+                                                ->with([
+                                                    'book' => function ($bq) use ($lang) {
+                                                        $bq->select(['id', 'slug', 'name', 'is_active'])
+                                                            ->where('is_active', 1)
+                                                            ->with([
+                                                                'translations' => function ($btq) use ($lang) {
+                                                                    $btq->select(['id', 'hadith_book_id', 'lang', 'name', 'is_active'])
+                                                                        ->where('lang', $lang)
+                                                                        ->where('is_active', true);
+                                                                },
+                                                            ]);
+                                                    },
+                                                ]);
+                                        },
+                                    ]);
+                            },
+                        ]);
+                },
+            ])
+            ->firstOrFail();
+    }
 }
+

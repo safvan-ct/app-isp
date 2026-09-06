@@ -16,4 +16,5 @@ interface LessonInterface
     public function update(array $data, Lesson $lesson): bool;
     public function status(Lesson | string $lesson): bool;
     public function sort(array $data): void;
+    public function getBySlugWithDetails(string $slug, string $lang): Lesson;
 }

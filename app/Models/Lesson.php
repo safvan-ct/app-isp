@@ -53,7 +53,7 @@ class Lesson extends Model
 
     public function contents(): HasMany
     {
-        return $this->hasMany(LessonContent::class)->active()->lang();
+        return $this->hasMany(LessonContent::class)->active();
     }
 
     public function allContents(): HasMany
