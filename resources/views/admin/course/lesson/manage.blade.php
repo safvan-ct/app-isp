@@ -506,8 +506,10 @@
                         name: 'notes',
                         render: function(data) {
                             if (!data) return '<span class="text-muted">-</span>';
-                            const plain = $('<div>').html(data).text();
-                            return plain.length > 70 ? plain.substring(0, 70) + '...' : plain;
+                            const decoded = decodeHtml(data);
+                            const plain = $('<div>').html(decoded).text();
+                            const preview = plain.length > 70 ? plain.substring(0, 70) + '...' : plain;
+                            return escapeHtml(preview);
                         }
                     },
                     { 
@@ -816,7 +818,12 @@
                 const row = window['contentRow' + id];
                 if (row) {
                     $('#content_lang').val(row.lang);
-                    if (contentNotesEditor) contentNotesEditor.setData(row.notes || '');
+                    const decodedNotes = decodeHtml(row.notes || '');
+                    if (contentNotesEditor) {
+                        contentNotesEditor.setData(decodedNotes);
+                    } else {
+                        $('#content_notes').val(decodedNotes);
+                    }
 
                     let keyNotes = row.key_notes;
                     if (typeof keyNotes === 'string') {
@@ -833,6 +840,8 @@
 
         function addKeyNoteRow(title = '', desc = '') {
             const index = $('#key_notes_container .repeater-card').length;
+            const safeTitle = decodeHtml(title);
+            const safeDesc = decodeHtml(desc);
             const html = `
                 <div class="repeater-card" id="key_note_row_${index}">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -843,10 +852,10 @@
                     </div>
                     <div class="row">
                         <div class="col-md-5 mb-2">
-                            <input type="text" class="form-control form-control-sm kn-title" placeholder="Topic / Key Point Title" value="${escapeHtml(title)}">
+                            <input type="text" class="form-control form-control-sm kn-title" placeholder="Topic / Key Point Title" value="${escapeHtml(safeTitle)}">
                         </div>
                         <div class="col-md-7 mb-2">
-                            <textarea class="form-control form-control-sm kn-desc" rows="2" placeholder="Key Point Description / Note">${escapeHtml(desc)}</textarea>
+                            <textarea class="form-control form-control-sm kn-desc" rows="2" placeholder="Key Point Description / Note">${escapeHtml(safeDesc)}</textarea>
                         </div>
                     </div>
                 </div>
@@ -920,15 +929,15 @@
             } else {
                 const row = window['refRow' + id];
                 if (row) {
-                    $('#reference_title').val(row.title || '');
-                    $('#reference_simplified').val(row.simplified || '');
+                    $('#reference_title').val(decodeHtml(row.title || ''));
+                    $('#reference_simplified').val(decodeHtml(row.simplified || ''));
 
                     let translations = row.translations;
                     if (typeof translations === 'string') {
                         try { translations = JSON.parse(translations); } catch(e) { translations = []; }
                     }
                     if (Array.isArray(translations) && translations.length > 0) {
-                        translations.forEach(tr => addRefTranslationRow(tr.lang || 'en', tr.text || ''));
+                        translations.forEach(tr => addRefTranslationRow(tr.lang || 'en', decodeHtml(tr.text || '')));
                     }
                 }
             }
@@ -1276,6 +1285,18 @@
         function deleteHadithItem(url) {
             deleteItem(url, csrfToken, 'hadithTable');
             setTimeout(() => $('#referencesTable').DataTable().ajax.reload(null, false), 1000);
+        }
+
+        function decodeHtml(html) {
+            if (!html) return '';
+            const txt = document.createElement('textarea');
+            txt.innerHTML = html;
+            let decoded = txt.value;
+            if (decoded.includes('&lt;') && decoded.includes('&gt;')) {
+                txt.innerHTML = decoded;
+                decoded = txt.value;
+            }
+            return decoded;
         }
 
         function escapeHtml(text) {

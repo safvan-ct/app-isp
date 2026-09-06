@@ -100,7 +100,9 @@ class LessonDetailController extends Controller implements HasMiddleware
     {
         $query = $this->lessonDetailRepository->contentDataTable($lesson->id);
 
-        return DataTables::of($query)->make(true);
+        return DataTables::of($query)
+            ->rawColumns(['notes', 'key_notes'])
+            ->make(true);
     }
 
     public function storeContent(StoreContentRequest $request, Lesson $lesson): JsonResponse
@@ -158,7 +160,9 @@ class LessonDetailController extends Controller implements HasMiddleware
     {
         $query = $this->lessonDetailRepository->referenceDataTable($lesson->id);
 
-        return DataTables::of($query)->make(true);
+        return DataTables::of($query)
+            ->rawColumns(['simplified', 'translations'])
+            ->make(true);
     }
 
     public function storeReference(StoreReferenceRequest $request, Lesson $lesson): JsonResponse
