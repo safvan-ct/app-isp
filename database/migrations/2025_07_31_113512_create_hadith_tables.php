@@ -11,6 +11,59 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // 1. Collections
+        Schema::create('hadith_collections', function (Blueprint $table) {
+            $table->id();
+
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->string('abbreviation')->nullable();
+            $table->string('status')->nullable();
+            $table->string('group')->nullable();
+            $table->string('life_span')->nullable();
+            $table->unsignedSmallInteger('chapter_count')->nullable();
+            $table->unsignedSmallInteger('hadith_count')->nullable();
+            $table->unsignedSmallInteger('available_hadith_count')->nullable();
+            $table->integer('sort_order')->default(0);
+
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+
+            $table->unique(['sort_order', 'group']);
+            $table->index('is_active');
+        });
+
+        Schema::create('hadith_collection_translations', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('hadith_collection_id')->constrained('hadith_collections')->onDelete('CASCADE');
+            $table->string('lang');
+
+            $table->string('name');
+            $table->string('writer')->nullable();
+            $table->string('status')->nullable();
+            $table->string('group')->nullable();
+
+            $table->string('life_span')->nullable();
+            $table->string('chapter_count')->nullable();
+            $table->string('hadith_count')->nullable();
+            $table->string('available_hadith_count')->nullable();
+
+            if (Schema::getConnection()->getDriverName() === 'sqlite') {
+                $table->text('description')->nullable();
+            } else {
+                $table->text('description')->nullable()->fulltext();
+            }
+
+            $table->foreignId('created_by')->constrained('users')->onDelete('RESTRICT');
+
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+
+            $table->unique(['hadith_collection_id', 'lang']);
+            $table->index('is_active');
+            $table->index('created_by');
+        });
+
         // 1. Books
         Schema::create('hadith_books', function (Blueprint $table) {
             $table->id();
