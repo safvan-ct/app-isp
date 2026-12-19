@@ -20,7 +20,7 @@ It serves three content areas, each translated into `ar`, `en`, `hi`, `ml` (`con
 - **Hadith**: books → chapters → verses (one verse row = one hadith)
 - **Courses** (menu label "LMS"): courses → chapters → lessons → contents and references
 
-Main packages: spatie/laravel-permission 6, yajra/laravel-datatables 12, Laravel Breeze (login), Pest 3 (tests), Telescope (local only).
+Main packages: spatie/laravel-permission 6, yajra/laravel-datatables 12, Laravel Breeze (login), Pest 3 (tests).
 
 ## 2. Commands
 
