@@ -291,7 +291,9 @@ courses ─┬─ course_translations ── author_id → instructors (set null
 - `hadith_verses.hadith_chapter_id` is null when the book has no chapters. Deleting a chapter keeps its hadiths.
 - `quran_verse_translations` repeats `quran_chapter_id` and `number_in_chapter`. Keep them equal to the verse.
 - `string()` columns are **191 characters** (`Schema::defaultStringLength(191)`). Use `max:191` in new rules.
-- **The project is still in development: change the schema in the existing migration of that area** (all hadith tables are in `2025_07_31_113512_create_hadith_tables.php`), not in a new "alter" file. The database then needs a reset, which erases its data: do not run it, report it (section 2). Once there is a live server, switch to new migrations only. A migration must also run on SQLite, or every test fails. SQLite cannot drop an indexed column: see `2026_09_05_150000_update_lesson_references_relations.php`.
+- **The Quran, Hadith, import log and user tables are live on a production server (since 2026-12-19): never edit their existing migrations.** This covers `quran_*`, `hadith_*`, `import_logs` and `users`. Every change goes into a new migration file, such as `2026_12_20_100000_add_x_to_hadith_books_table.php`. It must keep the existing rows: give a new column a default or make it nullable, fill it for old rows where needed, and write a `down()`. Never answer such a change with a reset. Report `php artisan migrate --force` for the server and a backup before it (section 2).
+- The course tables (`courses`, `chapters`, `lessons`, `lesson_*`, `instructors`) were not named as live. Ask the owner before changing one of their existing migrations.
+- A migration must also run on SQLite, or every test fails. SQLite cannot drop an indexed column: see `2026_09_05_150000_update_lesson_references_relations.php`.
 
 ## 10. Login, roles and permissions
 
@@ -376,7 +378,7 @@ API URLs and keys live in `.env` and are read through `config/services.php`.
 ## 13. Checklists
 
 **New CMS entity**
-1. Migration, with its unique keys
+1. New migration file, with its unique keys
 2. Model: `$fillable`, `$casts`, relations, `scopeActive`
 3. Interface + repository, bound in `RepositoryServiceProvider`
 4. `Requests/{Entity}/StoreRequest.php`, with a rule for every unique key
@@ -385,7 +387,7 @@ API URLs and keys live in `.env` and are read through `config/services.php`.
 7. Tests: create, update, status, duplicate → 422, missing permission → 403
 
 **New field**
-1. Migration → `$fillable` / `$casts` → `StoreRequest` (a field without a rule is **silently dropped**)
+1. New migration file (live tables: section 9) → `$fillable` / `$casts` → `StoreRequest` (a field without a rule is **silently dropped**)
 2. `select([...])` lists in the repository **and** in model relations
 3. Admin form and table; API resource if public
 4. Test
