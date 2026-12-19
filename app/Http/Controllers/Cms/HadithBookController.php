@@ -121,17 +121,18 @@ class HadithBookController extends Controller implements HasMiddleware
 
     /**
      * Count the imported chapters and hadiths of all books (or one book) again, also for their collections.
+     * What an import has hidden and has hadiths now becomes visible again.
      */
     public function resetCounts(Request $request): JsonResponse
     {
         try {
             $bookId  = $request->filled('book_id') ? (int) $request->book_id : null;
-            $updated = $this->hadithBookRepository->resetCounts($bookId);
+            $result  = $this->hadithBookRepository->resetCounts($bookId);
             $scope   = $bookId ? "book ID {$bookId}" : 'all books';
 
             return response()->json([
                 'status'  => true,
-                'message' => "Counts reset for {$scope}. {$updated} book(s) updated.",
+                'message' => "Counts reset for {$scope}. {$result['books']} book(s) updated." . ($result['shown'] ? " {$result['shown']} hidden item(s) with hadiths are visible again." : ''),
             ]);
         } catch (Exception $e) {
             return response()->json(['status' => false, 'message' => $e->getMessage()], 500);

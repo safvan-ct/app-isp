@@ -42,17 +42,19 @@ class HadithBookRepository implements HadithBookInterface
         return $book->update(['is_active' => ! $book->is_active] + ($book->auto_hidden ? ['auto_hidden' => false] : []));
     }
 
-    public function resetCounts(?int $bookId = null): int
+    public function resetCounts(?int $bookId = null): array
     {
+        $shown = 0;
         $books = HadithBook::query()
             ->when($bookId, fn($q) => $q->where('id', $bookId))
             ->get(['id', 'hadith_collection_id']);
 
         foreach ($books->groupBy('hadith_collection_id') as $collectionId => $ofCollection) {
             $this->hadithCollectionRepository->refreshStats($collectionId, $ofCollection->modelKeys());
+            $shown += $this->hadithCollectionRepository->showFilled($collectionId, $ofCollection->modelKeys());
         }
 
-        return $books->count();
+        return ['books' => $books->count(), 'shown' => $shown];
     }
 
     public function getByCollection(?int $collectionId): Collection

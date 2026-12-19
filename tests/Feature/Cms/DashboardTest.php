@@ -16,6 +16,8 @@ it('shows the numbers with links to their screens', function () {
     $page = $this->get(route('cms.dashboard'))->assertOk()
         ->assertSeeInOrder(['Quran', '1 hidden', 'All visible', 'Missing Verses', 'chapter to complete', 'Hadiths', '0 of 1,234', 'Lessons Without Content', 'Last Import', 'Running', 'Users', 'Staff']);
 
+    $page->assertSee('data-url="' . route('cms.hadith-books.reset-counts') . '"', false);
+
     foreach (['quran-chapters', 'quran-verses', 'hadith-collections', 'hadith-books', 'courses', 'import-logs', 'staffs'] as $screen) {
         $page->assertSee('class="stats-card"  href="' . route("cms.{$screen}.index") . '"', false);
     }
@@ -34,6 +36,7 @@ it('shows only what a role may open', function () {
         $user->assignRole($role);
 
         $this->actingAs($user)->get(route('cms.dashboard'))->assertOk()
-            ->assertSee('Total Imports')->assertDontSee($notForThem)->assertDontSee('Lessons Without Content');
+            ->assertSee('Total Imports')->assertDontSee($notForThem)->assertDontSee('Lessons Without Content')
+            ->{$role === 'Hadith Admin' ? 'assertSee' : 'assertDontSee'}('Reset Counts');
     }
 });

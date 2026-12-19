@@ -119,14 +119,17 @@
                 </div>
             @endforeach
 
-            <div class="col-xl-4 col-md-8">
+            <div class="col-xl col-md-6">
                 <label class="form-label small fw-semibold mb-1" for="filter_search">Name</label>
                 <input type="search" class="form-control rounded-3" id="filter_search" name="search"
                     value="{{ $filters['search'] ?? '' }}" placeholder="Collection, book or chapter">
             </div>
 
-            <div class="col-xl-2 col-md-4 d-flex gap-2">
+            <div class="col-xl-auto col-md-6 d-flex gap-2">
                 <button class="btn btn-primary rounded-3 fw-semibold">Search</button>
+                <button type="button" class="btn btn-outline-primary rounded-3 text-nowrap" onclick="location.reload()">
+                    <i class="ti ti-refresh me-1"></i>Reload
+                </button>
                 @if (array_filter($filters))
                     <a href="{{ route('cms.import-logs.index') }}"
                         class="btn btn-outline-secondary rounded-3">Clear</a>
@@ -327,15 +330,3 @@
         </div>
     @endforeach
 @endsection
-
-@if ($logs->contains(fn($log) => in_array($log->displayStatus(), [ImportStatus::QUEUED, ImportStatus::RUNNING])))
-    @push('scripts')
-        <script>
-            // Show the progress, but not while someone reads the details or uses a filter.
-            setInterval(function() {
-                const busy = document.querySelector('.log-modal.show') || document.activeElement.matches('input, select');
-                if (!busy && !document.hidden) location.reload();
-            }, 5000);
-        </script>
-    @endpush
-@endif

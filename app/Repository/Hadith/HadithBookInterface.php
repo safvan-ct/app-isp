@@ -14,8 +14,12 @@ interface HadithBookInterface
     public function update(array $data, HadithBook $book): bool;
     public function status(HadithBook | string $book): bool;
 
-    /** Recount chapters and hadiths from real rows. Returns the number of books updated. */
-    public function resetCounts(?int $bookId = null): int;
+    /**
+     * Recount chapters and hadiths from real rows, and show again what an import has hidden but has hadiths now.
+     *
+     * @return array{books:int, shown:int} How many books were counted, and how many rows are visible again
+     */
+    public function resetCounts(?int $bookId = null): array;
 
     /** Every book of one collection, active or not, in display order. */
     public function getByCollection(?int $collectionId): Collection;

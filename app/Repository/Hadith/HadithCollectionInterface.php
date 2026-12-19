@@ -32,6 +32,14 @@ interface HadithCollectionInterface
      */
     public function hideEmpty(int $collectionId, array $bookIds, bool $wholeCollection): void;
 
+    /**
+     * Make visible what an import has hidden and what has hadiths now. It hides nothing, and what staff decided stays.
+     * Call it after refreshStats(), because it uses those numbers.
+     *
+     * @return int How many collections, books and chapters are visible again
+     */
+    public function showFilled(int $collectionId, array $bookIds): int;
+
     /** @return array{book:int, chapter:int, collection:int} How many hideEmpty() has hidden since then, in this collection */
     public function countHiddenSince(int $collectionId, Carbon $since): array;
 

@@ -70,3 +70,19 @@ it('resets book and chapter counts from real rows', function () {
         ->and($this->book->collection->only('book_count', 'chapter_count', 'imported_hadith_count'))->toBe(['book_count' => 1, 'chapter_count' => 1, 'imported_hadith_count' => 1])
         ->and($this->chapter->refresh()->hadith_count)->toBe(1);
 });
+
+it('shows hidden rows that have hadiths when the counts are reset, but not what staff has hidden', function () {
+    $this->book->collection->update(['is_active' => false, 'auto_hidden' => true]);
+    $this->book->update(['is_active' => false, 'auto_hidden' => true]);
+    $this->chapter->update(['is_active' => false, 'auto_hidden' => false]);
+    $empty = $this->book->replicate()->fill(['slug' => 'empty', 'number' => 'empty', 'is_active' => false, 'auto_hidden' => true]);
+    $empty->save();
+
+    $this->postJson(route('cms.hadith-books.reset-counts'))->assertOk()->assertSee('2 hidden item(s) with hadiths are visible again');
+
+    expect($this->book->refresh()->is_active)->toBeTrue()
+        ->and($this->book->auto_hidden)->toBeNull()
+        ->and($this->book->collection->refresh()->is_active)->toBeTrue()
+        ->and($this->chapter->refresh()->is_active)->toBeFalse()
+        ->and($empty->refresh()->is_active)->toBeFalse();
+});

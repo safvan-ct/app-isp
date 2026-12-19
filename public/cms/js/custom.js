@@ -294,3 +294,22 @@ function runImport(button) {
             button.textContent = text;
         });
 }
+
+// Count the imported hadiths again, and show the page with the new numbers
+function resetCounts(button) {
+    const content = button.innerHTML;
+
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Counting...';
+
+    $.post(button.dataset.url, { _token: $('meta[name="csrf-token"]').attr("content") })
+        .done(function (response) {
+            toastr.success(response.message);
+            setTimeout(() => location.reload(), 1000);
+        })
+        .fail(function (xhr) {
+            toastr.error(ajaxError(xhr, "The counts could not be reset."));
+            button.disabled = false;
+            button.innerHTML = content;
+        });
+}

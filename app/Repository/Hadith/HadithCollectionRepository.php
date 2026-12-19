@@ -67,7 +67,7 @@ class HadithCollectionRepository implements HadithCollectionInterface
     public function hideEmpty(int $collectionId, array $bookIds, bool $wholeCollection): void
     {
         $apply = function (Builder $query, string $count): void {
-            (clone $query)->where('auto_hidden', true)->where($count, '>', 0)->update(['is_active' => true, 'auto_hidden' => null]);
+            $this->showWithHadiths(clone $query, $count);
             (clone $query)->where('is_active', true)->whereNull('auto_hidden')->where(fn($q) => $q->where($count, 0)->orWhereNull($count))
                 ->update(['is_active' => false, 'auto_hidden' => true]);
         };
@@ -78,6 +78,18 @@ class HadithCollectionRepository implements HadithCollectionInterface
         if ($wholeCollection) {
             $apply(HadithCollection::whereKey($collectionId), 'imported_hadith_count');
         }
+    }
+
+    public function showFilled(int $collectionId, array $bookIds): int
+    {
+        return $this->showWithHadiths(HadithBook::whereIn('id', $bookIds), 'imported_hadith_count')
+            + $this->showWithHadiths(HadithChapter::whereIn('hadith_book_id', $bookIds), 'hadith_count')
+            + $this->showWithHadiths(HadithCollection::whereKey($collectionId), 'imported_hadith_count');
+    }
+
+    private function showWithHadiths(Builder $query, string $count): int
+    {
+        return $query->where('auto_hidden', true)->where($count, '>', 0)->update(['is_active' => true, 'auto_hidden' => null]);
     }
 
     public function countHiddenSince(int $collectionId, Carbon $since): array
