@@ -3,6 +3,7 @@ namespace App\Repository\Hadith;
 
 use App\Enums\HadithImportStatus;
 use App\Enums\HadithImportType;
+use App\Models\HadithCollection;
 use App\Models\HadithImportLog;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -26,6 +27,37 @@ class HadithImportLogRepository implements HadithImportLogInterface
             ->where('hadith_chapter_id', $chapterId)
             ->latest('id')
             ->first();
+    }
+
+    public function finishedCollectionIds(HadithImportType $type): array
+    {
+        return HadithCollection::query()
+            ->whereExists(fn($q) => $q->from('hadith_import_logs as logs')
+                ->where('logs.type', $type->value)
+                ->where('logs.status', HadithImportStatus::COMPLETED->value)
+                ->whereNull('logs.hadith_book_id')
+                ->where(fn($q) => $q
+                    ->whereColumn('logs.hadith_collection_id', 'hadith_collections.id')
+                    ->orWhere(fn($q) => $q
+                        ->where('logs.title', 'All collections')
+                        ->whereColumn('logs.source', 'hadith_collections.type')
+                        ->whereColumn('logs.started_at', '>=', 'hadith_collections.created_at')))
+                // Books that were added after the run did not get their chapters.
+                ->when($type === HadithImportType::CHAPTERS, fn($q) => $q->whereNotExists(fn($q) => $q->from('hadith_books')
+                    ->whereColumn('hadith_books.hadith_collection_id', 'hadith_collections.id')
+                    ->whereColumn('hadith_books.created_at', '>', 'logs.started_at'))))
+            ->pluck('id')
+            ->all();
+    }
+
+    public function finishedBookIds(int $collectionId): array
+    {
+        return HadithImportLog::where('type', HadithImportType::CHAPTERS)
+            ->where('status', HadithImportStatus::COMPLETED)
+            ->where('hadith_collection_id', $collectionId)
+            ->whereNotNull('hadith_book_id')
+            ->pluck('hadith_book_id')
+            ->all();
     }
 
     public function paginateForCms(array $filters, int $perPage = 20): LengthAwarePaginator

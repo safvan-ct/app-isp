@@ -2,11 +2,14 @@
 namespace App\Http\Controllers\Cms;
 
 use App\Enums\HadithCollectionType;
+use App\Enums\HadithImportType;
+use App\Enums\HadithSetupState;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\HadithCollection\ImportRequest;
 use App\Http\Requests\HadithCollection\StoreRequest;
 use App\Models\HadithCollection;
 use App\Repository\Hadith\HadithCollectionInterface;
+use App\Repository\Hadith\HadithImportLogInterface;
 use App\Services\HadithCollectionImportService;
 use Exception;
 use Illuminate\Http\JsonResponse;
@@ -20,6 +23,7 @@ class HadithCollectionController extends Controller implements HasMiddleware
 {
     public function __construct(
         protected HadithCollectionInterface $hadithCollectionRepository,
+        protected HadithImportLogInterface $hadithImportLogRepository,
         protected HadithCollectionImportService $importService,
     ) {}
 
@@ -36,9 +40,16 @@ class HadithCollectionController extends Controller implements HasMiddleware
     public function index(): View
     {
         $collections = $this->hadithCollectionRepository->getAllWithBookCount();
-        $types       = HadithCollectionType::cases();
+        $books       = $this->hadithImportLogRepository->finishedCollectionIds(HadithImportType::BOOKS);
+        $chapters    = $this->hadithImportLogRepository->finishedCollectionIds(HadithImportType::CHAPTERS);
 
-        return view('cms.hadith.collection', compact('collections', 'types'));
+        return view('cms.hadith.collection', [
+            'collections' => $collections,
+            'types'       => HadithCollectionType::cases(),
+            'states'      => $collections->toBase()->mapWithKeys(fn(HadithCollection $collection) => [
+                $collection->id => HadithSetupState::ofCollection($collection, in_array($collection->id, $books), in_array($collection->id, $chapters)),
+            ]),
+        ]);
     }
 
     public function store(StoreRequest $request): JsonResponse

@@ -2,12 +2,15 @@
 namespace App\Http\Controllers\Cms;
 
 use App\Enums\HadithCollectionType;
+use App\Enums\HadithImportType;
+use App\Enums\HadithSetupState;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\HadithBook\ImportRequest;
 use App\Http\Requests\HadithBook\StoreRequest;
 use App\Models\HadithBook;
 use App\Repository\Hadith\HadithBookInterface;
 use App\Repository\Hadith\HadithCollectionInterface;
+use App\Repository\Hadith\HadithImportLogInterface;
 use App\Services\HadithBookImportService;
 use Exception;
 use Illuminate\Http\JsonResponse;
@@ -24,6 +27,7 @@ class HadithBookController extends Controller implements HasMiddleware
     public function __construct(
         protected HadithBookInterface $hadithBookRepository,
         protected HadithCollectionInterface $hadithCollectionRepository,
+        protected HadithImportLogInterface $hadithImportLogRepository,
         protected HadithBookImportService $importService,
     ) {}
 
@@ -56,8 +60,15 @@ class HadithBookController extends Controller implements HasMiddleware
             return response()->json(compact('books', 'stats'));
         }
 
-        return view('cms.hadith.book', compact('books', 'stats', 'collections', 'selectedCollectionId') + [
-            'types' => HadithCollectionType::cases(),
+        $selected = $collections->firstWhere('id', $selectedCollectionId);
+        $allDone  = $selected && in_array($selected->id, $this->hadithImportLogRepository->finishedCollectionIds(HadithImportType::CHAPTERS));
+        $finished = $selected ? $this->hadithImportLogRepository->finishedBookIds($selected->id) : [];
+
+        return view('cms.hadith.book', compact('books', 'stats', 'collections', 'selected') + [
+            'types'  => HadithCollectionType::cases(),
+            'states' => $books->toBase()->mapWithKeys(fn(HadithBook $book) => [
+                $book->id => HadithSetupState::ofBook($book, $selected, $allDone || in_array($book->id, $finished)),
+            ]),
         ]);
     }
 

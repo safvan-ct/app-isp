@@ -18,9 +18,14 @@ interface HadithChapterInterface
     /** Recount hadiths from real rows for one chapter, one book or everything. Returns the number of chapters updated. */
     public function resetCounts(?int $chapterId = null, ?int $bookId = null): int;
 
-    /** @return array{total_chapters:int, active_chapters:int, total_hadiths:int|string} */
-    public function getStats(?int $bookId = null): array;
-    public function paginateForCms(?int $bookId, int $perPage): LengthAwarePaginator;
+    /**
+     * @param  array  $filters  collection_id, book_id, search (status is ignored)
+     * @return array{total_chapters:int, active_chapters:int, total_hadiths:int|string, books:int, without_english:int}
+     */
+    public function getStats(array $filters = []): array;
+
+    /** @param array $filters collection_id, book_id, search, status (active|inactive) */
+    public function paginateForCms(array $filters, int $perPage): LengthAwarePaginator;
     public function getByBook(int | string $bookId): Collection;
     public function getWithAll(int | string $id, int | string | null $hadithNumber = null): ?HadithChapter;
     public function getChapters(int | string | null $bookId, ?string $name = null): Collection;

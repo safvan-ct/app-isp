@@ -1,6 +1,8 @@
 <?php
 
 use App\Enums\HadithCollectionType;
+use App\Enums\HadithSetupState;
+use App\Models\HadithBook;
 use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use App\Models\HadithCollectionTranslation;
@@ -189,17 +191,72 @@ it('rejects a slug used in type Other, but not one of another source', function 
 
 it('links each level of the screens to the next', function () {
     actingAsDeveloper();
-    $collection = HadithCollection::create(['type' => 'other', 'name' => 'Six', 'slug' => 'six', 'total_hadith' => 1234]);
+    $collection = HadithCollection::create(['type' => 'other', 'name' => 'Six', 'slug' => 'six', 'total_hadith' => 5678, 'available_hadith' => 1234]);
     $book       = createHadithBook(['name' => 'B1', 'slug' => 'b1', 'hadith_collection_id' => $collection->id]);
     $chapter    = HadithChapter::create(['hadith_book_id' => $book->id, 'chapter_number' => 1, 'slug' => 'c1', 'name' => 'C1']);
 
     $this->get(route('cms.hadith-collections.index'))->assertOk()
-        ->assertSee('1,234')
-        ->assertSee(route('cms.hadith-books.index', ['collection_id' => $collection->id]));
+        ->assertSee('1,234')->assertSee('of 5,678')
+        ->assertSee(route('cms.hadith-books.index', ['collection_id' => $collection->id]))
+        ->assertDontSee('Import books</a>', false);
+    $collection->update(['type' => 'sunnah', 'has_books' => true, 'has_chapters' => true]);
     $this->get(route('cms.hadith-books.index', ['collection_id' => $collection->id]))->assertOk()
-        ->assertSee(route('cms.hadith-chapters.index', ['book_id' => $book->id]));
+        ->assertSee(route('cms.hadith-chapters.index', ['book_id' => $book->id]))
+        ->assertSee('Import chapters</a>', false);
+    $empty = HadithCollection::create(['type' => 'sunnah', 'name' => 'Empty', 'slug' => 'empty', 'has_books' => true, 'available_hadith' => 10]);
+    $this->get(route('cms.hadith-collections.index'))->assertSee(route('cms.hadith-books.index', ['import' => 'sunnah', 'collection_id' => $empty->id]));
     $this->get(route('cms.hadith-chapters.index', ['book_id' => $book->id]))->assertOk()
         ->assertSee(route('cms.hadith-verses.index', ['book_id' => $book->id, 'chapter_id' => $chapter->id]));
+});
+
+it('filters the chapters by collection, book, search and status', function () {
+    actingAsDeveloper();
+    $other   = HadithCollection::create(['type' => 'sunnah', 'name' => 'Second', 'slug' => 'second']);
+    $book    = createHadithBook(['name' => 'B1', 'slug' => 'b1']);
+    $sibling = createHadithBook(['name' => 'B2', 'slug' => 'b2']);
+    $foreign = createHadithBook(['name' => 'B3', 'slug' => 'b3', 'hadith_collection_id' => $other->id]);
+    $add     = fn($book, $number, $name, $active = true) => HadithChapter::create([
+        'hadith_book_id' => $book->id, 'chapter_number' => $number, 'slug' => "c{$number}", 'name' => $name, 'sort' => (int) $number, 'is_active' => $active,
+    ]);
+    foreach (range(1, 60) as $number) {
+        $add($book, $number, "Chapter {$number} end");
+    }
+    $add($sibling, '5B', 'Sibling', false);
+    $add($foreign, '1', 'Foreign');
+
+    $names = fn(array $query) => $this->getJson(route('cms.hadith-chapters.index', $query))->assertOk()->json('chapters');
+
+    expect($names(['book_id' => $book->id]))->toMatchArray(['total' => 60, 'per_page' => 10])
+        ->and($names(['per_page' => 25])['per_page'])->toBe(25)
+        ->and($names(['per_page' => 7])['per_page'])->toBe(10)
+        ->and($names(['book_id' => $book->id, 'search' => 'chapter 58'])['data'][0]['name'])->toBe('Chapter 58 end')
+        ->and($names(['collection_id' => $book->hadith_collection_id])['total'])->toBe(61)
+        ->and(array_column($names(['collection_id' => $other->id])['data'], 'name'))->toBe(['Foreign'])
+        ->and(array_column($names(['search' => '5B'])['data'], 'name'))->toBe(['Sibling'])
+        ->and(array_column($names(['status' => 'inactive'])['data'], 'name'))->toBe(['Sibling']);
+
+    $this->get(route('cms.hadith-chapters.index', ['book_id' => $book->id]))->assertOk()->assertSee('Showing 1 to 10 of 60')->assertSee('page=2');
+    $this->getJson(route('cms.hadith-chapters.index', ['collection_id' => $book->hadith_collection_id]))
+        ->assertJson(['stats' => ['total_chapters' => 61, 'active_chapters' => 60, 'books' => 2, 'without_english' => 61]]);
+    $this->get(route('cms.hadith-chapters.index', ['search' => 'nothing like this']))->assertOk()->assertSee('No chapter matches these filters');
+});
+
+it('knows the next step of a collection and of a book', function () {
+    $collection = new HadithCollection(['has_books' => true, 'has_chapters' => true, 'available_hadith' => 10]);
+    $state      = fn(int $books, int $withChapters, bool $booksDone = false, bool $chaptersDone = false) => HadithSetupState::ofCollection(
+        $collection->forceFill(['books_count' => $books, 'books_with_chapters_count' => $withChapters]), $booksDone, $chaptersDone);
+
+    expect($state(0, 0))->toBe(HadithSetupState::NEEDS_BOOKS)
+        ->and($state(0, 0, booksDone: true))->toBe(HadithSetupState::NO_BOOKS)
+        ->and($state(3, 1))->toBe(HadithSetupState::NEEDS_CHAPTERS)
+        ->and($state(3, 1, chaptersDone: true))->toBe(HadithSetupState::DONE)
+        ->and($state(3, 3))->toBe(HadithSetupState::DONE)
+        ->and(HadithSetupState::ofBook(new HadithBook(['chapter_count' => 0]), $collection, false))->toBe(HadithSetupState::NEEDS_CHAPTERS)
+        ->and(HadithSetupState::ofBook(new HadithBook(['chapter_count' => 0]), $collection, true))->toBe(HadithSetupState::NO_CHAPTERS)
+        ->and(HadithSetupState::ofBook(new HadithBook(['chapter_count' => 2]), $collection, false))->toBe(HadithSetupState::DONE);
+
+    $collection->available_hadith = 0;
+    expect($state(0, 0))->toBe(HadithSetupState::NOT_AVAILABLE);
 });
 
 it('requires a permission for every collection action', function () {

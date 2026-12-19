@@ -97,7 +97,7 @@
 @section('content')
     <x-cms.page-header title="Chapter Translations" :breadcrumb="[
         ['label' => 'Dashboard', 'link' => route('cms.dashboard')],
-        ['label' => 'Chapters', 'link' => route('cms.hadith-chapters.index')],
+        ['label' => 'Chapters', 'link' => route('cms.hadith-chapters.index', ['book_id' => $chapter->hadith_book_id])],
         ['label' => $chapter->name ?? 'Chapter'],
     ]" />
 
@@ -132,7 +132,7 @@
                     <h3 class="text-white fw-bold mb-0">{{ $translations->count() }}</h3>
                 </div>
 
-                <a href="{{ route('cms.hadith-chapters.index') }}" class="btn btn-light rounded-3 fw-semibold shadow-sm">
+                <a href="{{ route('cms.hadith-chapters.index', ['book_id' => $chapter->hadith_book_id]) }}" class="btn btn-light rounded-3 fw-semibold shadow-sm">
                     <i class="ti ti-arrow-left me-1"></i> Back to Chapters
                 </a>
             </div>

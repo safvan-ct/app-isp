@@ -38,19 +38,27 @@ class HadithChapterController extends Controller implements HasMiddleware
 
     public function index(Request $request): View | JsonResponse
     {
-        $selectedBookId = $request->filled('book_id') ? (int) $request->book_id : null;
-
-        $books    = $this->hadithBookRepository->getOptions();
-        $chapters = $this->hadithChapterRepository->paginateForCms($selectedBookId, (int) $request->get('per_page', 12));
-        $stats    = $this->hadithChapterRepository->getStats($selectedBookId) + [
-            'selected_book' => $selectedBookId ? $books->firstWhere('id', $selectedBookId) : null,
+        $books   = $this->hadithBookRepository->getOptions();
+        $book    = $books->firstWhere('id', $request->integer('book_id'));
+        $filters = [
+            // A link with only a book also selects its collection.
+            'collection_id' => $book?->hadith_collection_id ?? ($request->integer('collection_id') ?: null),
+            'book_id'       => $book?->id,
+            'search'        => $request->string('search')->trim()->value(),
+            'status'        => $request->string('status')->value(),
         ];
+
+        $perPage = $request->integer('per_page');
+        $perPage = in_array($perPage, [10, 25, 50, 100], true) ? $perPage : 10;
+
+        $chapters = $this->hadithChapterRepository->paginateForCms($filters, $perPage);
+        $stats    = $this->hadithChapterRepository->getStats($filters);
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json(compact('chapters', 'stats'));
         }
 
-        return view('cms.hadith.chapter', compact('books', 'chapters', 'stats', 'selectedBookId') + [
+        return view('cms.hadith.chapter', compact('books', 'chapters', 'stats', 'filters') + [
             'types' => HadithCollectionType::cases(),
         ]);
     }

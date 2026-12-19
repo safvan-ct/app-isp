@@ -1,240 +1,162 @@
 @extends('layouts.cms')
 
+@php
+    use App\Enums\HadithSetupState;
+
+    $nextUrl = fn($state, $query) => $state === HadithSetupState::NEEDS_BOOKS
+        ? route('cms.hadith-books.index', $query)
+        : route('cms.hadith-chapters.index', $query);
+    $mayImport = fn($state) => Auth::user()->can($state === HadithSetupState::NEEDS_BOOKS ? 'update hadith-book' : 'update hadith-chapter');
+    $waiting = $states->countBy(fn($state) => $state->filter());
+    $stats = [
+        ['Collections', $collections->count()],
+        ['With books', $collections->where('books_count', '>', 0)->count()],
+        ['Waiting for books', $waiting->get('needs_books', 0), ['filter' => ['import', 'needs_books']]],
+        ['Visible to visitors', $collections->where('is_active', true)->count(), ['filter' => ['visible', 'yes'], 'visible' => true]],
+    ];@endphp
+
 @push('styles')
     <style>
-        .stats-card {
-            border: none;
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .stats-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .stats-icon-bg {
-            width: 54px;
-            height: 54px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-        }
-
-        .collection-card {
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .collection-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-            border-color: rgba(99, 102, 241, 0.2);
-        }
-
-        .collection-card-header {
-            padding: 1.25rem 1.25rem 0.75rem;
-            border-bottom: 1px dashed #f0f0f0;
-        }
-
-        .collection-card-body {
-            padding: 1.25rem;
-            flex: 1;
-        }
-
-        .collection-card-footer {
-            padding: 1rem 1.25rem;
-            background: #fafafa;
-            border-top: 1px solid #f3f4f6;
-            border-radius: 0 0 16px 16px;
-        }
-
-        .filter-btn {
-            border-radius: 20px;
-            padding: 6px 16px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            border: 1px solid #e5e7eb;
-            background: #fff;
-            color: #4b5563;
-            transition: all 0.2s ease;
-        }
-
-        .filter-btn.active,
-        .filter-btn:hover {
-            background: #4f46e5;
-            color: #fff;
-            border-color: #4f46e5;
-        }
-
         .source-option {
             cursor: pointer;
-            border: 1px solid #e5e7eb;
-            transition: all 0.2s ease;
+            border: 1px solid #d5dae3;
         }
 
         .btn-check:checked+.source-option {
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 1px #4f46e5;
+            border-color: var(--bs-primary);
+            box-shadow: 0 0 0 1px var(--bs-primary);
         }
 
         .btn-check:focus-visible+.source-option {
-            outline: 2px solid #4f46e5;
+            outline: 2px solid var(--bs-primary);
             outline-offset: 2px;
-        }
-
-        .custom-switch .form-check-input {
-            width: 2.75em;
-            height: 1.4em;
-            cursor: pointer;
         }
     </style>
 @endpush
 
 @section('content')
-    <x-cms.page-header title="Hadith Collections" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Hadith Collections']]" />
-
-    @php
-        $stats = [
-            ['Total Collections', 'ti-folders', 'primary', number_format($collections->count())],
-            ['Available Hadiths', 'ti-notes', 'success', number_format($collections->sum('available_hadith'))],
-            ['Linked Books', 'ti-book', 'info', number_format($collections->sum('books_count'))],
-            ['Active Status', 'ti-circle-check', 'warning', $collections->where('is_active', true)->count() . ' / ' . $collections->count()],
-        ];
-    @endphp
-
-    {{-- Stats Cards Bar --}}
-    <div class="row g-3 mb-4">
-        @foreach ($stats as [$label, $icon, $color, $value])
-            <div class="col-xl-3 col-md-6">
-                <div class="stats-card p-3 d-flex align-items-center">
-                    <div class="stats-icon-bg bg-light-{{ $color }} text-{{ $color }} me-3">
-                        <i class="ti {{ $icon }}"></i>
-                    </div>
-                    <div>
-                        <h6 class="text-muted mb-1 text-uppercase fw-semibold"
-                            style="font-size: 0.75rem; letter-spacing: 0.5px;">{{ $label }}</h6>
-                        <h3 class="mb-0 fw-bold">{{ $value }}</h3>
-                    </div>
-                </div>
-            </div>
-        @endforeach
-    </div>
-
-    {{-- Actions Toolbar --}}
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
-        <div class="card-body p-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div class="d-flex flex-wrap align-items-center gap-2" id="filter-chips">
-                <button class="filter-btn active" data-type="">All</button>
-                @foreach ($types as $type)
-                    <button class="filter-btn" data-type="{{ $type->value }}">{{ $type->label() }}
-                        ({{ $collections->where('type', $type)->count() }})</button>
-                @endforeach
-            </div>
-
-            <div class="d-flex align-items-center gap-2 ms-auto">
-                @can('update hadith-collection')
-                    <button data-bs-toggle="modal" data-bs-target="#importModal"
-                        class="btn btn-outline-primary rounded-3 fw-semibold">
-                        <i class="ti ti-cloud-download me-1"></i> Import Collections
-                    </button>
-                @endcan
-
+    <div class="hadith-page">
+        <x-cms.hadith-head title="Hadith Collections" :stats="$stats">
+            <x-slot:actions>
                 @can('store hadith-collection')
-                    <button onclick="openCollectionModal()" class="btn btn-primary rounded-3 fw-semibold">
-                        <i class="ti ti-plus me-1"></i> Add Collection
-                    </button>
+                    <button onclick="openCollectionModal()" class="btn btn-outline-primary">Add by hand</button>
                 @endcan
-            </div>
-        </div>
-    </div>
+                @can('update hadith-collection')
+                    <button data-bs-toggle="modal" data-bs-target="#importModal" class="btn btn-primary">Import collections</button>
+                @endcan
+            </x-slot:actions>
+        </x-cms.hadith-head>
 
-    <div class="row g-4 mb-4">
-        @forelse ($collections as $collection)
-            <div class="col-xl-4 col-md-6 collection-item" data-type="{{ $collection->type->value }}">
-                <div class="collection-card">
-                    <div class="collection-card-header d-flex align-items-center justify-content-between">
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-light-primary text-primary">{{ $collection->type->label() }}</span>
-                            <span class="text-muted small font-monospace">{{ $collection->slug }}</span>
-                        </div>
+        <x-cms.list :is-empty="$collections->isEmpty()">
+            @if ($collections->isNotEmpty())
+                <x-slot:filters>
+                    <input type="search" class="form-control" data-filter="search" placeholder="Search name"
+                        aria-label="Search name">
+                    <select class="form-select" data-filter="source" aria-label="Source">
+                        <option value="">All sources</option>
+                        @foreach ($types as $type)
+                            <option value="{{ $type->value }}">{{ $type->label() }}
+                                ({{ $collections->where('type', $type)->count() }})</option>
+                        @endforeach
+                    </select>
+                    <select class="form-select" data-filter="import" aria-label="Import status">
+                        <option value="">Any import status</option>
+                        <option value="needs_books">Waiting for books ({{ $waiting->get('needs_books', 0) }})</option>
+                        <option value="needs_chapters">Waiting for chapters ({{ $waiting->get('needs_chapters', 0) }})</option>
+                        <option value="done">Done ({{ $waiting->get('done', 0) }})</option>
+                        <option value="nothing">Nothing to import ({{ $waiting->get('nothing', 0) }})</option>
+                    </select>
+                    <select class="form-select" data-filter="visible" aria-label="Visibility">
+                        <option value="">Visible and hidden</option>
+                        <option value="yes">Only visible</option>
+                        <option value="no">Only hidden</option>
+                    </select>
+                </x-slot:filters>
+            @endif
 
-                        <div class="form-check form-switch custom-switch mb-0" title="Show in the API list">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                aria-label="Active: {{ $collection->name }} ({{ $collection->type->label() }})" @checked($collection->is_active)
-                                @cannot('active hadith-collection') disabled @endcannot
-                                onchange="toggleCollection(this, '{{ route('cms.hadith-collections.status', $collection->id) }}')">
-                        </div>
-                    </div>
+            <x-slot:head>
+                <th>Collection</th>
+                <th class="num">Books</th>
+                <th class="num">Chapters</th>
+                <th class="num">Hadiths</th>
+                <th class="step">Next step</th>
+                <th>Visible</th>
+                <th><span class="visually-hidden">More</span></th>
+            </x-slot:head>
 
-                    <div class="collection-card-body">
-                        <h5 class="fw-bold mb-1 text-dark">{{ $collection->name }}</h5>
-                        <p class="text-muted small mb-3">
-                            @if ($collection->writer)
-                                <i class="ti ti-user me-1 text-primary"></i> {{ $collection->writer }}
-                            @endif
-                        </p>
+            <x-slot:empty>
+                <h5 class="fw-bold">Start by importing collections</h5>
+                <p>Choose sunnah.com, hadithapi.com or the JSON files of this project.</p>
+                @can('update hadith-collection')
+                    <button data-bs-toggle="modal" data-bs-target="#importModal" class="btn btn-primary">Import collections</button>
+                @endcan
+            </x-slot:empty>
 
-                        <div class="row text-center g-2 pt-2 border-top">
-                            <div class="col-4 border-end">
-                                <span class="text-muted d-block small mb-1">Hadiths</span>
-                                <span class="fw-bold text-dark fs-6">{{ number_format($collection->total_hadith) }}</span>
-                            </div>
-                            <div class="col-4 border-end">
-                                <span class="text-muted d-block small mb-1">Available</span>
-                                <span class="fw-bold text-dark fs-6">{{ number_format($collection->available_hadith) }}</span>
-                            </div>
-                            <div class="col-4">
-                                <span class="text-muted d-block small mb-1">Linked books</span>
-                                <span class="fw-bold text-dark fs-6">{{ number_format($collection->books_count) }}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="collection-card-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
+            @foreach ($collections as $collection)
+                @php
+                    $state = $states[$collection->id];
+                    $facts = array_filter([
+                        $collection->books_count ? number_format($collection->books_count) . ' books' : null,
+                        $collection->chapters_total ? number_format($collection->chapters_total) . ' chapters' : null,
+                        $collection->available_hadith ? number_format($collection->available_hadith) . ' hadiths' : null,
+                    ]);
+                @endphp
+                <tr data-row data-search="{{ Str::lower("{$collection->name} {$collection->slug} {$collection->writer}") }}"
+                    data-source="{{ $collection->type->value }}" data-import="{{ $state->filter() }}" data-visible="{{ $collection->is_active ? 'yes' : 'no' }}">
+                    <td class="main">
                         @can('view hadith-books')
-                            <a href="{{ route('cms.hadith-books.index', ['collection_id' => $collection->id]) }}"
-                                class="btn btn-sm btn-primary rounded-3 fw-semibold">
-                                <i class="ti ti-book me-1"></i> View Books
-                            </a>
+                            <a class="row-title"
+                                href="{{ route('cms.hadith-books.index', ['collection_id' => $collection->id]) }}">{{ $collection->name }}</a>
+                        @else
+                            <span class="row-title">{{ $collection->name }}</span>
                         @endcan
-
-                        <div class="d-flex gap-1">
-                            @can('view hadith-collection-translations')
-                                <a href="{{ route('cms.hadith-collection-translations.index', [$collection->id]) }}"
-                                    class="btn btn-sm btn-light-primary rounded-3 fw-semibold">
-                                    <i class="ti ti-language me-1"></i> Translations
-                                </a>
-                            @endcan
-
-                            @can('update hadith-collection')
-                                <button
-                                    onclick="openCollectionModal({{ json_encode($collection->only('id', 'name', 'slug', 'writer', 'priority')) }})"
-                                    class="btn btn-sm btn-outline-secondary rounded-3">
-                                    <i class="ti ti-edit me-1"></i> Edit
-                                </button>
-                            @endcan
+                        <div class="row-meta">
+                            {{ implode(', ', array_filter([$collection->type->label(), $collection->writer])) }}
+                            <span class="d-block d-md-none">{{ implode(', ', $facts) }}</span>
                         </div>
-                    </div>
-                </div>
-            </div>
-        @empty
-            <div class="col-12 text-center py-5">
-                <i class="ti ti-folders text-muted display-3 d-block mb-3"></i>
-                <h5 class="text-muted">No collections yet.</h5>
-                <p class="text-muted small mb-0">Click "Import Collections" and choose a source.</p>
-            </div>
-        @endforelse
+                    </td>
+                    <td class="num">{{ $collection->books_count ? number_format($collection->books_count) : '–' }}</td>
+                    <td class="num">{{ $collection->chapters_total ? number_format($collection->chapters_total) : '–' }}</td>
+                    <td class="num">
+                        {{-- Sources are often a few hadiths off: name the total only when a real part is missing. --}}
+                        {{ $collection->available_hadith ? number_format($collection->available_hadith) : '–' }}
+                        @if ($collection->available_hadith && $collection->available_hadith < $collection->total_hadith * 0.95)
+                            <div class="row-meta">of {{ number_format($collection->total_hadith) }}</div>
+                        @endif
+                    </td>
+                    <td class="step">
+                        @if ($state->isWaiting() && $mayImport($state))
+                            <a class="btn btn-sm btn-outline-primary"
+                                href="{{ $nextUrl($state, ['import' => $collection->type->value, 'collection_id' => $collection->id]) }}">{{ $state->label() }}</a>
+                        @else
+                            {{ $state->label() }}
+                        @endif
+                    </td>
+                    <td class="switch">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                aria-label="Visible: {{ $collection->name }} ({{ $collection->type->label() }})" @checked($collection->is_active)
+                                @cannot('active hadith-collection') disabled @endcannot
+                                onchange="toggleRow(this, '{{ route('cms.hadith-collections.status', $collection->id) }}', csrfToken)">
+                        </div>
+                    </td>
+                    <td class="menu">
+                        @canany(['view hadith-collection-translations', 'update hadith-collection'])
+                            <x-cms.row-menu :label="$collection->name">
+                                @can('view hadith-collection-translations')
+                                    <li><a class="dropdown-item"
+                                            href="{{ route('cms.hadith-collection-translations.index', [$collection->id]) }}">Translations</a></li>
+                                @endcan
+                                @can('update hadith-collection')
+                                    <li><button type="button" class="dropdown-item"
+                                            onclick="openCollectionModal({{ json_encode($collection->only('id', 'name', 'slug', 'writer', 'priority')) }})">Edit</button></li>
+                                @endcan
+                            </x-cms.row-menu>
+                        @endcanany
+                    </td>
+                </tr>
+            @endforeach
+        </x-cms.list>
     </div>
 
     {{-- Import Modal: choose the source --}}
@@ -344,15 +266,6 @@
                 importCollections();
             });
 
-            $('#filter-chips .filter-btn').on('click', function() {
-                const type = $(this).data('type');
-                $('#filter-chips .filter-btn').removeClass('active');
-                $(this).addClass('active');
-                $('.collection-item').each(function() {
-                    $(this).toggleClass('d-none', type !== '' && $(this).data('type') !== type);
-                });
-            });
-
             $('#collectionForm').on('submit', function(event) {
                 event.preventDefault();
                 saveCollection();
@@ -393,24 +306,6 @@
                 },
                 error: function(xhr) {
                     toastr.error(ajaxError(xhr, 'Failed to save the collection.'));
-                }
-            });
-        }
-
-        function toggleCollection(input, url) {
-            $.ajax({
-                url: url,
-                type: 'PATCH',
-                data: {
-                    _token: csrfToken
-                },
-                success: function(response) {
-                    toastr.success(response.message);
-                    reloadSoon();
-                },
-                error: function(xhr) {
-                    input.checked = !input.checked;
-                    toastr.error(ajaxError(xhr, 'Failed to update status.'));
                 }
             });
         }

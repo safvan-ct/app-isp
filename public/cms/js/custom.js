@@ -159,3 +159,100 @@ function sortData(url, token) {
         },
     });
 }
+
+/**
+ * Filters and pages of a list that is fully on the page (<x-cms.list>).
+ *
+ * <input data-filter="search"> looks inside data-search of each <tr data-row>;
+ * <select data-filter="source"> compares with data-source, and so on for any other name.
+ * <button data-set-filter="import" data-value="done"> sets such a filter.
+ * The rows per page come from <select data-per-page>; the pages are drawn in [data-pager].
+ */
+function filterRows(page = 1) {
+    const filters = $("[data-filter]")
+        .map((_, el) => ({ name: el.dataset.filter, value: el.value.toLowerCase().trim() }))
+        .get()
+        .filter((filter) => filter.value !== "");
+
+    const rows = $("tr[data-row]");
+    const matches = rows.filter(function () {
+        return filters.every(({ name, value }) => {
+            const own = this.dataset[name] || "";
+            return name === "search" ? own.includes(value) : own === value;
+        });
+    });
+
+    const perPage = Number($("[data-per-page]").val()) || 10;
+    const first = (page - 1) * perPage;
+    rows.addClass("d-none");
+    matches.slice(first, first + perPage).removeClass("d-none");
+
+    $("[data-no-match]").toggleClass("d-none", matches.length > 0);
+    drawPager(page, Math.ceil(matches.length / perPage), first, perPage, matches.length);
+}
+
+function drawPager(page, pages, first, perPage, total) {
+    $("[data-pager]").toggleClass("d-none", total === 0);
+    $("[data-range]").text(`Showing ${first + 1} to ${Math.min(first + perPage, total)} of ${total}`);
+
+    const list = $("[data-pager] ul").empty();
+    if (pages < 2) return;
+
+    const add = (text, target, label, state = "") =>
+        $(`<li class="page-item ${state}">`)
+            .append(
+                $('<button type="button" class="page-link">')
+                    .text(text)
+                    .attr("aria-label", label)
+                    .attr("aria-current", state === "active" ? "page" : null)
+                    .prop("disabled", state === "disabled")
+                    .on("click", () => {
+                        filterRows(target);
+                        document.querySelector(".cms-list").scrollIntoView({ block: "start" });
+                    }),
+            )
+            .appendTo(list);
+
+    add("‹", page - 1, "Previous page", page === 1 ? "disabled" : "");
+    for (let i = 1; i <= pages; i++) add(i, i, `Page ${i}`, i === page ? "active" : "");
+    add("›", page + 1, "Next page", page === pages ? "disabled" : "");
+}
+
+function clearRowFilters() {
+    $("[data-filter]").val("");
+    filterRows();
+}
+
+$(() => $("tr[data-row]").length && filterRows());
+$(document).on("input change", "[data-filter], [data-per-page]", () => filterRows());
+$(document).on("click", "[data-set-filter]", function () {
+    $("[data-filter]").val("");
+    $(`[data-filter=${this.dataset.setFilter}]`).val(this.dataset.value);
+    filterRows();
+});
+
+// The on/off switch of a list row: saves without a reload and keeps the "Visible to visitors" number right.
+function toggleRow(input, url, token) {
+    input.disabled = true;
+
+    $.ajax({
+        url: url,
+        type: "PATCH",
+        data: { _token: token },
+        success: function (res) {
+            toastr.success(res.message);
+            $(input).closest("tr").attr("data-visible", input.checked ? "yes" : "no");
+
+            const counter = $("[data-visible-count]");
+            const count = Number(counter.text().replace(/\D/g, "")) + (input.checked ? 1 : -1);
+            counter.text(count.toLocaleString("en"));
+        },
+        error: function (xhr) {
+            input.checked = !input.checked;
+            toastr.error(ajaxError(xhr, "Failed to update status."));
+        },
+        complete: function () {
+            input.disabled = false;
+        },
+    });
+}

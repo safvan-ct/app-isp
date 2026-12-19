@@ -38,7 +38,8 @@ class HadithCollectionRepository implements HadithCollectionInterface
     public function getAllWithBookCount(): Collection
     {
         return HadithCollection::query()
-            ->withCount('books')
+            ->withCount(['books', 'books as books_with_chapters_count' => fn($q) => $q->where('chapter_count', '>', 0)])
+            ->withSum('books as chapters_total', 'chapter_count')
             ->orderBy('priority')
             ->orderBy('id')
             ->get();
@@ -46,7 +47,7 @@ class HadithCollectionRepository implements HadithCollectionInterface
 
     public function getOptions(): Collection
     {
-        return HadithCollection::select('id', 'type', 'name')->withCount('books')->orderBy('priority')->orderBy('id')->get();
+        return HadithCollection::select('id', 'type', 'name', 'has_chapters')->withCount('books')->orderBy('priority')->orderBy('id')->get();
     }
 
     public function getPaginatedWithFilters(array $filters, int $perPage): CursorPaginator

@@ -49,25 +49,41 @@ class HadithChapterRepository implements HadithChapterInterface
         return $chapters->count();
     }
 
-    public function getStats(?int $bookId = null): array
+    public function getStats(array $filters = []): array
     {
-        $query = HadithChapter::query()->when($bookId, fn($q) => $q->where('hadith_book_id', $bookId));
+        $query = $this->forCms($filters);
 
         return [
             'total_chapters'  => (clone $query)->count(),
             'active_chapters' => (clone $query)->active()->count(),
             'total_hadiths'   => (clone $query)->sum('hadith_count'),
+            'books'           => (clone $query)->distinct()->count('hadith_book_id'),
+            'without_english' => (clone $query)->whereDoesntHave('translations', fn($q) => $q->where('lang', 'en'))->count(),
         ];
     }
 
-    public function paginateForCms(?int $bookId, int $perPage): LengthAwarePaginator
+    public function paginateForCms(array $filters, int $perPage): LengthAwarePaginator
     {
-        return HadithChapter::with(['book.collection:id,name', 'translations'])
-            ->when($bookId, fn($q) => $q->where('hadith_book_id', $bookId))
+        // Chapters of several books: one book after the other.
+        return $this->forCms($filters)
+            ->with(['book.collection:id,name', 'translations'])
+            ->when($filters['status'] ?? null, fn($q, $status) => $q->where('is_active', $status === 'active'))
+            ->orderBy('hadith_book_id')
             ->orderBy('sort')
             ->orderBy('id')
             ->paginate($perPage)
             ->withQueryString();
+    }
+
+    private function forCms(array $filters): Builder
+    {
+        return HadithChapter::query()
+            ->when($filters['collection_id'] ?? null, fn($q, $id) => $q->whereHas('book', fn($q) => $q->where('hadith_collection_id', $id)))
+            ->when($filters['book_id'] ?? null, fn($q, $id) => $q->where('hadith_book_id', $id))
+            ->when($filters['search'] ?? null, fn($q, $search) => $q->where(fn($q) => $q
+                ->where('chapter_number', $search)
+                ->orWhere('name', 'like', "%{$search}%")
+                ->orWhereHas('translations', fn($q) => $q->where('name', 'like', "%{$search}%"))));
     }
 
     public function getByBook(int | string $bookId): Collection

@@ -1,410 +1,177 @@
 @extends('layouts.cms')
 
+@php
+    $byCollection = $books->groupBy('hadith_collection_id');
+    // For the import dialog: {source: [{id, name, books: [{id, name}]}]}
+    $importOptions = $books
+        ->groupBy(fn($book) => $book->collection->type->value)
+        ->map(fn($ofType) => $ofType->groupBy('hadith_collection_id')->values()->map(fn($ofCollection) => [
+            'id' => $ofCollection[0]->collection->id,
+            'name' => $ofCollection[0]->collection->name,
+            'books' => $ofCollection->map(fn($book) => ['id' => $book->id, 'name' => "{$book->number}. {$book->name}"]),
+        ]));
+    $selectedBook = $books->firstWhere('id', $filters['book_id']);
+    $selectedCollection = $byCollection->get($filters['collection_id'])?->first()->collection;
+    // No column of dashes as long as hadiths are not imported.
+    $hasHadiths = $stats['total_hadiths'] > 0;
+    $cards = [
+        ['Chapters', $stats['total_chapters']],
+        ['Books with chapters', $stats['books']],
+        ['Without an English title', $stats['without_english']],
+        ['Visible to visitors', $stats['active_chapters'], ['url' => route('cms.hadith-chapters.index', array_filter(['status' => 'active', 'per_page' => $chapters->perPage()] + $filters)), 'visible' => true]],
+    ];
+@endphp
+
 @push('styles')
     <style>
-        .stats-card {
-            border: none;
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stats-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
-        }
-
-        .stats-icon-bg {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            display: flex;
+        .row-titles {
+            display: grid;
+            gap: 0.25rem 2rem;
             align-items: center;
-            justify-content: center;
-            font-size: 24px;
         }
 
-        .chapter-card {
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
+        @media (min-width: 768px) {
+            .row-titles {
+                grid-template-columns: 1fr 1fr;
+            }
         }
 
-        .chapter-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            border-color: rgba(99, 102, 241, 0.2);
-        }
-
-        .chapter-badge-num {
-            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-            color: #ffffff;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-        }
-
-        .custom-switch .form-check-input {
-            width: 2.75em;
-            height: 1.4em;
-            cursor: pointer;
-        }
-
-        .import-btn-gradient {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: white;
-            border: none;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-            border-radius: 10px;
-            padding: 8px 18px;
-            font-weight: 600;
-            transition: all 0.25s ease;
-        }
-
-        .import-btn-gradient:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
-            color: white;
-        }
-
-        .search-box-custom {
-            position: relative;
-        }
-
-        .search-box-custom input {
-            padding-left: 40px;
-            border-radius: 12px;
-            border: 1px solid #e5e7eb;
-            height: 42px;
-        }
-
-        .search-box-custom i {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #9ca3af;
-            font-size: 18px;
-        }
-
-        .view-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #e5e7eb;
-            background: #fff;
-            color: #6b7280;
-        }
-
-        .view-btn.active {
-            background: #4f46e5;
-            color: #fff;
-            border-color: #4f46e5;
+        .cms-list .row-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            line-height: 1.6;
         }
     </style>
 @endpush
 
 @section('content')
-    <x-cms.page-header title="Hadith Chapters Management" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Chapters']]" />
+    <div class="hadith-page">
+        <x-cms.hadith-head title="Hadith Chapters" :stats="$cards">
+            <x-slot:actions>
+                @can('update hadith-chapter')
+                    <button data-bs-toggle="modal" data-bs-target="#importModal" class="btn btn-primary">Import chapters</button>
+                @endcan
+            </x-slot:actions>
+        </x-cms.hadith-head>
 
-    @php
-        // For the import dialog: {source: [{id, name, books: [{id, name}]}]}
-        $importOptions = $books
-            ->groupBy(fn($book) => $book->collection->type->value)
-            ->map(fn($ofType) => $ofType->groupBy('hadith_collection_id')->values()->map(fn($ofCollection) => [
-                'id' => $ofCollection[0]->collection->id,
-                'name' => $ofCollection[0]->collection->name,
-                'books' => $ofCollection->map(fn($book) => ['id' => $book->id, 'name' => "{$book->number}. {$book->name}"]),
-            ]));
-    @endphp
-
-    {{-- Stats Cards Bar --}}
-    <div class="row g-3 mb-4">
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center">
-                <div class="stats-icon-bg bg-light-primary text-primary me-3">
-                    <i class="ti ti-layout-list"></i>
-                </div>
-                <div>
-                    <h6 class="text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.75rem; letter-spacing: 0.5px;">
-                        Total Chapters</h6>
-                    <h3 class="mb-0 fw-bold" id="stat-total-chapters">{{ number_format($stats['total_chapters']) }}</h3>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center">
-                <div class="stats-icon-bg bg-light-success text-success me-3">
-                    <i class="ti ti-notes"></i>
-                </div>
-                <div>
-                    <h6 class="text-muted mb-1 text-uppercase fw-semibold"
-                        style="font-size: 0.75rem; letter-spacing: 0.5px;">Total Hadiths</h6>
-                    <h3 class="mb-0 fw-bold" id="stat-total-hadiths">{{ number_format($stats['total_hadiths']) }}</h3>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center">
-                <div class="stats-icon-bg bg-light-warning text-warning me-3">
-                    <i class="ti ti-circle-check"></i>
-                </div>
-                <div>
-                    <h6 class="text-muted mb-1 text-uppercase fw-semibold"
-                        style="font-size: 0.75rem; letter-spacing: 0.5px;">Active Status</h6>
-                    <h3 class="mb-0 fw-bold" id="stat-active-chapters">{{ $stats['active_chapters'] }} /
-                        {{ $stats['total_chapters'] }}</h3>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center">
-                <div class="stats-icon-bg bg-light-info text-info me-3">
-                    <i class="ti ti-book"></i>
-                </div>
-                <div>
-                    <h6 class="text-muted mb-1 text-uppercase fw-semibold"
-                        style="font-size: 0.75rem; letter-spacing: 0.5px;">Selected Book</h6>
-                    <h6 class="mb-0 fw-bold text-dark text-truncate" style="max-width: 160px;" id="stat-book-name">
-                        {{ $stats['selected_book'] ? $stats['selected_book']->displayName() : 'All Hadith Books' }}
-                    </h6>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {{-- Controls & Actions Toolbar --}}
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
-        <div class="card-body p-3">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-
-                {{-- Book Selection Dropdown --}}
-                <div class="d-flex align-items-center gap-2">
-                    <label for="bookSelectFilter"
-                        class="form-label mb-0 fw-bold text-muted small text-uppercase">Book:</label>
-                    <select class="form-select rounded-3 border-secondary border-opacity-25" id="bookSelectFilter"
-                        style="min-width: 220px;" onchange="onBookFilterChange()">
-                        <option value="">All Hadith Books</option>
-                        @foreach ($books as $b)
-                            <option value="{{ $b->id }}" {{ $selectedBookId == $b->id ? 'selected' : '' }}>
-                                {{ $b->displayName() }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                {{-- Right Search & Actions --}}
-                <div class="d-flex align-items-center gap-2 ms-auto">
-                    <div class="search-box-custom">
-                        <i class="ti ti-search"></i>
-                        <input type="text" id="searchInput" class="form-control"
-                            placeholder="Search chapter title, #...">
-                    </div>
-
-                    <button class="view-btn active" id="btn-grid-view" onclick="switchView('grid')" title="Grid View">
-                        <i class="ti ti-layout-grid"></i>
-                    </button>
-                    <button class="view-btn" id="btn-table-view" onclick="switchView('table')" title="List View">
-                        <i class="ti ti-list"></i>
-                    </button>
-
-                    @can('update hadith-chapter')
-                        <button data-bs-toggle="modal" data-bs-target="#importModal" class="import-btn-gradient ms-2">
-                            <i class="ti ti-cloud-download me-1"></i> Import Chapters
-                        </button>
-                    @endcan
-
-                    <button id="resetAllCountsBtn" onclick="resetCounts()"
-                        class="btn btn-outline-warning rounded-3 fw-semibold ms-1"
-                        title="Recalculate hadith counts for all chapters from DB">
-                        <i class="ti ti-refresh me-1"></i> Reset Counts
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {{-- Grid View Container --}}
-    <div id="grid-view-container" class="row g-4 mb-4">
-        @forelse ($chapters as $chap)
-            @php
-                $arTrans = $chap->translations->firstWhere('lang', 'ar');
-            @endphp
-            <div class="col-xl-4 col-md-6 chapter-item"
-                data-name="{{ Str::lower($chap->name . ' ' . $arTrans?->name) }}"
-                data-num="{{ $chap->chapter_number }}" data-book="{{ $chap->hadith_book_id }}">
-
-                <div class="chapter-card">
-                    <div class="p-3 border-bottom d-flex align-items-center justify-content-between bg-light bg-opacity-50">
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="chapter-badge-num">CH #{{ $chap->chapter_number }}</span>
-                            <span
-                                class="badge bg-light-primary text-primary fw-medium small">{{ $chap->book->displayName() }}</span>
-                        </div>
-
-                        <div class="form-check form-switch custom-switch mb-0">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                {{ $chap->is_active ? 'checked' : '' }}
-                                onchange="toggleChapterActive({{ $chap->id }}, '{{ route('cms.hadith-chapters.status', $chap->id) }}')">
-                        </div>
-                    </div>
-
-                    <div class="p-3 flex-grow-1">
-                        <h5 class="fw-bold mb-2 text-dark" dir="auto">{{ $chap->name }}</h5>
-
-                        @if ($arTrans && $arTrans->name !== $chap->name)
-                            <p class="text-secondary mb-1 font-arabic" dir="rtl">{{ $arTrans->name }}</p>
+        <x-cms.list :is-empty="$chapters->isEmpty()" :pages="$chapters" form="chapterFilters">
+            @if ($books->isNotEmpty())
+                <x-slot:filters>
+                    {{-- The server filters here: there can be thousands of chapters. --}}
+                    <form method="GET" action="{{ route('cms.hadith-chapters.index') }}" class="list-filters" id="chapterFilters">
+                        <select class="form-select" name="collection_id" aria-label="Collection" style="max-width: 240px"
+                            onchange="$('#filter_book').val(''); this.form.submit()">
+                            <option value="">All collections</option>
+                            @foreach ($byCollection->groupBy(fn($ofCollection) => $ofCollection->first()->collection->type->label()) as $label => $group)
+                                <optgroup label="{{ $label }}">
+                                    @foreach ($group as $ofCollection)
+                                        <option value="{{ $ofCollection->first()->collection->id }}" @selected($selectedCollection?->id === $ofCollection->first()->collection->id)>
+                                            {{ $ofCollection->first()->collection->name }}</option>
+                                    @endforeach
+                                </optgroup>
+                            @endforeach
+                        </select>
+                        @if ($selectedCollection)
+                            <select class="form-select" name="book_id" id="filter_book" aria-label="Book" style="max-width: 240px"
+                                onchange="this.form.submit()">
+                                <option value="">All books</option>
+                                @foreach ($byCollection->get($selectedCollection->id) as $book)
+                                    <option value="{{ $book->id }}" @selected($selectedBook?->id === $book->id)>
+                                        {{ $book->number }}. {{ $book->name }}</option>
+                                @endforeach
+                            </select>
                         @endif
+                        <select class="form-select" name="status" aria-label="Visibility" onchange="this.form.submit()">
+                            <option value="">Visible and hidden</option>
+                            <option value="active" @selected($filters['status'] === 'active')>Only visible</option>
+                            <option value="inactive" @selected($filters['status'] === 'inactive')>Only hidden</option>
+                        </select>
+                        <input type="search" class="form-control" name="search" value="{{ $filters['search'] }}"
+                            placeholder="Search title or number" aria-label="Search title or number">
+                        <button class="btn btn-outline-primary">Search</button>
+                        @if (array_filter($filters))
+                            <a class="px-2" href="{{ route('cms.hadith-chapters.index', ['per_page' => $chapters->perPage()]) }}">Clear filters</a>
+                        @endif
+                    </form>
+                </x-slot:filters>
+            @endif
 
-                        <div class="d-flex align-items-center gap-2 mt-3">
-                            <span class="badge bg-light-info text-info rounded-pill">
-                                <i class="ti ti-notes me-1"></i> {{ number_format($chap->hadith_count ?? 0) }} Hadiths
-                            </span>
-                            <span class="badge bg-light-secondary text-secondary rounded-pill font-monospace">
-                                Sort: {{ $chap->sort }}
-                            </span>
-                        </div>
-                    </div>
+            <x-slot:head>
+                <th>No.</th>
+                <th>Chapter</th>
+                @if ($hasHadiths)
+                    <th class="num">Hadiths</th>
+                @endif
+                <th class="switch">Visible</th>
+                <th><span class="visually-hidden">More</span></th>
+            </x-slot:head>
 
-                    <div class="p-3 bg-light bg-opacity-20 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <div class="d-flex gap-1">
-                            <a href="{{ route('cms.hadith-verses.index', ['book_id' => $chap->hadith_book_id, 'chapter_id' => $chap->id]) }}"
-                                class="btn btn-sm btn-primary rounded-3 fw-semibold">
-                                <i class="ti ti-notes me-1"></i> Hadiths
-                            </a>
-                            <a href="{{ route('cms.hadith-chapter-translations.index', [$chap->id]) }}"
-                                class="btn btn-sm btn-light-primary rounded-3 fw-semibold">
-                                <i class="ti ti-language me-1"></i> Translations
-                            </a>
-                        </div>
+            <x-slot:empty>
+                @if ($filters['search'] || $filters['status'])
+                    <p class="mb-0">No chapter matches these filters.</p>
+                @elseif ($books->isEmpty())
+                    <h5 class="fw-bold">There are no books yet</h5>
+                    <p>Chapters belong to a book, so import those first.</p>
+                    <a href="{{ route('cms.hadith-books.index') }}" class="btn btn-primary">Go to books</a>
+                @else
+                    <h5 class="fw-bold">{{ $selectedBook ? "{$selectedBook->name} has no chapters" : 'No chapters yet' }}</h5>
+                    <p class="mb-0">
+                        @if ($selectedCollection && !$selectedCollection->has_chapters)
+                            The source of this collection has books, but no chapters inside them.
+                        @else
+                            Use <strong>Import chapters</strong> to load them from the source. Only sunnah.com has chapters.
+                        @endif
+                    </p>
+                @endif
+            </x-slot:empty>
 
-                        <div class="d-flex gap-1">
-                            <button onclick="resetCounts(null, {{ $chap->id }})"
-                                class="btn btn-sm btn-outline-warning rounded-3"
-                                title="Reset hadith count for this chapter">
-                                <i class="ti ti-refresh"></i>
-                            </button>
-                            <button onclick="openEditModal({{ json_encode($chap) }})"
-                                class="btn btn-sm btn-outline-secondary rounded-3">
-                                <i class="ti ti-edit me-1"></i> Edit
-                            </button>
+            @foreach ($chapters as $chapter)
+                @php
+                    $arabic = $chapter->translations->firstWhere('lang', 'ar')?->name;
+                @endphp
+                <tr>
+                    <td>{{ $chapter->chapter_number }}</td>
+                    <td class="main">
+                        <div class="row-titles">
+                            <a class="row-title {{ $arabic === $chapter->name ? 'row-arabic' : '' }}"
+                                href="{{ route('cms.hadith-verses.index', ['book_id' => $chapter->hadith_book_id, 'chapter_id' => $chapter->id]) }}"><bdi>{{ $chapter->name }}</bdi></a>
+                            @if ($arabic && $arabic !== $chapter->name)
+                                <div class="row-arabic" dir="rtl" lang="ar">{{ $arabic }}</div>
+                            @endif
                         </div>
-                    </div>
-                </div>
-            </div>
-        @empty
-            <div class="col-12 text-center py-5">
-                <i class="ti ti-folder-off text-muted display-3 d-block mb-3"></i>
-                <h5 class="text-muted">No chapters found for this selection.</h5>
-                <p class="text-muted small mb-3">
-                    Use <strong>Import Chapters</strong> to load them. Only sunnah.com has chapters; hadithapi.com and
-                    the JSON files have none.
-                </p>
-            </div>
-        @endforelse
+                        <div class="row-meta">
+                            <span class="d-md-none">Chapter {{ $chapter->chapter_number }}</span>
+                            {{ $selectedBook ? '' : $chapter->book->displayName() }}
+                        </div>
+                    </td>
+                    @if ($hasHadiths)
+                        <td class="num">{{ number_format($chapter->hadith_count ?? 0) }}</td>
+                    @endif
+                    <td class="switch">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" aria-label="Visible: {{ $chapter->name }}"
+                                @checked($chapter->is_active) @cannot('active hadith-chapter') disabled @endcannot
+                                onchange="toggleRow(this, '{{ route('cms.hadith-chapters.status', $chapter->id) }}', '{{ csrf_token() }}')">
+                        </div>
+                    </td>
+                    <td class="menu">
+                        @canany(['view hadith-chapter-translations', 'update hadith-chapter'])
+                            <x-cms.row-menu :label="$chapter->name">
+                                @can('view hadith-chapter-translations')
+                                    <li><a class="dropdown-item"
+                                            href="{{ route('cms.hadith-chapter-translations.index', [$chapter->id]) }}">Translations</a></li>
+                                @endcan
+                                @can('update hadith-chapter')
+                                    <li><button type="button" class="dropdown-item"
+                                            onclick="openEditModal({{ json_encode($chapter->only('id', 'chapter_number', 'name', 'slug', 'hadith_count', 'sort')) }})">Edit</button></li>
+                                @endcan
+                            </x-cms.row-menu>
+                        @endcanany
+                    </td>
+                </tr>
+            @endforeach
+        </x-cms.list>
     </div>
-
-    {{-- List View Container --}}
-    <div id="table-view-container" class="card border-0 shadow-sm rounded-4 mb-4 d-none">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="bg-light">
-                        <tr>
-                            <th class="ps-4">Ch #</th>
-                            <th>Book</th>
-                            <th>Title</th>
-                            <th>Arabic Title</th>
-                            <th>Hadiths Count</th>
-                            <th>Sort</th>
-                            <th>Active</th>
-                            <th class="text-end pe-4">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="table-body">
-                        @foreach ($chapters as $chap)
-                            @php
-                                $arTrans = $chap->translations->firstWhere('lang', 'ar');
-                            @endphp
-                            <tr class="chapter-item-row"
-                                data-name="{{ Str::lower($chap->name . ' ' . $arTrans?->name) }}"
-                                data-num="{{ $chap->chapter_number }}" data-book="{{ $chap->hadith_book_id }}">
-                                <td class="ps-4 font-monospace fw-bold"><span
-                                        class="chapter-badge-num">#{{ $chap->chapter_number }}</span></td>
-                                <td><span
-                                        class="badge bg-light-secondary text-secondary fw-semibold">{{ $chap->book?->name ?? 'N/A' }}</span>
-                                </td>
-                                <td class="text-wrap">
-                                    <div class="fw-semibold text-dark" dir="auto">{{ $chap->name }}</div>
-                                    <small class="text-muted font-monospace">{{ $chap->slug }}</small>
-                                </td>
-                                <td class="text-wrap">
-                                    <div class="text-dark font-arabic" dir="rtl">{{ $arTrans?->name ?? '-' }}</div>
-                                </td>
-                                <td class="fw-semibold">{{ number_format($chap->hadith_count ?? 0) }}</td>
-                                <td><span class="badge bg-light text-dark font-monospace">{{ $chap->sort }}</span></td>
-                                <td>
-                                    <div class="form-check form-switch custom-switch mb-0">
-                                        <input class="form-check-input" type="checkbox" role="switch"
-                                            {{ $chap->is_active ? 'checked' : '' }}
-                                            onchange="toggleChapterActive({{ $chap->id }}, '{{ route('cms.hadith-chapters.status', $chap->id) }}')">
-                                    </div>
-                                </td>
-                                <td class="text-end pe-4">
-                                    <a href="{{ route('cms.hadith-verses.index', ['book_id' => $chap->hadith_book_id, 'chapter_id' => $chap->id]) }}"
-                                        class="btn btn-sm btn-primary me-1" title="Hadiths">
-                                        <i class="ti ti-notes"></i>
-                                    </a>
-                                    <a href="{{ route('cms.hadith-chapter-translations.index', [$chap->id]) }}"
-                                        class="btn btn-sm btn-light-primary me-1" title="Translations">
-                                        <i class="ti ti-language"></i>
-                                    </a>
-                                    <button onclick="resetCounts(null, {{ $chap->id }})"
-                                        class="btn btn-sm btn-outline-warning me-1" title="Reset Hadith Count">
-                                        <i class="ti ti-refresh"></i>
-                                    </button>
-                                    <button onclick="openEditModal({{ json_encode($chap) }})"
-                                        class="btn btn-sm btn-light-secondary" title="Edit">
-                                        <i class="ti ti-edit"></i>
-                                    </button>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    {{-- Pagination Bar --}}
-    @if ($chapters->hasPages())
-        <div
-            class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 bg-white p-3 rounded-4 shadow-sm border">
-            <div class="text-muted small">
-                Showing <span class="fw-semibold text-dark">{{ $chapters->firstItem() }}</span> to <span
-                    class="fw-semibold text-dark">{{ $chapters->lastItem() }}</span> of <span
-                    class="fw-semibold text-dark">{{ $chapters->total() }}</span> chapters
-            </div>
-            <div>
-                {{ $chapters->links('pagination::bootstrap-5') }}
-            </div>
-        </div>
-    @endif
 
     {{-- Import --}}
     <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalTitle" aria-hidden="true">
@@ -419,7 +186,7 @@
                         <label for="import_type" class="form-label fw-semibold">1. Source</label>
                         <select id="import_type" class="form-select rounded-3" onchange="fillImportCollections()">
                             @foreach ($types as $type)
-                                <option value="{{ $type->value }}">{{ $type->label() }}</option>
+                                <option value="{{ $type->value }}" @selected($selectedCollection?->type === $type)>{{ $type->label() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -453,7 +220,7 @@
         </div>
     </div>
 
-    {{-- Modern Creative Edit Modal --}}
+    {{-- Edit --}}
     <div class="modal fade" id="editChapterModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 shadow-lg rounded-4">
@@ -521,22 +288,11 @@
             const params = new URLSearchParams(location.search);
             if (params.has('import')) $('#import_type').val(params.get('import'));
             fillImportCollections();
-            if (params.has('import')) {
-                $('#import_collection').val(params.get('collection_id') || '');
-                fillImportBooks();
-                $('#import_book').val(params.get('import_book') || '');
-                $('#importModal').modal('show');
-            }
-
-            // Restore filter selection from localStorage if present
-            if (!$("#bookSelectFilter").val() && localStorage.getItem("SelectedHadithBookId")) {
-                $("#bookSelectFilter").val(localStorage.getItem("SelectedHadithBookId"));
-            }
-
-            // Live Search Filter
-            $('#searchInput').on('keyup', function() {
-                applySearchFilter();
-            });
+            // The collection and book you are looking at are the likely choice.
+            $('#import_collection').val("{{ $selectedCollection?->id }}");
+            fillImportBooks();
+            $('#import_book').val(params.get('import_book') || "{{ $selectedBook?->id }}");
+            if (params.has('import')) $('#importModal').modal('show');
         });
 
         function fillImportCollections() {
@@ -582,7 +338,7 @@
                     const saved = response.new_count || response.updated_count;
                     toastr[saved ? 'success' : 'info'](response.message);
                     if (saved) response.warnings.slice(0, 3).forEach(w => toastr.warning(w));
-                    showChapters(book, response.warnings.length ? 4000 : 1500);
+                    showChapters(response.warnings.length ? 4000 : 1500);
                 },
                 error: function(xhr) {
                     btn.prop('disabled', false).text('Import');
@@ -597,68 +353,18 @@
                     (xhr.responseJSON.warnings || []).slice(0, 3).forEach(w => toastr.warning(w));
 
                     // Some books were imported before another one failed.
-                    if (xhr.responseJSON.new_count || xhr.responseJSON.updated_count) showChapters(book, 5000);
+                    if (xhr.responseJSON.new_count || xhr.responseJSON.updated_count) showChapters(5000);
                 }
             });
         }
 
-        function showChapters(book, delay) {
-            const url = "{{ route('cms.hadith-chapters.index') }}";
-            localStorage.setItem('SelectedHadithBookId', book);
-            setTimeout(() => location.href = book ? url + '?book_id=' + book : url, delay);
-        }
-
-        function onBookFilterChange() {
-            const val = $('#bookSelectFilter').val();
-            localStorage.setItem("SelectedHadithBookId", val);
-            window.location.href = "{{ route('cms.hadith-chapters.index') }}?book_id=" + val;
-        }
-
-        function switchView(view) {
-            if (view === 'grid') {
-                $('#grid-view-container').removeClass('d-none');
-                $('#table-view-container').addClass('d-none');
-                $('#btn-grid-view').addClass('active');
-                $('#btn-table-view').removeClass('active');
-            } else {
-                $('#table-view-container').removeClass('d-none');
-                $('#grid-view-container').addClass('d-none');
-                $('#btn-table-view').addClass('active');
-                $('#btn-grid-view').removeClass('active');
-            }
-        }
-
-        function applySearchFilter() {
-            const query = $('#searchInput').val().toLowerCase().trim();
-
-            $('.chapter-item, .chapter-item-row').each(function() {
-                const name = $(this).data('name') || '';
-                const num = String($(this).data('num') || '');
-
-                const matchesQuery = !query || name.includes(query) || num.includes(query);
-
-                if (matchesQuery) {
-                    $(this).removeClass('d-none');
-                } else {
-                    $(this).addClass('d-none');
-                }
+        // The list of what was just imported.
+        function showChapters(delay) {
+            const filters = new URLSearchParams({
+                collection_id: $('#import_collection').val(),
+                book_id: $('#import_book').val()
             });
-        }
-
-        function toggleChapterActive(id, url) {
-            $.ajax({
-                url: url,
-                type: "PATCH",
-                data: {
-                    _token: "{{ csrf_token() }}"
-                },
-                success: function(response) {
-                    toastr.success(response.message || 'Status updated');
-                },
-                error: function(xhr) {
-                    toastr.error('Failed to update status.');
-                }
-            });
+            setTimeout(() => location.href = "{{ route('cms.hadith-chapters.index') }}?" + filters, delay);
         }
 
         function openEditModal(chap) {
@@ -666,7 +372,7 @@
             $('#modal_chapter_number').val(chap.chapter_number);
             $('#modal_chapter_name').val(chap.name);
             $('#modal_slug').val(chap.slug);
-            $('#modal_hadith_count').val(chap.hadith_count || 0);
+            $('#modal_hadith_count').val(chap.hadith_count ?? '');
             $('#modal_sort').val(chap.sort || 1);
 
             $('#editChapterModal').modal('show');
@@ -707,60 +413,5 @@
             });
         }
 
-        /**
-         * resetCounts(bookId, chapterId)
-         *  - bookId only   → reset all chapters of that book
-         *  - chapterId only → reset a single chapter
-         *  - neither       → reset ALL chapters globally
-         */
-        function resetCounts(bookId, chapterId) {
-            let scope;
-            if (chapterId) {
-                scope = 'this chapter';
-            } else if (bookId) {
-                scope = 'all chapters of the selected book';
-            } else {
-                scope = 'ALL chapters';
-            }
-
-            if (!confirm(`Recalculate hadith counts for ${scope}? This reads real verse data from the database.`)) return;
-
-            // Pick the correct spinner target
-            let btn;
-            if (chapterId) {
-                btn = $(`button[onclick="resetCounts(null, ${chapterId})"]`).first();
-            } else {
-                btn = $('#resetAllCountsBtn');
-            }
-
-            const originalHtml = btn.html();
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Resetting...');
-
-            $.ajax({
-                url: "{{ route('cms.hadith-chapters.reset-counts') }}",
-                type: 'POST',
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    chapter_id: chapterId || '',
-                    book_id: bookId || ($('#bookSelectFilter').val() || ''),
-                },
-                success: function(r) {
-                    btn.prop('disabled', false).html(originalHtml);
-                    if (r.status) {
-                        toastr.success(r.message);
-                        setTimeout(() => location.reload(), 1000);
-                    } else {
-                        toastr.error(r.message || 'Reset failed.');
-                    }
-                },
-                error: function(xhr) {
-                    btn.prop('disabled', false).html(originalHtml);
-                    const msg = xhr.responseJSON && xhr.responseJSON.message ?
-                        xhr.responseJSON.message :
-                        'Error resetting counts.';
-                    toastr.error(msg);
-                }
-            });
-        }
     </script>
 @endpush

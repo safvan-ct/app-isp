@@ -23,7 +23,7 @@
         HadithImportType::CHAPTERS => [
             'view hadith-chapters',
             route('cms.hadith-chapters.index', array_filter($log->isCompleted()
-                ? ['book_id' => $log->hadith_book_id]
+                ? ['collection_id' => $log->hadith_collection_id, 'book_id' => $log->hadith_book_id]
                 : ['import' => $log->source->value, 'collection_id' => $log->hadith_collection_id, 'import_book' => $log->hadith_book_id])),
             $log->isCompleted() ? 'View the chapters' : 'Import chapters again',
         ],
