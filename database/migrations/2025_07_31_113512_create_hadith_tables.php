@@ -102,15 +102,16 @@ return new class extends Migration
             $table->id();
             $table->foreignId('hadith_book_id')->constrained('hadith_books')->onDelete('CASCADE');
 
-            $table->unsignedSmallInteger('chapter_number');
+            $table->string('source_key', 30)->nullable()->comment('Id of the chapter at the source: 1.10');
+            $table->string('chapter_number', 30)->comment('As the source writes it: 1, 5B. Can repeat in a book');
             $table->string('slug');
-            $table->string('name');
+            $table->text('name');
             $table->unsignedSmallInteger('hadith_count')->nullable();
             $table->integer('sort')->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();
 
-            $table->unique(['hadith_book_id', 'chapter_number']);
+            $table->unique(['hadith_book_id', 'source_key']);
             $table->unique(['hadith_book_id', 'slug']);
             $table->index('is_active');
         });
@@ -120,8 +121,8 @@ return new class extends Migration
             $table->foreignId('hadith_chapter_id')->constrained('hadith_chapters')->onDelete('CASCADE');
 
             $table->string('lang');
-            $table->string('name');
-            $table->string('name_romanized')->nullable();
+            $table->text('name');
+            $table->text('name_romanized')->nullable();
             $table->text('description')->nullable();
             $table->text('hadith_count_romanized')->nullable();
             $table->foreignId('created_by')->constrained('users')->onDelete('RESTRICT');
@@ -140,7 +141,7 @@ return new class extends Migration
             $table->foreignId('hadith_book_id')->constrained('hadith_books')->onDelete('CASCADE');
             $table->foreignId('hadith_chapter_id')->constrained('hadith_chapters')->onDelete('CASCADE');
 
-            $table->unsignedSmallInteger('chapter_number')->nullable();
+            $table->string('chapter_number', 30)->nullable();
             $table->unsignedInteger('hadith_number')->nullable();
             $table->text('heading')->nullable();
             $table->longText('text')->nullable();
@@ -176,7 +177,7 @@ return new class extends Migration
         // 5. Import log: one row for every run of any hadith import
         Schema::create('hadith_import_logs', function (Blueprint $table) {
             $table->id();
-            $table->string('type', 20)->comment('collections | books | verses');
+            $table->string('type', 20)->comment('collections | books | chapters | verses');
             $table->string('source', 20)->comment('sunnah | hadith | other');
             $table->string('title')->comment('Readable name, kept when the collection or book is deleted');
             $table->foreignId('hadith_collection_id')->nullable()->constrained('hadith_collections')->nullOnDelete();
@@ -184,7 +185,7 @@ return new class extends Migration
             $table->foreignId('hadith_chapter_id')->nullable()->constrained('hadith_chapters')->nullOnDelete();
 
             $table->string('status', 20)->comment('running | completed | partial | failed');
-            $table->unsignedInteger('total_parts')->nullable()->comment('Collections or pages, depending on type');
+            $table->unsignedInteger('total_parts')->nullable()->comment('Collections, books or pages, depending on type');
             $table->json('done_parts')->nullable()->comment('Also used to resume an import');
             $table->json('failed_parts')->nullable();
 

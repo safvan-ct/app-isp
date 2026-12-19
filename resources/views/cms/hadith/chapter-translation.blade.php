@@ -116,7 +116,7 @@
                     @endif
                 </div>
 
-                <h2 class="fw-bold text-white mb-1 font-arabic" dir="rtl">{{ $chapter->name }}</h2>
+                <h2 class="fw-bold text-white mb-1" dir="auto">{{ $chapter->name }}</h2>
                 <p class="text-white text-opacity-75 mb-0">
                     <i class="ti ti-notes me-1"></i> {{ number_format($chapter->hadith_count ?? 0) }} Hadiths
                     @if ($chapter->slug)

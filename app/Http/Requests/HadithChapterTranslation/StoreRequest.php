@@ -22,8 +22,8 @@ class StoreRequest extends FormRequest
                     ->where(fn($q) => $q->where('hadith_chapter_id', $this->input('hadith_chapter_id')))
                     ->ignore($this->route('hadith_chapter_translation')?->id),
             ],
-            'name'              => ['required', 'string', 'max:500'],
-            'name_romanized'    => ['nullable', 'string', 'max:500'],
+            'name'              => ['required', 'string', 'max:1000'],
+            'name_romanized'    => ['nullable', 'string', 'max:1000'],
             'description'       => ['nullable', 'string'],
         ];
     }

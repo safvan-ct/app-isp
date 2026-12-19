@@ -5,6 +5,7 @@ namespace App\Enums;
 enum HadithImportType: string {
     case COLLECTIONS = 'collections';
     case BOOKS       = 'books';
+    case CHAPTERS    = 'chapters';
     case VERSES      = 'verses';
 
     public function label(): string
@@ -12,6 +13,7 @@ enum HadithImportType: string {
         return match ($this) {
             self::COLLECTIONS => 'Collections',
             self::BOOKS       => 'Books',
+            self::CHAPTERS    => 'Chapters',
             self::VERSES      => 'Hadiths',
         };
     }
@@ -21,6 +23,7 @@ enum HadithImportType: string {
         return match ($this) {
             self::COLLECTIONS => 'ti-folders',
             self::BOOKS       => 'ti-book',
+            self::CHAPTERS    => 'ti-layout-list',
             self::VERSES      => 'ti-notes',
         };
     }
@@ -31,6 +34,7 @@ enum HadithImportType: string {
         return match ($this) {
             self::COLLECTIONS => null,
             self::BOOKS       => 'collections',
+            self::CHAPTERS    => 'books',
             self::VERSES      => 'pages',
         };
     }

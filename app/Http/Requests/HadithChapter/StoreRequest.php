@@ -16,16 +16,9 @@ class StoreRequest extends FormRequest
         $chapter = $this->route('hadith_chapter');
 
         return [
-            'name'           => ['required', 'string', 'max:255'],
-            'chapter_number' => [
-                'sometimes',
-                'required',
-                'integer',
-                'min:0',
-                Rule::unique('hadith_chapters', 'chapter_number')
-                    ->where(fn($q) => $q->where('hadith_book_id', $chapter?->hadith_book_id))
-                    ->ignore($chapter?->id),
-            ],
+            'name'           => ['required', 'string', 'max:1000'],
+            // Not unique: a source can use one number for several chapters of a book.
+            'chapter_number' => ['sometimes', 'required', 'string', 'max:30'],
             'slug'           => [
                 'sometimes',
                 'required',

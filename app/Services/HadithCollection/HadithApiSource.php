@@ -3,6 +3,7 @@ namespace App\Services\HadithCollection;
 
 use App\Models\HadithCollection;
 use App\Services\ApiService;
+use Illuminate\Support\Collection;
 use RuntimeException;
 
 /** https://hadithapi.com (that site calls a collection a "book", and a book a "chapter") */
@@ -42,6 +43,12 @@ class HadithApiSource implements CollectionSource
                 'ar' => $chapter['chapterArabic'] ?? null,
             ],
         ], $this->get('chapter', $collection->slug)['chapters'] ?? []);
+    }
+
+    /** This source has nothing between a book and its hadiths. */
+    public function chapters(HadithCollection $collection, Collection $books): array
+    {
+        return [];
     }
 
     /** @param string $endpoint Key in config('services.hadith') */

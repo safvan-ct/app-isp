@@ -2,6 +2,7 @@
 namespace App\Services\HadithCollection;
 
 use App\Models\HadithCollection;
+use Illuminate\Support\Collection;
 use RuntimeException;
 
 /** database/hadees/{collection slug}.json. The "chapters" of a file are the books of its collection. */
@@ -52,6 +53,12 @@ class JsonFileSource implements CollectionSource
                 'names'        => ['en' => $chapter['english'] ?? null, 'ar' => $chapter['arabic'] ?? null],
             ];
         }, $data['chapters'] ?? []);
+    }
+
+    /** This source has nothing between a book and its hadiths. */
+    public function chapters(HadithCollection $collection, Collection $books): array
+    {
+        return [];
     }
 
     private function read(string $slug): array

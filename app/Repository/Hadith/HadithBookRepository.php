@@ -61,8 +61,8 @@ class HadithBookRepository implements HadithBookInterface
 
     public function getOptions(): Collection
     {
-        return HadithBook::select('id', 'hadith_collection_id', 'name')
-            ->with('collection:id,name')
+        return HadithBook::select('id', 'hadith_collection_id', 'number', 'name')
+            ->with('collection:id,type,name')
             ->orderBy('hadith_collection_id')
             ->orderBy('priority')
             ->orderBy('id')
@@ -90,7 +90,9 @@ class HadithBookRepository implements HadithBookInterface
                 'chapters' => fn($q) => $q
                     ->select('id', 'hadith_book_id', 'chapter_number', 'name')
                     ->with('translations')
-                    ->active(),
+                    ->active()
+                    ->orderBy('sort')
+                    ->orderBy('id'),
             ])
             ->active()
             ->find($id);

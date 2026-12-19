@@ -64,8 +64,8 @@ class HadithChapterRepository implements HadithChapterInterface
     {
         return HadithChapter::with(['book.collection:id,name', 'translations'])
             ->when($bookId, fn($q) => $q->where('hadith_book_id', $bookId))
-            ->orderBy('sort', 'asc')
-            ->orderBy('chapter_number', 'asc')
+            ->orderBy('sort')
+            ->orderBy('id')
             ->paginate($perPage)
             ->withQueryString();
     }
@@ -74,8 +74,8 @@ class HadithChapterRepository implements HadithChapterInterface
     {
         return HadithChapter::select('id', 'hadith_book_id', 'chapter_number', 'name')
             ->where('hadith_book_id', $bookId)
-            ->orderBy('sort', 'asc')
-            ->orderBy('chapter_number', 'asc')
+            ->orderBy('sort')
+            ->orderBy('id')
             ->get();
     }
 
@@ -121,6 +121,8 @@ class HadithChapterRepository implements HadithChapterInterface
             })
             ->where('hadith_book_id', $bookId)
             ->active()
+            ->orderBy('sort')
+            ->orderBy('id')
             ->get();
     }
 
@@ -167,10 +169,10 @@ class HadithChapterRepository implements HadithChapterInterface
         $all = isset($filters['all']) ? filter_var($filters['all'], FILTER_VALIDATE_BOOLEAN) : false;
 
         if ($all) {
-            return $query->orderBy('chapter_number', 'asc')->get();
+            return $query->orderBy('sort')->orderBy('id')->get();
         }
 
-        return $query->orderBy('chapter_number', 'asc')->cursorPaginate($perPage);
+        return $query->orderBy('sort')->orderBy('id')->cursorPaginate($perPage);
     }
 
     public function getBySlugAndBook(string $slug, HadithBook $book, ?string $lang = null): HadithChapter

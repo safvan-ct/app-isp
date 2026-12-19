@@ -119,6 +119,17 @@
 @section('content')
     <x-cms.page-header title="Hadith Chapters Management" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Chapters']]" />
 
+    @php
+        // For the import dialog: {source: [{id, name, books: [{id, name}]}]}
+        $importOptions = $books
+            ->groupBy(fn($book) => $book->collection->type->value)
+            ->map(fn($ofType) => $ofType->groupBy('hadith_collection_id')->values()->map(fn($ofCollection) => [
+                'id' => $ofCollection[0]->collection->id,
+                'name' => $ofCollection[0]->collection->name,
+                'books' => $ofCollection->map(fn($book) => ['id' => $book->id, 'name' => "{$book->number}. {$book->name}"]),
+            ]));
+    @endphp
+
     {{-- Stats Cards Bar --}}
     <div class="row g-3 mb-4">
         <div class="col-xl-3 col-md-6">
@@ -212,9 +223,11 @@
                         <i class="ti ti-list"></i>
                     </button>
 
-                    <span class="text-muted small ms-2">
-                        <i class="ti ti-alert-triangle me-1"></i>Import is being rebuilt for the new book structure.
-                    </span>
+                    @can('update hadith-chapter')
+                        <button data-bs-toggle="modal" data-bs-target="#importModal" class="import-btn-gradient ms-2">
+                            <i class="ti ti-cloud-download me-1"></i> Import Chapters
+                        </button>
+                    @endcan
 
                     <button id="resetAllCountsBtn" onclick="resetCounts()"
                         class="btn btn-outline-warning rounded-3 fw-semibold ms-1"
@@ -230,12 +243,10 @@
     <div id="grid-view-container" class="row g-4 mb-4">
         @forelse ($chapters as $chap)
             @php
-                $enTrans = $chap->translations->firstWhere('lang', 'en');
                 $arTrans = $chap->translations->firstWhere('lang', 'ar');
-                $displayName = $enTrans?->name ?? $chap->name;
             @endphp
             <div class="col-xl-4 col-md-6 chapter-item"
-                data-name="{{ strtolower($chap->name . ' ' . ($enTrans?->name ?? '')) }}"
+                data-name="{{ Str::lower($chap->name . ' ' . $arTrans?->name) }}"
                 data-num="{{ $chap->chapter_number }}" data-book="{{ $chap->hadith_book_id }}">
 
                 <div class="chapter-card">
@@ -254,17 +265,10 @@
                     </div>
 
                     <div class="p-3 flex-grow-1">
-                        @if ($chap->name)
-                            <h5 class="fw-bold mb-2 text-dark font-arabic" dir="rtl">{{ $chap->name }}</h5>
-                        @endif
+                        <h5 class="fw-bold mb-2 text-dark" dir="auto">{{ $chap->name }}</h5>
 
-                        @if ($enTrans?->name)
-                            <p class="fw-semibold text-secondary mb-1">{{ $enTrans->name }}</p>
-                        @endif
-
-                        @if ($enTrans?->description)
-                            <p class="text-muted small mb-2 text-truncate" style="max-width: 100%;">
-                                {{ $enTrans->description }}</p>
+                        @if ($arTrans && $arTrans->name !== $chap->name)
+                            <p class="text-secondary mb-1 font-arabic" dir="rtl">{{ $arTrans->name }}</p>
                         @endif
 
                         <div class="d-flex align-items-center gap-2 mt-3">
@@ -307,7 +311,10 @@
             <div class="col-12 text-center py-5">
                 <i class="ti ti-folder-off text-muted display-3 d-block mb-3"></i>
                 <h5 class="text-muted">No chapters found for this selection.</h5>
-                <p class="text-muted small mb-3">This book has no chapters.</p>
+                <p class="text-muted small mb-3">
+                    Use <strong>Import Chapters</strong> to load them. Only sunnah.com has chapters; hadithapi.com and
+                    the JSON files have none.
+                </p>
             </div>
         @endforelse
     </div>
@@ -321,8 +328,8 @@
                         <tr>
                             <th class="ps-4">Ch #</th>
                             <th>Book</th>
-                            <th>Chapter Title (Arabic)</th>
-                            <th>English Title</th>
+                            <th>Title</th>
+                            <th>Arabic Title</th>
                             <th>Hadiths Count</th>
                             <th>Sort</th>
                             <th>Active</th>
@@ -332,23 +339,22 @@
                     <tbody id="table-body">
                         @foreach ($chapters as $chap)
                             @php
-                                $enTrans = $chap->translations->firstWhere('lang', 'en');
+                                $arTrans = $chap->translations->firstWhere('lang', 'ar');
                             @endphp
                             <tr class="chapter-item-row"
-                                data-name="{{ strtolower($chap->name . ' ' . ($enTrans?->name ?? '')) }}"
+                                data-name="{{ Str::lower($chap->name . ' ' . $arTrans?->name) }}"
                                 data-num="{{ $chap->chapter_number }}" data-book="{{ $chap->hadith_book_id }}">
                                 <td class="ps-4 font-monospace fw-bold"><span
                                         class="chapter-badge-num">#{{ $chap->chapter_number }}</span></td>
                                 <td><span
                                         class="badge bg-light-secondary text-secondary fw-semibold">{{ $chap->book?->name ?? 'N/A' }}</span>
                                 </td>
-                                <td>
-                                    <div class="fw-bold text-dark font-arabic fs-6" dir="rtl">
-                                        {{ $chap->name ?? '-' }}</div>
-                                </td>
-                                <td>
-                                    <div class="fw-semibold text-dark">{{ $enTrans?->name ?? '-' }}</div>
+                                <td class="text-wrap">
+                                    <div class="fw-semibold text-dark" dir="auto">{{ $chap->name }}</div>
                                     <small class="text-muted font-monospace">{{ $chap->slug }}</small>
+                                </td>
+                                <td class="text-wrap">
+                                    <div class="text-dark font-arabic" dir="rtl">{{ $arTrans?->name ?? '-' }}</div>
                                 </td>
                                 <td class="fw-semibold">{{ number_format($chap->hadith_count ?? 0) }}</td>
                                 <td><span class="badge bg-light text-dark font-monospace">{{ $chap->sort }}</span></td>
@@ -400,6 +406,53 @@
         </div>
     @endif
 
+    {{-- Import --}}
+    <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h4 class="modal-title fw-bold text-dark" id="importModalTitle">Import Chapters</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label for="import_type" class="form-label fw-semibold">1. Source</label>
+                        <select id="import_type" class="form-select rounded-3" onchange="fillImportCollections()">
+                            @foreach ($types as $type)
+                                <option value="{{ $type->value }}">{{ $type->label() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div id="import_has_books">
+                        <div class="mb-3">
+                            <label for="import_collection" class="form-label fw-semibold">2. Collection (optional)</label>
+                            <select id="import_collection" class="form-select rounded-3" onchange="fillImportBooks()"></select>
+                        </div>
+                        <label for="import_book" class="form-label fw-semibold">3. Book (optional)</label>
+                        <select id="import_book" class="form-select rounded-3"></select>
+                        <p class="text-muted small mt-3 mb-0">
+                            Chapters are saved for every book that has them. Chapters that are already here get the
+                            latest names; their sort order and active switch stay as they are. All collections can take
+                            many minutes: follow the progress in
+                            <a href="{{ route('cms.hadith-import-logs.index') }}" target="_blank">Import Logs</a>.
+                        </p>
+                    </div>
+
+                    <p id="import_no_books" class="mb-0 d-none">
+                        This source has no books yet.
+                        <a href="{{ route('cms.hadith-books.index') }}">Import books</a> first.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                    <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="importSubmitBtn" onclick="importChapters()"
+                        class="btn btn-primary rounded-3 px-4">Import</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {{-- Modern Creative Edit Modal --}}
     <div class="modal fade" id="editChapterModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
@@ -419,13 +472,13 @@
                             <div class="col-md-4">
                                 <label for="modal_chapter_number" class="form-label fw-semibold">Chapter Number <span
                                         class="text-danger">*</span></label>
-                                <input type="number" id="modal_chapter_number" class="form-control rounded-3"
-                                    placeholder="e.g. 1" required>
+                                <input type="text" id="modal_chapter_number" class="form-control rounded-3"
+                                    placeholder="e.g. 1 or 5B" maxlength="30" required>
                             </div>
 
                             <div class="col-md-8">
                                 <label for="modal_chapter_name" class="form-label fw-semibold">Chapter Name
-                                    (Arabic/Default) <span class="text-danger">*</span></label>
+                                    <span class="text-danger">*</span></label>
                                 <input type="text" id="modal_chapter_name" class="form-control rounded-3"
                                     placeholder="Chapter Name" required>
                             </div>
@@ -461,7 +514,20 @@
 
 @push('scripts')
     <script>
+        const importOptions = @json($importOptions);
+
         $(document).ready(function() {
+            // "Import chapters" in the import log opens this page with the same choice.
+            const params = new URLSearchParams(location.search);
+            if (params.has('import')) $('#import_type').val(params.get('import'));
+            fillImportCollections();
+            if (params.has('import')) {
+                $('#import_collection').val(params.get('collection_id') || '');
+                fillImportBooks();
+                $('#import_book').val(params.get('import_book') || '');
+                $('#importModal').modal('show');
+            }
+
             // Restore filter selection from localStorage if present
             if (!$("#bookSelectFilter").val() && localStorage.getItem("SelectedHadithBookId")) {
                 $("#bookSelectFilter").val(localStorage.getItem("SelectedHadithBookId"));
@@ -472,6 +538,75 @@
                 applySearchFilter();
             });
         });
+
+        function fillImportCollections() {
+            const collections = importOptions[$('#import_type').val()] || [];
+            const select = $('#import_collection').empty();
+
+            select.append(new Option('All collections (' + collections.length + ')', ''));
+            collections.forEach(collection => select.append(new Option(collection.name, collection.id)));
+            fillImportBooks();
+
+            $('#import_has_books').toggleClass('d-none', !collections.length);
+            $('#import_no_books').toggleClass('d-none', !!collections.length);
+            $('#importSubmitBtn').prop('disabled', !collections.length);
+        }
+
+        // A collection has to be chosen before a book can be.
+        function fillImportBooks() {
+            const collection = (importOptions[$('#import_type').val()] || [])
+                .find(item => String(item.id) === $('#import_collection').val());
+            const books = collection ? collection.books : [];
+            const select = $('#import_book').empty().prop('disabled', !collection);
+
+            select.append(new Option(collection ? 'All books (' + books.length + ')' : 'All books', ''));
+            books.forEach(book => select.append(new Option(book.name, book.id)));
+        }
+
+        function importChapters() {
+            const btn = $('#importSubmitBtn');
+            const book = $('#import_book').val();
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Importing...');
+
+            $.ajax({
+                url: "{{ route('cms.hadith-chapters.import') }}",
+                type: 'POST',
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    type: $('#import_type').val(),
+                    collection_id: $('#import_collection').val(),
+                    book_id: book
+                },
+                success: function(response) {
+                    $('#importModal').modal('hide');
+                    const saved = response.new_count || response.updated_count;
+                    toastr[saved ? 'success' : 'info'](response.message);
+                    if (saved) response.warnings.slice(0, 3).forEach(w => toastr.warning(w));
+                    showChapters(book, response.warnings.length ? 4000 : 1500);
+                },
+                error: function(xhr) {
+                    btn.prop('disabled', false).text('Import');
+
+                    // No answer from our own server: the import goes on without this page.
+                    if (!xhr.responseJSON) {
+                        toastr.warning('The connection was closed, but the import may still be running. Check Import Logs before you start it again.');
+                        return;
+                    }
+
+                    toastr.error(ajaxError(xhr, 'Error during import.'));
+                    (xhr.responseJSON.warnings || []).slice(0, 3).forEach(w => toastr.warning(w));
+
+                    // Some books were imported before another one failed.
+                    if (xhr.responseJSON.new_count || xhr.responseJSON.updated_count) showChapters(book, 5000);
+                }
+            });
+        }
+
+        function showChapters(book, delay) {
+            const url = "{{ route('cms.hadith-chapters.index') }}";
+            localStorage.setItem('SelectedHadithBookId', book);
+            setTimeout(() => location.href = book ? url + '?book_id=' + book : url, delay);
+        }
 
         function onBookFilterChange() {
             const val = $('#bookSelectFilter').val();

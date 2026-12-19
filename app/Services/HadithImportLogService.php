@@ -117,7 +117,7 @@ class HadithImportLogService
 
     /**
      * "Hadith #5: no English text" for 3,000 hadiths becomes one reason with a count and the first numbers.
-     * "Page 3: ..." and 'Collection "Name": ...' are grouped the same way.
+     * "Page 3: ...", 'Collection "Name": ...' and 'Book "bukhari 65": ...' are grouped the same way.
      *
      * @param  string[]  $warnings
      * @return array<int, array{reason:string, unit:?string, count:int, refs:string[]}>
@@ -127,7 +127,7 @@ class HadithImportLogService
         $issues = [];
 
         foreach ($warnings as $warning) {
-            $hasRef = preg_match('/^(Hadith #|Page |Collection ")([^":]+)"?: /', $warning, $match);
+            $hasRef = preg_match('/^(Hadith #|Page |Collection "|Book ")([^":]+)"?: /', $warning, $match);
             $reason = ucfirst($hasRef ? substr($warning, strlen($match[0])) : $warning);
 
             $issues[$reason] ??= ['reason' => $reason, 'unit' => $hasRef ? strtolower(trim($match[1], ' #"')) : null, 'count' => 0, 'refs' => []];

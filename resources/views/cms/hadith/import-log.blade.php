@@ -9,13 +9,23 @@
         HadithImportType::COLLECTIONS => $log->isCompleted()
             ? ['view hadith-books', route('cms.hadith-books.index', ['import' => $log->source->value]), 'Next: import books']
             : ['view hadith-collections', route('cms.hadith-collections.index'), 'Import collections again'],
-        HadithImportType::BOOKS => [
-            'view hadith-books',
-            route('cms.hadith-books.index', array_filter([
-                'collection_id' => $log->hadith_collection_id,
-                'import' => $log->isCompleted() ? null : $log->source->value,
-            ])),
-            $log->isCompleted() ? 'View the books' : 'Import books again',
+        HadithImportType::BOOKS => $log->isCompleted()
+            ? [
+                'view hadith-chapters',
+                route('cms.hadith-chapters.index', array_filter(['import' => $log->source->value, 'collection_id' => $log->hadith_collection_id])),
+                'Next: import chapters',
+            ]
+            : [
+                'view hadith-books',
+                route('cms.hadith-books.index', array_filter(['import' => $log->source->value, 'collection_id' => $log->hadith_collection_id])),
+                'Import books again',
+            ],
+        HadithImportType::CHAPTERS => [
+            'view hadith-chapters',
+            route('cms.hadith-chapters.index', array_filter($log->isCompleted()
+                ? ['book_id' => $log->hadith_book_id]
+                : ['import' => $log->source->value, 'collection_id' => $log->hadith_collection_id, 'import_book' => $log->hadith_book_id])),
+            $log->isCompleted() ? 'View the chapters' : 'Import chapters again',
         ],
         HadithImportType::VERSES => null,
     };
@@ -114,7 +124,7 @@
             <div class="card-body text-center py-5">
                 <h5 class="fw-bold">{{ array_filter($filters) ? 'No import matches these filters' : 'Nothing has been imported yet' }}</h5>
                 <p class="text-muted mb-0">
-                    Every import of hadith collections and books is listed here.
+                    Every import of hadith collections, books and chapters is listed here.
                 </p>
             </div>
         @else
@@ -223,7 +233,7 @@
 
                                             @if ($failed)
                                                 <p class="mt-2 mb-0 text-danger small">
-                                                    Failed {{ $unit }}: {{ implode(', ', $log->failed_parts) }}
+                                                    Failed {{ $unit }}: {{ implode(', ', array_slice($log->failed_parts, 0, 50)) }}{{ $failed > 50 ? ', and ' . ($failed - 50) . ' more' : '' }}
                                                 </p>
                                             @endif
 

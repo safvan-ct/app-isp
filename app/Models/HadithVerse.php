@@ -20,7 +20,8 @@ class HadithVerse extends Model
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
+        'chapter_number' => 'string',
+        'is_active'      => 'boolean',
     ];
 
     public function scopeActive($query)

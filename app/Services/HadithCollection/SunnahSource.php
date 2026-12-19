@@ -1,14 +1,18 @@
 <?php
 namespace App\Services\HadithCollection;
 
+use App\Models\HadithBook;
 use App\Models\HadithCollection;
 use App\Services\ApiService;
+use Illuminate\Support\Collection;
 use RuntimeException;
+use Throwable;
 
 /** https://api.sunnah.com/v1 */
 class SunnahSource implements CollectionSource
 {
     private const PER_PAGE = 50;
+    private const CHAPTERS_PER_PAGE = 100;
 
     public function __construct(protected ApiService $apiService)
     {}
@@ -29,21 +33,39 @@ class SunnahSource implements CollectionSource
         ], $this->getAll('collections/' . rawurlencode($collection->slug) . '/books'));
     }
 
-    /** The items of every page. */
-    private function getAll(string $path): array
+    public function chapters(HadithCollection $collection, Collection $books): array
     {
-        $apiKey = config('services.sunnah.api_key');
+        $path = fn(HadithBook $book) => 'collections/' . rawurlencode($collection->slug) . '/books/' . rawurlencode($book->number) . '/chapters';
 
-        if (empty($apiKey)) {
-            throw new RuntimeException('SUNNAH_API_KEY is missing in the .env file.');
-        }
+        // Nearly every book fits on one page, so the first pages are loaded together.
+        $firstPages = $this->apiService->getMany(
+            $books->mapWithKeys(fn(HadithBook $book) => [$book->id => $this->url($path($book), 1, self::CHAPTERS_PER_PAGE)])->all(),
+            $this->headers()
+        );
 
+        return $books->mapWithKeys(function (HadithBook $book) use ($path, $firstPages) {
+            try {
+                $items = $this->getAll($path($book), self::CHAPTERS_PER_PAGE, $firstPages[$book->id]);
+
+                return [$book->id => array_map($this->toChapter(...), $items)];
+            } catch (Throwable $e) {
+                return [$book->id => $e];
+            }
+        })->all();
+    }
+
+    /**
+     * The items of every page.
+     *
+     * @param  array|null  $response  The first page, when it is loaded already
+     */
+    private function getAll(string $path, int $perPage = self::PER_PAGE, ?array $response = null): array
+    {
         $items = [];
         $page  = 1;
 
         do {
-            $url      = config('services.sunnah.url') . "/{$path}?limit=" . self::PER_PAGE . "&page={$page}";
-            $response = $this->apiService->get($url, ['X-API-Key' => $apiKey]);
+            $response ??= $this->apiService->get($this->url($path, $page, $perPage), $this->headers());
 
             if ($response['status'] !== 200) {
                 throw new RuntimeException("sunnah.com did not answer correctly (status {$response['status']}).");
@@ -51,12 +73,44 @@ class SunnahSource implements CollectionSource
 
             array_push($items, ...$response['result']['data'] ?? []);
 
-            $next = (int) ($response['result']['next'] ?? 0);
-            $more = $next > $page;
-            $page = $next;
+            $next     = (int) ($response['result']['next'] ?? 0);
+            $more     = $next > $page;
+            $page     = $next;
+            $response = null;
         } while ($more);
 
         return $items;
+    }
+
+    private function url(string $path, int $page, int $perPage): string
+    {
+        return config('services.sunnah.url') . "/{$path}?limit={$perPage}&page={$page}";
+    }
+
+    private function headers(): array
+    {
+        $apiKey = config('services.sunnah.api_key');
+
+        if (empty($apiKey)) {
+            throw new RuntimeException('SUNNAH_API_KEY is missing in the .env file.');
+        }
+
+        return ['X-API-Key' => $apiKey];
+    }
+
+    private function toChapter(array $item): array
+    {
+        $texts = collect($item['chapter'] ?? [])->keyBy('lang');
+        $key   = (string) $item['chapterId'];
+
+        return [
+            'key'    => $key,
+            'number' => (string) ($texts->pluck('chapterNumber')->first(fn($number) => filled($number)) ?? $key),
+            'texts'  => $texts->map(fn(array $text) => [
+                'name'        => $this->plainText($text['chapterTitle'] ?? null),
+                'description' => $this->plainText($text['intro'] ?? null),
+            ])->all(),
+        ];
     }
 
     private function toRow(array $item): array

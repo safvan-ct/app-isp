@@ -30,7 +30,7 @@ class StoreRequest extends FormRequest
                         ->where('hadith_chapter_id', $verse?->hadith_chapter_id))
                     ->ignore($verse?->id),
             ],
-            'chapter_number' => ['nullable', 'integer', 'min:0'],
+            'chapter_number' => ['nullable', 'string', 'max:30'],
         ];
     }
 }

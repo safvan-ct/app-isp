@@ -9,6 +9,7 @@ class HadithChapter extends Model
 {
     protected $fillable = [
         'hadith_book_id',
+        'source_key',
         'chapter_number',
         'slug',
         'name',
@@ -18,7 +19,8 @@ class HadithChapter extends Model
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
+        'chapter_number' => 'string',
+        'is_active'      => 'boolean',
     ];
 
     public function scopeActive($query)
@@ -37,7 +39,7 @@ class HadithChapter extends Model
     public function translations(): HasMany
     {
         return $this->hasMany(HadithChapterTranslation::class)
-            ->select('id', 'hadith_chapter_id', 'name')
+            ->select('id', 'hadith_chapter_id', 'lang', 'name')
             ->active();
     }
 
