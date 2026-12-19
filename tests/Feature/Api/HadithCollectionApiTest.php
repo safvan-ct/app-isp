@@ -8,15 +8,15 @@ use App\Models\User;
 beforeEach(function () {
     $user = User::factory()->create();
 
-    $this->six   = HadithCollection::create(['name' => 'Six', 'slug' => 'six', 'priority' => 1]);
-    $this->nine  = HadithCollection::create(['name' => 'Nine', 'slug' => 'nine', 'priority' => 2]);
-    $this->off   = HadithCollection::create(['name' => 'Off', 'slug' => 'off', 'priority' => 3, 'is_active' => false]);
+    $this->six   = HadithCollection::create(['type' => 'sunnah', 'name' => 'Six', 'slug' => 'six', 'priority' => 1]);
+    $this->nine  = HadithCollection::create(['type' => 'hadith', 'name' => 'Nine', 'slug' => 'nine', 'priority' => 2]);
+    $this->off   = HadithCollection::create(['type' => 'other', 'name' => 'Off', 'slug' => 'off', 'priority' => 3, 'is_active' => false]);
 
     foreach (['en', 'ml'] as $lang) {
         HadithCollectionTranslation::create(['hadith_collection_id' => $this->six->id, 'lang' => $lang, 'name' => "Six $lang", 'created_by' => $user->id]);
     }
 
-    HadithBook::create(['name' => 'B1', 'slug' => 'b1', 'hadith_collection_id' => $this->six->id]);
+    HadithBook::create(['name' => 'B1', 'slug' => 'b1', 'group' => 'Kutub al-Sittah', 'hadith_collection_id' => $this->six->id]);
     HadithBook::create(['name' => 'B2', 'slug' => 'b2', 'hadith_collection_id' => $this->six->id, 'is_active' => false]);
     HadithBook::create(['name' => 'B3', 'slug' => 'b3', 'hadith_collection_id' => $this->off->id]);
     HadithBook::create(['name' => 'B4', 'slug' => 'b4']);
@@ -24,7 +24,7 @@ beforeEach(function () {
 
 it('lists active collections in order with their translations', function () {
     $response = $this->getJson('/api/v1/hadith/collections')->assertOk()->assertExactJsonStructure([
-        'data'  => ['*' => ['id', 'name', 'slug', 'book_count', 'translations']],
+        'data'  => ['*' => ['id', 'type', 'slug', 'name', 'writer', 'has_books', 'has_chapters', 'total_hadith', 'available_hadith', 'book_count', 'translations']],
         'links' => ['first', 'last', 'prev', 'next'],
         'meta'  => ['path', 'per_page', 'next_cursor', 'prev_cursor'],
     ]);
@@ -45,11 +45,17 @@ it('filters translations, keeps collections without one and follows the cursor',
     $this->getJson('/api/v1/hadith/collections?per_page=0')->assertUnprocessable()->assertJsonValidationErrors('per_page');
 });
 
+it('filters collections by type', function () {
+    expect($this->getJson('/api/v1/hadith/collections?type=hadith')->assertOk()->json('data.*.slug'))->toBe(['nine']);
+    $this->getJson('/api/v1/hadith/collections?type=other')->assertOk()->assertJsonCount(0, 'data'); // inactive
+    $this->getJson('/api/v1/hadith/collections?type=wiki')->assertUnprocessable()->assertJsonValidationErrors('type');
+});
+
 it('filters books by active collection and keeps the group field', function () {
     $books = $this->getJson('/api/v1/hadith/books?collection=six')->assertOk();
     expect($books->json('data.*.slug'))->toBe(['b1'])
-        ->and($books->json('data.0.group'))->toBe('Six')
-        ->and($books->json('data.0.collection'))->toBe(['id' => $this->six->id, 'slug' => 'six', 'name' => 'Six']);
+        ->and($books->json('data.0.group'))->toBe('Kutub al-Sittah')
+        ->and($books->json('data.0.collection'))->toBe(['id' => $this->six->id, 'type' => 'sunnah', 'slug' => 'six', 'name' => 'Six']);
 
     $this->getJson('/api/v1/hadith/books?collection=off')->assertOk()->assertJsonCount(0, 'data');
     $this->getJson('/api/v1/hadith/books?collection=unknown')->assertOk()->assertJsonCount(0, 'data');

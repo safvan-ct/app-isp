@@ -5,12 +5,14 @@ use Illuminate\Support\Facades\Http;
 
 class ApiService
 {
-    public function get($url)
+    public function get($url, array $headers = [])
     {
         try {
-            $response = app()->environment('local')
-                ? Http::withOptions(['verify' => config('services.http.local_ca_bundle')])->get($url)
-                : Http::timeout(180)->get($url);
+            $request = app()->environment('local')
+                ? Http::withOptions(['verify' => config('services.http.local_ca_bundle')])
+                : Http::timeout(180);
+
+            $response = $request->withHeaders($headers)->get($url);
 
             if ($response->successful()) {
                 return ['status' => $response->status(), 'result' => $response->json()];

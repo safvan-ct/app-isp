@@ -1,6 +1,7 @@
 <?php
 namespace App\Services;
 
+use App\Enums\HadithCollectionType;
 use App\Models\HadithBook;
 use App\Models\HadithBookTranslation;
 use App\Models\HadithChapter;
@@ -44,6 +45,7 @@ class HadithJsonImportService
                 'status'       => 'muwatta',
                 'abbreviation' => 'MW',
                 'desc'         => 'Islamic jurisprudence, worship, transactions, manners, and Prophetic traditions.',
+                'group'        => "Kutub al-Tis'ah",
             ],
             'ar' => [
                 'name' => 'المواطأ', 'writer' => 'مالك بن أنس', 'life_span' => '93-179 هـ',
@@ -61,6 +63,7 @@ class HadithJsonImportService
                 'desc'         => 'Hadith collection arranged primarily according to the Companion narrator, rather than by fiqh subject.',
                 'status'       => 'musnad',
                 'abbreviation' => 'MAH',
+                'group'        => "Kutub al-Tis'ah",
                 'life_span'    => '164-241 AH',
             ],
             'ar' => [
@@ -79,6 +82,7 @@ class HadithJsonImportService
                 'desc'         => 'A major hadith collection arranged by subject, covering jurisprudence, worship, manners, and other aspects of the Sunnah.',
                 'status'       => 'sunan',
                 'abbreviation' => 'SD',
+                'group'        => "Kutub al-Tis'ah",
                 'life_span'    => '181-255 AH',
             ],
             'ar' => [
@@ -97,6 +101,7 @@ class HadithJsonImportService
                 'desc'         => 'Focusing on worship, manners, ethics, spirituality, and righteous conduct',
                 'status'       => 'collection',
                 'abbreviation' => 'RAS',
+                'group'        => 'Thematic',
                 'life_span'    => '631-676 AH',
             ],
             'ar' => [
@@ -184,7 +189,7 @@ class HadithJsonImportService
         }
 
         $englishTitle = $metadata['english']['title'] ?? '';
-        $bookSlug     = $this->fileToSlugMap[$fileName] ?? str()->slug($englishTitle);
+        $bookSlug     = $this->bookSlug($fileName, $englishTitle);
 
         $log = HadithJsonImportLog::firstOrCreate(
             ['source_file' => $fileName],
@@ -301,6 +306,7 @@ class HadithJsonImportService
             'abbreviation'  => $bookEn['abbreviation'] ?? null,
             'writer'        => $bookAr['writer'] ?? $metadata['arabic']['author'] ?? null,
             'status'        => $bookEn['status'] ?? null,
+            'group'         => $bookEn['group'] ?? null,
             'life_span'     => $bookEn['life_span'] ?? null,
             'chapter_count' => count($chaptersData),
             'hadith_count'  => count($hadithsData),
@@ -328,7 +334,7 @@ class HadithJsonImportService
                 $action    = 'created';
             }
 
-            if ($warn = $this->collectionImportService->linkBook($bookModel)) {
+            if ($warn = $this->collectionImportService->linkBook($bookModel, HadithCollectionType::OTHER)) {
                 $warnings[] = $warn;
             }
 
@@ -654,6 +660,12 @@ class HadithJsonImportService
             ->sort()
             ->values()
             ->all();
+    }
+
+    /** Slug given to the book, and to its collection, when this file is imported. */
+    public function bookSlug(string $fileName, string $englishTitle): string
+    {
+        return $this->fileToSlugMap[$fileName] ?? str()->slug($englishTitle);
     }
 
     public function logToArray(HadithJsonImportLog $log): array

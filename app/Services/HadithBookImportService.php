@@ -1,6 +1,7 @@
 <?php
 namespace App\Services;
 
+use App\Enums\HadithCollectionType;
 use App\Models\HadithBook;
 use App\Models\HadithBookTranslation;
 use Illuminate\Support\Arr;
@@ -26,6 +27,7 @@ class HadithBookImportService
                 'status'       => 'sahih',
                 'abbreviation' => 'SB',
                 'desc'         => 'The most authentic book after the Quran, arranged by legal & theological topics.',
+                'group'        => 'Kutub al-Sittah',
             ],
             'ar' => [
                 'name' => 'صحيح البخاري', 'writer' => 'محمد بن إسماعيل البخاري', 'life_span' => '194-256 هـ',
@@ -43,6 +45,7 @@ class HadithBookImportService
                 'desc'         => 'Renowned for its rigorous thematic organization and preservation of narration variants.',
                 'status'       => 'sahih',
                 'abbreviation' => 'SM',
+                'group'        => 'Kutub al-Sittah',
                 'life_span'    => '204-261 AH',
             ],
             'ar' => [
@@ -61,6 +64,7 @@ class HadithBookImportService
                 'desc'         => "Renowned for grading Hadith gradations (Sahih, Hasan, Da'if) and noting jurisprudential differences.",
                 'status'       => 'jami',
                 'abbreviation' => 'JAT',
+                'group'        => 'Kutub al-Sittah',
                 'life_span'    => '209-279 AH',
             ],
             'ar' => [
@@ -79,6 +83,7 @@ class HadithBookImportService
                 'desc'         => 'Centered heavily upon legal rulings (Ahkam) and legislative traditions.',
                 'status'       => 'sunan',
                 'abbreviation' => 'SAD',
+                'group'        => 'Kutub al-Sittah',
                 'life_span'    => '202-275 AH',
             ],
             'ar' => [
@@ -97,6 +102,7 @@ class HadithBookImportService
                 'desc'         => "Features clear legal structure with numerous unique narrations (Zawa'id).",
                 'status'       => 'sunan',
                 'abbreviation' => 'SIM',
+                'group'        => 'Kutub al-Sittah',
                 'life_span'    => '209-273 AH',
             ],
             'ar' => [
@@ -115,6 +121,7 @@ class HadithBookImportService
                 'desc'         => "Distinguished by strict authentication criteria second only to the two Sahihs.",
                 'status'       => 'sunan',
                 'abbreviation' => 'SAN',
+                'group'        => 'Kutub al-Sittah',
                 'life_span'    => '214-303 AH',
             ],
             'ar' => [
@@ -133,6 +140,7 @@ class HadithBookImportService
                 'desc'         => "Mishkat al-Masabih is a comprehensive hadith collection that brings together narrations on faith, worship, manners, virtues, and various aspects of Islamic life, organized thematically.",
                 'status'       => 'collection',
                 'abbreviation' => 'MAM',
+                'group'        => 'Thematic',
                 'life_span'    => 'd. 741 AH',
             ],
             'ar' => [
@@ -232,6 +240,7 @@ class HadithBookImportService
                         'abbreviation'  => $bookEng['abbreviation'] ?? null,
                         'writer'        => $bookAr['writer'] ?? $writerName ?? null,
                         'status'        => $bookEng['status'] ?? null,
+                        'group'         => $bookEng['group'] ?? null,
                         'life_span'     => $bookEng['life_span'] ?? null,
                         'chapter_count' => $chaptersCount,
                         'hadith_count'  => $hadithsCount,
@@ -255,7 +264,7 @@ class HadithBookImportService
                         $importedCount++;
                     }
 
-                    if ($warn = $this->collectionImportService->linkBook($hadithBook)) {
+                    if ($warn = $this->collectionImportService->linkBook($hadithBook, HadithCollectionType::HADITH)) {
                         $warnings[] = $warn;
                     }
 

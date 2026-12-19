@@ -1,6 +1,7 @@
 <?php
 namespace App\Repository\Hadith;
 
+use App\Enums\HadithCollectionType;
 use App\Models\HadithCollection;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Support\Collection;
@@ -14,6 +15,7 @@ class HadithCollectionRepository implements HadithCollectionInterface
 
     public function store(array $data): HadithCollection
     {
+        $data['type'] ??= HadithCollectionType::OTHER;
         $data['priority'] ??= (HadithCollection::max('priority') ?? 0) + 1;
 
         return HadithCollection::create($data);
@@ -33,12 +35,10 @@ class HadithCollectionRepository implements HadithCollectionInterface
         return $collection->update(['is_active' => ! $collection->is_active]);
     }
 
-    public function getAllWithTotals(): Collection
+    public function getAllWithBookCount(): Collection
     {
         return HadithCollection::query()
             ->withCount('books')
-            ->withSum('books', 'chapter_count')
-            ->withSum('books', 'hadith_count')
             ->orderBy('priority')
             ->orderBy('id')
             ->get();
@@ -46,14 +46,15 @@ class HadithCollectionRepository implements HadithCollectionInterface
 
     public function getOptions(): Collection
     {
-        return HadithCollection::select('id', 'name')->orderBy('priority')->orderBy('id')->get();
+        return HadithCollection::select('id', 'type', 'name')->orderBy('priority')->orderBy('id')->get();
     }
 
     public function getPaginatedWithFilters(array $filters, int $perPage): CursorPaginator
     {
         return HadithCollection::query()
-            ->select('id', 'name', 'slug', 'priority')
+            ->select('id', 'type', 'slug', 'name', 'writer', 'has_books', 'has_chapters', 'total_hadith', 'available_hadith', 'priority')
             ->active()
+            ->when($filters['type'] ?? null, fn($q, $type) => $q->where('type', $type))
             ->withCount(['books' => fn($q) => $q->active()])
             // Collections without the requested language stay in the list.
             ->with(['translations' => function ($q) use ($filters) {

@@ -1,7 +1,9 @@
 <?php
 namespace App\Http\Controllers\Cms;
 
+use App\Enums\HadithCollectionType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\HadithCollection\ImportRequest;
 use App\Http\Requests\HadithCollection\StoreRequest;
 use App\Models\HadithCollection;
 use App\Repository\Hadith\HadithCollectionInterface;
@@ -33,9 +35,10 @@ class HadithCollectionController extends Controller implements HasMiddleware
 
     public function index(): View
     {
-        $collections = $this->hadithCollectionRepository->getAllWithTotals();
+        $collections = $this->hadithCollectionRepository->getAllWithBookCount();
+        $types       = HadithCollectionType::cases();
 
-        return view('cms.hadith.collection', compact('collections'));
+        return view('cms.hadith.collection', compact('collections', 'types'));
     }
 
     public function store(StoreRequest $request): JsonResponse
@@ -68,9 +71,10 @@ class HadithCollectionController extends Controller implements HasMiddleware
         }
     }
 
-    public function import(): JsonResponse
+    public function import(ImportRequest $request): JsonResponse
     {
-        $result = $this->importService->importCollections(Auth::id());
+        $type   = HadithCollectionType::from($request->validated('type'));
+        $result = $this->importService->importCollections($type, Auth::id());
 
         return response()->json($result, $result['status'] ? 200 : 500);
     }

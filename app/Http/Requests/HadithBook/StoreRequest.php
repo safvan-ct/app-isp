@@ -18,6 +18,7 @@ class StoreRequest extends FormRequest
             'writer'               => ['nullable', 'string', 'max:255'],
             'abbreviation'         => ['nullable', 'string', 'max:50'],
             'status'               => ['nullable', 'string', 'max:100'], // hadith grading, not the active flag
+            'group'                => ['nullable', 'string', 'max:100'],
             'life_span'            => ['nullable', 'string', 'max:100'],
             'priority'             => ['sometimes', 'required', 'integer', 'min:0'],
         ];

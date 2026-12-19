@@ -40,10 +40,16 @@ return [
         'local_ca_bundle' => env('HTTP_LOCAL_CA_BUNDLE', 'C:/wamp64/bin/php/php8.2.18/extras/ssl/cacert.pem'),
     ],
 
+    // {api_key} and {book_slug} are filled in by the import services
     'hadith'   => [
-        'books'   => "https://www.hadithapi.com/api/books?apiKey={api_key}",
-        'chapter' => "https://www.hadithapi.com/api/{book_slug}/chapters?apiKey={api_key}",
-        'hadith'  => "https://www.hadithapi.com/api/hadiths/?apiKey={api_key}",
+        'books'   => env('HADITH_API_URL', 'https://hadithapi.com/api') . '/books?apiKey={api_key}',
+        'chapter' => env('HADITH_API_URL', 'https://hadithapi.com/api') . '/{book_slug}/chapters?apiKey={api_key}',
+        'hadith'  => env('HADITH_API_URL', 'https://hadithapi.com/api') . '/hadiths/?apiKey={api_key}',
         'api_key' => env('HADITH_API_KEY'),
+    ],
+
+    'sunnah'   => [
+        'url'     => env('SUNNAH_API_URL', 'https://api.sunnah.com/v1'),
+        'api_key' => env('SUNNAH_API_KEY'),
     ],
 ];

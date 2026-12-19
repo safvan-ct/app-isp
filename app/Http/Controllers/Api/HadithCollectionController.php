@@ -17,7 +17,7 @@ class HadithCollectionController extends Controller
         $validated = $request->validated();
 
         $perPage = (int) ($validated['per_page'] ?? 15);
-        $filters = array_intersect_key($validated, array_flip(['translation']));
+        $filters = array_intersect_key($validated, array_flip(['type', 'translation']));
 
         return $this->hadithCollectionService->getCollections($filters, $perPage);
     }

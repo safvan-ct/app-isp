@@ -14,6 +14,7 @@ class HadithBook extends Model
         'abbreviation',
         'writer',
         'status',
+        'group',
         'life_span',
         'chapter_count',
         'hadith_count',

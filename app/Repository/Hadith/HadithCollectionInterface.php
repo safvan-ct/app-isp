@@ -12,10 +12,10 @@ interface HadithCollectionInterface
     public function update(array $data, HadithCollection $collection): bool;
     public function status(HadithCollection | string $collection): bool;
 
-    /** Every collection, active or not, with its number of books and their chapter and hadith totals. */
-    public function getAllWithTotals(): Collection;
+    /** Every collection, active or not, with its number of linked books. */
+    public function getAllWithBookCount(): Collection;
 
-    /** Id and name of every collection, for pickers and filters. */
+    /** Id, type and name of every collection, for pickers and filters. */
     public function getOptions(): Collection;
 
     // API

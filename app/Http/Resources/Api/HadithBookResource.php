@@ -15,8 +15,8 @@ class HadithBookResource extends JsonResource
             'abbreviation'  => $this->abbreviation,
             'writer'        => $this->writer,
             'status'        => $this->status,
-            'group'         => $this->collection?->name, // same as collection.name, kept for existing clients
-            'collection'    => $this->collection?->only('id', 'slug', 'name'),
+            'group'         => $this->group,
+            'collection'    => $this->collection?->only('id', 'type', 'slug', 'name'),
             'life_span'     => $this->life_span,
             'chapter_count' => $this->chapter_count,
             'hadith_count'  => $this->hadith_count,

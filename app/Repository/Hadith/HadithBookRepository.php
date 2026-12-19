@@ -10,7 +10,7 @@ class HadithBookRepository implements HadithBookInterface
 {
     public function dataTable(): Builder
     {
-        return HadithBook::select('id', 'name', 'slug', 'abbreviation', 'writer', 'status', 'hadith_collection_id', 'life_span', 'chapter_count', 'hadith_count', 'priority', 'is_active');
+        return HadithBook::select('id', 'name', 'slug', 'abbreviation', 'writer', 'status', 'group', 'hadith_collection_id', 'life_span', 'chapter_count', 'hadith_count', 'priority', 'is_active');
     }
 
     public function find(int | string $id): ?HadithBook
@@ -56,7 +56,7 @@ class HadithBookRepository implements HadithBookInterface
 
     public function getAllByPriority(): Collection
     {
-        return HadithBook::with('collection:id,name')->orderBy('priority', 'asc')->get();
+        return HadithBook::with('collection:id,type,name')->orderBy('priority', 'asc')->get();
     }
 
     public function getOptions(): Collection
@@ -89,7 +89,7 @@ class HadithBookRepository implements HadithBookInterface
     public function getPaginatedWithFilters(array $filters, int $perPage): CursorPaginator
     {
         $query = HadithBook::query()
-            ->select('id', 'name', 'slug', 'abbreviation', 'writer', 'status', 'hadith_collection_id', 'life_span', 'chapter_count', 'hadith_count', 'priority', 'is_active');
+            ->select('id', 'name', 'slug', 'abbreviation', 'writer', 'status', 'group', 'hadith_collection_id', 'life_span', 'chapter_count', 'hadith_count', 'priority', 'is_active');
 
         // Filter by active status (defaults to true)
         $active = isset($filters['active']) ? filter_var($filters['active'], FILTER_VALIDATE_BOOLEAN) : true;
@@ -112,7 +112,7 @@ class HadithBookRepository implements HadithBookInterface
             $query->whereHas('collection', fn($q) => $q->active()->where('slug', $filters['collection']));
         }
 
-        $query->with('collection:id,slug,name');
+        $query->with('collection:id,type,slug,name');
 
         // Eager load translations (excluding created_at, updated_at, created_by).
         // Books without the requested language stay in the list.
@@ -134,7 +134,7 @@ class HadithBookRepository implements HadithBookInterface
     {
         return HadithBook::where('slug', $slug)
             ->active()
-            ->with(['collection:id,slug,name', 'translations' => function ($q) use ($lang) {
+            ->with(['collection:id,type,slug,name', 'translations' => function ($q) use ($lang) {
                 $q->select('id', 'hadith_book_id', 'lang', 'name', 'name_romanized', 'writer', 'writer_romanized', 'status_romanized', 'life_span_romanized', 'chapter_count_romanized', 'hadith_count_romanized', 'description', 'is_active')
                     ->when($lang, function ($query) use ($lang) {
                         $query->where('lang', $lang);

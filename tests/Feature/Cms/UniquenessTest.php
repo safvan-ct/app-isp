@@ -20,7 +20,7 @@ beforeEach(function () {
 
     $this->surah   = QuranChapter::create(['name' => 'S1', 'slug' => 's1', 'no_of_verses' => 1, 'revelation' => 'Meccan']);
     $this->surah2  = QuranChapter::create(['name' => 'S2', 'slug' => 's2', 'no_of_verses' => 1, 'revelation' => 'Meccan']);
-    $this->collection = HadithCollection::create(['name' => 'C', 'slug' => 'c']);
+    $this->collection = HadithCollection::create(['type' => 'other', 'name' => 'C', 'slug' => 'c']);
     $this->book    = HadithBook::create(['name' => 'B', 'slug' => 'b']);
     $this->hadithChapter  = HadithChapter::create(['hadith_book_id' => $this->book->id, 'chapter_number' => 1, 'slug' => 'c1', 'name' => 'C1']);
     $this->hadithChapter2 = HadithChapter::create(['hadith_book_id' => $this->book->id, 'chapter_number' => 2, 'slug' => 'c2', 'name' => 'C2']);

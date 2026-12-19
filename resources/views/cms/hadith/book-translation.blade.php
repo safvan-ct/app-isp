@@ -96,8 +96,8 @@
                 <div class="d-flex align-items-center gap-2 mb-2">
                     <span
                         class="badge bg-white text-primary fw-bold px-3 py-1 rounded-3">{{ $book->abbreviation ?? 'HADITH' }}</span>
-                    @if ($book->collection)
-                        <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3">{{ $book->collection->name }}</span>
+                    @if ($book->group)
+                        <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3">{{ $book->group }}</span>
                     @endif
                 </div>
 

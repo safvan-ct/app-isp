@@ -1,21 +1,33 @@
 <?php
 namespace App\Models;
 
+use App\Enums\HadithCollectionType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class HadithCollection extends Model
 {
     protected $fillable = [
-        'name',
+        'type',
         'slug',
+        'name',
+        'writer',
+        'has_books',
+        'has_chapters',
+        'total_hadith',
+        'available_hadith',
         'priority',
         'is_active',
     ];
 
     protected $casts = [
-        'priority'  => 'integer',
-        'is_active' => 'boolean',
+        'type'             => HadithCollectionType::class,
+        'has_books'        => 'boolean',
+        'has_chapters'     => 'boolean',
+        'total_hadith'     => 'integer',
+        'available_hadith' => 'integer',
+        'priority'         => 'integer',
+        'is_active'        => 'boolean',
     ];
 
     public function scopeActive($query)

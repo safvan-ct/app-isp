@@ -94,7 +94,7 @@
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
                 <h2 class="fw-bold text-white mb-1">{{ $collection->name }}</h2>
-                <p class="text-white text-opacity-75 mb-0 font-monospace">{{ $collection->slug }}</p>
+                <p class="text-white text-opacity-75 mb-0">{{ $collection->type->label() }} &middot; {{ $collection->slug }}</p>
             </div>
 
             <div class="d-flex align-items-center gap-3">
@@ -184,7 +184,7 @@
                         <label for="name_romanized" class="form-label fw-semibold">Name (Romanized)</label>
                         <input type="text" class="form-control rounded-3" name="name_romanized"
                             value="{{ old('name_romanized', $translation?->name_romanized) }}"
-                            placeholder="e.g. Kutub al-Sittah">
+                            placeholder="e.g. Sahih al-Bukhari">
                     </div>
 
                     <div class="col-12">
