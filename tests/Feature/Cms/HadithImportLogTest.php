@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\HadithImportStatus;
+use App\Models\HadithCollection;
 use App\Models\HadithImportLog;
 use App\Models\User;
 use Illuminate\Support\Facades\Http;
@@ -34,4 +35,24 @@ it('needs the permission to see the import logs', function () {
         $user->assignRole($role);
         $this->actingAs($user)->get(route('cms.hadith-import-logs.index'))->assertStatus($status);
     }
+});
+
+it('starts the import again from the details, with the choice of the log', function () {
+    $developer  = actingAsDeveloper();
+    $collection = HadithCollection::create(['type' => 'hadith', 'slug' => 'sahih-bukhari', 'name' => 'Sahih Bukhari']);
+    HadithImportLog::create(['type' => 'verses', 'source' => 'hadith', 'title' => 'Sahih Bukhari', 'hadith_collection_id' => $collection->id, 'status' => 'failed', 'started_at' => now()]);
+    $url    = route('cms.hadith-import-logs.index');
+    $choice = json_encode(['type' => 'hadith', 'collection_id' => $collection->id, 'book_id' => null]);
+
+    $this->get($url)->assertOk()
+        ->assertSee('data-import="' . route('cms.hadith-verses.import') . '"', false)
+        ->assertSee('data-choice="' . e($choice) . '"', false);
+
+    $reader = User::factory()->create(['role' => 'Quran Staff']);
+    $reader->givePermissionTo('view hadith-import-logs');
+    $this->actingAs($reader)->get($url)->assertOk()->assertDontSee('data-import=', false);
+
+    // Without its collection the log would import everything.
+    $collection->delete();
+    $this->actingAs($developer)->get($url)->assertOk()->assertSee('Sahih Bukhari')->assertDontSee('data-import=', false);
 });

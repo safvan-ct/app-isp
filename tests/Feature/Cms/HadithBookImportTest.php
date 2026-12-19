@@ -117,7 +117,7 @@ it('keeps the other collections when one fails, and hides the key', function () 
         ->and($log->only('status', 'done_parts', 'failed_parts'))->toBe(['status' => HadithImportStatus::PARTIAL, 'done_parts' => ['Sahih Bukhari'], 'failed_parts' => ['Broken']])
         ->and(HadithBook::count())->toBe(1);
 
-    $this->get(route('cms.hadith-import-logs.index'))->assertSee('Import books again')->assertSee('import=hadith');
+    $this->get(route('cms.hadith-import-logs.index'))->assertSee('Import books again')->assertSee('data-import="' . route('cms.hadith-books.import') . '"', false);
 });
 
 it('checks the source, the collection and the permission', function () {
