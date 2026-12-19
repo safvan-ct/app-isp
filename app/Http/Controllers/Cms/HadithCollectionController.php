@@ -40,14 +40,14 @@ class HadithCollectionController extends Controller implements HasMiddleware
     public function index(): View
     {
         $collections = $this->hadithCollectionRepository->getAllWithBookCount();
-        $books       = $this->hadithImportLogRepository->finishedCollectionIds(HadithImportType::BOOKS);
-        $chapters    = $this->hadithImportLogRepository->finishedCollectionIds(HadithImportType::CHAPTERS);
+        $finished    = collect([HadithImportType::BOOKS, HadithImportType::CHAPTERS, HadithImportType::VERSES])
+            ->map(fn(HadithImportType $type) => $this->hadithImportLogRepository->finishedCollectionIds($type));
 
         return view('cms.hadith.collection', [
             'collections' => $collections,
             'types'       => HadithCollectionType::cases(),
             'states'      => $collections->toBase()->mapWithKeys(fn(HadithCollection $collection) => [
-                $collection->id => HadithSetupState::ofCollection($collection, in_array($collection->id, $books), in_array($collection->id, $chapters)),
+                $collection->id => HadithSetupState::ofCollection($collection, ...$finished->map(fn(array $ids) => in_array($collection->id, $ids))),
             ]),
         ]);
     }

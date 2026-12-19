@@ -55,8 +55,8 @@ it('rejects duplicate quran and hadith identifiers but accepts an unchanged reco
     $this->putJson(route('cms.quran-chapters.update', $this->surah2->id), ['name' => 'S1', 'no_of_verses' => 1, 'revelation' => 'Meccan'])->assertJsonValidationErrors('name');
     $this->putJson(route('cms.hadith-chapters.update', $this->hadithChapter2->id), ['name' => 'X', 'slug' => 'c1', 'chapter_number' => '1'])->assertJsonValidationErrors('slug');
     $this->putJson(route('cms.hadith-chapters.update', $this->hadithChapter2->id), ['name' => 'X', 'slug' => 'c2', 'chapter_number' => '1'])->assertOk();
-    $this->putJson(route('cms.hadith-verses.update', $this->verse2->id), ['text' => 'x', 'hadith_number' => 1])->assertJsonValidationErrors('hadith_number');
-    $this->putJson(route('cms.hadith-verses.update', $this->verse2->id), ['text' => 'x', 'hadith_number' => 2])->assertOk();
+    $this->putJson(route('cms.hadith-verses.update', $this->verse2->id), ['text' => 'x', 'hadith_number' => '1'])->assertOk(); // sources repeat numbers
+    $this->putJson(route('cms.hadith-verses.update', $this->verse2->id), ['text' => 'x', 'hadith_number' => '8 a'])->assertOk();
 });
 
 it('rejects duplicate course, chapter and lesson slugs, also when an id is posted', function () {

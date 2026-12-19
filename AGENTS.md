@@ -34,7 +34,8 @@ php artisan route:list --path=api
 
 - **Never reset or change the database in `.env`.** No `migrate:fresh`, `migrate:refresh`, `migrate:reset`, `db:wipe`, migration or seeder. An approval for an earlier task does not count for the next one. If a change needs one of these, finish the code, then tell the user which command is needed and what data it erases. The user decides. If they ask you to run it, back up first.
 - **No browser checks.** No headless browser, screenshots or click-throughs. Say in your report that the screens were not opened.
-- **Only the tests a change needs.** Run the test files that cover the changed code, once. No full suite and no extra checks. A change to text or docs needs no test.
+- **Ask before running any test.** Tests are slow here. Name the test files and the expected time, and wait for a yes; a yes counts for that run only, also for a rerun after a fix. Without a yes, finish the work and say in your report that the tests were not run.
+- **Only the tests a change needs.** After the yes, run the test files that cover the changed code, once. No full suite and no extra checks. A change to text or docs needs no test.
 - Call Pest directly, as above: `php artisan test` can hang when a failing test prints a large error page.
 
 ## 3. Folder map
@@ -45,7 +46,7 @@ app/Http/Controllers/Api/        public API
 app/Http/Controllers/Web/        public Blade pages
 app/Http/Controllers/{Quran,Hadith}FetchController.php   AJAX endpoints of the public site (/fetch/*)
 app/Http/Requests/{Entity}/StoreRequest.php              validation for create AND update
-app/Http/Requests/{Entity}/ImportRequest.php             validation of an import (hadith collections, books and chapters)
+app/Http/Requests/{Entity}/ImportRequest.php             validation of an import (hadith collections, books, chapters and hadiths)
 app/Http/Requests/Api/Get*Request.php                    validation of API query parameters
 app/Http/Resources/Api/          JSON shape of every API response
 app/Repository/{Area}/           XInterface + XRepository: the only place for queries
@@ -168,7 +169,7 @@ Every unique key in the database needs a matching validation rule, so a duplicat
 | `hadith_collections` | `type + slug` | `HadithCollection/StoreRequest`; both are fixed after creation, and staff can only add type `other` |
 | `hadith_books` | `slug`; `hadith_collection_id + number` | not editable, set by the import |
 | `hadith_chapters` | `hadith_book_id + slug`; `hadith_book_id + source_key` | `HadithChapter/StoreRequest`; `source_key` is not editable, set by the import |
-| `hadith_verses` | `hadith_book_id + hadith_chapter_id + hadith_number` | `HadithVerse/StoreRequest` |
+| `hadith_verses` | `hadith_book_id + source_key` | not editable, set by the import. `hadith_number` is not unique: sources repeat numbers |
 | `users` | `email` (soft-deleted users still count) | `User`, `Staff`, `ProfileUpdateRequest`, registration |
 | `roles`, `permissions` | `name + guard_name` | `Role`, `Permission` |
 | `settings` | `key` (stored lowercase) | `Settings/StoreRequest` |
@@ -207,6 +208,7 @@ Base `/api/v1`. GET only, no login, 60 requests per minute per IP (per user when
 | `/hadith/books` | `book_name`, `collection` (slug), `type` + common | 10 |
 | `/hadith/books/{slug}/chapters` | `chapter_name`, `all`, `minimal` + common | 15 |
 | `/hadith/books/{slug}/chapters/{slug}/hadiths` | common | 3 |
+| `/hadith/books/{slug}/hadiths` | common | 15 |
 | `/hadith/books/{slug}/hadiths/{number}` | `translation` | – |
 | `/courses` | **`translation` required**, `type`, `search`, `all` + common | 15 |
 | `/courses/{slug}` | **`translation` required** | – |
@@ -230,8 +232,9 @@ Common: `translation` (language code), `active` (default true), `per_page` (1–
 /hadith/collections             {data: [collection], links, meta}
 /hadith/books                   {data: [book], links, meta}
 /hadith/books/{b}/chapters      {chapters: {data: [chapter], links, meta}, book}   ← no "book" when minimal=1
-/hadith/…/hadiths               {book, chapter, verses: {data: [hadith], links, meta}}
-/hadith/books/{b}/hadiths/{n}   {book, chapter, verses: {data: [hadith]}}
+/hadith/…/chapters/{c}/hadiths  {book, chapter, verses: {data: [hadith], links, meta}}
+/hadith/books/{b}/hadiths       {book, verses: {data: [hadith], links, meta}}   ← also for a book without chapters
+/hadith/books/{b}/hadiths/{n}   {book, chapter, verses: {data: [hadith]}}   ← chapter is null when there is none
 /courses                        {data: [course], links, meta}
 /courses/{slug}                 {data: {…course, modules: [{id, slug, title, lessons: []}]}}
 /lessons/{slug}                 {data: {id, slug, course, module, translation, content, references: []}}
@@ -240,6 +243,8 @@ Common: `translation` (language code), `active` (default true), `per_page` (1–
 - `minimal=1` items: `id, slug, title, translation, name` (Hadith chapters add `hadith_book_id, chapter_number, hadith_count`).
 - Quran and Hadith items have `translations` (an array). Course items have `translation` (one object) plus `arabic_title`.
 - `chapter_number` of chapters and hadiths is **text** (`1`, `5B`), as the source writes it, and can repeat inside a book. Use `id` or `slug` to tell chapters apart.
+- `hadith_number` is **text** (`1`, `8 a`, `4513, 4514`), can repeat inside a book and can be null. A lookup by number gives the first match. `hadith_chapter_id` is null for a hadith without chapter. `status` is the grading and `graded_by` who gave it.
+- Hadiths come in the order of the source (`sort`). Those in a chapter that is switched off are left out.
 - A collection has `type, has_books, has_chapters, total_hadith, available_hadith` (from its source) and `book_count` (active books linked here). The same slug can exist in two types.
 - A hadith book has `number` (text: `1`, `35b`, `introduction`), `hadith_start`, `hadith_end` and `hadith_count` (null when the source does not say) and `collection: {id, type, slug, name}`. The writer is on the collection.
 - Switching a collection off hides it from `/hadith/collections` and empties `?collection=`. Its books stay in every other response.
@@ -278,8 +283,9 @@ courses ─┬─ course_translations ── author_id → instructors (set null
 ```
 
 - Quran and Hadith translations store `created_by → users`. A user who created one cannot be hard-deleted; `users` uses soft deletes.
-- `hadith_books.chapter_count`, `hadith_books.hadith_count` and `hadith_chapters.hadith_count` are stored numbers. `resetCounts` recalculates them from real rows. The books and chapters screens hide that button for now: `hadith_count` comes from the source, and no hadiths are imported yet.
-- `hadith_chapters.source_key` is the id of the chapter at the source (`1.10`). Sort chapters by `sort`, then `id`, never by `chapter_number`: as text, 10 comes before 2.
+- `hadith_books.chapter_count`, `hadith_books.hadith_count` and `hadith_chapters.hadith_count` are stored numbers. `resetCounts` recalculates them from real rows. The books and chapters screens hide that button: the hadith import sets the count of chapters, and `hadith_count` of a book comes from the source (from the real rows when the source does not say).
+- `hadith_chapters.source_key` is the id of the chapter at the source (`1.10`). Sort chapters by `sort`, then `id`, never by `chapter_number`: as text, 10 comes before 2. The same goes for hadiths: `hadith_verses.source_key` is their id at the source (`urn` of sunnah.com), and `hadith_number` is text.
+- `hadith_verses.hadith_chapter_id` is null when the book has no chapters. Deleting a chapter keeps its hadiths.
 - `quran_verse_translations` repeats `quran_chapter_id` and `number_in_chapter`. Keep them equal to the verse.
 - `string()` columns are **191 characters** (`Schema::defaultStringLength(191)`). Use `max:191` in new rules.
 - **The project is still in development: change the schema in the existing migration of that area** (all hadith tables are in `2025_07_31_113512_create_hadith_tables.php`), not in a new "alter" file. The database then needs a reset, which erases its data: do not run it, report it (section 2). Once there is a live server, switch to new migrations only. A migration must also run on SQLite, or every test fails. SQLite cannot drop an indexed column: see `2026_09_05_150000_update_lesson_references_relations.php`.
@@ -308,8 +314,8 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 ## 11. CMS screens
 
 - Extend `layouts.cms`; push scripts to the `scripts` stack.
-- Components: `<x-cms.page-header>`, `<x-cms.table :headers="[]">`, `<x-cms.modal>`, `<x-cms.button>`, `<x-cms.alert>`, `<x-cms.input>`.
-- The Hadith Collections, Books and Chapters screens share one design: `<x-cms.hadith-head>` (title, buttons, stats) and `<x-cms.list>` (filters, table, 10/25/50/100 rows per page; a block per row on a phone) with `<x-cms.row-menu>` (the `…` menu) per row. `App\Enums\HadithSetupState` decides what a collection or book still needs ("Next step"); a finished import in the log counts as done, also when the source had nothing. Reference: `resources/views/cms/hadith/collection.blade.php`. The name of a row opens the next level.
+- Components: `<x-cms.page-header>`, `<x-cms.table :headers="[]">`, `<x-cms.modal>`, `<x-cms.button>`, `<x-cms.alert>`, `<x-cms.input>`, `<x-cms.back-button>` (the only Back button: first in the pill row of a banner, beside `.banner-pill` labels). The four hadith translation screens show `<x-cms.translation-list>` at the left (4 columns) and the form at the right (8).
+- The Hadith Collections, Books, Chapters and Verses screens share one design: `<x-cms.hadith-head>` (title, buttons, stats) and `<x-cms.list>` (filters, table, 10/25/50/100 rows per page; a block per row on a phone) with `<x-cms.row-menu>` (the `…` menu) per row. `App\Enums\HadithSetupState` decides what a collection or book still needs ("Next step"); a finished import in the log counts as done, also when the source had nothing. Reference: `resources/views/cms/hadith/collection.blade.php`. The name of a row opens the next level. Chapters and hadiths also share `<x-cms.hadith-book-filter>` (collection and book) and `<x-cms.hadith-import>` (import dialog).
 - Helpers in `public/cms/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. For `<x-cms.list>`: `filterRows()` filters and pages by itself from `data-filter` fields (lists that are fully on the page; chapters filter on the server), `toggleRow(input, url, token)` saves a switch without a reload. Use `ajaxError` in every custom error handler, so users see the field message.
 - `toggleActive(url)` is defined in `layouts/cms.blade.php` and calls `updateStatus`.
 - Hide buttons with `@can('update courses')`, and protect the controller too. `@can` alone protects nothing.
@@ -323,22 +329,22 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 | Data | Source | Code |
 |---|---|---|
 | Courses, chapters, lessons | `database/courses/chapters_and_lessons.json` | `CourseSeeder`, `ChapterLessonSeeder` |
-| Hadith collections, books and chapters | Chosen in the CMS: `sunnah` = api.sunnah.com (`SUNNAH_API_KEY`), `hadith` = hadithapi.com (`HADITH_API_KEY`), `other` = `database/hadees/*.json` | `HadithCollectionImportService`, `HadithBookImportService`, `HadithChapterImportService` + one `CollectionSource` class per type in `app/Services/HadithCollection` |
+| Hadith collections, books and chapters | Chosen in the CMS: `sunnah` = api.sunnah.com (`SUNNAH_API_KEY`), `hadith` = hadithapi.com (`HADITH_API_KEY`), `other` = `database/hadees/*.json` | `HadithCollectionImportService`, `HadithBookImportService`, `HadithChapterImportService`, `HadithVerseImportService` + one `CollectionSource` class per type in `app/Services/HadithCollection` |
 | Quran | api.alquran.cloud | `QuranSeeder`, `QuranVerseSeeder` |
 
 `DatabaseSeeder` runs roles, users, courses and lessons. The Quran seeders are commented out because they are slow and need the internet.
 
-Hadith data has no seeder. Staff fill it in the CMS: **Import Collections → Import Books → Import Chapters** (one collection, or all of a source; chapters also one book). hadithapi.com calls a collection a "book" and a book a "chapter"; the JSON files also call a book a "chapter". `HadithApiSource` and `JsonFileSource` translate that.
+Hadith data has no seeder. Staff fill it in the CMS: **Import Collections → Import Books → Import Chapters → Import Hadiths** (one collection, or all of a source; chapters and hadiths also one book). hadithapi.com calls a collection a "book" and a book a "chapter"; the JSON files also call a book a "chapter". `HadithApiSource` and `JsonFileSource` translate that.
 
 - A book is recognised by collection + `number`, as the source writes it. Its slug is `{type}-{collection}-{number}`. API ids are not used as our ids.
 - Importing again refreshes names and counts. Priority (`sort` for chapters), slug and the active switch belong to staff.
 - Only sunnah.com has chapters inside a book. The import runs for every source, but saves nothing for a book without chapters. A chapter is recognised by book + `source_key`, because numbers repeat; its slug is that key (`1-10`).
-- Chapters are requested 5 books at a time (`ApiService::getMany`), and the import stops after 5 failed books in a row.
+- Chapters and hadiths share `HadithPerBookImportService`: 5 books are requested at a time (`ApiService::getMany`), each book is saved by itself, and the import stops after 5 failed books in a row.
+- A hadith is recognised by book + `source_key`. Its chapter is found by the `source_key` of the chapter: without that chapter it is saved with a warning, and importing again links it. Importing again refreshes texts and gradings; the active switch, and fields that the source never fills, belong to staff.
+- hadithapi.com: at most 200 hadiths per page (more silently gives 25), `chapter=0` is ignored and gives the whole collection, and 404 means that a book has no hadiths.
 - `CollectionTexts` holds Arabic and Malayalam names, writers and descriptions. They only fill empty fields.
 
-**Not rebuilt yet:** hadiths cannot be imported since books became parts of a collection. `HadithVerseImportService` still expects the old structure and no route calls it. Many books have no chapters, while `hadith_verses.hadith_chapter_id` is required.
-
-**Import log:** every hadith import runs inside `HadithImportLogService::run()`, the only place that writes `hadith_import_logs`. The screen is `/cms/hadith-import-logs` (last item of the Hadith menu). A new import adds a case to `HadithImportType` and returns `status`, `message`, `warnings`, `new_count`, `updated_count`, `skipped_count`, `results` (per collection). Start a warning with `Hadith #12: `, `Page 3: `, `Collection "Name": ` or `Book "bukhari 65": ` and the log groups equal reasons. Imports with parts call `partDone()` / `partFailed()`; the last log of a book or chapter decides which pages a repeated verse import loads (`force` loads all).
+**Import log:** every hadith import runs inside `HadithImportLogService::run()`, the only place that writes `hadith_import_logs`. The screen is `/cms/hadith-import-logs` (last item of the Hadith menu). A new import adds a case to `HadithImportType` and returns `status`, `message`, `warnings`, `new_count`, `updated_count`, `skipped_count`, `results` (per collection). Start a warning with `Hadith #12: `, `Page 3: `, `Collection "Name": ` or `Book "bukhari 65": ` and the log groups equal reasons. Imports with parts call `partDone()` / `partFailed()`.
 
 **New collection source:** add a case to `HadithCollectionType`, write a class that implements `CollectionSource`, and add it to `HadithCollectionImportService::source()`. Nothing else changes.
 
@@ -371,7 +377,7 @@ API URLs and keys live in `.env` and are read through `config/services.php`.
 5. Add it to section 8
 
 **Before you finish**
-- The tests of the changed area pass (section 2), not the full suite
+- The owner was asked before any test ran (section 2). The report says which tests ran and passed, or that none were run
 - The report names any database command the user still has to run
 - `php artisan route:list` runs without error
 - No `env()` outside `config/`, and no new queries or inline `validate()` in controllers
@@ -393,7 +399,6 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 
 **API and data**
 - **Lesson slugs** are unique per chapter, but `/lessons/{slug}` searches all lessons and returns the first match. Live data already has repeats (`meaning-of-fiqh`, `sources-of-islamic-law`).
-- **Hadith numbers** are unique per chapter but looked up per book. No repeats exist today; a bad import could add one.
 - `?active=0` lets anyone list inactive Quran, Hadith and course records.
 - Public Quran and Hadith **pages** show the first active translation, not the visitor's language.
 - Some older rules allow `max:255` on 191-character columns. A longer value gives a 500.

@@ -27,7 +27,7 @@ interface HadithChapterInterface
     /** @param array $filters collection_id, book_id, search, status (active|inactive) */
     public function paginateForCms(array $filters, int $perPage): LengthAwarePaginator;
     public function getByBook(int | string $bookId): Collection;
-    public function getWithAll(int | string $id, int | string | null $hadithNumber = null): ?HadithChapter;
+    public function getWithAll(int | string $id): ?HadithChapter;
     public function getChapters(int | string | null $bookId, ?string $name = null): Collection;
     public function getPaginatedChaptersWithFilters(HadithBook $book, array $filters, int $perPage): CursorPaginator | Collection;
     public function getBySlugAndBook(string $slug, HadithBook $book, ?string $lang = null): HadithChapter;

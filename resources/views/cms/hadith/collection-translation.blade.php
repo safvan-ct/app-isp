@@ -24,55 +24,6 @@
             pointer-events: none;
         }
 
-        .badge-lang {
-            padding: 6px 14px;
-            border-radius: 10px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-        }
-
-        .badge-lang-en {
-            background: #e0e7ff;
-            color: #3730a3;
-        }
-
-        .badge-lang-ar {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .badge-lang-ml {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .badge-lang-default {
-            background: #f3f4f6;
-            color: #374151;
-        }
-
-        .translation-card {
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            transition: all 0.25s ease;
-        }
-
-        .translation-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            border-color: rgba(99, 102, 241, 0.2);
-        }
-
-        .custom-switch .form-check-input {
-            width: 2.75em;
-            height: 1.4em;
-            cursor: pointer;
-        }
-
         .form-card {
             border-radius: 20px;
             border: 1px solid #f0f0f0;
@@ -90,11 +41,16 @@
     ]" />
 
     {{-- Parent Collection Details Banner --}}
-    <div class="collection-banner-card mb-4">
+    <div class="collection-banner-card mt-3 mb-4">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <x-cms.back-button to="Hadith Collections" :href="route('cms.hadith-collections.index')" />
+                    <span class="banner-pill">{{ $collection->type->label() }}</span>
+                </div>
+
                 <h2 class="fw-bold text-white mb-1">{{ $collection->name }}</h2>
-                <p class="text-white text-opacity-75 mb-0">{{ $collection->type->label() }} &middot; {{ $collection->slug }}</p>
+                <p class="text-white text-opacity-75 mb-0">{{ $collection->slug }}</p>
             </div>
 
             <div class="d-flex align-items-center gap-3">
@@ -102,17 +58,15 @@
                     <span class="d-block text-white text-opacity-75 small">Translations</span>
                     <h3 class="text-white fw-bold mb-0">{{ $translations->count() }}</h3>
                 </div>
-
-                <a href="{{ route('cms.hadith-collections.index') }}" class="btn btn-light rounded-3 font-semibold shadow-sm">
-                    <i class="ti ti-arrow-left me-1"></i> Back to Collections
-                </a>
             </div>
         </div>
     </div>
 
     <div class="row g-4">
+        <x-cms.translation-list :translations="$translations" route="cms.hadith-collection-translations" :parent="$collection->id" :current="$translation?->id" />
+
         {{-- Form Section: Create or Edit Translation --}}
-        <div class="col-lg-5">
+        <div class="col-lg-8">
             <div class="form-card p-4">
                 <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
                     <div>
@@ -206,71 +160,6 @@
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
-
-        {{-- Existing Translations Cards & Custom List Section --}}
-        <div class="col-lg-7">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div
-                    class="card-header border-0 bg-white pt-4 px-4 pb-0 d-flex align-items-center justify-content-between">
-                    <div>
-                        <h5 class="fw-bold text-dark mb-0">Translations List</h5>
-                        <p class="text-muted small mb-0">All available language translations for {{ $collection->name }}</p>
-                    </div>
-
-                    <span class="badge bg-light-primary text-primary fw-bold px-3 py-2 rounded-3">
-                        {{ $translations->count() }} Available
-                    </span>
-                </div>
-
-                <div class="card-body p-4">
-                    <div class="row g-3">
-                        @forelse ($translations as $item)
-                            @php
-                                $langClass = match ($item->lang) {
-                                    'en' => 'badge-lang-en',
-                                    'ar' => 'badge-lang-ar',
-                                    'ml' => 'badge-lang-ml',
-                                    default => 'badge-lang-default',
-                                };
-                                $langLabel = config("app.languages.{$item->lang}", strtoupper($item->lang));
-                            @endphp
-
-                            <div class="col-12">
-                                <div class="translation-card p-3 d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <span class="badge-lang {{ $langClass }}">{{ $item->lang }}</span>
-
-                                        <div>
-                                            <h6 class="fw-bold text-dark mb-1">{{ $item->name }}</h6>
-                                            <p class="text-muted small mb-0">{{ $item->name_romanized }}</p>
-                                        </div>
-                                    </div>
-
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="form-check form-switch custom-switch mb-0" title="Toggle Active">
-                                            <input class="form-check-input" type="checkbox" role="switch"
-                                                {{ $item->is_active ? 'checked' : '' }}
-                                                onchange="toggleActive('{{ route('cms.hadith-collection-translations.status', $item->id) }}')">
-                                        </div>
-
-                                        <a href="{{ route('cms.hadith-collection-translations.index', [$collection->id, $item->id]) }}"
-                                            class="btn btn-sm {{ $translation?->id == $item->id ? 'btn-primary' : 'btn-light-secondary' }} rounded-3">
-                                            <i class="ti ti-edit me-1"></i> Edit
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        @empty
-                            <div class="col-12 text-center py-5">
-                                <i class="ti ti-language text-muted display-4 d-block mb-2"></i>
-                                <h6 class="text-muted">No translations added yet.</h6>
-                                <p class="text-muted small">Use the form on the left to add a translation.</p>
-                            </div>
-                        @endforelse
-                    </div>
-                </div>
             </div>
         </div>
     </div>

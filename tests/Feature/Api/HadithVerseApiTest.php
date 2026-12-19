@@ -158,7 +158,7 @@ it('can fetch paginated active verses of a chapter with translations by default'
 
     // Assert that inactive verses are excluded by default
     $response->assertJsonCount(1, 'verses.data');
-    $response->assertJsonPath('verses.data.0.hadith_number', 1);
+    $response->assertJsonPath('verses.data.0.hadith_number', '1');
 
     // Assert that date fields and creator info are NOT included in response
     $bookData = $response->json('book');
@@ -426,7 +426,7 @@ it('can fetch a single Hadith verse by hadith number', function () {
         ],
     ]);
 
-    $response->assertJsonPath('verses.data.0.hadith_number', 5);
+    $response->assertJsonPath('verses.data.0.hadith_number', '5');
 
     // Assert dates are removed
     expect($response->json('verses.data.0'))->not->toHaveKeys(['created_at', 'updated_at', 'created_by']);

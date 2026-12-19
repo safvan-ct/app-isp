@@ -35,7 +35,7 @@ enum HadithImportType: string {
             self::COLLECTIONS => null,
             self::BOOKS       => 'collections',
             self::CHAPTERS    => 'books',
-            self::VERSES      => 'pages',
+            self::VERSES      => 'books',
         };
     }
 }

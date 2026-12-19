@@ -22,15 +22,22 @@ class HadithController extends Controller
         return view('app.hadith-books', compact('books'));
     }
 
-    public function hadithChapters(string $bookId, ?string $chapterId = null): View
+    /** The chapters of a book. A book without chapters shows its hadiths right away. */
+    public function hadithChapters(string $bookId): View
     {
         $book = $this->hadithBookRepository->getWithChapters($bookId);
         abort_if(! $book, 404);
 
-        $books  = $this->hadithBookRepository->getWithTranslations();
-        $verses = $this->hadithVerseRepository->paginateByChapter((int) ($chapterId ?? $book->chapters->first()?->id), 3);
+        $books = $this->hadithBookRepository->getWithTranslations();
 
-        return view('app.hadith-chapters', compact('book', 'verses', 'books'));
+        if ($book->chapters->isEmpty()) {
+            return view('app.hadith-verses', compact('book', 'books') + [
+                'chapter' => null,
+                'verses'  => $this->hadithVerseRepository->paginateForWeb($book->id, 25),
+            ]);
+        }
+
+        return view('app.hadith-chapters', compact('book', 'books'));
     }
 
     public function hadithChapterVerses(string $bookSlug, string $chapterId): View
@@ -38,23 +45,28 @@ class HadithController extends Controller
         $chapter = $this->hadithChapterRepository->getWithAll($chapterId);
         abort_if(! $chapter, 404);
 
-        $books  = $this->hadithBookRepository->getWithTranslations();
-        $verses = $this->hadithVerseRepository->paginateByChapter($chapter->id, 500);
-
-        return view('app.hadith-verses', compact('chapter', 'verses', 'books'));
+        return view('app.hadith-verses', [
+            'book'    => $chapter->book,
+            'chapter' => $chapter,
+            'books'   => $this->hadithBookRepository->getWithTranslations(),
+            'verses'  => $this->hadithVerseRepository->paginateForWeb($chapter->hadith_book_id, 500, $chapter->id),
+        ]);
     }
 
     public function hadithVerseByNumber(string $bookId, string $verseNumber): View
     {
-        $hadithVerse = $this->hadithVerseRepository->findByBookAndNumber($bookId, $verseNumber);
-        abort_if(! $hadithVerse, 404);
+        $book = $this->hadithBookRepository->getWithChapters($bookId);
+        abort_if(! $book, 404);
 
-        $chapter = $this->hadithChapterRepository->getWithAll($hadithVerse->hadith_chapter_id, $verseNumber);
-        abort_if(! $chapter, 404);
+        $verses = $this->hadithVerseRepository->paginateForWeb($book->id, 25, null, $verseNumber);
+        abort_if($verses->isEmpty(), 404);
 
-        $books  = $this->hadithBookRepository->getWithTranslations();
-        $verses = $this->hadithVerseRepository->paginateByChapter($chapter->id, 1, $verseNumber);
+        // Numbers such as "8 a" and "8 b" can be in different chapters: name one only when it is the same for all.
+        $chapterIds = $verses->pluck('hadith_chapter_id')->unique();
 
-        return view('app.hadith-verses', compact('chapter', 'verses', 'books', 'verseNumber'));
+        return view('app.hadith-verses', compact('book', 'verses', 'verseNumber') + [
+            'chapter' => $chapterIds->count() === 1 ? $book->chapters->firstWhere('id', $chapterIds->first()) : null,
+            'books'   => $this->hadithBookRepository->getWithTranslations(),
+        ]);
     }
 }

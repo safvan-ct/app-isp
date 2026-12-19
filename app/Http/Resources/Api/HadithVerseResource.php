@@ -18,6 +18,7 @@ class HadithVerseResource extends JsonResource
             'text'              => $this->text,
             'volume'            => $this->volume,
             'status'            => $this->status,
+            'graded_by'         => $this->graded_by,
             // 'is_active'         => $this->is_active,
             'translations'      => HadithVerseTranslationResource::collection($this->whenLoaded('translations')),
         ];

@@ -4,6 +4,7 @@ namespace App\Services\HadithCollection;
 use App\Models\HadithBook;
 use App\Models\HadithCollection;
 use App\Services\ApiService;
+use Closure;
 use Illuminate\Support\Collection;
 use RuntimeException;
 use Throwable;
@@ -12,7 +13,9 @@ use Throwable;
 class SunnahSource implements CollectionSource
 {
     private const PER_PAGE = 50;
-    private const CHAPTERS_PER_PAGE = 100;
+
+    /** The most that the API gives. */
+    private const PER_PAGE_IN_BOOK = 100;
 
     public function __construct(protected ApiService $apiService)
     {}
@@ -35,19 +38,30 @@ class SunnahSource implements CollectionSource
 
     public function chapters(HadithCollection $collection, Collection $books): array
     {
-        $path = fn(HadithBook $book) => 'collections/' . rawurlencode($collection->slug) . '/books/' . rawurlencode($book->number) . '/chapters';
+        return $this->perBook($collection, $books, 'chapters', $this->toChapter(...));
+    }
 
-        // Nearly every book fits on one page, so the first pages are loaded together.
+    public function hadiths(HadithCollection $collection, Collection $books): array
+    {
+        return $this->perBook($collection, $books, 'hadiths', $this->toHadith(...));
+    }
+
+    /** What is inside some books, by book id: the items, or the error of that book. */
+    private function perBook(HadithCollection $collection, Collection $books, string $what, Closure $toRow): array
+    {
+        $path = fn(HadithBook $book) => 'collections/' . rawurlencode($collection->slug) . '/books/' . rawurlencode($book->number) . "/{$what}";
+
+        // Most books fit on one page, so the first pages are loaded together.
         $firstPages = $this->apiService->getMany(
-            $books->mapWithKeys(fn(HadithBook $book) => [$book->id => $this->url($path($book), 1, self::CHAPTERS_PER_PAGE)])->all(),
+            $books->mapWithKeys(fn(HadithBook $book) => [$book->id => $this->url($path($book), 1, self::PER_PAGE_IN_BOOK)])->all(),
             $this->headers()
         );
 
-        return $books->mapWithKeys(function (HadithBook $book) use ($path, $firstPages) {
+        return $books->mapWithKeys(function (HadithBook $book) use ($path, $firstPages, $toRow) {
             try {
-                $items = $this->getAll($path($book), self::CHAPTERS_PER_PAGE, $firstPages[$book->id]);
+                $items = $this->getAll($path($book), self::PER_PAGE_IN_BOOK, $firstPages[$book->id]);
 
-                return [$book->id => array_map($this->toChapter(...), $items)];
+                return [$book->id => array_map($toRow, $items)];
             } catch (Throwable $e) {
                 return [$book->id => $e];
             }
@@ -113,6 +127,28 @@ class SunnahSource implements CollectionSource
         ];
     }
 
+    private function toHadith(array $item): array
+    {
+        $texts   = collect($item['hadith'] ?? [])->keyBy('lang');
+        $chapter = (string) ($item['chapterId'] ?? '');
+        $first   = fn(string $field) => $texts->pluck($field)->first(fn($value) => filled($value));
+        $grades  = collect($texts['en']['grades'] ?? [])->whereNotNull('grade');
+
+        return [
+            'key'            => (string) ($texts['ar']['urn'] ?? $first('urn')),
+            // "0.00" is a hadith that is not in a chapter.
+            'chapter_key'    => (float) $chapter || $first('chapterTitle') ? $chapter : null,
+            'chapter_number' => $first('chapterNumber'),
+            'number'         => trim((string) ($item['hadithNumber'] ?? '')) ?: null,
+            'heading'        => null,
+            'text'           => $this->bodyText($texts['ar']['body'] ?? null),
+            'volume'         => null,
+            'status'         => $grades->pluck('grade')->map(trim(...))->filter()->unique()->implode(' / ') ?: null,
+            'graded_by'      => $grades->pluck('graded_by')->filter()->unique()->implode(' / ') ?: null,
+            'translations'   => ['en' => ['narrator' => null, 'heading' => null, 'text' => $this->bodyText($texts['en']['body'] ?? null)]],
+        ];
+    }
+
     private function toRow(array $item): array
     {
         $texts = collect($item['collection'] ?? [])->keyBy('lang');
@@ -136,6 +172,15 @@ class SunnahSource implements CollectionSource
                 ];
             })->all(),
         ];
+    }
+
+    /** The text of a hadith is HTML: a single line break means nothing there, a paragraph or an empty line does. */
+    private function bodyText(?string $html): ?string
+    {
+        $html = preg_replace('/\n\s*\n|<\/(p|div|blockquote)>/i', '<br><br>', str_replace("\r", '', (string) $html));
+        $html = preg_replace('/\s+/', ' ', $html);
+
+        return $this->plainText(preg_replace('/ ?(<br ?\/?>) ?/i', '$1', $html));
     }
 
     private function plainText(?string $html): ?string

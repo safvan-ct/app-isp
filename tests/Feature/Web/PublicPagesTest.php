@@ -43,6 +43,18 @@ it('renders hadith pages and references', function () {
     expect($this->getJson('/fetch/hadith-reference/sahih-bukhari/5')->assertOk()->json('html'))->toContain('hadith-five');
 });
 
+it('shows the hadiths of a book without chapters, and numbers with a letter', function () {
+    $book = createHadithBook(['name' => 'Faith', 'slug' => 'muslim-1']);
+    HadithVerse::create(['hadith_book_id' => $book->id, 'hadith_number' => '8 a', 'text' => 'eight-a', 'status' => 'Muttafaqun', 'sort' => 1]);
+    HadithVerse::create(['hadith_book_id' => $book->id, 'hadith_number' => '8 b', 'text' => 'eight-b', 'sort' => 2]);
+    HadithVerse::create(['hadith_book_id' => $book->id, 'hadith_number' => '9', 'text' => 'nine', 'status' => 'Sahih', 'sort' => 3]);
+
+    $this->get("/hadith/{$book->id}/chapters")->assertOk()->assertSeeInOrder(['eight-a', 'Muttafaqun', 'eight-b', 'nine'])->assertDontSee('app.muttafaqun');
+    $this->get("/hadith/{$book->id}/verse/8")->assertOk()->assertSee('eight-a')->assertSee('eight-b')->assertDontSee('nine');
+    $this->get("/hadith/{$book->id}/verse/8%20b")->assertOk()->assertSee('eight-b')->assertDontSee('eight-a');
+    expect($this->getJson('/fetch/hadith-reference/muslim-1/8%20a')->assertOk()->json('html'))->toContain('eight-a');
+});
+
 it('forwards old admin links to the cms', function (string $old, string $new) {
     $this->get($old)->assertRedirect($new);
 })->with([

@@ -20,15 +20,6 @@ class HadithImportLogRepository implements HadithImportLogInterface
         return $log->update($data);
     }
 
-    public function latestForBook(HadithImportType $type, int $bookId, ?int $chapterId): ?HadithImportLog
-    {
-        return HadithImportLog::where('type', $type)
-            ->where('hadith_book_id', $bookId)
-            ->where('hadith_chapter_id', $chapterId)
-            ->latest('id')
-            ->first();
-    }
-
     public function finishedCollectionIds(HadithImportType $type): array
     {
         return HadithCollection::query()
@@ -42,17 +33,17 @@ class HadithImportLogRepository implements HadithImportLogInterface
                         ->where('logs.title', 'All collections')
                         ->whereColumn('logs.source', 'hadith_collections.type')
                         ->whereColumn('logs.started_at', '>=', 'hadith_collections.created_at')))
-                // Books that were added after the run did not get their chapters.
-                ->when($type === HadithImportType::CHAPTERS, fn($q) => $q->whereNotExists(fn($q) => $q->from('hadith_books')
+                // Books that were added after the run did not get their chapters or hadiths.
+                ->when($type !== HadithImportType::BOOKS, fn($q) => $q->whereNotExists(fn($q) => $q->from('hadith_books')
                     ->whereColumn('hadith_books.hadith_collection_id', 'hadith_collections.id')
                     ->whereColumn('hadith_books.created_at', '>', 'logs.started_at'))))
             ->pluck('id')
             ->all();
     }
 
-    public function finishedBookIds(int $collectionId): array
+    public function finishedBookIds(HadithImportType $type, int $collectionId): array
     {
-        return HadithImportLog::where('type', HadithImportType::CHAPTERS)
+        return HadithImportLog::where('type', $type)
             ->where('status', HadithImportStatus::COMPLETED)
             ->where('hadith_collection_id', $collectionId)
             ->whereNotNull('hadith_book_id')

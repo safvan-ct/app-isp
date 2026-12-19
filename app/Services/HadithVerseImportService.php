@@ -1,256 +1,119 @@
 <?php
-
 namespace App\Services;
 
 use App\Enums\HadithCollectionType;
 use App\Enums\HadithImportType;
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
-use App\Models\HadithImportLog;
+use App\Models\HadithCollection;
 use App\Models\HadithVerse;
 use App\Models\HadithVerseTranslation;
-use App\Repository\Hadith\HadithImportLogInterface;
-use Illuminate\Support\Arr;
+use App\Services\HadithCollection\CollectionSource;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Throwable;
 
 /**
- * NOT IN USE: no route calls this. It still expects a book to be a whole work, as it was before books
- * became the parts of a collection. Kept as the base for the new hadith import (AGENTS.md, section 12).
+ * Imports hadiths. A hadith is recognised by its id at the source, because numbers repeat or are missing.
+ *
+ * Importing again refreshes numbers, texts and gradings. It never touches the active switch.
  */
-class HadithVerseImportService
+class HadithVerseImportService extends HadithPerBookImportService
 {
-    protected string $baseUrl;
+    /** Hadiths per query: a collection has thousands, and some texts are very long. */
+    private const ROWS = 100;
 
-    public function __construct(
-        protected ApiService $apiService,
-        protected HadithImportLogService $importLogService,
-        protected HadithImportLogInterface $hadithImportLogRepository,
-    ) {
-        $this->baseUrl = str_replace('{api_key}', (string) config('services.hadith.api_key'), config('services.hadith.hadith'));
+    /** @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, log_id:int} */
+    public function importVerses(HadithCollectionType $type, ?int $collectionId, ?int $bookId, int $userId): array
+    {
+        return $this->run($type, $collectionId, $bookId, $userId);
     }
 
-    /**
-     * Import the hadiths of a book, or of one chapter.
-     *
-     *  - Never imported, or $force → all pages.
-     *  - Last run completed        → nothing to do.
-     *  - Last run not completed    → only the pages that are still missing.
-     *
-     * @return array{status:bool, message:string, new_count?:int, updated_count?:int, warnings:string[], log_id?:int}
-     */
-    public function importVerses(?int $bookId = null, ?int $chapterId = null, bool $force = false): array
+    protected function type(): HadithImportType
     {
-        $book = $bookId ? HadithBook::with('translations')->find($bookId) : null;
-        if (! $book) {
-            return ['status' => false, 'message' => 'Please select a book to import verses.', 'warnings' => []];
-        }
-
-        $chapter = $chapterId ? HadithChapter::where('hadith_book_id', $bookId)->find($chapterId) : null;
-        if ($chapterId && ! $chapter) {
-            return ['status' => false, 'message' => "Chapter ID {$chapterId} not found for this book.", 'warnings' => []];
-        }
-
-        $title = $book->displayName() . ($chapter ? ", chapter {$chapter->chapter_number}" : '');
-        $last  = $force ? null : $this->hadithImportLogRepository->latestForBook(HadithImportType::VERSES, $bookId, $chapterId);
-
-        if ($last?->isCompleted()) {
-            return ['status' => true, 'message' => "{$title} is already fully imported.", 'warnings' => []];
-        }
-
-        set_time_limit(0);
-        ini_set('memory_limit', '-1');
-
-        $url = "{$this->baseUrl}&book={$book->slug}&paginate=500" . ($chapter ? "&chapter={$chapter->chapter_number}" : '');
-
-        return $this->importLogService->run(
-            HadithImportType::VERSES,
-            HadithCollectionType::HADITH,
-            $title,
-            fn(HadithImportLog $log) => $this->import($url, $title, $log),
-            [
-                'hadith_book_id'    => $bookId,
-                'hadith_chapter_id' => $chapterId,
-                'total_parts'       => $last?->total_parts,
-                'done_parts'        => $last?->done_parts,
-            ]
-        );
+        return HadithImportType::VERSES;
     }
 
-    // -----------------------------------------------------------------------
-    // Private helpers
-    // -----------------------------------------------------------------------
-
-    private function import(string $url, string $title, HadithImportLog $log): array
+    protected function load(CollectionSource $source, HadithCollection $collection, Collection $books): array
     {
-        $firstPage = $this->apiService->get("{$url}&page=1");
+        return $source->hadiths($collection, $books);
+    }
 
-        if (Arr::get($firstPage, 'status') !== 200) {
-            Log::error("[HadithVerseImport] First page failed for {$title}.", ['status' => Arr::get($firstPage, 'status')]);
+    protected function save(HadithBook $book, array $rows, int $userId): array
+    {
+        $hadiths   = collect($rows)->unique('key')->values();
+        $existing  = $book->verses()->whereNotNull('source_key')->pluck('id', 'source_key');
+        $chapters  = $book->chapters()->whereNotNull('source_key')->pluck('id', 'source_key');
+        $chapterId = fn(array $row) => $row['chapter_key'] === null ? null : $chapters->get($row['chapter_key']);
 
-            return ['status' => false, 'message' => 'hadithapi.com did not answer correctly (status ' . Arr::get($firstPage, 'status') . ').', 'warnings' => []];
+        $this->upsert(HadithVerse::class, ['hadith_book_id', 'source_key'], $hadiths->map(fn(array $row, int $index) => [
+            'hadith_book_id'    => $book->id,
+            'hadith_chapter_id' => $chapterId($row),
+            'source_key'        => $row['key'],
+            'chapter_number'    => $row['chapter_number'],
+            'hadith_number'     => $row['number'],
+            'heading'           => $row['heading'],
+            'text'              => $row['text'],
+            'volume'            => $row['volume'],
+            'status'            => $row['status'],
+            'graded_by'         => $row['graded_by'],
+            'sort'              => $index + 1,
+        ]));
+
+        $ids = $book->verses()->whereNotNull('source_key')->pluck('id', 'source_key');
+
+        $this->upsert(HadithVerseTranslation::class, ['hadith_verse_id', 'lang'], $hadiths->flatMap(
+            fn(array $row) => collect($row['translations'])
+                ->filter(fn(array $text) => filled($text['text']))
+                ->map(fn(array $text, string $lang) => $text + [
+                    'hadith_verse_id' => $ids->get($row['key']),
+                    'lang'            => $lang,
+                    'created_by'      => $userId,
+                ])
+                ->values()
+        ));
+
+        HadithChapter::where('hadith_book_id', $book->id)->update([
+            'hadith_count' => DB::raw('(select count(*) from hadith_verses where hadith_verses.hadith_chapter_id = hadith_chapters.id)'),
+        ]);
+
+        // hadithapi.com does not say how many hadiths a book has.
+        if ($book->hadith_count === null) {
+            $book->update(['hadith_count' => $ids->count()]);
         }
 
-        $totalPages = (int) Arr::get($firstPage, 'result.hadiths.last_page', 0);
-
-        if ($totalPages === 0) {
-            return ['status' => false, 'message' => "hadithapi.com has no hadiths for {$title}.", 'warnings' => []];
-        }
-
-        $log->update(['total_parts' => $totalPages]);
-
-        $resumed  = ! empty($log->done_parts);
-        $warnings = [];
-        $newCount = $updatedCount = 0;
-
-        foreach (array_diff(range(1, $totalPages), $log->done_parts ?? []) as $page) {
-            try {
-                $ok = $this->processPage($page, $url, $title, $warnings, $newCount, $updatedCount);
-            } catch (Throwable $e) {
-                Log::error("[HadithVerseImport] Page {$page}: {$e->getMessage()}", ['trace' => $e->getTraceAsString()]);
-                $warnings[] = "Page {$page}: stopped by an unexpected error.";
-                $ok         = false;
-            }
-
-            $ok ? $this->importLogService->partDone($log, $page) : $this->importLogService->partFailed($log, $page);
-        }
-
-        $failed  = count($log->failed_parts ?? []);
-        $message = $failed
-            ? "{$failed} of {$totalPages} page(s) of {$title} failed. Import again to load only the missing pages."
-            : ($resumed ? "The missing pages of {$title} are imported." : "{$title} is fully imported.");
+        $updated  = $hadiths->filter(fn(array $row) => $existing->has($row['key']))->count();
+        $skipped  = count($rows) - $hadiths->count();
+        $unlinked = $hadiths->contains(fn(array $row) => $row['chapter_key'] !== null && ! $chapterId($row));
 
         return [
-            'status'        => $failed === 0,
-            'message'       => "{$message} (New: {$newCount}, Updated: {$updatedCount})",
-            'warnings'      => $warnings,
-            'new_count'     => $newCount,
-            'updated_count' => $updatedCount,
+            'new'      => $hadiths->count() - $updated,
+            'updated'  => $updated,
+            'skipped'  => $skipped,
+            'warnings' => array_keys(array_filter([
+                'some hadiths have a chapter that is not here yet. Import the chapters, then the hadiths again.' => $unlinked,
+                'the source sent some hadiths twice. Only the first one was saved.'                              => $skipped > 0,
+            ])),
         ];
     }
 
     /**
-     * Process a single API page.
-     * Returns true on success, false on HTTP/API error.
-     * Throws \Exception on unexpected/fatal errors (caller handles them).
+     * Insert or refresh many rows. A column that this source never fills keeps what staff entered.
      *
-     * @param  array  $warnings       Passed by reference.
-     * @param  int    $newCount       Passed by reference.
-     * @param  int    $updatedCount   Passed by reference.
+     * @param  class-string<\Illuminate\Database\Eloquent\Model>  $model
      */
-    private function processPage(
-        int $page,
-        string $urlBase,
-        string $scope,
-        array &$warnings,
-        int &$newCount,
-        int &$updatedCount
-    ): bool {
-        $response = $this->apiService->get("{$urlBase}&page={$page}");
-
-        if (Arr::get($response, 'status') !== 200) {
-            $reason = Arr::get($response, 'message') ?? 'HTTP error';
-            Log::error("[HadithVerseImport] Page {$page} HTTP error for {$scope}: {$reason}");
-            $warnings[] = "Page {$page}: could not be loaded from the API. {$reason}";
-            return false;
+    private function upsert(string $model, array $uniqueBy, Collection $rows): void
+    {
+        if ($rows->isEmpty()) {
+            return;
         }
 
-        $data = Arr::get($response, 'result.hadiths.data', []);
+        $refresh = array_filter(
+            array_diff(array_keys($rows->first()), $uniqueBy, ['created_by']),
+            fn(string $column) => $column === 'hadith_chapter_id' || $rows->contains(fn(array $row) => $row[$column] !== null)
+        );
 
-        if (empty($data)) {
-            Log::warning("[HadithVerseImport] Empty data on page {$page} for {$scope}.");
-            return true; // Empty page = success (nothing to import)
+        foreach ($rows->chunk(self::ROWS) as $chunk) {
+            $model::upsert($chunk->values()->all(), $uniqueBy, array_values($refresh));
         }
-
-        $now          = now();
-        $countsBefore = [$newCount, $updatedCount];
-
-        try {
-            DB::transaction(function () use ($data, $now, $page, &$newCount, &$updatedCount, &$warnings) {
-                foreach ($data as $hadith) {
-                    $apiId = Arr::get($hadith, 'id');
-
-                    if (! $apiId) {
-                        $reason     = "Hadith #" . (int) Arr::get($hadith, 'hadithNumber') . ": missing ID.";
-                        $warnings[] = $reason;
-                        Log::warning("[HadithVerseImport] Hadith has no ID.", ['hadith' => Arr::only($hadith, ['hadithNumber'])]);
-                        continue;
-                    }
-
-                    $hadithBookId = Arr::get($hadith, 'book.id');
-                    $hadithChapId = Arr::get($hadith, 'chapter.id');
-                    $chapterNum   = Arr::get($hadith, 'chapter.chapterNumber');
-                    $hadithNum    = (int) Arr::get($hadith, 'hadithNumber', 0);
-
-                    if (! $hadithBookId || ! $hadithChapId) {
-                        $reason     = "Hadith #{$hadithNum}: missing book or chapter ID.";
-                        $warnings[] = $reason;
-                        Log::warning("[HadithVerseImport] {$reason}");
-                        continue;
-                    }
-
-                    $exists = HadithVerse::where('id', $apiId)->exists();
-
-                    HadithVerse::updateOrInsert(
-                        ['id' => $apiId],
-                        [
-                            'hadith_book_id'    => $hadithBookId,
-                            'hadith_chapter_id' => $hadithChapId,
-                            'chapter_number'    => $chapterNum,
-                            'hadith_number'     => $hadithNum,
-                            'heading'           => Arr::get($hadith, 'headingArabic') ?: null,
-                            'text'              => Arr::get($hadith, 'hadithArabic') ?: null,
-                            'volume'            => Arr::get($hadith, 'volume'),
-                            'status'            => strtolower(Arr::get($hadith, 'status', '')),
-                            'is_active'         => 1,
-                            'updated_at'        => $now,
-                            'created_at'        => $now,
-                        ]
-                    );
-
-                    $exists ? $updatedCount++ : $newCount++;
-
-                    // English translation
-                    $enText    = Arr::get($hadith, 'hadithEnglish');
-                    $enHeading = Arr::get($hadith, 'headingEnglish');
-                    $narrator  = Arr::get($hadith, 'narrator');
-
-                    if ($enText) {
-                        HadithVerseTranslation::updateOrInsert(
-                            ['hadith_verse_id' => $apiId, 'lang' => 'en'],
-                            [
-                                'narrator'         => $narrator,
-                                'heading'          => $enHeading ?: null,
-                                'text'             => $enText,
-                                'status_romanized' => strtolower(Arr::get($hadith, 'status', '')),
-                                'is_active'        => 1,
-                                'created_by'       => 1,
-                                'updated_at'       => $now,
-                                'created_at'       => $now,
-                            ]
-                        );
-                    } else {
-                        $reason     = "Hadith #{$hadithNum}: no English text.";
-                        $warnings[] = $reason;
-                        Log::warning("[HadithVerseImport] {$reason}");
-                    }
-                }
-            });
-        } catch (\Exception $e) {
-            // DB transaction failed — the entire page's writes were rolled back.
-            // Record as page-level failure and bubble up as false (not as exception).
-            [$newCount, $updatedCount] = $countsBefore;
-            Log::error("[HadithVerseImport] DB transaction failed on page {$page}: " . $e->getMessage());
-            $warnings[] = "Page {$page}: could not be saved.";
-            return false;
-        }
-
-        Log::info("[HadithVerseImport] Processed page {$page} for {$scope}.");
-
-        unset($data);
-        gc_collect_cycles();
-
-        return true;
     }
 }

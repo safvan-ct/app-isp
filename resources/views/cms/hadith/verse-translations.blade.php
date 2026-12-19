@@ -42,60 +42,12 @@
             direction: rtl;
             text-align: right;
             line-height: 2;
-            color: rgba(255, 255, 255, 0.9);
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            color: #fff;
         }
 
-        .badge-lang {
-            padding: 6px 14px;
-            border-radius: 10px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-        }
-
-        .badge-lang-en {
-            background: #e0e7ff;
-            color: #3730a3;
-        }
-
-        .badge-lang-ar {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .badge-lang-ml {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .badge-lang-default {
-            background: #f3f4f6;
-            color: #374151;
-        }
-
-        .translation-card {
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            transition: all 0.25s ease;
-        }
-
-        .translation-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            border-color: rgba(15, 52, 96, 0.15);
-        }
-
-        .custom-switch .form-check-input {
-            width: 2.75em;
-            height: 1.4em;
-            cursor: pointer;
+        .arabic-verse-heading {
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 0.25rem;
         }
 
         .form-card {
@@ -105,13 +57,6 @@
             background: #ffffff;
         }
 
-        .narrator-badge {
-            background: rgba(255, 255, 255, 0.12);
-            color: rgba(255, 255, 255, 0.85);
-            border-radius: 20px;
-            padding: 4px 12px;
-            font-size: 0.8rem;
-        }
     </style>
 @endpush
 
@@ -123,67 +68,42 @@
     ]" />
 
     {{-- Verse Banner Card --}}
-    <div class="verse-banner-card mb-4">
-        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                    <span class="badge bg-white text-dark fw-bold px-3 py-1 rounded-3">
-                        Hadith #{{ $verse?->hadith_number }}
-                    </span>
-                    @if ($verse?->book)
-                        <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3">
-                            {{ $verse->book->displayName() }}
-                        </span>
-                    @endif
-                    @if ($verse?->chapter)
-                        <span class="badge bg-white bg-opacity-15 text-white rounded-pill px-3">
-                            CH #{{ $verse->chapter->chapter_number }}
-                        </span>
-                    @endif
-                    @if ($verse?->volume)
-                        <span class="badge bg-white bg-opacity-10 text-white rounded-pill px-3 font-monospace">
-                            Vol. {{ $verse->volume }}
-                        </span>
-                    @endif
-                    @if ($verse?->status)
-                        <span class="badge bg-success bg-opacity-80 text-white rounded-pill px-3">
-                            {{ ucfirst($verse->status) }}
-                        </span>
-                    @endif
-                </div>
-
-                @if ($verse?->heading)
-                    <p class="text-white text-opacity-70 small mb-2 arabic-verse-preview">{{ $verse->heading }}</p>
-                @endif
-
-                @if ($verse?->text)
-                    <div class="arabic-verse-preview">{{ $verse->text }}</div>
-                @endif
-            </div>
-
-            <div class="d-flex align-items-center gap-3 flex-shrink-0">
-                <div class="text-end d-none d-md-block">
-                    <span class="d-block text-white text-opacity-75 small">Translations</span>
-                    <h3 class="text-white fw-bold mb-0">{{ $translations->count() }}</h3>
-                </div>
-
-                <a href="{{ route('cms.hadith-verses.index') }}" class="btn btn-light rounded-3 fw-semibold shadow-sm">
-                    <i class="ti ti-arrow-left me-1"></i> Back
-                </a>
-            </div>
+    <div class="verse-banner-card mt-3 mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <x-cms.back-button to="Hadith Verses" :href="route('cms.hadith-verses.index', array_filter(['book_id' => $verse->hadith_book_id, 'chapter_id' => $verse->hadith_chapter_id]))" />
+            <span class="banner-pill">Hadith {{ $verse->hadith_number ?? 'without number' }}</span>
+            <span class="banner-pill">{{ $verse->book->displayName() }}</span>
+            @if ($verse->chapter)
+                <span class="banner-pill">Chapter {{ $verse->chapter->chapter_number }}</span>
+            @endif
+            @if ($verse->volume)
+                <span class="banner-pill">Volume {{ $verse->volume }}</span>
+            @endif
+            @if ($verse->status)
+                <span class="banner-pill">{{ $verse->status }}{{ $verse->graded_by ? " ({$verse->graded_by})" : '' }}</span>
+            @endif
         </div>
+
+        @if ($verse->heading)
+            <div class="arabic-verse-preview arabic-verse-heading" lang="ar">{{ $verse->heading }}</div>
+        @endif
+        @if ($verse->text)
+            <div class="arabic-verse-preview" lang="ar">{{ $verse->text }}</div>
+        @endif
     </div>
 
     <div class="row g-4">
+        <x-cms.translation-list :translations="$translations" route="cms.hadith-verse-translations" :parent="$verse->id" :current="$translation?->id" />
+
         {{-- Form: Create or Edit Translation --}}
-        <div class="col-lg-5">
+        <div class="col-lg-8">
             <div class="form-card p-4">
                 <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
                     <div>
                         <h5 class="fw-bold mb-0 text-dark">
                             {{ $translation?->id ? 'Edit Translation' : 'Add New Translation' }}
                         </h5>
-                        <small class="text-muted">Localized content for Hadith #{{ $verse?->hadith_number }}</small>
+                        <small class="text-muted">Hadith {{ $verse->hadith_number }}</small>
                     </div>
 
                     @if ($translation?->id)
@@ -219,7 +139,7 @@
                     @method($method)
                     <input type="hidden" name="hadith_verse_id" value="{{ $verse?->id }}">
 
-                    <div class="col-12">
+                    <div class="col-md-6">
                         <label class="form-label fw-semibold">Language <span class="text-danger">*</span></label>
                         <select class="form-select rounded-3 @error('lang') is-invalid @enderror" name="lang" required
                             {{ $translation?->id ? 'disabled' : '' }}>
@@ -235,6 +155,13 @@
                             <input type="hidden" name="lang" value="{{ $translation->lang }}">
                         @endif
                         <div class="invalid-feedback">Please select a language.</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Status (Romanized)</label>
+                        <input type="text" class="form-control rounded-3" name="status_romanized"
+                            value="{{ old('status_romanized', $translation?->status_romanized) }}"
+                            placeholder="e.g. Sahih, Hasan, Da'if">
                     </div>
 
                     <div class="col-12">
@@ -258,13 +185,6 @@
                         <div class="invalid-feedback">Hadith text is required.</div>
                     </div>
 
-                    <div class="col-12">
-                        <label class="form-label fw-semibold">Status (Romanized)</label>
-                        <input type="text" class="form-control rounded-3" name="status_romanized"
-                            value="{{ old('status_romanized', $translation?->status_romanized) }}"
-                            placeholder="e.g. Sahih, Hasan, Da'if">
-                    </div>
-
                     <div class="col-12 text-end pt-2">
                         <button class="btn btn-primary rounded-3 px-4 shadow-sm" type="submit">
                             <i class="ti ti-device-floppy me-1"></i>
@@ -272,88 +192,6 @@
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
-
-        {{-- Translations List --}}
-        <div class="col-lg-7">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-header border-0 bg-white pt-4 px-4 pb-0 d-flex align-items-center justify-content-between">
-                    <div>
-                        <h5 class="fw-bold text-dark mb-0">Translation List</h5>
-                        <p class="text-muted small mb-0">Available translations for Hadith #{{ $verse?->hadith_number }}
-                        </p>
-                    </div>
-                    <span class="badge bg-light-primary text-primary fw-bold px-3 py-2 rounded-3">
-                        {{ $translations->count() }} Available
-                    </span>
-                </div>
-
-                <div class="card-body p-4">
-                    <div class="d-flex flex-column gap-3">
-                        @forelse ($translations as $item)
-                            @php
-                                $langClass = match ($item->lang) {
-                                    'en' => 'badge-lang-en',
-                                    'ar' => 'badge-lang-ar',
-                                    'ml' => 'badge-lang-ml',
-                                    default => 'badge-lang-default',
-                                };
-                            @endphp
-
-                            <div class="translation-card p-3">
-                                <div class="d-flex align-items-start justify-content-between gap-3">
-                                    <div class="d-flex align-items-start gap-3 flex-grow-1">
-                                        <span
-                                            class="badge-lang {{ $langClass }} mt-1 flex-shrink-0">{{ $item->lang }}</span>
-
-                                        <div class="flex-grow-1">
-                                            @if ($item->narrator)
-                                                <p class="text-muted small mb-1 fw-semibold">
-                                                    <i class="ti ti-user me-1"></i> {{ $item->narrator }}
-                                                </p>
-                                            @endif
-
-                                            @if ($item->heading)
-                                                <h6 class="fw-bold text-dark mb-1">{{ Str::limit($item->heading, 80) }}
-                                                </h6>
-                                            @endif
-
-                                            @if ($item->text)
-                                                <p class="text-muted small mb-1">
-                                                    {{ Str::limit($item->text, 160) }}
-                                                </p>
-                                            @endif
-
-                                            @if ($item->status_romanized)
-                                                <span
-                                                    class="badge bg-light text-secondary font-monospace">{{ $item->status_romanized }}</span>
-                                            @endif
-                                        </div>
-                                    </div>
-
-                                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                                        <div class="form-check form-switch custom-switch mb-0" title="Toggle Active">
-                                            <input class="form-check-input" type="checkbox" role="switch"
-                                                {{ $item->is_active ? 'checked' : '' }}
-                                                onchange="toggleActive('{{ route('cms.hadith-verse-translations.status', $item->id) }}')">
-                                        </div>
-                                        <a href="{{ route('cms.hadith-verse-translations.index', [$verse->id, $item->id]) }}"
-                                            class="btn btn-sm {{ $translation?->id == $item->id ? 'btn-primary' : 'btn-light-secondary' }} rounded-3">
-                                            <i class="ti ti-edit me-1"></i> Edit
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        @empty
-                            <div class="text-center py-5">
-                                <i class="ti ti-language text-muted display-4 d-block mb-2"></i>
-                                <h6 class="text-muted">No translations added yet.</h6>
-                                <p class="text-muted small">Use the form on the left to add a translation.</p>
-                            </div>
-                        @endforelse
-                    </div>
-                </div>
             </div>
         </div>
     </div>

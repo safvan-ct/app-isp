@@ -95,23 +95,18 @@ class HadithChapterRepository implements HadithChapterInterface
             ->get();
     }
 
-    public function getWithAll(int | string $id, int | string | null $hadithNumber = null): ?HadithChapter
+    public function getWithAll(int | string $id): ?HadithChapter
     {
         return HadithChapter::select('id', 'hadith_book_id', 'name', 'chapter_number')
             ->with([
                 'translations',
-                'verses' => fn($q) => $q
-                    ->select('id', 'hadith_chapter_id', 'chapter_number', 'hadith_number', 'heading', 'text', 'volume', 'status')
-                    ->with('translations')
-                    ->when($hadithNumber, fn($q) => $q->where('hadith_number', $hadithNumber))
-                    ->active(),
-
-                'book'   => fn($q)   => $q
+                'book' => fn($q) => $q
                     ->select('id', 'name', 'slug', 'hadith_collection_id', 'hadith_count', 'chapter_count')
                     ->with(['translations', 'collection:id,name'])
                     ->active(),
             ])
-            ->whereHas('verses', fn($q) => $q->active()->when($hadithNumber, fn($q) => $q->where('hadith_number', $hadithNumber)))
+            ->whereHas('verses', fn($q) => $q->active())
+            ->whereHas('book', fn($q) => $q->active())
             ->active()
             ->find($id);
     }

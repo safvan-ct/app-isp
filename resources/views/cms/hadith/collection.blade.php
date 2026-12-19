@@ -1,19 +1,14 @@
 @extends('layouts.cms')
 
 @php
-    use App\Enums\HadithSetupState;
-
-    $nextUrl = fn($state, $query) => $state === HadithSetupState::NEEDS_BOOKS
-        ? route('cms.hadith-books.index', $query)
-        : route('cms.hadith-chapters.index', $query);
-    $mayImport = fn($state) => Auth::user()->can($state === HadithSetupState::NEEDS_BOOKS ? 'update hadith-book' : 'update hadith-chapter');
     $waiting = $states->countBy(fn($state) => $state->filter());
     $stats = [
         ['Collections', $collections->count()],
         ['With books', $collections->where('books_count', '>', 0)->count()],
         ['Waiting for books', $waiting->get('needs_books', 0), ['filter' => ['import', 'needs_books']]],
         ['Visible to visitors', $collections->where('is_active', true)->count(), ['filter' => ['visible', 'yes'], 'visible' => true]],
-    ];@endphp
+    ];
+@endphp
 
 @push('styles')
     <style>
@@ -63,6 +58,7 @@
                         <option value="">Any import status</option>
                         <option value="needs_books">Waiting for books ({{ $waiting->get('needs_books', 0) }})</option>
                         <option value="needs_chapters">Waiting for chapters ({{ $waiting->get('needs_chapters', 0) }})</option>
+                        <option value="needs_hadiths">Waiting for hadiths ({{ $waiting->get('needs_hadiths', 0) }})</option>
                         <option value="done">Done ({{ $waiting->get('done', 0) }})</option>
                         <option value="nothing">Nothing to import ({{ $waiting->get('nothing', 0) }})</option>
                     </select>
@@ -125,9 +121,9 @@
                         @endif
                     </td>
                     <td class="step">
-                        @if ($state->isWaiting() && $mayImport($state))
+                        @if ($state->isWaiting() && Auth::user()->can($state->permission()))
                             <a class="btn btn-sm btn-outline-primary"
-                                href="{{ $nextUrl($state, ['import' => $collection->type->value, 'collection_id' => $collection->id]) }}">{{ $state->label() }}</a>
+                                href="{{ route($state->route(), ['import' => $collection->type->value, 'collection_id' => $collection->id]) }}">{{ $state->label() }}</a>
                         @else
                             {{ $state->label() }}
                         @endif

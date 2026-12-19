@@ -24,7 +24,18 @@ class HadithVerseController extends Controller
         return $this->hadithVerseService->getVerses($bookSlug, $chapterSlug, $filters, $perPage);
     }
 
-    public function show(GetHadithVerseRequest $request, string $bookSlug, int $hadithNumber): array
+    public function book(GetHadithVersesRequest $request, string $bookSlug): array
+    {
+        $validated = $request->validated();
+
+        return $this->hadithVerseService->getBookVerses(
+            $bookSlug,
+            array_intersect_key($validated, array_flip(['translation', 'active'])),
+            (int) ($validated['per_page'] ?? 15)
+        );
+    }
+
+    public function show(GetHadithVerseRequest $request, string $bookSlug, string $hadithNumber): array
     {
         $validated = $request->validated();
 

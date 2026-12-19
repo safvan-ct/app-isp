@@ -8,23 +8,30 @@
         ->groupBy(fn($collection) => $collection->type->value)
         ->map(fn($group) => $group->map(fn($collection) => $collection->only('id', 'name')));
     $range = fn($book) => $book->hadith_start ? "{$book->hadith_start}–{$book->hadith_end}" : ($book->hadith_count ? number_format($book->hadith_count) : '–');
-    $waiting = $states->filter(fn($state) => $state === HadithSetupState::NEEDS_CHAPTERS)->count();
+    $waiting = $states->countBy(fn($state) => $state->value);
+    // The import that comes next for the whole collection: chapters before hadiths.
+    $next = collect([HadithSetupState::NEEDS_CHAPTERS, HadithSetupState::NEEDS_HADITHS])->first(fn($state) => $waiting->has($state->value));
+    $importUrl = fn($state, $book = null) => route($state->route(), array_filter([
+        'import' => $selected->type->value,
+        'collection_id' => $selected->id,
+        'import_book' => $book?->id,
+    ]));
     $cards = [
         ['Books', $stats['total_books']],
         ['Hadiths in these books', $stats['total_hadiths']],
-        ['Waiting for chapters', $waiting, ['filter' => ['import', 'needs_chapters']]],
+        $next === HadithSetupState::NEEDS_CHAPTERS
+            ? ['Waiting for chapters', $waiting['needs_chapters'], ['filter' => ['import', 'needs_chapters']]]
+            : ['Waiting for hadiths', $waiting->get('needs_hadiths', 0), ['filter' => ['import', 'needs_hadiths']]],
         ['Visible to visitors', $stats['active_books'], ['filter' => ['visible', 'yes'], 'visible' => true]],
     ];
-    $mayImportChapters =Auth::user()->can('update hadith-chapter');
 @endphp
 
 @section('content')
     <div class="hadith-page">
         <x-cms.hadith-head title="Hadith Books" :stats="$cards">
             <x-slot:actions>
-                @if ($waiting && $mayImportChapters)
-                    <a href="{{ route('cms.hadith-chapters.index', ['import' => $selected->type->value, 'collection_id' => $selected->id]) }}"
-                        class="btn btn-outline-primary">Import all chapters</a>
+                @if ($next && Auth::user()->can($next->permission()))
+                    <a href="{{ $importUrl($next) }}" class="btn btn-outline-primary">{{ str_replace('Import', 'Import all', $next->label()) }}</a>
                 @endif
                 @can('update hadith-book')
                     <button data-bs-toggle="modal" data-bs-target="#importModal" class="btn btn-primary">Import books</button>
@@ -53,8 +60,8 @@
                         <select class="form-select" data-filter="import" aria-label="Import status">
                             <option value="">Any import status</option>
                             <option value="needs_chapters">Waiting for chapters</option>
+                            <option value="needs_hadiths">Waiting for hadiths</option>
                             <option value="done">Done</option>
-                            <option value="nothing">Has no chapters</option>
                         </select>
                         <select class="form-select" data-filter="visible" aria-label="Visibility">
                             <option value="">Visible and hidden</option>
@@ -93,7 +100,7 @@
                     <td>{{ $book->number }}</td>
                     <td class="main">
                         <a class="row-title"
-                            href="{{ route('cms.hadith-chapters.index', ['book_id' => $book->id]) }}">{{ $book->name }}</a>
+                            href="{{ route($selected->has_chapters || $book->chapter_count ? 'cms.hadith-chapters.index' : 'cms.hadith-verses.index', ['book_id' => $book->id]) }}">{{ $book->name }}</a>
                         <div class="row-meta d-md-none">
                             Book {{ $book->number }}{{ $range($book) !== '–' ? ', hadiths ' . $range($book) : '' }}{{ $book->chapter_count ? ", {$book->chapter_count} chapters" : '' }}
                         </div>
@@ -101,9 +108,8 @@
                     <td class="num">{{ $range($book) }}</td>
                     <td class="num">{{ $book->chapter_count ?: '–' }}</td>
                     <td class="step">
-                        @if ($state === HadithSetupState::NEEDS_CHAPTERS && $mayImportChapters)
-                            <a class="btn btn-sm btn-outline-primary"
-                                href="{{ route('cms.hadith-chapters.index', ['import' => $selected->type->value, 'collection_id' => $selected->id, 'import_book' => $book->id]) }}">Import chapters</a>
+                        @if ($state->isWaiting() && Auth::user()->can($state->permission()))
+                            <a class="btn btn-sm btn-outline-primary" href="{{ $importUrl($state, $book) }}">{{ $state->label() }}</a>
                         @else
                             {{ $state->label() }}
                         @endif

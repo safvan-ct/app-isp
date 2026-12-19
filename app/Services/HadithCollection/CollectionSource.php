@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 use RuntimeException;
 use Throwable;
 
-/** One place hadith collections, with their books and chapters, can be imported from. */
+/** One place hadith collections, with their books, chapters and hadiths, can be imported from. */
 interface CollectionSource
 {
     /**
@@ -50,4 +50,20 @@ interface CollectionSource
      * @throws RuntimeException When no book can be loaded, with a message that is safe to show to staff.
      */
     public function chapters(HadithCollection $collection, Collection $books): array;
+
+    /**
+     * The hadiths of some books of one collection, by book id, in the order of the source:
+     *
+     *   key (unique in the book), chapter_key (key of its chapter, null = not in a chapter), chapter_number,
+     *   number (text, can repeat or be null: "1", "8 a"), heading, text (both Arabic), volume, status (grading),
+     *   graded_by, translations: [lang => [narrator, heading, text]]
+     *
+     * Books without hadiths and books that could not be loaded work as in chapters().
+     *
+     * @param  Collection<int, HadithBook>  $books
+     * @return array<int, array<int, array<string, mixed>>|Throwable>
+     *
+     * @throws RuntimeException When no book can be loaded, with a message that is safe to show to staff.
+     */
+    public function hadiths(HadithCollection $collection, Collection $books): array;
 }

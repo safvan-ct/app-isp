@@ -56,7 +56,7 @@ class HadithBookRepository implements HadithBookInterface
 
     public function getByCollection(?int $collectionId): Collection
     {
-        return HadithBook::where('hadith_collection_id', $collectionId)->orderBy('priority')->orderBy('id')->get();
+        return HadithBook::where('hadith_collection_id', $collectionId)->withCount('verses')->orderBy('priority')->orderBy('id')->get();
     }
 
     public function getOptions(): Collection

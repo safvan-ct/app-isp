@@ -24,13 +24,15 @@
             <span class="notranslate">{{ __('app.volume') }}: {{ $item->volume }},</span>
         @endif
 
-        {{ $item->chapter->translation?->name }}
-        <span class="notranslate text-ar">({{ $item->chapter->name }}),</span>
+        @if ($item->chapter)
+            {{ $item->chapter->translation?->name }}
+            <span class="notranslate text-ar">({{ $item->chapter->name }}),</span>
+        @endif
 
         <span class="notranslate">{{ $item->hadith_number }}{{ !is_null($item->status) ? ', ' : '' }}</span>
 
         @if (!is_null($item->status))
-            <span class="notranslate">{{ __('app.' . strtolower($item->status)) }}</span>
+            <span class="notranslate">{{ $item->gradingLabel() }}</span>
         @endif
     </p>
 @endforeach

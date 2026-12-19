@@ -118,6 +118,25 @@
                 font-size: 0.85rem;
             }
 
+            /* English next to Arabic */
+            .cms-list .row-titles {
+                display: grid;
+                gap: 0.25rem 2rem;
+                align-items: center;
+            }
+
+            .cms-list .row-arabic {
+                font-family: 'Amiri', serif;
+                font-size: 1.15rem;
+                line-height: 1.6;
+            }
+
+            @media (min-width: 768px) {
+                .cms-list .row-titles {
+                    grid-template-columns: 1fr 1fr;
+                }
+            }
+
             .cms-list .form-switch {
                 margin: 0;
                 min-height: 0;

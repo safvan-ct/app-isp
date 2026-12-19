@@ -139,19 +139,24 @@ return new class extends Migration
         Schema::create('hadith_verses', function (Blueprint $table) {
             $table->id();
             $table->foreignId('hadith_book_id')->constrained('hadith_books')->onDelete('CASCADE');
-            $table->foreignId('hadith_chapter_id')->constrained('hadith_chapters')->onDelete('CASCADE');
+            $table->foreignId('hadith_chapter_id')->nullable()->comment('Many books have no chapters')->constrained('hadith_chapters')->nullOnDelete();
 
+            $table->string('source_key', 30)->nullable()->comment('Id of the hadith at the source');
             $table->string('chapter_number', 30)->nullable();
-            $table->unsignedInteger('hadith_number')->nullable();
+            $table->string('hadith_number', 100)->nullable()->comment('As the source writes it: 1, 8 a. Can repeat in a book');
             $table->text('heading')->nullable();
             $table->longText('text')->nullable();
             $table->unsignedSmallInteger('volume')->nullable();
-            $table->string('status')->nullable();
+            $table->text('status')->nullable()->comment('Grading, such as Sahih');
+            $table->string('graded_by')->nullable();
+            $table->integer('sort')->default(0);
 
             $table->boolean('is_active')->default(true);
             $table->timestamps();
 
-            $table->unique(['hadith_book_id', 'hadith_chapter_id', 'hadith_number'], 'unique_book_chapter_hadith');
+            $table->unique(['hadith_book_id', 'source_key']);
+            $table->index(['hadith_book_id', 'hadith_number']);
+            $table->index(['hadith_book_id', 'sort']);
             $table->index('is_active');
         });
 

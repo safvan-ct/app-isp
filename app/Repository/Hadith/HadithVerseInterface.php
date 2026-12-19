@@ -16,13 +16,23 @@ interface HadithVerseInterface
     public function update(array $data, HadithVerse $verse): bool;
     public function status(HadithVerse | string $verse): bool;
 
-    /** @return array{total_verses:int, active_verses:int, total_in_scope:int} */
-    public function getStats(int $bookId, ?int $chapterId = null): array;
-    public function paginateForCms(int $bookId, ?int $chapterId, int $perPage): LengthAwarePaginator;
-    public function paginateByChapter(int $chapterId, int $perPage, int | string | null $hadithNumber = null): LengthAwarePaginator;
-    public function findByBookAndNumber(int | string $bookId, int | string $hadithNumber): ?HadithVerse;
-    public function getReference(int $bookId, int | string $hadithNumber): Collection;
+    /**
+     * @param  array{collection_id?:?int, book_id?:?int, chapter_id?:?int, search?:?string, status?:?string}  $filters  status: active | inactive
+     * @return array{total_verses:int, active_verses:int, books:int, without_english:int} Not limited by status
+     */
+    public function getStats(array $filters = []): array;
+
+    /** Takes the filters of getStats(). */
+    public function paginateForCms(array $filters, int $perPage): LengthAwarePaginator;
+
+    /** Visible hadiths of a book for the public pages, also when the book has no chapters. "8" finds "8 a" too. */
+    public function paginateForWeb(int $bookId, int $perPage, ?int $chapterId = null, ?string $number = null): LengthAwarePaginator;
+    public function getReference(int $bookId, string $hadithNumber): Collection;
     public function getVersesByChapter(int | string | null $chapterId, ?string $search = null): Collection;
-    public function getPaginatedVersesWithFilters(HadithChapter $chapter, array $filters, int $perPage): CursorPaginator;
-    public function getByBookAndNumber(int $hadithNumber, HadithBook $book, ?string $lang = null): HadithVerse;
+
+    /** Null chapter = every hadith of the book. */
+    public function getPaginatedVersesWithFilters(HadithBook $book, ?HadithChapter $chapter, array $filters, int $perPage): CursorPaginator;
+
+    /** Numbers can repeat in a book: gives the first one. */
+    public function getByBookAndNumber(string $hadithNumber, HadithBook $book, ?string $lang = null): HadithVerse;
 }

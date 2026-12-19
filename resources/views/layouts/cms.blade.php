@@ -331,7 +331,7 @@
     </header>
 
     <div class="pc-container">
-        <div class="pc-content">
+        <div class="pc-content pb-4">
             @yield('content')
         </div>
     </div>

@@ -5,6 +5,8 @@
     use App\Enums\HadithImportType;
 
     // What staff can do after a run: [permission, link, button text]
+    $again = fn($log) => ['import' => $log->source->value, 'collection_id' => $log->hadith_collection_id, 'import_book' => $log->hadith_book_id];
+    $view = fn($log) => ['collection_id' => $log->hadith_collection_id, 'book_id' => $log->hadith_book_id];
     $nextStep = fn($log) => match ($log->type) {
         HadithImportType::COLLECTIONS => $log->isCompleted()
             ? ['view hadith-books', route('cms.hadith-books.index', ['import' => $log->source->value]), 'Next: import books']
@@ -22,12 +24,14 @@
             ],
         HadithImportType::CHAPTERS => [
             'view hadith-chapters',
-            route('cms.hadith-chapters.index', array_filter($log->isCompleted()
-                ? ['collection_id' => $log->hadith_collection_id, 'book_id' => $log->hadith_book_id]
-                : ['import' => $log->source->value, 'collection_id' => $log->hadith_collection_id, 'import_book' => $log->hadith_book_id])),
+            route('cms.hadith-chapters.index', array_filter($log->isCompleted() ? $view($log) : $again($log))),
             $log->isCompleted() ? 'View the chapters' : 'Import chapters again',
         ],
-        HadithImportType::VERSES => null,
+        HadithImportType::VERSES => [
+            'view hadith-verses',
+            route('cms.hadith-verses.index', array_filter($log->isCompleted() ? $view($log) : $again($log))),
+            $log->isCompleted() ? 'View the hadiths' : 'Import hadiths again',
+        ],
     };
 
     $cards = [

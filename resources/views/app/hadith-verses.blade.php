@@ -1,19 +1,27 @@
 @extends('layouts.app')
 
-@section('title', ($chapter->book->translation?->name ?? $chapter->book->name) . ' | ' . ($chapter->translation?->name
-    ?? $chapter->name))
+@php
+    $bookName = $book->translation?->name ?? $book->name;
+    $chapterName = $chapter?->translation?->name ?? $chapter?->name;
+@endphp
+
+@section('title', $chapter ? "{$bookName} | {$chapterName}" : $bookName)
 
 @section('content')
-    <x-app.banner :title="$chapter->translation?->name . ' - ' . $chapter->name" :url="route('hadith.chapter.verses', ['book' => $chapter->book->slug, 'chapter' => $chapter->id])">
+    <x-app.banner :title="$chapter ? implode(' - ', array_unique([$chapterName, $chapter->name])) : $bookName" :url="$chapter
+        ? route('hadith.chapter.verses', ['book' => $book->slug, 'chapter' => $chapter->id])
+        : route('hadith.chapters', [$book->id])">
         <div class="small m-0 mb-2">
-            <a class='m-0 p-0 text-dark' href="{{ route('hadith.chapters', [$chapter->book->id]) }}">
-                {{ $chapter->book->translation?->name ?? $chapter->book->name }}
-            </a> •
-            {{ __('app.chapter') }}: <strong>{{ $chapter->chapter_number }}</strong> •
-            {{ __('app.hadiths') }}: <strong>{{ $chapter->verses->count() }}</strong>
+            @if ($chapter)
+                <a class='m-0 p-0 text-dark' href="{{ route('hadith.chapters', [$book->id]) }}">{{ $bookName }}</a> •
+                {{ __('app.chapter') }}: <strong>{{ $chapter->chapter_number }}</strong> •
+            @else
+                {{ $book->collection->name }} •
+            @endif
+            {{ __('app.hadiths') }}: <strong>{{ $verses->total() }}</strong>
         </div>
 
-        <x-app.search :books="$books" :book_id="$chapter->book->id" :search="$verseNumber ?? ''" />
+        <x-app.search :books="$books" :book_id="$book->id" :search="$verseNumber ?? ''" />
 
         <div id="google_translate_element" class="mt-2 mb-0"></div>
     </x-app.banner>
@@ -67,17 +75,20 @@
 
                 <x-app.hr class="mt-3 mb-2" />
                 <p class="text-muted small notranslate fst-italic m-0">
-                    🔖 {{ $chapter->book->translation?->name ?? $chapter->book->name }},
+                    🔖 {{ $bookName }},
 
                     @if (!is_null($item->volume))
                         {{ __('app.volume') }}: {{ $item->volume }},
                     @endif
 
-                    {{ __('app.chapter') }}: {{ $chapter->translation?->name ?? $chapter->name }},
-                    {{ __('app.hadith') }}: {{ $item->hadith_number }}{{!is_null($item->status) ? ', ' : ''}}
+                    @if ($item->chapter)
+                        {{ __('app.chapter') }}: {{ $item->chapter->translation?->name ?? $item->chapter->name }},
+                    @endif
 
-                    @if (!is_null($item->status))
-                        {{ __('app.status') }}: {{ __('app.' . strtolower($item->status)) }}
+                    {{ __('app.hadith') }}: {{ $item->hadith_number ?? '–' }}{{ $item->status ? ', ' : '' }}
+
+                    @if ($item->status)
+                        {{ __('app.status') }}: {{ $item->gradingLabel() }}
                     @endif
                 </p>
             </article>

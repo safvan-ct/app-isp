@@ -243,17 +243,22 @@ it('filters the chapters by collection, book, search and status', function () {
 
 it('knows the next step of a collection and of a book', function () {
     $collection = new HadithCollection(['has_books' => true, 'has_chapters' => true, 'available_hadith' => 10]);
-    $state      = fn(int $books, int $withChapters, bool $booksDone = false, bool $chaptersDone = false) => HadithSetupState::ofCollection(
-        $collection->forceFill(['books_count' => $books, 'books_with_chapters_count' => $withChapters]), $booksDone, $chaptersDone);
+    $state      = fn(int $books, int $withChapters, int $withHadiths = 0, bool $booksDone = false, bool $chaptersDone = false, bool $hadithsDone = false) => HadithSetupState::ofCollection(
+        $collection->forceFill(['books_count' => $books, 'books_with_chapters_count' => $withChapters, 'books_with_hadiths_count' => $withHadiths]), $booksDone, $chaptersDone, $hadithsDone);
+    $ofBook = fn(int $chapters, int $hadiths, bool $chaptersDone = false, bool $hadithsDone = false) => HadithSetupState::ofBook(
+        (new HadithBook)->forceFill(['chapter_count' => $chapters, 'verses_count' => $hadiths]), $collection, $chaptersDone, $hadithsDone);
 
     expect($state(0, 0))->toBe(HadithSetupState::NEEDS_BOOKS)
         ->and($state(0, 0, booksDone: true))->toBe(HadithSetupState::NO_BOOKS)
         ->and($state(3, 1))->toBe(HadithSetupState::NEEDS_CHAPTERS)
-        ->and($state(3, 1, chaptersDone: true))->toBe(HadithSetupState::DONE)
-        ->and($state(3, 3))->toBe(HadithSetupState::DONE)
-        ->and(HadithSetupState::ofBook(new HadithBook(['chapter_count' => 0]), $collection, false))->toBe(HadithSetupState::NEEDS_CHAPTERS)
-        ->and(HadithSetupState::ofBook(new HadithBook(['chapter_count' => 0]), $collection, true))->toBe(HadithSetupState::NO_CHAPTERS)
-        ->and(HadithSetupState::ofBook(new HadithBook(['chapter_count' => 2]), $collection, false))->toBe(HadithSetupState::DONE);
+        ->and($state(3, 1, chaptersDone: true))->toBe(HadithSetupState::NEEDS_HADITHS)
+        ->and($state(3, 3, 1))->toBe(HadithSetupState::NEEDS_HADITHS)
+        ->and($state(3, 3, 3))->toBe(HadithSetupState::DONE)
+        ->and($state(3, 3, hadithsDone: true))->toBe(HadithSetupState::DONE)
+        ->and($ofBook(0, 0))->toBe(HadithSetupState::NEEDS_CHAPTERS)
+        ->and($ofBook(0, 0, chaptersDone: true))->toBe(HadithSetupState::NEEDS_HADITHS)
+        ->and($ofBook(2, 5))->toBe(HadithSetupState::DONE)
+        ->and($ofBook(2, 0, hadithsDone: true))->toBe(HadithSetupState::DONE);
 
     $collection->available_hadith = 0;
     expect($state(0, 0))->toBe(HadithSetupState::NOT_AVAILABLE);

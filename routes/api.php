@@ -21,7 +21,8 @@ Route::middleware('throttle:api')->prefix('v1')->group(function () {
     Route::get('/hadith/books', [HadithBookController::class, 'index']);
     Route::get('/hadith/books/{book_slug}/chapters', [HadithChapterController::class, 'index']);
     Route::get('/hadith/books/{book_slug}/chapters/{chapter_slug}/hadiths', [HadithVerseController::class, 'index']);
-    Route::get('/hadith/books/{book_slug}/hadiths/{hadees_number}', [HadithVerseController::class, 'show'])->whereNumber('hadees_number');
+    Route::get('/hadith/books/{book_slug}/hadiths', [HadithVerseController::class, 'book']);
+    Route::get('/hadith/books/{book_slug}/hadiths/{hadees_number}', [HadithVerseController::class, 'show']);
 
     // Course API Routes
     Route::get('/courses', [CourseController::class, 'index']);

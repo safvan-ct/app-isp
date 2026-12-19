@@ -8,10 +8,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\HadithBook\ImportRequest;
 use App\Http\Requests\HadithBook\StoreRequest;
 use App\Models\HadithBook;
+use App\Models\HadithCollection;
 use App\Repository\Hadith\HadithBookInterface;
 use App\Repository\Hadith\HadithCollectionInterface;
 use App\Repository\Hadith\HadithImportLogInterface;
 use App\Services\HadithBookImportService;
+use Closure;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -61,15 +63,24 @@ class HadithBookController extends Controller implements HasMiddleware
         }
 
         $selected = $collections->firstWhere('id', $selectedCollectionId);
-        $allDone  = $selected && in_array($selected->id, $this->hadithImportLogRepository->finishedCollectionIds(HadithImportType::CHAPTERS));
-        $finished = $selected ? $this->hadithImportLogRepository->finishedBookIds($selected->id) : [];
+        $chapters = $this->finishedBooks(HadithImportType::CHAPTERS, $selected);
+        $hadiths  = $this->finishedBooks(HadithImportType::VERSES, $selected);
 
         return view('cms.hadith.book', compact('books', 'stats', 'collections', 'selected') + [
             'types'  => HadithCollectionType::cases(),
             'states' => $books->toBase()->mapWithKeys(fn(HadithBook $book) => [
-                $book->id => HadithSetupState::ofBook($book, $selected, $allDone || in_array($book->id, $finished)),
+                $book->id => HadithSetupState::ofBook($book, $selected, $chapters($book), $hadiths($book)),
             ]),
         ]);
+    }
+
+    /** Tells for a book whether this import ran for it without errors, alone or with the whole collection. */
+    private function finishedBooks(HadithImportType $type, ?HadithCollection $collection): Closure
+    {
+        $all = $collection && in_array($collection->id, $this->hadithImportLogRepository->finishedCollectionIds($type));
+        $ids = $collection ? $this->hadithImportLogRepository->finishedBookIds($type, $collection->id) : [];
+
+        return fn(HadithBook $book) => $all || in_array($book->id, $ids);
     }
 
     public function dataTable(): JsonResponse

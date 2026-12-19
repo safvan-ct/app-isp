@@ -1,459 +1,218 @@
 @extends('layouts.cms')
 
-@push('styles')
-    <style>
-        .stats-card {
-            border: none;
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .stats-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
-        }
-
-        .stats-icon-bg {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-        }
-
-        .import-btn-gradient {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: white;
-            border: none;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-            border-radius: 10px;
-            padding: 8px 18px;
-            font-weight: 600;
-            transition: all 0.25s ease;
-        }
-
-        .import-btn-gradient:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
-            color: white;
-        }
-
-        .import-btn-gradient:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        .filter-card {
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        .hadith-num-badge {
-            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-            color: #fff;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            white-space: nowrap;
-        }
-
-        .verse-table-row:hover {
-            background: rgba(99, 102, 241, 0.03);
-        }
-
-        .verse-table-row td {
-            vertical-align: middle;
-        }
-
-        .custom-switch .form-check-input {
-            width: 2.5em;
-            height: 1.3em;
-            cursor: pointer;
-        }
-
-        .arabic-text-cell {
-            font-family: 'Amiri', 'Traditional Arabic', serif;
-            font-size: 1rem;
-            direction: rtl;
-            text-align: right;
-            line-height: 1.8;
-            max-width: 240px;
-        }
-
-        .status-badge {
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: capitalize;
-        }
-
-        .empty-state-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: #f3f4f6;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            font-size: 2rem;
-            color: #9ca3af;
-        }
-    </style>
-@endpush
+@php
+    $selectedBook = $books->firstWhere('id', $filters['book_id']);
+    $selectedCollection = $books->firstWhere('hadith_collection_id', $filters['collection_id'])?->collection;
+    $selectedChapter = $chapters->firstWhere('id', $filters['chapter_id']);
+    $cards = [
+        ['Hadiths', $stats['total_verses']],
+        ['Books with hadiths', $stats['books']],
+        ['Without an English text', $stats['without_english']],
+        ['Visible to visitors', $stats['active_verses'], ['url' => route('cms.hadith-verses.index', array_filter(['status' => 'active', 'per_page' => $verses->perPage()] + $filters)), 'visible' => true]],
+    ];
+@endphp
 
 @section('content')
-    <x-cms.page-header title="Hadith Verses Management" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Hadith Verses']]" />
+    <div class="hadith-page">
+        <x-cms.hadith-head title="Hadith Verses" :stats="$cards">
+            <x-slot:actions>
+                @can('update hadith-verse')
+                    <button data-bs-toggle="modal" data-bs-target="#importModal" class="btn btn-primary">Import hadiths</button>
+                @endcan
+            </x-slot:actions>
+        </x-cms.hadith-head>
 
-    {{-- Stats Cards --}}
-    <div class="row g-3 mb-4">
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center gap-3">
-                <div class="stats-icon-bg bg-light-primary text-primary">
-                    <i class="ti ti-notes"></i>
-                </div>
-                <div>
-                    <p class="text-muted mb-0 small fw-semibold text-uppercase"
-                        style="font-size: 0.72rem; letter-spacing: 0.5px;">Total Verses</p>
-                    <h3 class="mb-0 fw-bold">{{ number_format($stats['total_verses']) }}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center gap-3">
-                <div class="stats-icon-bg bg-light-success text-success">
-                    <i class="ti ti-circle-check"></i>
-                </div>
-                <div>
-                    <p class="text-muted mb-0 small fw-semibold text-uppercase"
-                        style="font-size: 0.72rem; letter-spacing: 0.5px;">Active</p>
-                    <h3 class="mb-0 fw-bold">{{ number_format($stats['active_verses']) }}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center gap-3">
-                <div class="stats-icon-bg bg-light-info text-info">
-                    <i class="ti ti-book"></i>
-                </div>
-                <div>
-                    <p class="text-muted mb-0 small fw-semibold text-uppercase"
-                        style="font-size: 0.72rem; letter-spacing: 0.5px;">Selected Book</p>
-                    <p class="mb-0 fw-bold text-dark text-truncate" style="max-width: 160px; font-size: 0.9rem;">
-                        {{ $stats['selected_book'] ? $stats['selected_book']->displayName() : 'None Selected' }}
-                    </p>
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center gap-3">
-                <div class="stats-icon-bg bg-light-warning text-warning">
-                    <i class="ti ti-layout-list"></i>
-                </div>
-                <div>
-                    <p class="text-muted mb-0 small fw-semibold text-uppercase"
-                        style="font-size: 0.72rem; letter-spacing: 0.5px;">Chapter Filter</p>
-                    <p class="mb-0 fw-bold text-dark text-truncate" style="max-width: 160px; font-size: 0.9rem;">
-                        @if ($stats['selected_chapter'])
-                            CH #{{ $stats['selected_chapter']->chapter_number }}
-                        @else
-                            All Chapters
+        <x-cms.list :is-empty="$verses->isEmpty()" :pages="$verses" form="verseFilters">
+            @if ($books->isNotEmpty())
+                <x-slot:filters>
+                    <form method="GET" action="{{ route('cms.hadith-verses.index') }}" class="list-filters" id="verseFilters">
+                        <x-cms.hadith-book-filter :books="$books" :collection="$selectedCollection" :book="$selectedBook" />
+                        @if ($chapters->isNotEmpty())
+                            <select class="form-select" name="chapter_id" id="filter_chapter" aria-label="Chapter" style="max-width: 240px"
+                                onchange="this.form.submit()">
+                                <option value="">All chapters</option>
+                                @foreach ($chapters as $chapter)
+                                    <option value="{{ $chapter->id }}" @selected($selectedChapter?->id === $chapter->id)>
+                                        {{ $chapter->chapter_number }}. {{ Str::limit($chapter->name, 80) }}</option>
+                                @endforeach
+                            </select>
                         @endif
-                    </p>
-                </div>
-            </div>
-        </div>
+                        <select class="form-select" name="status" aria-label="Visibility" onchange="this.form.submit()">
+                            <option value="">Visible and hidden</option>
+                            <option value="active" @selected($filters['status'] === 'active')>Only visible</option>
+                            <option value="inactive" @selected($filters['status'] === 'inactive')>Only hidden</option>
+                        </select>
+                        <input type="search" class="form-control" name="search" value="{{ $filters['search'] }}"
+                            placeholder="Search number or text" aria-label="Search number or text">
+                        <button class="btn btn-outline-primary">Search</button>
+                        @if (array_filter($filters))
+                            <a class="px-2" href="{{ route('cms.hadith-verses.index', ['per_page' => $verses->perPage()]) }}">Clear filters</a>
+                        @endif
+                    </form>
+                </x-slot:filters>
+            @endif
+
+            <x-slot:head>
+                <th>No.</th>
+                <th>Hadith</th>
+                <th>Grading</th>
+                <th class="switch">Visible</th>
+                <th><span class="visually-hidden">More</span></th>
+            </x-slot:head>
+
+            <x-slot:empty>
+                @if ($filters['search'] || $filters['status'])
+                    <p class="mb-0">No hadith matches these filters.</p>
+                @elseif ($books->isEmpty())
+                    <h5 class="fw-bold">There are no books yet</h5>
+                    <p>Hadiths belong to a book, so import those first.</p>
+                    <a href="{{ route('cms.hadith-books.index') }}" class="btn btn-primary">Go to books</a>
+                @else
+                    <h5 class="fw-bold">
+                        {{ $selectedChapter ? 'This chapter has no hadiths yet' : ($selectedBook ? "{$selectedBook->name} has no hadiths yet" : 'No hadiths yet') }}
+                    </h5>
+                    <p class="mb-0">Use <strong>Import hadiths</strong> to load them from the source.</p>
+                @endif
+            </x-slot:empty>
+
+            @foreach ($verses as $verse)
+                @php
+                    $english = $verse->translations->firstWhere('lang', 'en');
+                    $number = $verse->hadith_number ?? 'without number';
+                    $place = array_filter([
+                        $selectedBook ? null : $verse->book->displayName(),
+                        $verse->chapter && !$selectedChapter ? "Chapter {$verse->chapter->chapter_number}: " . Str::limit($verse->chapter->name, 90) : null,
+                    ]);
+                @endphp
+                <tr>
+                    <td>{{ $verse->hadith_number ?? '–' }}</td>
+                    <td class="main">
+                        <div class="row-titles">
+                            <div>
+                                @if ($english)
+                                    {{ Str::limit(trim("{$english->narrator} {$english->text}"), 170) }}
+                                @else
+                                    <span class="row-meta">No English text</span>
+                                @endif
+                            </div>
+                            <div class="row-arabic" dir="rtl" lang="ar">{{ Str::limit($verse->text, 150) }}</div>
+                        </div>
+                        <div class="row-meta">
+                            <span class="d-md-none">Hadith {{ $number }}{{ $verse->status ? ", {$verse->status}" : '' }}</span>
+                            {{ implode(', ', $place) }}
+                        </div>
+                    </td>
+                    <td>
+                        {{ $verse->status ? Str::limit($verse->status, 40) : '–' }}
+                        @if ($verse->graded_by)
+                            <div class="row-meta">{{ $verse->graded_by }}</div>
+                        @endif
+                    </td>
+                    <td class="switch">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" aria-label="Visible: hadith {{ $number }}"
+                                @checked($verse->is_active) @cannot('active hadith-verse') disabled @endcannot
+                                onchange="toggleRow(this, '{{ route('cms.hadith-verses.status', $verse->id) }}', '{{ csrf_token() }}')">
+                        </div>
+                    </td>
+                    <td class="menu">
+                        @canany(['view hadith-verse-translations', 'update hadith-verse'])
+                            <x-cms.row-menu label="hadith {{ $number }}">
+                                @can('view hadith-verse-translations')
+                                    <li><a class="dropdown-item"
+                                            href="{{ route('cms.hadith-verse-translations.index', [$verse->id]) }}">Translations</a></li>
+                                @endcan
+                                @can('update hadith-verse')
+                                    <li><button type="button" class="dropdown-item"
+                                            onclick="openEditModal({{ json_encode($verse->only('id', 'hadith_number', 'volume', 'status', 'graded_by', 'heading', 'text')) }})">Edit</button></li>
+                                @endcan
+                            </x-cms.row-menu>
+                        @endcanany
+                    </td>
+                </tr>
+            @endforeach
+        </x-cms.list>
     </div>
 
-    {{-- Filter & Actions Toolbar --}}
-    <div class="filter-card p-3 mb-4">
-        <div class="d-flex flex-wrap align-items-end gap-3">
-            {{-- Book Select --}}
-            <div class="flex-grow-1" style="min-width: 200px; max-width: 260px;">
-                <label class="form-label mb-1 small fw-semibold text-uppercase text-muted">Book</label>
-                <select class="form-select rounded-3" id="bookSelectFilter" onchange="onBookChange()">
-                    <option value="">Select a Book</option>
-                    @foreach ($books as $b)
-                        <option value="{{ $b->id }}" {{ $selectedBookId == $b->id ? 'selected' : '' }}>
-                            {{ $b->displayName() }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
+    <x-cms.hadith-import what="Hadiths" :url="route('cms.hadith-verses.import')" :list="route('cms.hadith-verses.index')" :books="$books"
+        :types="$types" :collection="$selectedCollection" :book="$selectedBook">
+        Import the chapters first, so that every hadith gets its chapter. Hadiths that are already here get the latest
+        texts; their visible switch stays as it is. A whole collection can take several minutes: follow the progress in
+    </x-cms.hadith-import>
 
-            {{-- Chapter Select --}}
-            <div class="flex-grow-1" style="min-width: 200px; max-width: 280px;">
-                <label class="form-label mb-1 small fw-semibold text-uppercase text-muted">Chapter (Optional)</label>
-                <select class="form-select rounded-3" id="chapterSelectFilter" onchange="onChapterChange()">
-                    <option value="">All Chapters</option>
-                    @foreach ($chapters as $ch)
-                        <option value="{{ $ch->id }}" {{ $selectedChapterId == $ch->id ? 'selected' : '' }}>
-                            CH #{{ $ch->chapter_number }} — {{ Str::limit($ch->name, 40) }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            {{-- Actions --}}
-            <div class="ms-auto d-flex align-items-center gap-2">
-                <span class="text-muted small ms-2">
-                    <i class="ti ti-alert-triangle me-1"></i>Import is being rebuilt for the new book structure.
-                </span>
-            </div>
-        </div>
-    </div>
-
-    {{-- Verses Table --}}
-    @if (!$selectedBookId)
-        <div class="card border-0 shadow-sm rounded-4">
-            <div class="card-body text-center py-5">
-                <div class="empty-state-icon"><i class="ti ti-book"></i></div>
-                <h5 class="text-muted fw-semibold">No Book Selected</h5>
-                <p class="text-muted small">Choose a book from the dropdown above to view and manage its verses.</p>
-            </div>
-        </div>
-    @elseif ($verses->isEmpty())
-        <div class="card border-0 shadow-sm rounded-4">
-            <div class="card-body text-center py-5">
-                <div class="empty-state-icon"><i class="ti ti-notes"></i></div>
-                <h5 class="text-muted fw-semibold">No Verses Found</h5>
-                <p class="text-muted small mb-3">No verses found for this selection.</p>
-            </div>
-        </div>
-    @else
-        <div class="card border-0 shadow-sm rounded-4 mb-3">
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead class="bg-light">
-                            <tr>
-                                <th class="ps-4" style="width: 80px;">Hadith #</th>
-                                <th style="width: 60px;">Vol.</th>
-                                <th>Arabic Heading</th>
-                                <th style="width: 300px;">Arabic Hadith Text</th>
-                                <th>Status</th>
-                                <th class="text-center" style="width: 80px;">Active</th>
-                                <th class="text-end pe-4" style="width: 140px;">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($verses as $verse)
-                                <tr class="verse-table-row">
-                                    <td class="ps-4">
-                                        <span class="hadith-num-badge">#{{ $verse->hadith_number }}</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="badge bg-light text-secondary fw-semibold">{{ $verse->volume ?? '—' }}</span>
-                                    </td>
-                                    <td>
-                                        <div class="arabic-text-cell small text-muted">
-                                            {{ Str::limit($verse->heading, 80) ?? '—' }}
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="arabic-text-cell small">
-                                            {{ Str::limit($verse->text, 120) }}
-                                        </div>
-                                    </td>
-                                    <td>
-                                        @php
-                                            $statusColor = match (strtolower($verse->status ?? '')) {
-                                                'sahih' => 'success',
-                                                'hasan' => 'info',
-                                                'da\'if', "da'if" => 'warning',
-                                                default => 'secondary',
-                                            };
-                                        @endphp
-                                        <span class="status-badge bg-light-{{ $statusColor }} text-{{ $statusColor }}">
-                                            {{ $verse->status ?? 'N/A' }}
-                                        </span>
-                                    </td>
-                                    <td class="text-center">
-                                        <div
-                                            class="form-check form-switch custom-switch mb-0 d-flex justify-content-center">
-                                            <input class="form-check-input" type="checkbox" role="switch"
-                                                {{ $verse->is_active ? 'checked' : '' }}
-                                                onchange="toggleVerseStatus({{ $verse->id }}, '{{ route('cms.hadith-verses.status', $verse->id) }}')">
-                                        </div>
-                                    </td>
-                                    <td class="text-end pe-4">
-                                        <a href="{{ route('cms.hadith-verse-translations.index', [$verse->id]) }}"
-                                            class="btn btn-sm btn-light-primary me-1" title="Translations">
-                                            <i class="ti ti-language"></i>
-                                        </a>
-                                        <button class="btn btn-sm btn-light-secondary"
-                                            onclick="openEditModal({{ json_encode(['id' => $verse->id, 'heading' => $verse->heading, 'text' => $verse->text, 'volume' => $verse->volume, 'status' => $verse->status, 'hadith_number' => $verse->hadith_number]) }})"
-                                            title="Edit">
-                                            <i class="ti ti-edit"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        {{-- Pagination Bar --}}
-        @if ($verses->hasPages())
-            <div
-                class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 bg-white p-3 rounded-4 shadow-sm border">
-                <div class="text-muted small">
-                    Showing <span class="fw-semibold text-dark">{{ $verses->firstItem() }}</span> to
-                    <span class="fw-semibold text-dark">{{ $verses->lastItem() }}</span> of
-                    <span class="fw-semibold text-dark">{{ $verses->total() }}</span> verses
-                </div>
-                <div>
-                    {{ $verses->links('pagination::bootstrap-5') }}
-                </div>
-            </div>
-        @endif
-    @endif
-
-    {{-- Edit Modal --}}
-    <div class="modal fade" id="editVerseModal" tabindex="-1" aria-hidden="true">
+    {{-- Edit --}}
+    <div class="modal fade" id="editVerseModal" tabindex="-1" aria-labelledby="editVerseTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+            <form class="modal-content border-0 shadow-lg rounded-4" onsubmit="submitEdit(); return false;">
                 <div class="modal-header border-0 pt-4 pb-0 px-4">
-                    <div>
-                        <h5 class="modal-title fw-bold text-dark">Edit Hadith Verse</h5>
-                        <p class="text-muted small mb-0">Update the Arabic text and metadata of this verse</p>
-                    </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <h4 class="modal-title fw-bold text-dark" id="editVerseTitle">Edit Hadith</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
                     <input type="hidden" id="edit_verse_id">
                     <div class="row g-3">
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold">Hadith Number</label>
-                            <input type="number" id="edit_hadith_number" class="form-control rounded-3"
-                                placeholder="e.g. 1">
+                        <div class="col-md-3">
+                            <label for="edit_hadith_number" class="form-label fw-semibold">Number</label>
+                            <input type="text" id="edit_hadith_number" class="form-control rounded-3" maxlength="100"
+                                placeholder="e.g. 1 or 8 a">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="edit_volume" class="form-label fw-semibold">Volume</label>
+                            <input type="number" id="edit_volume" class="form-control rounded-3" min="0">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label fw-semibold">Volume</label>
-                            <input type="text" id="edit_volume" class="form-control rounded-3" placeholder="Vol.">
+                            <label for="edit_status" class="form-label fw-semibold">Grading</label>
+                            <input type="text" id="edit_status" class="form-control rounded-3" placeholder="e.g. Sahih">
                         </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold">Status</label>
-                            <input type="text" id="edit_status" class="form-control rounded-3"
-                                placeholder="e.g. sahih">
+                        <div class="col-md-3">
+                            <label for="edit_graded_by" class="form-label fw-semibold">Graded by</label>
+                            <input type="text" id="edit_graded_by" class="form-control rounded-3" maxlength="191">
                         </div>
                         <div class="col-12">
-                            <label class="form-label fw-semibold">Arabic Heading</label>
-                            <input type="text" id="edit_heading" class="form-control rounded-3 text-end"
-                                dir="rtl" placeholder="Arabic heading text">
+                            <label for="edit_heading" class="form-label fw-semibold">Arabic heading</label>
+                            <input type="text" id="edit_heading" class="form-control rounded-3" dir="rtl">
                         </div>
                         <div class="col-12">
-                            <label class="form-label fw-semibold">Arabic Hadith Text <span
+                            <label for="edit_text" class="form-label fw-semibold">Arabic text <span
                                     class="text-danger">*</span></label>
-                            <textarea id="edit_text" class="form-control rounded-3 text-end" dir="rtl" rows="8"
-                                placeholder="Arabic hadith text..."></textarea>
+                            <textarea id="edit_text" class="form-control rounded-3" dir="rtl" rows="8" required></textarea>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer border-0 pb-4 px-4 d-flex justify-content-end gap-2">
+                <div class="modal-footer border-0 pt-0 pb-4 px-4">
                     <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" onclick="submitEdit()" class="btn btn-primary rounded-3 px-4">Save
-                        Changes</button>
+                    <button type="submit" class="btn btn-primary rounded-3 px-4">Save changes</button>
                 </div>
-            </div>
+            </form>
         </div>
     </div>
 @endsection
 
 @push('scripts')
     <script>
-        // Restore from localStorage on page load
-        $(document).ready(function() {
-            const savedBook = localStorage.getItem('HadithVerseBook');
-            if (savedBook && !$('#bookSelectFilter').val()) {
-                $('#bookSelectFilter').val(savedBook);
-            }
-        });
+        const editFields = ['hadith_number', 'volume', 'status', 'graded_by', 'heading', 'text'];
 
-        function onBookChange() {
-            const bookId = $('#bookSelectFilter').val();
-            localStorage.setItem('HadithVerseBook', bookId || '');
-            localStorage.setItem('HadithVerseChapter', '');
-            window.location.href = "{{ route('cms.hadith-verses.index') }}?book_id=" + (bookId || '');
-        }
-
-        function onChapterChange() {
-            const bookId = $('#bookSelectFilter').val();
-            const chapterId = $('#chapterSelectFilter').val();
-            localStorage.setItem('HadithVerseChapter', chapterId || '');
-            window.location.href = "{{ route('cms.hadith-verses.index') }}?book_id=" + (bookId || '') +
-                '&chapter_id=' + (chapterId || '');
-        }
-
-        function toggleVerseStatus(id, url) {
-            $.ajax({
-                url: url,
-                type: 'PATCH',
-                data: {
-                    _token: "{{ csrf_token() }}"
-                },
-                success: function(r) {
-                    toastr.success(r.message || 'Status updated');
-                },
-                error: function() {
-                    toastr.error('Failed to update status');
-                }
-            });
-        }
-
-        // ---------------------------------------------------------------
-        // Edit Modal
-        // ---------------------------------------------------------------
         function openEditModal(verse) {
             $('#edit_verse_id').val(verse.id);
-            $('#edit_hadith_number').val(verse.hadith_number);
-            $('#edit_volume').val(verse.volume || '');
-            $('#edit_status').val(verse.status || '');
-            $('#edit_heading').val(verse.heading || '');
-            $('#edit_text').val(verse.text || '');
+            editFields.forEach(field => $('#edit_' + field).val(verse[field] ?? ''));
             $('#editVerseModal').modal('show');
         }
 
         function submitEdit() {
-            const id = $('#edit_verse_id').val();
-            const text = $('#edit_text').val().trim();
-
-            if (!text) {
-                toastr.error('Hadith text is required.');
-                return;
-            }
-
-            const url = "{{ route('cms.hadith-verses.update', ':id') }}".replace(':id', id);
+            const data = { _token: "{{ csrf_token() }}" };
+            editFields.forEach(field => data[field] = $('#edit_' + field).val());
 
             $.ajax({
-                url: url,
+                url: "{{ route('cms.hadith-verses.update', ':id') }}".replace(':id', $('#edit_verse_id').val()),
                 type: 'PUT',
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    hadith_number: $('#edit_hadith_number').val(),
-                    volume: $('#edit_volume').val(),
-                    status: $('#edit_status').val(),
-                    heading: $('#edit_heading').val(),
-                    text: text,
-                },
-                success: function(r) {
+                data: data,
+                success: function(response) {
                     $('#editVerseModal').modal('hide');
-                    toastr.success(r.message || 'Verse updated successfully.');
+                    toastr.success(response.message);
                     setTimeout(() => location.reload(), 800);
                 },
                 error: function(xhr) {
-                    toastr.error(ajaxError(xhr, 'Failed to update verse.'));
+                    toastr.error(ajaxError(xhr, 'Failed to update hadith.'));
                 }
             });
         }

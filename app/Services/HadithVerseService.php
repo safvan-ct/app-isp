@@ -21,7 +21,7 @@ class HadithVerseService
         $book    = $this->hadithBookRepository->getBySlugWithActiveTranslation($bookSlug, $filters['translation'] ?? null);
         $chapter = $this->hadithChapterRepository->getBySlugAndBook($chapterSlug, $book, $filters['translation'] ?? null);
 
-        $paginatedVerses = $this->hadithVerseRepository->getPaginatedVersesWithFilters($chapter, $filters, $perPage);
+        $paginatedVerses = $this->hadithVerseRepository->getPaginatedVersesWithFilters($book, $chapter, $filters, $perPage);
 
         return [
             'book'    => new HadithBookResource($book),
@@ -30,7 +30,19 @@ class HadithVerseService
         ];
     }
 
-    public function getVerse(string $bookSlug, int $hadithNumber, array $filters): array
+    /** Every hadith of a book, also of a book without chapters. */
+    public function getBookVerses(string $bookSlug, array $filters, int $perPage): array
+    {
+        $book   = $this->hadithBookRepository->getBySlugWithActiveTranslation($bookSlug, $filters['translation'] ?? null);
+        $verses = $this->hadithVerseRepository->getPaginatedVersesWithFilters($book, null, $filters, $perPage);
+
+        return [
+            'book'   => new HadithBookResource($book),
+            'verses' => HadithVerseResource::collection($verses)->response()->getData(true),
+        ];
+    }
+
+    public function getVerse(string $bookSlug, string $hadithNumber, array $filters): array
     {
         $lang = $filters['translation'] ?? null;
 
@@ -39,7 +51,7 @@ class HadithVerseService
 
         return [
             'book'    => new HadithBookResource($book),
-            'chapter' => new HadithChapterResource($verse->chapter),
+            'chapter' => $verse->chapter ? new HadithChapterResource($verse->chapter) : null,
             'verses'  => ['data' => [new HadithVerseResource($verse)]],
         ];
     }

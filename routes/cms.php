@@ -95,6 +95,7 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
 
     Route::get('hadith-verses/dataTable', [HadithVerseController::class, 'dataTable'])->name('hadith-verses.dataTable');
     Route::get('hadith-verses/chapter/{book}', [HadithVerseController::class, 'chapter'])->name('hadith-verses.chapter');
+    Route::post('hadith-verses/import', [HadithVerseController::class, 'import'])->name('hadith-verses.import');
     Route::patch('hadith-verses/status/{hadith_verse}', [HadithVerseController::class, 'status'])->name('hadith-verses.status');
     Route::resource('hadith-verses', HadithVerseController::class)->only('index', 'update');
 

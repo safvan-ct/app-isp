@@ -261,16 +261,16 @@
 
         function searchHadithByNumber() {
             const bookId = $('#selectedBook').val();
-            const number = parseInt($('#search').val(), 10);
+            const number = $('#search').val().trim(); // "8 a" is a number too
             // const bookId = $('#search').data('book');
 
-            if (isNaN(number) || number < 1) {
+            if (!/\d/.test(number)) {
                 alert("Please enter a valid Hadith number.");
                 return;
             }
 
             window.location.href = "{{ route('hadith.book.verse', [':book', ':verse']) }}"
-                .replace(':book', bookId).replace(':verse', number);
+                .replace(':book', bookId).replace(':verse', encodeURIComponent(number));
         }
     </script>
 

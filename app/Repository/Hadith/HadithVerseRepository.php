@@ -37,42 +37,67 @@ class HadithVerseRepository implements HadithVerseInterface
         return $verse->update(['is_active' => ! $verse->is_active]);
     }
 
-    public function getStats(int $bookId, ?int $chapterId = null): array
+    public function getStats(array $filters = []): array
     {
-        $query = $this->scoped($bookId, $chapterId);
-        $total = (clone $query)->count();
+        $query = $this->forCms($filters);
 
         return [
-            'total_verses'   => $total,
-            'active_verses'  => (clone $query)->active()->count(),
-            'total_in_scope' => $total,
+            'total_verses'    => (clone $query)->count(),
+            'active_verses'   => (clone $query)->active()->count(),
+            'books'           => (clone $query)->distinct()->count('hadith_book_id'),
+            'without_english' => (clone $query)->whereDoesntHave('translations', fn($q) => $q->where('lang', 'en'))->count(),
         ];
     }
 
-    public function paginateForCms(int $bookId, ?int $chapterId, int $perPage): LengthAwarePaginator
+    public function paginateForCms(array $filters, int $perPage): LengthAwarePaginator
     {
-        return $this->scoped($bookId, $chapterId)
-            ->orderBy('hadith_number', 'asc')
+        // Hadiths of several books: one book after the other.
+        return $this->forCms($filters)
+            ->with(['book:id,hadith_collection_id,number,name', 'book.collection:id,name', 'chapter:id,chapter_number,name', 'translations'])
+            ->when($filters['status'] ?? null, fn($q, $status) => $q->where('is_active', $status === 'active'))
+            ->orderBy('hadith_book_id')
+            ->orderBy('sort')
+            ->orderBy('id')
             ->paginate($perPage)
             ->withQueryString();
     }
 
-    public function paginateByChapter(int $chapterId, int $perPage, int | string | null $hadithNumber = null): LengthAwarePaginator
+    private function forCms(array $filters): Builder
+    {
+        return HadithVerse::query()
+            ->when($filters['collection_id'] ?? null, fn($q, $id) => $q->whereHas('book', fn($q) => $q->where('hadith_collection_id', $id)))
+            ->when($filters['book_id'] ?? null, fn($q, $id) => $q->where('hadith_book_id', $id))
+            ->when($filters['chapter_id'] ?? null, fn($q, $id) => $q->where('hadith_chapter_id', $id))
+            ->when($filters['search'] ?? null, fn($q, $search) => $q->where(fn($q) => $this->whereNumber($q, $search)
+                // A number is looked up as a number only: inside texts it would match nearly everything.
+                ->when(! ctype_digit($search), fn($q) => $q
+                    ->orWhere('text', 'like', "%{$search}%")
+                    ->orWhereHas('translations', fn($q) => $q->where('text', 'like', "%{$search}%")->orWhere('narrator', 'like', "%{$search}%")))));
+    }
+
+    /** "8" also finds "8 a" and "8 b". */
+    private function whereNumber(Builder $query, string $number): Builder
+    {
+        return $query->where(fn($q) => $q
+            ->where('hadith_number', $number)
+            ->when(ctype_digit($number), fn($q) => $q->orWhere('hadith_number', 'like', "{$number} %")));
+    }
+
+    public function paginateForWeb(int $bookId, int $perPage, ?int $chapterId = null, ?string $number = null): LengthAwarePaginator
     {
         return HadithVerse::select('id', 'hadith_book_id', 'hadith_chapter_id', 'chapter_number', 'hadith_number', 'heading', 'text', 'volume', 'status')
-            ->with('translations')
-            ->where('hadith_chapter_id', $chapterId)
-            ->when($hadithNumber !== null, fn($q) => $q->where('hadith_number', $hadithNumber))
+            ->with(['translations', 'chapter:id,name', 'chapter.translations'])
+            ->where('hadith_book_id', $bookId)
+            ->when($chapterId, fn($q) => $q->where('hadith_chapter_id', $chapterId))
+            ->when($number !== null, fn($q) => $this->whereNumber($q, $number))
             ->active()
+            ->inVisibleChapter()
+            ->orderBy('sort')
+            ->orderBy('id')
             ->paginate($perPage);
     }
 
-    public function findByBookAndNumber(int | string $bookId, int | string $hadithNumber): ?HadithVerse
-    {
-        return HadithVerse::where('hadith_book_id', $bookId)->where('hadith_number', $hadithNumber)->first();
-    }
-
-    public function getReference(int $bookId, int | string $hadithNumber): Collection
+    public function getReference(int $bookId, string $hadithNumber): Collection
     {
         return HadithVerse::select('id', 'hadith_book_id', 'hadith_chapter_id', 'chapter_number', 'hadith_number', 'heading', 'text', 'volume', 'status')
             ->with([
@@ -83,23 +108,30 @@ class HadithVerseRepository implements HadithVerseInterface
             ->where('hadith_book_id', $bookId)
             ->where('hadith_number', $hadithNumber)
             ->active()
+            ->inVisibleChapter()
+            ->orderBy('sort')
+            ->orderBy('id')
             ->get();
     }
 
     public function getVersesByChapter(int | string | null $chapterId, ?string $search = null): Collection
     {
         return HadithVerse::select(['id', 'hadith_number', 'text'])
-            ->when(is_numeric($search) && $search != 0, fn($q) => $q->where('hadith_number', $search))
+            ->when(filled($search), fn($q) => $this->whereNumber($q, trim($search)))
             ->where('hadith_chapter_id', $chapterId)
             ->active()
+            ->orderBy('sort')
+            ->orderBy('id')
             ->get();
     }
 
-    public function getPaginatedVersesWithFilters(HadithChapter $chapter, array $filters, int $perPage): CursorPaginator
+    public function getPaginatedVersesWithFilters(HadithBook $book, ?HadithChapter $chapter, array $filters, int $perPage): CursorPaginator
     {
         $query = HadithVerse::query()
-            ->select('id', 'hadith_book_id', 'hadith_chapter_id', 'chapter_number', 'hadith_number', 'heading', 'text', 'volume', 'status', 'is_active')
-            ->where('hadith_chapter_id', $chapter->id);
+            ->select('id', 'hadith_book_id', 'hadith_chapter_id', 'chapter_number', 'hadith_number', 'heading', 'text', 'volume', 'status', 'graded_by', 'sort', 'is_active')
+            ->where('hadith_book_id', $book->id)
+            ->when($chapter, fn($q) => $q->where('hadith_chapter_id', $chapter->id))
+            ->inVisibleChapter();
 
         // Filter by active status (defaults to true)
         $active = isset($filters['active']) ? filter_var($filters['active'], FILTER_VALIDATE_BOOLEAN) : true;
@@ -117,14 +149,17 @@ class HadithVerseRepository implements HadithVerseInterface
             $q->where('is_active', true);
         }]);
 
-        return $query->orderBy('hadith_number', 'asc')->cursorPaginate($perPage);
+        return $query->orderBy('sort')->orderBy('id')->cursorPaginate($perPage);
     }
 
-    public function getByBookAndNumber(int $hadithNumber, HadithBook $book, ?string $lang = null): HadithVerse
+    public function getByBookAndNumber(string $hadithNumber, HadithBook $book, ?string $lang = null): HadithVerse
     {
         return HadithVerse::where('hadith_book_id', $book->id)
             ->where('hadith_number', $hadithNumber)
             ->active()
+            ->inVisibleChapter()
+            ->orderBy('sort')
+            ->orderBy('id')
             ->with([
                 'translations' => function ($q) use ($lang) {
                     $q->select('id', 'hadith_verse_id', 'lang', 'narrator', 'heading', 'text', 'status_romanized', 'is_active')
@@ -144,12 +179,5 @@ class HadithVerseRepository implements HadithVerseInterface
                 },
             ])
             ->firstOrFail();
-    }
-
-    private function scoped(int $bookId, ?int $chapterId): Builder
-    {
-        return HadithVerse::query()
-            ->where('hadith_book_id', $bookId)
-            ->when($chapterId, fn($q) => $q->where('hadith_chapter_id', $chapterId));
     }
 }

@@ -8,38 +8,39 @@ use App\Models\HadithCollection;
 enum HadithSetupState: string {
     case NEEDS_BOOKS    = 'needs_books';
     case NEEDS_CHAPTERS = 'needs_chapters';
+    case NEEDS_HADITHS  = 'needs_hadiths';
     case DONE           = 'done';
     case NO_BOOKS       = 'no_books';
-    case NO_CHAPTERS    = 'no_chapters';
     case NOT_AVAILABLE  = 'not_available';
 
     /**
-     * @param HadithCollection $collection With books_count and books_with_chapters_count
-     * @param bool $booksFinished    Its books import ran without errors, so "no books" is the final answer
-     * @param bool $chaptersFinished The same for the chapters of its books
+     * The flags mean: that import ran for the whole collection without errors, so what is still missing does not
+     * exist at the source.
+     *
+     * @param HadithCollection $collection With books_count, books_with_chapters_count and books_with_hadiths_count
      */
-    public static function ofCollection(HadithCollection $collection, bool $booksFinished, bool $chaptersFinished): self
+    public static function ofCollection(HadithCollection $collection, bool $booksFinished, bool $chaptersFinished, bool $hadithsFinished): self
     {
-        if ($collection->books_count > 0) {
-            $complete = ! $collection->has_chapters || $chaptersFinished
-                || $collection->books_with_chapters_count >= $collection->books_count;
-
-            return $complete ? self::DONE : self::NEEDS_CHAPTERS;
-        }
+        $books = (int) $collection->books_count;
 
         return match (true) {
-            ! $collection->has_books || $booksFinished => self::NO_BOOKS,
-            ! $collection->available_hadith            => self::NOT_AVAILABLE,
-            default                                    => self::NEEDS_BOOKS,
+            $books === 0 && (! $collection->has_books || $booksFinished) => self::NO_BOOKS,
+            $books === 0 && ! $collection->available_hadith              => self::NOT_AVAILABLE,
+            $books === 0                                                 => self::NEEDS_BOOKS,
+            // Chapters first: a hadith is linked to its chapter when it is imported.
+            $collection->has_chapters && ! $chaptersFinished && $collection->books_with_chapters_count < $books => self::NEEDS_CHAPTERS,
+            ! $hadithsFinished && $collection->books_with_hadiths_count < $books                                => self::NEEDS_HADITHS,
+            default                                                                                             => self::DONE,
         };
     }
 
-    public static function ofBook(HadithBook $book, HadithCollection $collection, bool $chaptersFinished): self
+    /** @param HadithBook $book With verses_count */
+    public static function ofBook(HadithBook $book, HadithCollection $collection, bool $chaptersFinished, bool $hadithsFinished): self
     {
         return match (true) {
-            $book->chapter_count > 0                           => self::DONE,
-            ! $collection->has_chapters || $chaptersFinished => self::NO_CHAPTERS,
-            default                                            => self::NEEDS_CHAPTERS,
+            $collection->has_chapters && ! $chaptersFinished && ! $book->chapter_count => self::NEEDS_CHAPTERS,
+            ! $hadithsFinished && ! $book->verses_count                                => self::NEEDS_HADITHS,
+            default                                                                    => self::DONE,
         };
     }
 
@@ -48,17 +49,37 @@ enum HadithSetupState: string {
         return match ($this) {
             self::NEEDS_BOOKS    => 'Import books',
             self::NEEDS_CHAPTERS => 'Import chapters',
+            self::NEEDS_HADITHS  => 'Import hadiths',
             self::DONE           => 'Done',
             self::NO_BOOKS       => 'Has no books',
-            self::NO_CHAPTERS    => 'Has no chapters',
             self::NOT_AVAILABLE  => 'Not at the source yet',
+        };
+    }
+
+    /** Screen where the next step is done. */
+    public function route(): string
+    {
+        return match ($this) {
+            self::NEEDS_CHAPTERS => 'cms.hadith-chapters.index',
+            self::NEEDS_HADITHS  => 'cms.hadith-verses.index',
+            default              => 'cms.hadith-books.index',
+        };
+    }
+
+    /** Permission for the import that is the next step. */
+    public function permission(): string
+    {
+        return match ($this) {
+            self::NEEDS_CHAPTERS => 'update hadith-chapter',
+            self::NEEDS_HADITHS  => 'update hadith-verse',
+            default              => 'update hadith-book',
         };
     }
 
     /** True when the next step is an import. */
     public function isWaiting(): bool
     {
-        return $this === self::NEEDS_BOOKS || $this === self::NEEDS_CHAPTERS;
+        return in_array($this, [self::NEEDS_BOOKS, self::NEEDS_CHAPTERS, self::NEEDS_HADITHS], true);
     }
 
     /** Value of the "import status" filter. Everything the source does not have is "nothing". */

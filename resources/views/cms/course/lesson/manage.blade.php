@@ -53,7 +53,8 @@
     <div class="lesson-header-card">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-                <div class="d-flex align-items-center gap-2 mb-1">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <x-cms.back-button to="Lessons" :href="route('cms.lessons.index', $lesson->chapter_id)" />
                     <span class="badge bg-primary px-2 py-1"><i class="fa fa-book-open me-1"></i> Lesson</span>
                     <span class="badge {{ $lesson->status ? 'bg-success' : 'bg-danger' }}">
                         {{ $lesson->status ? 'Active' : 'Inactive' }}
@@ -73,9 +74,6 @@
             <div class="d-flex gap-2">
                 <a href="{{ route('cms.lesson-translations.index', $lesson->id) }}" class="btn btn-outline-light btn-sm">
                     <i class="fa fa-language me-1"></i> Translations
-                </a>
-                <a href="{{ route('cms.lessons.index', $lesson->chapter_id) }}" class="btn btn-light btn-sm">
-                    <i class="fa fa-arrow-left me-1"></i> Back to Lessons
                 </a>
             </div>
         </div>

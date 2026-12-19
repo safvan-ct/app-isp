@@ -48,10 +48,7 @@ class HadithChapterController extends Controller implements HasMiddleware
             'status'        => $request->string('status')->value(),
         ];
 
-        $perPage = $request->integer('per_page');
-        $perPage = in_array($perPage, [10, 25, 50, 100], true) ? $perPage : 10;
-
-        $chapters = $this->hadithChapterRepository->paginateForCms($filters, $perPage);
+        $chapters = $this->hadithChapterRepository->paginateForCms($filters, $this->perPage($request));
         $stats    = $this->hadithChapterRepository->getStats($filters);
 
         if ($request->wantsJson() || $request->ajax()) {

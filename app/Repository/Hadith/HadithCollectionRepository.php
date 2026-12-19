@@ -38,7 +38,7 @@ class HadithCollectionRepository implements HadithCollectionInterface
     public function getAllWithBookCount(): Collection
     {
         return HadithCollection::query()
-            ->withCount(['books', 'books as books_with_chapters_count' => fn($q) => $q->where('chapter_count', '>', 0)])
+            ->withCount(['books', 'books as books_with_chapters_count' => fn($q) => $q->where('chapter_count', '>', 0), 'books as books_with_hadiths_count' => fn($q) => $q->whereHas('verses')])
             ->withSum('books as chapters_total', 'chapter_count')
             ->orderBy('priority')
             ->orderBy('id')
