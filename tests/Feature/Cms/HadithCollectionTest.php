@@ -94,7 +94,7 @@ it('imports from hadithapi.com and from the JSON files', function () {
         ->and($hadith[0]->only('writer', 'total_hadith', 'has_books', 'has_chapters'))->toBe(['writer' => 'Imam Bukhari', 'total_hadith' => 7276, 'has_books' => false, 'has_chapters' => true]);
 
     $other = HadithCollection::where('type', 'other')->get()->keyBy('slug');
-    expect($other->keys()->sort()->values()->all())->toBe(['musnad-ahmad-ibn-hanbal', 'muwatta-malik', 'riyad-as-salihin', 'sunan-al-darimi'])
+    expect($other->keys()->sort()->values()->all())->toBe(collect(glob(database_path('hadees/*.json')))->map(fn($f) => basename($f, '.json'))->sort()->values()->all())
         ->and($other['muwatta-malik']->only('name', 'writer', 'available_hadith'))->toBe(['name' => 'Muwatta Malik', 'writer' => 'Imam Malik ibn Anas', 'available_hadith' => 1985])
         ->and($other['muwatta-malik']->translations->pluck('name', 'lang')->all())->toBe(['en' => 'Muwatta Malik', 'ar' => 'موطأ مالك']);
 });

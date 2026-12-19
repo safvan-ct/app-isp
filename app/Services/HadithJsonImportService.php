@@ -113,6 +113,126 @@ class HadithJsonImportService
                 'life_span' => '631-676 ഹി',
             ],
         ],
+        'al-adab-al-mufrad' => [
+            'en' => [
+                'name'         => 'Al-Adab Al-Mufrad',
+                'writer'       => 'Imam Muhammad ibn Ismail al-Bukhari',
+                'life_span'    => '194-256 AH',
+                'status'       => 'collection',
+                'abbreviation' => 'AAM',
+                'desc'         => "Imam al-Bukhari's collection on manners and character, covering family, neighbours, guests and daily conduct.",
+                'group'        => 'Thematic',
+            ],
+            'ar' => [
+                'name'      => 'الأدب المفرد',
+                'writer'    => 'محمد بن إسماعيل البخاري',
+                'life_span' => '194-256 هـ',
+            ],
+            'ml' => [
+                'name'      => 'അൽ-അദബുൽ മുഫ്റദ്',
+                'writer'    => 'മുഹമ്മദ് ഇബ്നു ഇസ്മാഈൽ അൽ-ബുഖാരി',
+                'life_span' => '194-256 ഹി',
+            ],
+        ],
+        'bulugh-al-maram' => [
+            'en' => [
+                'name'         => 'Bulugh al-Maram',
+                'writer'       => 'Ibn Hajar al-Asqalani',
+                'life_span'    => '773-852 AH',
+                'status'       => 'collection',
+                'abbreviation' => 'BAM',
+                'desc'         => 'Hadiths on which the rulings of Islamic jurisprudence are based, arranged by legal topic.',
+                'group'        => 'Thematic',
+            ],
+            'ar' => [
+                'name'      => 'بلوغ المرام',
+                'writer'    => 'ابن حجر العسقلاني',
+                'life_span' => '773-852 هـ',
+            ],
+            'ml' => [
+                'name'      => 'ബുലൂഗുൽ മറാം',
+                'writer'    => 'ഇബ്നു ഹജർ അൽ-അസ്ഖലാനി',
+                'life_span' => '773-852 ഹി',
+            ],
+        ],
+        'shamail-muhammadiyah' => [
+            'en' => [
+                'name'         => "Shama'il Muhammadiyah",
+                'writer'       => 'Imam al-Tirmidhi',
+                'life_span'    => '209-279 AH',
+                'status'       => 'collection',
+                'abbreviation' => 'SHM',
+                'desc'         => 'Descriptions of the appearance, character and daily life of the Prophet Muhammad (ﷺ).',
+                'group'        => 'Thematic',
+            ],
+            'ar' => [
+                'name'      => 'الشمائل المحمدية',
+                'writer'    => 'محمد بن عيسى الترمذي',
+                'life_span' => '209-279 هـ',
+            ],
+            'ml' => [
+                'name'      => 'ശമാഇലുൽ മുഹമ്മദിയ്യ',
+                'writer'    => 'ഇമാം തിർമിദി',
+                'life_span' => '209-279 ഹി',
+            ],
+        ],
+        'the-forty-hadith-of-imam-nawawi' => [
+            'en' => [
+                'name'         => 'The Forty Hadith of Imam Nawawi',
+                'writer'       => 'Imam Yahya ibn Sharaf al-Nawawi',
+                'life_span'    => '631-676 AH',
+                'status'       => 'collection',
+                'abbreviation' => 'N40',
+                'desc'         => 'Forty-two short hadiths that cover the foundations of Islam.',
+                'group'        => 'Forty Hadith',
+            ],
+            'ar' => [
+                'name'      => 'الأربعون النووية',
+                'writer'    => 'يحيى بن شرف النووي',
+                'life_span' => '631-676 هـ',
+            ],
+            'ml' => [
+                'name'      => 'ഇമാം നവവിയുടെ നാൽപത് ഹദീസുകൾ',
+                'writer'    => 'യഹ്‌യ ഇബ്നു ശറഫ് അൻ-നവവി',
+                'life_span' => '631-676 ഹി',
+            ],
+        ],
+        'the-forty-hadith-qudsi' => [
+            'en' => [
+                'name'         => 'The Forty Hadith Qudsi',
+                'status'       => 'collection',
+                'abbreviation' => 'Q40',
+                'desc'         => 'Forty hadiths in which the Prophet Muhammad (ﷺ) relates the words of Allah.',
+                'group'        => 'Forty Hadith',
+            ],
+            'ar' => [
+                'name' => 'الأربعون القدسية',
+            ],
+            'ml' => [
+                'name' => 'നാൽപത് ഖുദ്സി ഹദീസുകൾ',
+            ],
+        ],
+        'the-forty-hadith-of-shah-waliullah' => [
+            'en' => [
+                'name'         => 'The Forty Hadith of Shah Waliullah',
+                'writer'       => 'Shah Waliullah Dehlawi',
+                'life_span'    => '1114-1176 AH',
+                'status'       => 'collection',
+                'abbreviation' => 'SW40',
+                'desc'         => 'Forty brief hadiths selected by Shah Waliullah of Delhi.',
+                'group'        => 'Forty Hadith',
+            ],
+            'ar' => [
+                'name'      => 'أربعون ولي الله الدهلوي',
+                'writer'    => 'الشاه ولي الله الدهلوي',
+                'life_span' => '1114-1176 هـ',
+            ],
+            'ml' => [
+                'name'      => 'ശാഹ് വലിയ്യുല്ലയുടെ നാൽപത് ഹദീസുകൾ',
+                'writer'    => 'ശാഹ് വലിയ്യുല്ലാഹ് അദ്ദഹ്‌ലവി',
+                'life_span' => '1114-1176 ഹി',
+            ],
+        ],
     ];
 
     /**

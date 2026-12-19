@@ -322,7 +322,11 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 
 Hadith data has no seeder. A fresh database has no collections, books, chapters or hadiths; staff fill them in the CMS in this order: **Import Collections → Import Books → Import Chapters → import verses** (or the JSON import for the files in `database/hadees`). A book is linked to the collection with the same slug and source (Hadith API → `hadith`, JSON → `other`), and only when it has none, so a staff choice is never overwritten. Books are not imported from sunnah.com yet, so `sunnah` collections have no books.
 
-**New collection source:** add a case to `HadithCollectionType`, write a class that implements `CollectionSource`, and add it to `HadithCollectionImportService::source()`. Nothing else changes. API URLs and keys live in `.env` and are read through `config/services.php`.
+**New collection source:** add a case to `HadithCollectionType`, write a class that implements `CollectionSource`, and add it to `HadithCollectionImportService::source()`. Nothing else changes.
+
+**New JSON book:** put the file in `database/hadees`, named after the slug of its English title, and add its details to `HadithJsonImportService::$bookTranslationsInfo`. It then appears in both imports by itself.
+
+API URLs and keys live in `.env` and are read through `config/services.php`.
 
 ## 13. Checklists
 
@@ -384,5 +388,5 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 
 **Leftovers**
 - Missing files: `public/img/user.png`, `public/assets/css/style-ml.css` (404 on page load).
-- Unused: `database/topics`, `database/topic-json`, `database/hadees-bk`, parts of `app/Helper.php`, the `razorpay` package.
+- Unused: `database/topics`, `database/topic-json`, parts of `app/Helper.php`, the `razorpay` package.
 - `UserSeeder` creates accounts with a shared default password. Change them on any public server.
