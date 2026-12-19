@@ -82,14 +82,14 @@ class HadithVerseController extends Controller implements HasMiddleware
 
     public function import(ImportRequest $request): JsonResponse
     {
-        $result = $this->importService->importVerses(
+        $log = $this->importService->queue(
             HadithCollectionType::from($request->validated('type')),
             $request->validated('collection_id'),
             $request->validated('book_id'),
             Auth::id()
         );
 
-        return response()->json($result, $result['status'] ? 200 : 500);
+        return response()->json(['status' => true, 'message' => 'Import started: ' . $log->title, 'log_id' => $log->id], 202);
     }
 
     public function status(HadithVerse $hadithVerse): JsonResponse

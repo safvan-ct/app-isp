@@ -1,7 +1,6 @@
 <?php
 namespace App\Services;
 
-use App\Enums\HadithCollectionType;
 use App\Enums\HadithImportType;
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
@@ -21,12 +20,6 @@ class HadithVerseImportService extends HadithPerBookImportService
 {
     /** Hadiths per query: a collection has thousands, and some texts are very long. */
     private const ROWS = 100;
-
-    /** @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, log_id:int} */
-    public function importVerses(HadithCollectionType $type, ?int $collectionId, ?int $bookId, int $userId): array
-    {
-        return $this->run($type, $collectionId, $bookId, $userId);
-    }
 
     protected function type(): HadithImportType
     {
@@ -83,7 +76,9 @@ class HadithVerseImportService extends HadithPerBookImportService
 
         $updated  = $hadiths->filter(fn(array $row) => $existing->has($row['key']))->count();
         $skipped  = count($rows) - $hadiths->count();
-        $unlinked = $hadiths->contains(fn(array $row) => $row['chapter_key'] !== null && ! $chapterId($row));
+        // sunnah.com also gives chapter ids in collections that have no chapters, such as Shamail.
+        $unlinked = ($chapters->isNotEmpty() || $book->collection->has_chapters)
+            && $hadiths->contains(fn(array $row) => $row['chapter_key'] !== null && ! $chapterId($row));
 
         return [
             'new'      => $hadiths->count() - $updated,

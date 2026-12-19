@@ -74,6 +74,13 @@
 @section('content')
     <x-cms.page-header title="Hadith Import Logs" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Hadith Import Logs']]" />
 
+    @if ($workerCommand)
+        <div class="alert alert-warning mt-3" role="alert">
+            <strong>An import is waiting, but the background worker is not running.</strong>
+            Start it in a terminal in the project folder, and keep it open: <code>{{ $workerCommand }}</code>
+        </div>
+    @endif
+
     <div class="row g-3 mb-4">
         @foreach ($cards as [$label, $icon, $color, $value])
             <div class="col-xl-3 col-md-6">
@@ -158,7 +165,7 @@
                                     ->join(', ');
                                 $timing = 'Started ' . $log->started_at->format('d M Y, H:i') . ' UTC'
                                     . ($log->completed_at ? ', took ' . $log->started_at->locale('en')->diffForHumans($log->completed_at, ['syntax' => \Carbon\CarbonInterface::DIFF_ABSOLUTE, 'parts' => 2]) : '') . '.';
-                                $step = $isLatest && $status !== HadithImportStatus::RUNNING ? $nextStep($log) : null;
+                                $step = $isLatest && !in_array($status, [HadithImportStatus::QUEUED, HadithImportStatus::RUNNING]) ? $nextStep($log) : null;
                             @endphp
                             <tr>
                                 <td>
@@ -310,3 +317,15 @@
         @endif
     </div>
 @endsection
+
+@if ($logs->contains(fn($log) => in_array($log->displayStatus(), [HadithImportStatus::QUEUED, HadithImportStatus::RUNNING])))
+    @push('scripts')
+        <script>
+            // Show the progress, but not while someone reads the details or uses a filter.
+            setInterval(function() {
+                const busy = document.querySelector('.log-table .collapse.show') || document.activeElement.matches('input, select');
+                if (!busy && !document.hidden) location.reload();
+            }, 5000);
+        </script>
+    @endpush
+@endif

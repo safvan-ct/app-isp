@@ -2,6 +2,8 @@
 namespace App\Enums;
 
 enum HadithImportStatus: string {
+    /** Waits for the queue worker. */
+    case QUEUED    = 'queued';
     case RUNNING   = 'running';
     case COMPLETED = 'completed';
     case PARTIAL   = 'partial';
@@ -13,6 +15,7 @@ enum HadithImportStatus: string {
     public function label(): string
     {
         return match ($this) {
+            self::QUEUED    => 'Waiting',
             self::RUNNING   => 'Running',
             self::COMPLETED => 'Completed',
             self::PARTIAL   => 'Partly done',
@@ -25,6 +28,7 @@ enum HadithImportStatus: string {
     public function color(): string
     {
         return match ($this) {
+            self::QUEUED                 => 'secondary',
             self::RUNNING                => 'primary',
             self::COMPLETED              => 'success',
             self::PARTIAL, self::STOPPED => 'warning',
@@ -35,6 +39,7 @@ enum HadithImportStatus: string {
     public function icon(): string
     {
         return match ($this) {
+            self::QUEUED    => 'ti-clock',
             self::RUNNING   => 'ti-loader',
             self::COMPLETED => 'ti-circle-check',
             self::PARTIAL   => 'ti-alert-triangle',
@@ -46,7 +51,8 @@ enum HadithImportStatus: string {
     public function explanation(): string
     {
         return match ($this) {
-            self::RUNNING   => 'The import is still working. Refresh this page to see its progress.',
+            self::QUEUED    => 'The import starts as soon as the background worker is free.',
+            self::RUNNING   => 'The import is still working. You can leave this page.',
             self::COMPLETED => 'Everything was imported.',
             self::PARTIAL   => 'Some of the data was imported and is already saved. The rest is still missing.',
             self::FAILED    => 'Nothing was imported.',

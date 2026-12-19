@@ -1,6 +1,7 @@
 <?php
 namespace App\Repository\Hadith;
 
+use App\Enums\HadithCollectionType;
 use App\Enums\HadithImportStatus;
 use App\Enums\HadithImportType;
 use App\Models\HadithCollection;
@@ -18,6 +19,24 @@ class HadithImportLogRepository implements HadithImportLogInterface
     public function update(array $data, HadithImportLog $log): bool
     {
         return $log->update($data);
+    }
+
+    public function findBusy(HadithImportType $type, HadithCollectionType $source): ?HadithImportLog
+    {
+        return HadithImportLog::where('type', $type)
+            ->where('source', $source)
+            ->where(fn($q) => $q
+                ->where(fn($q) => $this->whereStatus($q, HadithImportStatus::RUNNING->value))
+                // After a day the job is gone, for example because the queue was emptied.
+                ->orWhere(fn($q) => $q->where('status', HadithImportStatus::QUEUED)->where('created_at', '>=', now()->subDay())))
+            ->latest('id')
+            ->first();
+    }
+
+    public function isWorkerMissing(): bool
+    {
+        return HadithImportLog::where('status', HadithImportStatus::QUEUED)->where('created_at', '<', now()->subMinute())->exists()
+            && $this->whereStatus(HadithImportLog::query(), HadithImportStatus::RUNNING->value)->doesntExist();
     }
 
     public function finishedCollectionIds(HadithImportType $type): array

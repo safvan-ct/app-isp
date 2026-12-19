@@ -1,6 +1,7 @@
 <?php
 namespace App\Repository\Hadith;
 
+use App\Enums\HadithCollectionType;
 use App\Enums\HadithImportType;
 use App\Models\HadithImportLog;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -9,6 +10,12 @@ interface HadithImportLogInterface
 {
     public function store(array $data): HadithImportLog;
     public function update(array $data, HadithImportLog $log): bool;
+
+    /** The import of this kind and source that is waiting or running now. */
+    public function findBusy(HadithImportType $type, HadithCollectionType $source): ?HadithImportLog;
+
+    /** An import has waited for more than a minute and nothing is running: the queue worker is probably off. */
+    public function isWorkerMissing(): bool;
 
     /**
      * Collections whose books (BOOKS), or whose chapters or hadiths of every book (CHAPTERS, VERSES), were imported without errors.

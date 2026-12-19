@@ -4,17 +4,19 @@ namespace App\Services;
 use App\Enums\HadithCollectionType;
 use App\Enums\HadithImportStatus;
 use App\Enums\HadithImportType;
+use App\Jobs\ImportHadithParts;
 use App\Models\HadithImportLog;
 use App\Repository\Hadith\HadithImportLogInterface;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use PDOException;
 use RuntimeException;
 use Throwable;
 
 /**
- * The one place that writes hadith import logs. Every hadith import runs inside run().
+ * The one place that writes hadith import logs. Every hadith import runs inside run() or, in the background, inside perform().
  */
 class HadithImportLogService
 {
@@ -52,6 +54,41 @@ class HadithImportLogService
             'started_at' => now(),
         ]);
 
+        return $this->perform($log, $import);
+    }
+
+    /**
+     * Log an import and leave the work to the queue worker. The details are the same as in run().
+     *
+     * @throws ValidationException When this kind of import of this source is waiting or running already
+     */
+    public function queue(HadithImportType $type, HadithCollectionType $source, string $title, int $userId, array $details = []): HadithImportLog
+    {
+        if ($busy = $this->hadithImportLogRepository->findBusy($type, $source)) {
+            throw ValidationException::withMessages([
+                'type' => "\"{$busy->title}\" is already being imported from {$source->label()}. Wait until it is finished: see Import Logs.",
+            ]);
+        }
+
+        $log = $this->hadithImportLogRepository->store($details + [
+            'type'       => $type,
+            'source'     => $source,
+            'title'      => $title,
+            'status'     => HadithImportStatus::QUEUED,
+            'created_by' => $userId,
+            'started_at' => now(),
+        ]);
+
+        ImportHadithParts::dispatch($log->id);
+
+        return $log;
+    }
+
+    /** Do the work of a log that exists already, and write down how it ended. */
+    public function perform(HadithImportLog $log, Closure $import): array
+    {
+        $this->hadithImportLogRepository->update(['status' => HadithImportStatus::RUNNING, 'started_at' => now()], $log);
+
         try {
             $result = $import($log);
         } catch (Throwable $e) {
@@ -64,6 +101,18 @@ class HadithImportLogService
         $this->finish($log, $result);
 
         return $result + ['log_id' => $log->id];
+    }
+
+    /** The background job ended without finishing its log. */
+    public function crashed(HadithImportLog $log, ?Throwable $e): void
+    {
+        if ($e) {
+            $this->explain($e);
+        }
+
+        if (in_array($log->status, [HadithImportStatus::QUEUED, HadithImportStatus::RUNNING], true)) {
+            $this->finish($log, ['status' => false, 'message' => 'The import ended unexpectedly. Start it again: what is here already is not doubled.']);
+        }
     }
 
     /** Text for staff about an error in an import. The real error goes to the application log. */

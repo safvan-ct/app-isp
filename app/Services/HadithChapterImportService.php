@@ -1,7 +1,6 @@
 <?php
 namespace App\Services;
 
-use App\Enums\HadithCollectionType;
 use App\Enums\HadithImportType;
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
@@ -18,12 +17,6 @@ use Illuminate\Support\Str;
  */
 class HadithChapterImportService extends HadithPerBookImportService
 {
-    /** @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, log_id:int} */
-    public function importChapters(HadithCollectionType $type, ?int $collectionId, ?int $bookId, int $userId): array
-    {
-        return $this->run($type, $collectionId, $bookId, $userId);
-    }
-
     protected function type(): HadithImportType
     {
         return HadithImportType::CHAPTERS;

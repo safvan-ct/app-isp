@@ -15,7 +15,7 @@ use Throwable;
 /**
  * Imports what is inside books (chapters or hadiths) for one book, one collection, or every collection of a source.
  *
- * Each book is saved by itself, so one failure does not undo the others.
+ * It runs in the background (App\Jobs\ImportHadithParts). Each book is saved by itself, so one failure does not undo the others.
  */
 abstract class HadithPerBookImportService
 {
@@ -41,23 +41,12 @@ abstract class HadithPerBookImportService
     /** @return array{new:int, updated:int, skipped?:int, warnings?:string[]} */
     abstract protected function save(HadithBook $book, array $rows, int $userId): array;
 
-    /** @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, log_id:int} */
-    protected function run(HadithCollectionType $type, ?int $collectionId, ?int $bookId, int $userId): array
+    /** Hand the import to the queue worker. The log shows its progress and result. */
+    public function queue(HadithCollectionType $type, ?int $collectionId, ?int $bookId, int $userId): HadithImportLog
     {
-        // All books of sunnah.com take minutes: finish also when the browser gives up waiting.
-        set_time_limit(0);
-        ignore_user_abort(true);
-
         $book         = $bookId ? HadithBook::with('collection')->findOrFail($bookId) : null;
         $collectionId = $book?->hadith_collection_id ?? $collectionId;
-
-        $collections = HadithCollection::where('type', $type)
-            ->when($collectionId, fn($q) => $q->where('id', $collectionId))
-            ->whereHas('books')
-            ->with(['books' => fn($q) => $q->when($bookId, fn($q) => $q->where('id', $bookId))->orderBy('priority')->orderBy('id')])
-            ->orderBy('priority')
-            ->orderBy('id')
-            ->get();
+        $collections  = $this->collections($type, $collectionId, $bookId);
 
         $title = match (true) {
             (bool) $book         => $book->displayName(),
@@ -65,17 +54,38 @@ abstract class HadithPerBookImportService
             default              => 'All collections',
         };
 
-        return $this->importLogService->run(
-            $this->type(),
-            $type,
-            Str::limit($title, 180),
-            fn(HadithImportLog $log) => $this->import($type, $collections, (bool) $book, $userId, $log),
-            [
-                'hadith_collection_id' => $collectionId,
-                'hadith_book_id'       => $bookId,
-                'total_parts'          => $collections->sum(fn(HadithCollection $collection) => $collection->books->count()),
-            ]
+        return $this->importLogService->queue($this->type(), $type, Str::limit($title, 180), $userId, [
+            'hadith_collection_id' => $collectionId,
+            'hadith_book_id'       => $bookId,
+            'total_parts'          => $collections->sum(fn(HadithCollection $collection) => $collection->books->count()),
+        ]);
+    }
+
+    /**
+     * The import itself, called by the job.
+     *
+     * @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, log_id:int}
+     */
+    public function perform(HadithImportLog $log): array
+    {
+        $collections = $this->collections($log->source, $log->hadith_collection_id, $log->hadith_book_id);
+
+        return $this->importLogService->perform(
+            $log,
+            fn() => $this->import($log->source, $collections, (bool) $log->hadith_book_id, (int) $log->created_by, $log)
         );
+    }
+
+    /** @return Collection<int, HadithCollection> With the books to import */
+    private function collections(HadithCollectionType $type, ?int $collectionId, ?int $bookId): Collection
+    {
+        return HadithCollection::where('type', $type)
+            ->when($collectionId, fn($q) => $q->where('id', $collectionId))
+            ->whereHas('books')
+            ->with(['books' => fn($q) => $q->when($bookId, fn($q) => $q->where('id', $bookId))->orderBy('priority')->orderBy('id')])
+            ->orderBy('priority')
+            ->orderBy('id')
+            ->get();
     }
 
     /** @param Collection<int, HadithCollection> $collections With the books to import */

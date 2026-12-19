@@ -5,16 +5,31 @@ use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Pool;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Sleep;
 use Throwable;
 
 class ApiService
 {
+    /** How often a request is repeated when the source says "too many requests". */
+    private const MAX_WAITS = 3;
+
+    /** Seconds to wait when the source does not say how long. Limits usually count per minute. */
+    private const DEFAULT_WAIT = 60;
+
     public function get($url, array $headers = [])
     {
-        try {
-            return $this->toArray($this->prepare(Http::withHeaders($headers))->get($url));
-        } catch (\Exception $e) {
-            return $this->toArray($e);
+        for ($waits = 0; ; $waits++) {
+            try {
+                $response = $this->prepare(Http::withHeaders($headers))->get($url);
+            } catch (\Exception $e) {
+                return $this->toArray($e);
+            }
+
+            if (! $this->isRefused($response) || $waits === self::MAX_WAITS) {
+                return $this->toArray($response);
+            }
+
+            $this->wait([$response]);
         }
     }
 
@@ -26,12 +41,45 @@ class ApiService
      */
     public function getMany(array $urls, array $headers = []): array
     {
-        $responses = Http::pool(fn(Pool $pool) => array_map(
-            fn(int | string $key) => $this->prepare($pool->as((string) $key))->withHeaders($headers)->get($urls[$key]),
-            array_keys($urls)
-        ));
+        $responses = array_fill_keys(array_keys($urls), null);
+        $open      = array_keys($urls);
+
+        for ($waits = 0; $open; $waits++) {
+            $answers = Http::pool(fn(Pool $pool) => array_map(
+                fn(int | string $key) => $this->prepare($pool->as((string) $key))->withHeaders($headers)->get($urls[$key]),
+                $open
+            ));
+            $responses = array_replace($responses, $answers);
+            $refused   = array_filter($answers, $this->isRefused(...));
+
+            if (! $refused || $waits === self::MAX_WAITS) {
+                break;
+            }
+
+            $this->wait($refused);
+            $open = array_keys($refused);
+        }
 
         return array_map($this->toArray(...), $responses);
+    }
+
+    private function isRefused(Response | Throwable $response): bool
+    {
+        return $response instanceof Response && $response->status() === 429;
+    }
+
+    /** @param array<Response> $refused */
+    private function wait(array $refused): void
+    {
+        $seconds = max(array_map(fn(Response $response) => (int) $response->header('Retry-After') ?: self::DEFAULT_WAIT, $refused));
+        $seconds = min($seconds, 2 * self::DEFAULT_WAIT);
+
+        // Inside a page request, waiting must not use up the time limit.
+        if ((int) ini_get('max_execution_time') > 0) {
+            set_time_limit($seconds + 120);
+        }
+
+        Sleep::for($seconds)->seconds();
     }
 
     private function prepare(PendingRequest $request): PendingRequest

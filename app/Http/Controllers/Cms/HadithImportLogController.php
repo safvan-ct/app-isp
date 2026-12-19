@@ -5,6 +5,7 @@ use App\Enums\HadithCollectionType;
 use App\Enums\HadithImportStatus;
 use App\Enums\HadithImportType;
 use App\Http\Controllers\Controller;
+use App\Jobs\ImportHadithParts;
 use App\Repository\Hadith\HadithImportLogInterface;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
@@ -34,6 +35,7 @@ class HadithImportLogController extends Controller implements HasMiddleware
             'stats'     => $this->hadithImportLogRepository->getStats(),
             'latestIds' => $this->hadithImportLogRepository->latestIds(),
             'filters'   => $filters,
+            'workerCommand' => $this->hadithImportLogRepository->isWorkerMissing() ? ImportHadithParts::WORKER_COMMAND : null,
             'types'     => HadithImportType::cases(),
             'sources'   => HadithCollectionType::cases(),
             'statuses'  => HadithImportStatus::cases(),

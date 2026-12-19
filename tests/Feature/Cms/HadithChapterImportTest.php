@@ -58,11 +58,17 @@ function importChapters(string $type, ?int $collectionId = null, ?int $bookId = 
     return test()->postJson(route('cms.hadith-chapters.import'), ['type' => $type, 'collection_id' => $collectionId, 'book_id' => $bookId]);
 }
 
+/** The queue runs at once in tests, so the log is finished when the import was started. */
+function chapterLog(): HadithImportLog
+{
+    return HadithImportLog::latest('id')->first();
+}
+
 it('imports the chapters of every book that has them', function () {
     fakeSunnahChapters();
-    importChapters('sunnah')->assertOk()->assertJson([
-        'new_count' => 5, 'updated_count' => 0, 'warnings' => ['Collection "Shamail": The source has no chapters.'],
-    ]);
+    importChapters('sunnah')->assertAccepted();
+    expect(chapterLog()->only('new_count', 'updated_count'))->toBe(['new_count' => 5, 'updated_count' => 0])
+        ->and(array_column(chapterLog()->issues, 'refs', 'reason'))->toBe(['The source has no chapters.' => ['Shamail']]);
 
     $chapters = $this->faith->chapters()->orderBy('sort')->get();
     expect($chapters->pluck('chapter_number')->all())->toBe(['1', '1', '2', '5B'])
@@ -83,40 +89,45 @@ it('imports the chapters of every book that has them', function () {
 
 it('imports one collection or one book, and keeps the choices of staff', function () {
     fakeSunnahChapters();
-    importChapters('sunnah', null, $this->purity->id)->assertOk()->assertJson(['new_count' => 1]);
-    expect(HadithImportLog::sole()->only('title', 'hadith_collection_id', 'hadith_book_id', 'total_parts'))
-        ->toBe(['title' => 'Sahih Muslim: Purification', 'hadith_collection_id' => $this->muslim->id, 'hadith_book_id' => $this->purity->id, 'total_parts' => 1]);
+    importChapters('sunnah', null, $this->purity->id)->assertAccepted();
+    expect(HadithImportLog::sole()->only('new_count', 'title', 'hadith_collection_id', 'hadith_book_id', 'total_parts'))
+        ->toBe(['new_count' => 1, 'title' => 'Sahih Muslim: Purification', 'hadith_collection_id' => $this->muslim->id, 'hadith_book_id' => $this->purity->id, 'total_parts' => 1]);
 
     $chapter = HadithChapter::sole();
     $chapter->update(['name' => 'Old', 'sort' => 9, 'slug' => 'wudu', 'is_active' => false]);
 
-    importChapters('sunnah', $this->muslim->id)->assertOk()->assertJson(['new_count' => 4, 'updated_count' => 1]);
-    expect($chapter->refresh()->only('name', 'sort', 'slug', 'is_active'))->toBe(['name' => 'Virtue of wudu', 'sort' => 9, 'slug' => 'wudu', 'is_active' => false])
+    importChapters('sunnah', $this->muslim->id)->assertAccepted();
+    expect(chapterLog()->only('new_count', 'updated_count'))->toBe(['new_count' => 4, 'updated_count' => 1])
+        ->and($chapter->refresh()->only('name', 'sort', 'slug', 'is_active'))->toBe(['name' => 'Virtue of wudu', 'sort' => 9, 'slug' => 'wudu', 'is_active' => false])
         ->and(HadithChapter::count())->toBe(5);
 });
 
 it('saves nothing for a source without chapters', function () {
-    importChapters('hadith')->assertOk()->assertJson(['new_count' => 0, 'message' => 'The source has no chapters here. Nothing was saved.']);
+    importChapters('hadith')->assertAccepted();
 
     expect(HadithChapter::count())->toBe(0)
-        ->and(HadithImportLog::sole()->status)->toBe(HadithImportStatus::COMPLETED);
+        ->and(HadithImportLog::sole()->only('status', 'message'))
+        ->toBe(['status' => HadithImportStatus::COMPLETED, 'message' => 'The source has no chapters here. Nothing was saved.']);
 });
 
 it('keeps the other books when one fails, and stops when every book fails', function () {
     fakeSunnahChapters(['sunnah.test/v1/collections/muslim/books/2/chapters*' => Http::response([], 500)]);
-    importChapters('sunnah', $this->muslim->id)->assertStatus(500)->assertJson(['message' => '1 book(s) failed. New: 4, Updated: 0']);
-    expect(HadithImportLog::sole()->only('status', 'done_parts', 'failed_parts'))
-        ->toBe(['status' => HadithImportStatus::PARTIAL, 'done_parts' => ['muslim 1'], 'failed_parts' => ['muslim 2']]);
+    importChapters('sunnah', $this->muslim->id)->assertAccepted();
+    expect(HadithImportLog::sole()->only('message', 'status', 'done_parts', 'failed_parts'))
+        ->toBe(['message' => '1 book(s) failed. New: 4, Updated: 0', 'status' => HadithImportStatus::PARTIAL, 'done_parts' => ['muslim 1'], 'failed_parts' => ['muslim 2']]);
     $this->get(route('cms.hadith-import-logs.index'))->assertSee('Import chapters again');
 
     foreach (range(3, 12) as $number) {
         addBook($this->muslim, (string) $number, "Book {$number}");
     }
     config(['services.sunnah.api_key' => null]);
-    $warnings = importChapters('sunnah')->assertStatus(500)->json('warnings');
-    expect($warnings)->toHaveCount(6)
-        ->and($warnings[0])->toBe('Book "muslim 1": SUNNAH_API_KEY is missing in the .env file.')
-        ->and($warnings[5])->toContain('Stopped after 5 failed books');
+    importChapters('sunnah')->assertAccepted();
+    $issues = chapterLog()->issues;
+    expect(chapterLog()->status)->toBe(HadithImportStatus::FAILED)
+        ->and($issues)->toHaveCount(2)
+        ->and($issues[0]['reason'])->toBe('SUNNAH_API_KEY is missing in the .env file.')
+        ->and($issues[0]['count'])->toBe(5)
+        ->and($issues[1]['reason'])->toContain('Stopped after 5 failed books');
 });
 
 it('offers the imported books in the dialog, and checks the choice and the permission', function () {

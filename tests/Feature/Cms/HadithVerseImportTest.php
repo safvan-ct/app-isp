@@ -5,8 +5,11 @@ use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use App\Models\HadithImportLog;
 use App\Models\HadithVerse;
+use App\Jobs\ImportHadithParts;
 use App\Models\User;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Sleep;
 
 beforeEach(function () {
     actingAsDeveloper();
@@ -42,7 +45,7 @@ function sunnahHadith(int $urn, string $number, string $chapterId = '1.10', arra
     return ['hadithNumber' => $number, 'chapterId' => $chapterId, 'hadith' => [$text('en', $urn, $english), $text('ar', $urn + 100000, '<p>نص</p>')]];
 }
 
-/** Muslim 1 has hadiths on two pages, Muslim 2 has one in a chapter that is not imported, Nawawi has no chapters. */
+/** Muslim 1 has hadiths on two pages, Muslim 2 has one in a chapter that is not imported, Nawawi has no chapters but sends a chapter id, as Shamail does. */
 function fakeSunnahHadiths(array $instead = []): void
 {
     $page = fn(array $hadiths, ?int $next = null) => Http::response(['data' => $hadiths, 'next' => $next]);
@@ -54,7 +57,7 @@ function fakeSunnahHadiths(array $instead = []): void
         ], 2),
         'sunnah.test/v1/collections/muslim/books/1/hadiths?limit=100&page=2' => $page([sunnahHadith(30, '8 a'), sunnahHadith(40, ''), sunnahHadith(40, '41')]),
         'sunnah.test/v1/collections/muslim/books/2/hadiths*'                 => $page([sunnahHadith(50, '4513, 4514', '7.00')]),
-        'sunnah.test/v1/collections/nawawi40/books/1/hadiths*'               => $page([sunnahHadith(60, '1', '0.00')]),
+        'sunnah.test/v1/collections/nawawi40/books/1/hadiths*'               => $page([sunnahHadith(60, '1', '1.00')]),
     ]);
 }
 
@@ -63,12 +66,20 @@ function importHadiths(string $type, ?int $collectionId = null, ?int $bookId = n
     return test()->postJson(route('cms.hadith-verses.import'), ['type' => $type, 'collection_id' => $collectionId, 'book_id' => $bookId]);
 }
 
+/** The queue runs at once in tests, so the log is finished when the import was started. */
+function hadithLog(): HadithImportLog
+{
+    return HadithImportLog::latest('id')->first();
+}
+
 it('imports the hadiths of every book of sunnah.com', function () {
     fakeSunnahHadiths();
-    importHadiths('sunnah')->assertOk()->assertJson(['new_count' => 6, 'updated_count' => 0, 'skipped_count' => 1, 'warnings' => [
-        'Book "muslim 1": the source sent some hadiths twice. Only the first one was saved.',
-        'Book "muslim 2": some hadiths have a chapter that is not here yet. Import the chapters, then the hadiths again.',
-    ]]);
+    importHadiths('sunnah')->assertAccepted();
+    expect(hadithLog()->only('new_count', 'updated_count', 'skipped_count'))->toBe(['new_count' => 6, 'updated_count' => 0, 'skipped_count' => 1])
+        ->and(array_column(hadithLog()->issues, 'refs', 'reason'))->toBe([
+            'The source sent some hadiths twice. Only the first one was saved.'                              => ['muslim 1'],
+            'Some hadiths have a chapter that is not here yet. Import the chapters, then the hadiths again.' => ['muslim 2'],
+        ]);
 
     $hadiths = $this->faith->verses()->with('translations')->orderBy('sort')->get();
     expect($hadiths->pluck('hadith_number')->all())->toBe(['10', '8 a', '8 a', null])
@@ -87,14 +98,15 @@ it('imports the hadiths of every book of sunnah.com', function () {
 
 it('imports one book or collection again without touching the choices of staff, and links new chapters', function () {
     fakeSunnahHadiths();
-    importHadiths('sunnah', null, $this->purity->id)->assertOk()->assertJson(['new_count' => 1]);
+    importHadiths('sunnah', null, $this->purity->id)->assertAccepted();
     $hadith = HadithVerse::sole();
     $hadith->update(['text' => 'Old', 'is_active' => false]);
     $hadith->translations()->first()->update(['narrator' => 'Umar']);
     $chapter = HadithChapter::create(['hadith_book_id' => $this->purity->id, 'source_key' => '7.00', 'chapter_number' => '7', 'slug' => '7', 'name' => 'C7']);
 
-    importHadiths('sunnah', $this->muslim->id)->assertOk()->assertJson(['new_count' => 4, 'updated_count' => 1]);
-    expect($hadith->refresh()->only('text', 'is_active', 'hadith_chapter_id'))->toBe(['text' => 'نص', 'is_active' => false, 'hadith_chapter_id' => $chapter->id])
+    importHadiths('sunnah', $this->muslim->id)->assertAccepted();
+    expect(hadithLog()->only('new_count', 'updated_count'))->toBe(['new_count' => 4, 'updated_count' => 1])
+        ->and($hadith->refresh()->only('text', 'is_active', 'hadith_chapter_id'))->toBe(['text' => 'نص', 'is_active' => false, 'hadith_chapter_id' => $chapter->id])
         ->and($hadith->translation->narrator)->toBe('Umar')
         ->and(HadithVerse::count())->toBe(5);
 });
@@ -104,13 +116,21 @@ it('imports from hadithapi.com, where book 0 gives the whole collection and an e
         'id' => $id, 'hadithNumber' => (string) $id, 'englishNarrator' => 'Narrated Umar:', 'hadithEnglish' => 'One', 'hadithArabic' => 'نص',
         'headingArabic' => 'باب', 'headingEnglish' => 'H', 'volume' => '1', 'status' => 'sahih', 'chapter' => ['id' => 100 + $book, 'chapterNumber' => $book],
     ];
+    Sleep::fake();
+    // The source refuses the first request for each page, as it does after 60 requests in a minute.
     Http::fake([
-        '*book=sahih-muslim&chapter=0&paginate=200&page=1' => Http::response(['hadiths' => ['last_page' => 2, 'data' => [$hadith(1, 0), $hadith(5, 3)]]]),
-        '*book=sahih-muslim&chapter=0&paginate=200&page=2' => Http::response(['hadiths' => ['last_page' => 2, 'data' => [$hadith(2, 0)]]]),
+        '*book=sahih-muslim&chapter=0&paginate=200&page=1' => Http::sequence()->push([], 429, ['Retry-After' => 7])
+            ->push(['hadiths' => ['last_page' => 2, 'data' => [$hadith(1, 0), $hadith(5, 3)]]]),
+        '*book=sahih-muslim&chapter=0&paginate=200&page=2' => Http::sequence()->push([], 429)
+            ->push(['hadiths' => ['last_page' => 2, 'data' => [$hadith(2, 0)]]]),
         '*chapter=9&*'                                     => Http::response(['message' => 'Hadiths not found.'], 404),
     ]);
 
-    importHadiths('hadith')->assertOk()->assertJson(['new_count' => 2, 'warnings' => []]);
+    importHadiths('hadith')->assertAccepted();
+    expect(hadithLog()->only('status', 'new_count', 'issues'))->toBe(['status' => HadithImportStatus::COMPLETED, 'new_count' => 2, 'issues' => []]);
+    Sleep::assertSequence([Sleep::for(7)->seconds(), Sleep::for(60)->seconds()]);
+    Http::assertSentCount(5);
+
     $first = HadithVerse::with('translations')->orderBy('sort')->first();
     expect(HadithVerse::pluck('hadith_number')->all())->toBe(['1', '2'])
         ->and($first->only('volume', 'status', 'heading'))->toBe(['volume' => 1, 'status' => 'Sahih', 'heading' => 'باب'])
@@ -122,8 +142,9 @@ it('imports from a JSON file', function () {
     $collection = HadithCollection::create(['type' => 'other', 'slug' => 'the-forty-hadith-qudsi', 'name' => 'Qudsi', 'has_books' => true]);
     $book       = createHadithBook(['hadith_collection_id' => $collection->id, 'number' => '0', 'name' => 'Forty', 'slug' => 'qudsi-0']);
 
-    importHadiths('other')->assertOk()->assertJson(['new_count' => 40]);
-    expect($book->verses()->orderBy('sort')->first()->hadith_number)->toBe('1');
+    importHadiths('other')->assertAccepted();
+    expect(hadithLog()->new_count)->toBe(40)
+        ->and($book->verses()->orderBy('sort')->first()->hadith_number)->toBe('1');
 
     // Without chapters the API lists the hadiths of the book.
     $this->getJson('/api/v1/hadith/books/qudsi-0/hadiths?per_page=2&translation=en')->assertOk()
@@ -139,7 +160,7 @@ it('imports from a JSON file', function () {
 
 it('hides the hadiths of a chapter that is switched off', function () {
     fakeSunnahHadiths();
-    importHadiths('sunnah', null, $this->faith->id)->assertOk();
+    importHadiths('sunnah', null, $this->faith->id)->assertAccepted();
     $url = '/api/v1/hadith/books/muslim-1/hadiths';
     $this->getJson("{$url}/8%20a")->assertOk()->assertJsonPath('chapter.slug', '1-10');
 
@@ -150,14 +171,31 @@ it('hides the hadiths of a chapter that is switched off', function () {
 
 it('keeps the other books when one fails, and never shows the key', function () {
     fakeSunnahHadiths(['sunnah.test/v1/collections/muslim/books/2/hadiths*' => Http::response([], 500)]);
-    importHadiths('sunnah', $this->muslim->id)->assertStatus(500)->assertJson(['message' => '1 book(s) failed. New: 4, Updated: 0']);
-    expect(HadithImportLog::sole()->only('status', 'done_parts', 'failed_parts'))
-        ->toBe(['status' => HadithImportStatus::PARTIAL, 'done_parts' => ['muslim 1'], 'failed_parts' => ['muslim 2']]);
+    importHadiths('sunnah', $this->muslim->id)->assertAccepted();
+    expect(HadithImportLog::sole()->only('message', 'status', 'done_parts', 'failed_parts'))
+        ->toBe(['message' => '1 book(s) failed. New: 4, Updated: 0', 'status' => HadithImportStatus::PARTIAL, 'done_parts' => ['muslim 1'], 'failed_parts' => ['muslim 2']]);
     $this->get(route('cms.hadith-import-logs.index'))->assertSee('Import hadiths again');
 
     Http::fake(['hadithapi.test/*' => Http::failedConnection('Timeout for https://hadithapi.test/?apiKey=hadith-key')]);
-    $answer = importHadiths('hadith')->assertStatus(500)->getContent();
-    expect($answer . json_encode(HadithImportLog::all()->toArray()))->not->toContain('hadith-key');
+    importHadiths('hadith')->assertAccepted();
+    expect(hadithLog()->status)->toBe(HadithImportStatus::FAILED)
+        ->and(json_encode(HadithImportLog::all()->toArray()))->not->toContain('hadith-key');
+});
+
+it('waits for the queue worker, refuses a second start, and does not stay open when the job crashes', function () {
+    Queue::fake();
+    importHadiths('sunnah', $this->muslim->id)->assertAccepted()->assertJson(['message' => 'Import started: Sahih Muslim', 'log_id' => hadithLog()->id]);
+    expect(hadithLog()->status)->toBe(HadithImportStatus::QUEUED);
+    Queue::assertPushed(ImportHadithParts::class, fn(ImportHadithParts $job) => $job->logId === hadithLog()->id);
+
+    expect(importHadiths('sunnah')->assertUnprocessable()->json('errors.type.0'))->toContain('already being imported');
+    $this->get(route('cms.hadith-import-logs.index'))->assertOk()->assertSee('Waiting')->assertDontSee('queue:work');
+    $this->travel(2)->minutes();
+    $this->get(route('cms.hadith-import-logs.index'))->assertSee(ImportHadithParts::WORKER_COMMAND);
+
+    (new ImportHadithParts(hadithLog()->id))->failed(new LogicException('Broken'));
+    expect(hadithLog()->status)->toBe(HadithImportStatus::FAILED);
+    importHadiths('sunnah')->assertAccepted();
 });
 
 it('checks the choice and the permission', function () {

@@ -28,6 +28,7 @@ Main packages: spatie/laravel-permission 6, yajra/laravel-datatables 12, Laravel
 composer install
 php vendor/bin/pest tests/Feature/Cms/HadithBookImportTest.php   # SQLite in memory, never touches MySQL
 php artisan route:list --path=api
+php artisan queue:work --timeout=0 --memory=512                   # runs the chapter and hadith imports; restart it after a code change
 ```
 
 **Working rules, set by the project owner:**
@@ -50,6 +51,7 @@ app/Http/Requests/{Entity}/ImportRequest.php             validation of an import
 app/Http/Requests/Api/Get*Request.php                    validation of API query parameters
 app/Http/Resources/Api/          JSON shape of every API response
 app/Repository/{Area}/           XInterface + XRepository: the only place for queries
+app/Jobs/                        background work: the chapter and hadith imports
 app/Services/                    API composition, imports, image upload, outgoing HTTP
 app/Services/HadithCollection/   one class per hadith source (sunnah.com, hadithapi.com, JSON files)
 app/Providers/RepositoryServiceProvider.php              binds each interface to its repository
@@ -320,7 +322,7 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 - `toggleActive(url)` is defined in `layouts/cms.blade.php` and calls `updateStatus`.
 - Hide buttons with `@can('update courses')`, and protect the controller too. `@can` alone protects nothing.
 - Assets in `public/cms` are plain files with no build step. Vite and Tailwind are installed, but the CMS does not use them.
-- Import endpoints return `status`, `message`, `warnings`. The import screens read those keys.
+- The collection and book imports answer with `status`, `message`, `warnings`. The chapter and hadith imports run in the background and answer 202 with `message` and `log_id`; the dialog then opens Import Logs, which refreshes itself.
 
 **Language:** `SetLocale` uses `session('lang')`, default `ml`, on web and CMS pages. The API ignores it and uses `?translation=`.
 
@@ -339,12 +341,13 @@ Hadith data has no seeder. Staff fill it in the CMS: **Import Collections → Im
 - A book is recognised by collection + `number`, as the source writes it. Its slug is `{type}-{collection}-{number}`. API ids are not used as our ids.
 - Importing again refreshes names and counts. Priority (`sort` for chapters), slug and the active switch belong to staff.
 - Only sunnah.com has chapters inside a book. The import runs for every source, but saves nothing for a book without chapters. A chapter is recognised by book + `source_key`, because numbers repeat; its slug is that key (`1-10`).
-- Chapters and hadiths share `HadithPerBookImportService`: 5 books are requested at a time (`ApiService::getMany`), each book is saved by itself, and the import stops after 5 failed books in a row.
+- Chapters and hadiths share `HadithPerBookImportService`: 5 books are requested at a time (`ApiService::getMany`), each book is saved by itself, and the import stops after 5 failed books in a row. `queue()` creates the log and starts `App\Jobs\ImportHadithParts`; the job calls `perform()`. Without a running queue worker an import stays on "Waiting", and Import Logs shows the command. The same import of one source cannot be started twice (422).
 - A hadith is recognised by book + `source_key`. Its chapter is found by the `source_key` of the chapter: without that chapter it is saved with a warning, and importing again links it. Importing again refreshes texts and gradings; the active switch, and fields that the source never fills, belong to staff.
+- hadithapi.com allows 60 requests per minute. `ApiService` waits after a 429 and repeats only the refused requests, for every source.
 - hadithapi.com: at most 200 hadiths per page (more silently gives 25), `chapter=0` is ignored and gives the whole collection, and 404 means that a book has no hadiths.
 - `CollectionTexts` holds Arabic and Malayalam names, writers and descriptions. They only fill empty fields.
 
-**Import log:** every hadith import runs inside `HadithImportLogService::run()`, the only place that writes `hadith_import_logs`. The screen is `/cms/hadith-import-logs` (last item of the Hadith menu). A new import adds a case to `HadithImportType` and returns `status`, `message`, `warnings`, `new_count`, `updated_count`, `skipped_count`, `results` (per collection). Start a warning with `Hadith #12: `, `Page 3: `, `Collection "Name": ` or `Book "bukhari 65": ` and the log groups equal reasons. Imports with parts call `partDone()` / `partFailed()`.
+**Import log:** every hadith import runs inside `HadithImportLogService::run()` (at once) or `queue()` and `perform()` (background), the only place that writes `hadith_import_logs`. The screen is `/cms/hadith-import-logs` (last item of the Hadith menu). A new import adds a case to `HadithImportType` and returns `status`, `message`, `warnings`, `new_count`, `updated_count`, `skipped_count`, `results` (per collection). Start a warning with `Hadith #12: `, `Page 3: `, `Collection "Name": ` or `Book "bukhari 65": ` and the log groups equal reasons. Imports with parts call `partDone()` / `partFailed()`.
 
 **New collection source:** add a case to `HadithCollectionType`, write a class that implements `CollectionSource`, and add it to `HadithCollectionImportService::source()`. Nothing else changes.
 

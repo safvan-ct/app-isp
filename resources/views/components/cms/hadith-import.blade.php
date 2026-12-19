@@ -1,7 +1,9 @@
 {{--
     Dialog #importModal: import chapters or hadiths of a source, optionally of one collection or one book.
 
-    what: "Chapters" or "Hadiths". url: the import endpoint. list: the screen that shows the result.
+    The import runs in the background, so after the start the import logs open (or "list", without the permission for them).
+
+    what: "Chapters" or "Hadiths". url: the import endpoint. list: the screen of the chapters or hadiths.
     books: HadithBookInterface::getOptions(). collection and book are chosen already. The slot is the note below the fields.
     ?import=sunnah&import_book=5 in the address opens the dialog.
 --}}
@@ -103,7 +105,7 @@
 
         function startImport() {
             const btn = $('#importSubmitBtn');
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Importing...');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Starting...');
 
             $.ajax({
                 url: "{{ $url }}",
@@ -115,37 +117,14 @@
                     book_id: $('#import_book').val()
                 },
                 success: function(response) {
-                    $('#importModal').modal('hide');
-                    const saved = response.new_count || response.updated_count;
-                    toastr[saved ? 'success' : 'info'](response.message);
-                    if (saved) response.warnings.slice(0, 3).forEach(w => toastr.warning(w));
-                    showImported(response.warnings.length ? 4000 : 1500);
+                    toastr.success(response.message);
+                    location.href = "{{ auth()->user()->can('view hadith-import-logs') ? route('cms.hadith-import-logs.index') : $list }}";
                 },
                 error: function(xhr) {
                     btn.prop('disabled', false).text('Import');
-
-                    // No answer from our own server: the import goes on without this page.
-                    if (!xhr.responseJSON) {
-                        toastr.warning('The connection was closed, but the import may still be running. Check Import Logs before you start it again.');
-                        return;
-                    }
-
-                    toastr.error(ajaxError(xhr, 'Error during import.'));
-                    (xhr.responseJSON.warnings || []).slice(0, 3).forEach(w => toastr.warning(w));
-
-                    // Some books were imported before another one failed.
-                    if (xhr.responseJSON.new_count || xhr.responseJSON.updated_count) showImported(5000);
+                    toastr.error(ajaxError(xhr, 'The import could not be started.'));
                 }
             });
-        }
-
-        // The list of what was just imported.
-        function showImported(delay) {
-            const filters = new URLSearchParams({
-                collection_id: $('#import_collection').val(),
-                book_id: $('#import_book').val() || ''
-            });
-            setTimeout(() => location.href = "{{ $list }}?" + filters, delay);
         }
     </script>
 @endpush
