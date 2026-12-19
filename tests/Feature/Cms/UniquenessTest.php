@@ -8,6 +8,7 @@ use App\Models\Chapter;
 use App\Models\Course;
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
+use App\Models\HadithCollection;
 use App\Models\HadithVerse;
 use App\Models\Lesson;
 use App\Models\QuranChapter;
@@ -19,6 +20,7 @@ beforeEach(function () {
 
     $this->surah   = QuranChapter::create(['name' => 'S1', 'slug' => 's1', 'no_of_verses' => 1, 'revelation' => 'Meccan']);
     $this->surah2  = QuranChapter::create(['name' => 'S2', 'slug' => 's2', 'no_of_verses' => 1, 'revelation' => 'Meccan']);
+    $this->collection = HadithCollection::create(['name' => 'C', 'slug' => 'c']);
     $this->book    = HadithBook::create(['name' => 'B', 'slug' => 'b']);
     $this->hadithChapter  = HadithChapter::create(['hadith_book_id' => $this->book->id, 'chapter_number' => 1, 'slug' => 'c1', 'name' => 'C1']);
     $this->hadithChapter2 = HadithChapter::create(['hadith_book_id' => $this->book->id, 'chapter_number' => 2, 'slug' => 'c2', 'name' => 'C2']);
@@ -40,6 +42,7 @@ it('rejects a second translation in the same language', function (string $route,
     expect($this->postJson(route("cms.$route.store"), ['lang' => 'ml'] + $data)->status())->toBeLessThan(400);
 })->with([
     'quran chapter'  => ['quran-chapter-translations', fn($t) => ['quran_chapter_id' => $t->surah->id, 'lang' => 'en', 'name' => 'N', 'name_tr' => 'N']],
+    'hadith collection' => ['hadith-collection-translations', fn($t) => ['hadith_collection_id' => $t->collection->id, 'lang' => 'en', 'name' => 'N']],
     'hadith book'    => ['hadith-book-translations', fn($t) => ['hadith_book_id' => $t->book->id, 'lang' => 'en', 'name' => 'N', 'writer' => 'W']],
     'hadith chapter' => ['hadith-chapter-translations', fn($t) => ['hadith_chapter_id' => $t->hadithChapter->id, 'lang' => 'en', 'name' => 'N']],
     'hadith verse'   => ['hadith-verse-translations', fn($t) => ['hadith_verse_id' => $t->verse->id, 'lang' => 'en', 'text' => 'T']],
@@ -83,6 +86,6 @@ it('returns 404 when toggling a record that does not exist', function (string $r
     $this->patchJson(route("cms.$route.status", 999999))->assertNotFound();
 })->with([
     'quran-chapters', 'quran-chapter-translations', 'quran-verses', 'quran-verse-translations',
-    'hadith-books', 'hadith-book-translations', 'hadith-chapters', 'hadith-chapter-translations',
+    'hadith-collections', 'hadith-collection-translations', 'hadith-books', 'hadith-book-translations', 'hadith-chapters', 'hadith-chapter-translations',
     'hadith-verses', 'hadith-verse-translations', 'courses', 'chapters', 'lessons',
 ]);

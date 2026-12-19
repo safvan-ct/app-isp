@@ -20,6 +20,7 @@ class GetHadithBooksRequest extends FormRequest
     {
         return [
             'book_name'   => ['nullable', 'string', 'max:255'],
+            'collection'  => ['nullable', 'string', 'max:191'],
             'translation' => ['nullable', 'string', 'max:10'],
             'active'      => ['nullable', 'boolean'],
             'per_page'    => ['nullable', 'integer', 'min:1', 'max:100'],

@@ -118,7 +118,7 @@
 
                 <h2 class="fw-bold text-white mb-1 font-arabic" dir="rtl">{{ $chapter->name }}</h2>
                 <p class="text-white text-opacity-75 mb-0">
-                    <i class="ti ti-subtitles me-1"></i> {{ number_format($chapter->hadith_count ?? 0) }} Hadiths
+                    <i class="ti ti-notes me-1"></i> {{ number_format($chapter->hadith_count ?? 0) }} Hadiths
                     @if ($chapter->slug)
                         <span
                             class="ms-3 badge bg-white bg-opacity-10 text-white font-monospace">{{ $chapter->slug }}</span>

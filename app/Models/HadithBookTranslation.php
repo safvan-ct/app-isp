@@ -14,7 +14,6 @@ class HadithBookTranslation extends Model
         'writer',
         'writer_romanized',
         'status_romanized',
-        'group_romanized',
         'life_span_romanized',
         'chapter_count_romanized',
         'hadith_count_romanized',

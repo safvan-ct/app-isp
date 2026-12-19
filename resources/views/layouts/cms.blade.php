@@ -92,7 +92,9 @@
 
                     @hasanyrole('Developer|Owner|Admin|Hadith Admin|Hadith Staff')
                         <li
-                            class="pc-item pc-hasmenu {{ Str::is('cms.hadith-books.*', $route) ||
+                            class="pc-item pc-hasmenu {{ Str::is('cms.hadith-collections.*', $route) ||
+                            Str::is('cms.hadith-collection-translations.*', $route) ||
+                            Str::is('cms.hadith-books.*', $route) ||
                             Str::is('cms.hadith-book-translations.*', $route) ||
                             Str::is('cms.hadith-chapters.*', $route) ||
                             Str::is('cms.hadith-chapter-translations.*', $route) ||
@@ -106,6 +108,13 @@
                                 <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
                             </a>
                             <ul class="pc-submenu">
+                                <li
+                                    class="pc-item {{ Str::is('cms.hadith-collections.*', $route) || Str::is('cms.hadith-collection-translations.*', $route)
+                                        ? 'active'
+                                        : '' }}">
+                                    <a class="pc-link" href="{{ route('cms.hadith-collections.index') }}">Collections</a>
+                                </li>
+
                                 <li
                                     class="pc-item {{ Str::is('cms.hadith-books.*', $route) || Str::is('cms.hadith-book-translations.*', $route)
                                         ? 'active'

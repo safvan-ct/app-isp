@@ -19,7 +19,7 @@ class HadithBookController extends Controller
         $perPage = (int) ($validated['per_page'] ?? 10);
 
         // Filter keys only for query parameters
-        $filters = array_intersect_key($validated, array_flip(['book_name', 'translation', 'active']));
+        $filters = array_intersect_key($validated, array_flip(['book_name', 'collection', 'translation', 'active']));
 
         return $this->hadithBookService->getBooks($filters, $perPage);
     }

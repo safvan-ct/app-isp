@@ -12,6 +12,8 @@ use App\Http\Controllers\Cms\HadithBookController;
 use App\Http\Controllers\Cms\HadithBookTranslationController;
 use App\Http\Controllers\Cms\HadithChapterController;
 use App\Http\Controllers\Cms\HadithChapterTranslationController;
+use App\Http\Controllers\Cms\HadithCollectionController;
+use App\Http\Controllers\Cms\HadithCollectionTranslationController;
 use App\Http\Controllers\Cms\HadithVerseController;
 use App\Http\Controllers\Cms\HadithVerseTranslationController;
 use App\Http\Controllers\Cms\PermissionController;
@@ -60,6 +62,14 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     // End Quran
 
     // Hadith
+    Route::post('hadith-collections/import', [HadithCollectionController::class, 'import'])->name('hadith-collections.import');
+    Route::patch('hadith-collections/status/{hadith_collection}', [HadithCollectionController::class, 'status'])->name('hadith-collections.status');
+    Route::resource('hadith-collections', HadithCollectionController::class)->only('index', 'store', 'update');
+
+    Route::get('hadith-collection-translations/{collection}/{translation?}', [HadithCollectionTranslationController::class, 'index'])->name('hadith-collection-translations.index');
+    Route::patch('hadith-collection-translations/status/{hadith_collection_translation}', [HadithCollectionTranslationController::class, 'status'])->name('hadith-collection-translations.status');
+    Route::resource('hadith-collection-translations', HadithCollectionTranslationController::class)->only('store', 'update');
+
     Route::get('hadith-books/dataTable', [HadithBookController::class, 'dataTable'])->name('hadith-books.dataTable');
     Route::post('hadith-books/import', [HadithBookController::class, 'import'])->name('hadith-books.import');
     Route::post('hadith-books/reset-counts', [HadithBookController::class, 'resetCounts'])->name('hadith-books.reset-counts');

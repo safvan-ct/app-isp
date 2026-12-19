@@ -185,7 +185,7 @@
         <div class="col-xl-3 col-md-6">
             <div class="stats-card p-3 d-flex align-items-center">
                 <div class="stats-icon-bg bg-light-primary text-primary me-3">
-                    <i class="ti ti-books"></i>
+                    <i class="ti ti-book"></i>
                 </div>
                 <div>
                     <h6 class="text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.75rem; letter-spacing: 0.5px;">
@@ -198,7 +198,7 @@
         <div class="col-xl-3 col-md-6">
             <div class="stats-card p-3 d-flex align-items-center">
                 <div class="stats-icon-bg bg-light-success text-success me-3">
-                    <i class="ti ti-subtitles"></i>
+                    <i class="ti ti-notes"></i>
                 </div>
                 <div>
                     <h6 class="text-muted mb-1 text-uppercase fw-semibold"
@@ -211,7 +211,7 @@
         <div class="col-xl-3 col-md-6">
             <div class="stats-card p-3 d-flex align-items-center">
                 <div class="stats-icon-bg bg-light-info text-info me-3">
-                    <i class="ti ti-list-details"></i>
+                    <i class="ti ti-layout-list"></i>
                 </div>
                 <div>
                     <h6 class="text-muted mb-1 text-uppercase fw-semibold"
@@ -243,8 +243,11 @@
 
                 {{-- Left: Filter Chips --}}
                 <div class="d-flex flex-wrap align-items-center gap-2" id="filter-chips">
-                    <button class="filter-btn active" data-filter="all">All Books</button>
-                    <button class="filter-btn" data-filter="Kutub al-Sittah">Kutub al-Sittah</button>
+                    <button class="filter-btn {{ $selectedCollectionId ? '' : 'active' }}" data-filter="all">All Books</button>
+                    @foreach ($collections as $collection)
+                        <button class="filter-btn {{ $selectedCollectionId === $collection->id ? 'active' : '' }}"
+                            data-filter="collection" data-collection="{{ $collection->id }}">{{ $collection->name }}</button>
+                    @endforeach
                     <button class="filter-btn" data-filter="sahih">Sahih</button>
                     <button class="filter-btn" data-filter="sunan">Sunan</button>
                     <button class="filter-btn" data-filter="active">Active Only</button>
@@ -283,16 +286,16 @@
     <div id="grid-view-container" class="row g-4 mb-4">
         @foreach ($books as $book)
             <div class="col-xl-4 col-md-6 book-item" data-name="{{ strtolower($book->name) }}"
-                data-writer="{{ strtolower($book->writer) }}" data-group="{{ strtolower($book->group) }}"
+                data-writer="{{ strtolower($book->writer) }}" data-collection="{{ $book->hadith_collection_id }}"
                 data-status="{{ strtolower($book->status) }}" data-active="{{ (int) $book->is_active }}">
 
                 <div class="book-card">
                     <div class="book-card-header d-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge-abbr">{{ $book->abbreviation ?? 'BK' }}</span>
-                            @if ($book->group)
+                            @if ($book->collection)
                                 <span class="badge bg-light-secondary text-secondary rounded-pill fw-medium"
-                                    style="font-size: 0.75rem;">{{ $book->group }}</span>
+                                    style="font-size: 0.75rem;">{{ $book->collection->name }}</span>
                             @endif
                         </div>
 
@@ -321,7 +324,7 @@
                         </div>
 
                         <p class="text-muted small mb-3">
-                            <i class="ti ti-user-edit me-1 text-primary"></i> <span
+                            <i class="ti ti-user me-1 text-primary"></i> <span
                                 class="book-writer-display">{{ $book->writer ?? 'Unknown Writer' }}</span>
                             @if ($book->life_span)
                                 <span class="badge bg-light-info text-info ms-1 font-monospace"
@@ -341,11 +344,17 @@
                         </div>
                     </div>
 
-                    <div class="book-card-footer d-flex align-items-center justify-content-between">
-                        <a href="{{ route('cms.hadith-book-translations.index', [$book->id]) }}"
-                            class="btn btn-sm btn-light-primary rounded-3 fw-semibold">
-                            <i class="ti ti-language me-1"></i> Translations
-                        </a>
+                    <div class="book-card-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div class="d-flex gap-1">
+                            <a href="{{ route('cms.hadith-chapters.index', ['book_id' => $book->id]) }}"
+                                class="btn btn-sm btn-primary rounded-3 fw-semibold">
+                                <i class="ti ti-layout-list me-1"></i> Chapters
+                            </a>
+                            <a href="{{ route('cms.hadith-book-translations.index', [$book->id]) }}"
+                                class="btn btn-sm btn-light-primary rounded-3 fw-semibold">
+                                <i class="ti ti-language me-1"></i> Translations
+                            </a>
+                        </div>
 
                         <div class="d-flex gap-1">
                             <button onclick="resetCounts({{ $book->id }})"
@@ -374,7 +383,7 @@
                             <th>Abbr</th>
                             <th>Book Name</th>
                             <th>Writer</th>
-                            <th>Status / Group</th>
+                            <th>Status / Collection</th>
                             <th>Chapters</th>
                             <th>Hadiths</th>
                             <th>Priority</th>
@@ -386,7 +395,7 @@
                         @foreach ($books as $index => $book)
                             <tr class="book-item-row" data-name="{{ strtolower($book->name) }}"
                                 data-writer="{{ strtolower($book->writer) }}"
-                                data-group="{{ strtolower($book->group) }}"
+                                data-collection="{{ $book->hadith_collection_id }}"
                                 data-status="{{ strtolower($book->status) }}" data-active="{{ (int) $book->is_active }}">
                                 <td class="ps-4 text-muted font-monospace">{{ $index + 1 }}</td>
                                 <td><span class="badge-abbr">{{ $book->abbreviation ?? 'BK' }}</span></td>
@@ -403,8 +412,8 @@
                                         <span
                                             class="badge bg-light-primary text-primary text-uppercase me-1">{{ $book->status }}</span>
                                     @endif
-                                    @if ($book->group)
-                                        <span class="badge bg-light-secondary text-secondary">{{ $book->group }}</span>
+                                    @if ($book->collection)
+                                        <span class="badge bg-light-secondary text-secondary">{{ $book->collection->name }}</span>
                                     @endif
                                 </td>
                                 <td class="fw-semibold">{{ number_format($book->chapter_count) }}</td>
@@ -419,6 +428,10 @@
                                     </div>
                                 </td>
                                 <td class="text-end pe-4">
+                                    <a href="{{ route('cms.hadith-chapters.index', ['book_id' => $book->id]) }}"
+                                        class="btn btn-sm btn-primary me-1" title="Chapters">
+                                        <i class="ti ti-layout-list"></i>
+                                    </a>
                                     <a href="{{ route('cms.hadith-book-translations.index', [$book->id]) }}"
                                         class="btn btn-sm btn-light-primary me-1" title="Translations">
                                         <i class="ti ti-language"></i>
@@ -488,9 +501,13 @@
                             </div>
 
                             <div class="col-md-4">
-                                <label for="modal_group" class="form-label fw-semibold">Group</label>
-                                <input type="text" id="modal_group" class="form-control rounded-3"
-                                    placeholder="e.g. Kutub al-Sittah">
+                                <label for="modal_collection" class="form-label fw-semibold">Collection</label>
+                                <select id="modal_collection" class="form-select rounded-3">
+                                    <option value="">No collection</option>
+                                    @foreach ($collections as $collection)
+                                        <option value="{{ $collection->id }}">{{ $collection->name }}</option>
+                                    @endforeach
+                                </select>
                             </div>
 
                             <div class="col-md-4">
@@ -514,6 +531,7 @@
 @push('scripts')
     <script>
         let currentFilter = 'all';
+        let currentCollection = null;
 
         $(document).ready(function() {
             // Live Search Filter
@@ -525,10 +543,19 @@
             $('#filter-chips .filter-btn').on('click', function() {
                 $('#filter-chips .filter-btn').removeClass('active');
                 $(this).addClass('active');
-                currentFilter = $(this).data('filter');
+                readFilter(this);
                 applyFilters();
             });
+
+            // Opened from a collection card: that chip is already active
+            readFilter('#filter-chips .filter-btn.active');
+            applyFilters();
         });
+
+        function readFilter(chip) {
+            currentFilter = $(chip).data('filter') || 'all';
+            currentCollection = $(chip).data('collection');
+        }
 
         function switchView(view) {
             if (view === 'grid') {
@@ -550,7 +577,6 @@
             $('.book-item, .book-item-row').each(function() {
                 const name = $(this).data('name') || '';
                 const writer = $(this).data('writer') || '';
-                const group = $(this).data('group') || '';
                 const status = $(this).data('status') || '';
                 const active = $(this).data('active');
 
@@ -559,9 +585,10 @@
                 let matchesFilter = true;
                 if (currentFilter === 'active') {
                     matchesFilter = active == 1 || active === true;
+                } else if (currentFilter === 'collection') {
+                    matchesFilter = $(this).data('collection') === currentCollection;
                 } else if (currentFilter !== 'all') {
-                    const cf = currentFilter.toLowerCase();
-                    matchesFilter = group.includes(cf) || status.includes(cf);
+                    matchesFilter = status.includes(currentFilter);
                 }
 
                 if (matchesQuery && matchesFilter) {
@@ -629,7 +656,7 @@
             $('#modal_writer').val(book.writer || '');
             $('#modal_abbreviation').val(book.abbreviation || '');
             $('#modal_status').val(book.status || '');
-            $('#modal_group').val(book.group || '');
+            $('#modal_collection').val(book.hadith_collection_id || '');
             $('#modal_life_span').val(book.life_span || '');
             $('#modal_priority').val(book.priority || 0);
 
@@ -651,7 +678,7 @@
                 writer: $('#modal_writer').val(),
                 abbreviation: $('#modal_abbreviation').val(),
                 status: $('#modal_status').val(),
-                group: $('#modal_group').val(),
+                hadith_collection_id: $('#modal_collection').val(),
                 life_span: $('#modal_life_span').val(),
                 priority: $('#modal_priority').val(),
             };

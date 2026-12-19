@@ -32,6 +32,9 @@ class RolePermissionSeeder extends Seeder
 
         $hadithPermission = [
             // Hadith
+            'view hadith-collections', 'store hadith-collection', 'update hadith-collection', 'active hadith-collection',
+            'view hadith-collection-translations', 'store hadith-collection-translation', 'update hadith-collection-translation', 'active hadith-collection-translation',
+
             'view hadith-books', 'update hadith-book', 'active hadith-book',
             'view hadith-book-translations', 'store hadith-book-translation', 'update hadith-book-translation', 'active hadith-book-translation',
 

@@ -3,6 +3,7 @@
 use App\Models\User;
 use App\Models\HadithBook;
 use App\Models\HadithBookTranslation;
+use App\Models\HadithCollection;
 use Illuminate\Support\Facades\RateLimiter;
 
 beforeEach(function () {
@@ -20,7 +21,7 @@ it('can fetch paginated active hadith books with translations by default', funct
         'abbreviation' => 'Bukhari',
         'writer' => 'Al-Bukhari',
         'status' => 'Sahih',
-        'group' => 'Sihah al-Sittah',
+        'hadith_collection_id' => HadithCollection::create(['name' => 'Sihah al-Sittah', 'slug' => 'sihah-al-sittah'])->id,
         'life_span' => '194-256 AH',
         'chapter_count' => 97,
         'hadith_count' => 7563,
@@ -68,6 +69,7 @@ it('can fetch paginated active hadith books with translations by default', funct
                 'writer',
                 'status',
                 'group',
+                'collection' => ['id', 'slug', 'name'],
                 'life_span',
                 'chapter_count',
                 'hadith_count',

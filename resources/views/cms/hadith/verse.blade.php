@@ -153,7 +153,7 @@
         <div class="col-xl-3 col-md-6">
             <div class="stats-card p-3 d-flex align-items-center gap-3">
                 <div class="stats-icon-bg bg-light-primary text-primary">
-                    <i class="ti ti-subtitles"></i>
+                    <i class="ti ti-notes"></i>
                 </div>
                 <div>
                     <p class="text-muted mb-0 small fw-semibold text-uppercase"
@@ -191,7 +191,7 @@
         <div class="col-xl-3 col-md-6">
             <div class="stats-card p-3 d-flex align-items-center gap-3">
                 <div class="stats-icon-bg bg-light-warning text-warning">
-                    <i class="ti ti-list-details"></i>
+                    <i class="ti ti-layout-list"></i>
                 </div>
                 <div>
                     <p class="text-muted mb-0 small fw-semibold text-uppercase"
@@ -402,7 +402,7 @@
     @if (!$selectedBookId)
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-body text-center py-5">
-                <div class="empty-state-icon"><i class="ti ti-book-2"></i></div>
+                <div class="empty-state-icon"><i class="ti ti-book"></i></div>
                 <h5 class="text-muted fw-semibold">No Book Selected</h5>
                 <p class="text-muted small">Choose a book from the dropdown above to view and manage its verses.</p>
             </div>
@@ -410,7 +410,7 @@
     @elseif ($verses->isEmpty())
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-body text-center py-5">
-                <div class="empty-state-icon"><i class="ti ti-subtitles"></i></div>
+                <div class="empty-state-icon"><i class="ti ti-notes"></i></div>
                 <h5 class="text-muted fw-semibold">No Verses Found</h5>
                 <p class="text-muted small mb-3">No verses found for this selection. Use the "Import Verses" button to
                     fetch

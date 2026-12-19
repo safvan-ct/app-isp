@@ -1,0 +1,68 @@
+[
+    {
+        "slug": "kutub-al-sittah",
+        "name": "Kutub al-Sittah",
+        "books": ["sahih-bukhari", "sahih-muslim", "al-tirmidhi", "abu-dawood", "ibn-e-majah", "sunan-nasai"],
+        "translations": {
+            "en": {
+                "name": "Kutub al-Sittah",
+                "name_romanized": "The Six Books",
+                "description": "The six hadith collections most widely accepted by Sunni scholars."
+            },
+            "ar": {
+                "name": "الكتب الستة",
+                "name_romanized": "Kutub al-Sittah",
+                "description": "كتب الحديث الستة الأكثر اعتمادًا عند أهل السنة."
+            },
+            "ml": {
+                "name": "കുതുബുസ്സിത്ത",
+                "name_romanized": "Kutub al-Sittah",
+                "description": "അഹ്‌ലുസ്സുന്നയുടെ ഏറ്റവും പ്രാമാണികമായ ആറ് ഹദീസ് ഗ്രന്ഥങ്ങൾ."
+            }
+        }
+    },
+    {
+        "slug": "kutub-al-tisah",
+        "name": "Kutub al-Tis'ah",
+        "books": ["muwatta-malik", "musnad-ahmad-ibn-hanbal", "sunan-al-darimi"],
+        "translations": {
+            "en": {
+                "name": "Kutub al-Tis'ah",
+                "name_romanized": "The Nine Books",
+                "description": "The three books that, together with the Kutub al-Sittah, make up the Nine Books of hadith."
+            },
+            "ar": {
+                "name": "الكتب التسعة",
+                "name_romanized": "Kutub al-Tis'ah",
+                "description": "الكتب الثلاثة التي تُكمل مع الكتب الستة الكتبَ التسعة."
+            },
+            "ml": {
+                "name": "കുതുബുത്തിസ്അ",
+                "name_romanized": "Kutub al-Tis'ah",
+                "description": "കുതുബുസ്സിത്തയോടൊപ്പം ചേർന്ന് ഒമ്പത് ഹദീസ് ഗ്രന്ഥങ്ങൾ പൂർത്തിയാക്കുന്ന മൂന്ന് ഗ്രന്ഥങ്ങൾ."
+            }
+        }
+    },
+    {
+        "slug": "thematic",
+        "name": "Thematic",
+        "books": ["mishkat", "riyad-as-salihin"],
+        "translations": {
+            "en": {
+                "name": "Thematic Collections",
+                "name_romanized": null,
+                "description": "Hadiths selected from the major books and arranged by subject."
+            },
+            "ar": {
+                "name": "المجموعات الموضوعية",
+                "name_romanized": "Al-Majmu'at al-Mawdu'iyyah",
+                "description": "أحاديث مختارة من الكتب الكبرى ومرتبة حسب الموضوع."
+            },
+            "ml": {
+                "name": "വിഷയാധിഷ്ഠിത സമാഹാരങ്ങൾ",
+                "name_romanized": null,
+                "description": "പ്രധാന ഗ്രന്ഥങ്ങളിൽ നിന്ന് തിരഞ്ഞെടുത്ത് വിഷയക്രമത്തിൽ ക്രമീകരിച്ച ഹദീസുകൾ."
+            }
+        }
+    }
+]

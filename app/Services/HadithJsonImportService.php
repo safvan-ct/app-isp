@@ -27,6 +27,10 @@ use Illuminate\Support\Facades\Log;
  */
 class HadithJsonImportService
 {
+    public function __construct(
+        protected HadithCollectionImportService $collectionImportService,
+    ) {}
+
     /**
      * Predefined book metadata (translations, abbreviations, etc.) keyed by book slug.
      * Add more entries here when new JSON files are added.
@@ -40,7 +44,6 @@ class HadithJsonImportService
                 'status'       => 'muwatta',
                 'abbreviation' => 'MW',
                 'desc'         => 'Islamic jurisprudence, worship, transactions, manners, and Prophetic traditions.',
-                'group'        => "Kutub al-Tis'ah",
             ],
             'ar' => [
                 'name' => 'المواطأ', 'writer' => 'مالك بن أنس', 'life_span' => '93-179 هـ',
@@ -58,7 +61,6 @@ class HadithJsonImportService
                 'desc'         => 'Hadith collection arranged primarily according to the Companion narrator, rather than by fiqh subject.',
                 'status'       => 'musnad',
                 'abbreviation' => 'MAH',
-                'group'        => "Kutub al-Tis'ah",
                 'life_span'    => '164-241 AH',
             ],
             'ar' => [
@@ -77,7 +79,6 @@ class HadithJsonImportService
                 'desc'         => 'A major hadith collection arranged by subject, covering jurisprudence, worship, manners, and other aspects of the Sunnah.',
                 'status'       => 'sunan',
                 'abbreviation' => 'SD',
-                'group'        => "Kutub al-Tis'ah",
                 'life_span'    => '181-255 AH',
             ],
             'ar' => [
@@ -96,7 +97,6 @@ class HadithJsonImportService
                 'desc'         => 'Focusing on worship, manners, ethics, spirituality, and righteous conduct',
                 'status'       => 'collection',
                 'abbreviation' => 'RAS',
-                'group'        => 'Thematic',
                 'life_span'    => '631-676 AH',
             ],
             'ar' => [
@@ -301,7 +301,6 @@ class HadithJsonImportService
             'abbreviation'  => $bookEn['abbreviation'] ?? null,
             'writer'        => $bookAr['writer'] ?? $metadata['arabic']['author'] ?? null,
             'status'        => $bookEn['status'] ?? null,
-            'group'         => $bookEn['group'] ?? null,
             'life_span'     => $bookEn['life_span'] ?? null,
             'chapter_count' => count($chaptersData),
             'hadith_count'  => count($hadithsData),
@@ -327,6 +326,10 @@ class HadithJsonImportService
 
                 $bookModel = HadithBook::forceCreate($attrs);
                 $action    = 'created';
+            }
+
+            if ($warn = $this->collectionImportService->linkBook($bookModel)) {
+                $warnings[] = $warn;
             }
 
             // Upsert translations (en / ar / ml)

@@ -124,7 +124,7 @@
         <div class="col-xl-3 col-md-6">
             <div class="stats-card p-3 d-flex align-items-center">
                 <div class="stats-icon-bg bg-light-primary text-primary me-3">
-                    <i class="ti ti-list-details"></i>
+                    <i class="ti ti-layout-list"></i>
                 </div>
                 <div>
                     <h6 class="text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.75rem; letter-spacing: 0.5px;">
@@ -137,7 +137,7 @@
         <div class="col-xl-3 col-md-6">
             <div class="stats-card p-3 d-flex align-items-center">
                 <div class="stats-icon-bg bg-light-success text-success me-3">
-                    <i class="ti ti-subtitles"></i>
+                    <i class="ti ti-notes"></i>
                 </div>
                 <div>
                     <h6 class="text-muted mb-1 text-uppercase fw-semibold"
@@ -269,7 +269,7 @@
 
                         <div class="d-flex align-items-center gap-2 mt-3">
                             <span class="badge bg-light-info text-info rounded-pill">
-                                <i class="ti ti-subtitles me-1"></i> {{ number_format($chap->hadith_count ?? 0) }} Hadiths
+                                <i class="ti ti-notes me-1"></i> {{ number_format($chap->hadith_count ?? 0) }} Hadiths
                             </span>
                             <span class="badge bg-light-secondary text-secondary rounded-pill font-monospace">
                                 Sort: {{ $chap->sort }}
@@ -277,11 +277,17 @@
                         </div>
                     </div>
 
-                    <div class="p-3 bg-light bg-opacity-20 border-top d-flex align-items-center justify-content-between">
-                        <a href="{{ route('cms.hadith-chapter-translations.index', [$chap->id]) }}"
-                            class="btn btn-sm btn-light-primary rounded-3 fw-semibold">
-                            <i class="ti ti-language me-1"></i> Translations
-                        </a>
+                    <div class="p-3 bg-light bg-opacity-20 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div class="d-flex gap-1">
+                            <a href="{{ route('cms.hadith-verses.index', ['book_id' => $chap->hadith_book_id, 'chapter_id' => $chap->id]) }}"
+                                class="btn btn-sm btn-primary rounded-3 fw-semibold">
+                                <i class="ti ti-notes me-1"></i> Hadiths
+                            </a>
+                            <a href="{{ route('cms.hadith-chapter-translations.index', [$chap->id]) }}"
+                                class="btn btn-sm btn-light-primary rounded-3 fw-semibold">
+                                <i class="ti ti-language me-1"></i> Translations
+                            </a>
+                        </div>
 
                         <div class="d-flex gap-1">
                             <button onclick="resetCounts(null, {{ $chap->id }})"
@@ -354,6 +360,10 @@
                                     </div>
                                 </td>
                                 <td class="text-end pe-4">
+                                    <a href="{{ route('cms.hadith-verses.index', ['book_id' => $chap->hadith_book_id, 'chapter_id' => $chap->id]) }}"
+                                        class="btn btn-sm btn-primary me-1" title="Hadiths">
+                                        <i class="ti ti-notes"></i>
+                                    </a>
                                     <a href="{{ route('cms.hadith-chapter-translations.index', [$chap->id]) }}"
                                         class="btn btn-sm btn-light-primary me-1" title="Translations">
                                         <i class="ti ti-language"></i>

@@ -2,6 +2,7 @@
 
 use App\Models\HadithBook;
 use App\Models\HadithBookTranslation;
+use App\Models\HadithCollection;
 use App\Models\HadithChapter;
 use App\Models\HadithChapterTranslation;
 use App\Models\User;
@@ -22,7 +23,7 @@ it('can fetch paginated active chapters of a book with translations by default',
         'abbreviation'  => 'Bukhari',
         'writer'        => 'Al-Bukhari',
         'status'        => 'Sahih',
-        'group'         => 'Sihah al-Sittah',
+        'hadith_collection_id' => HadithCollection::create(['name' => 'Sihah al-Sittah', 'slug' => 'sihah-al-sittah'])->id,
         'life_span'     => '194-256 AH',
         'chapter_count' => 97,
         'hadith_count'  => 7563,
@@ -87,6 +88,7 @@ it('can fetch paginated active chapters of a book with translations by default',
             'writer',
             'status',
             'group',
+            'collection' => ['id', 'slug', 'name'],
             'life_span',
             'chapter_count',
             'hadith_count',

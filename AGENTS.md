@@ -17,7 +17,7 @@ A Laravel 12 app (PHP 8.2+, MySQL) with three faces:
 It serves three content areas, each translated into `ar`, `en`, `hi`, `ml` (`config('app.languages')`):
 
 - **Quran**: chapters → verses
-- **Hadith**: books → chapters → verses (one verse row = one hadith)
+- **Hadith**: collections → books → chapters → verses (one verse row = one hadith; a book has at most one collection)
 - **Courses** (menu label "LMS"): courses → chapters → lessons → contents and references
 
 Main packages: spatie/laravel-permission 6, yajra/laravel-datatables 12, Laravel Breeze (login), Pest 3 (tests).
@@ -52,7 +52,7 @@ bootstrap/app.php                middleware aliases and JSON error format
 routes/{api,cms,web,auth}.php    web.php includes cms.php and auth.php
 resources/views/{cms,app}/       CMS and public views
 public/cms/js/custom.js          shared CMS AJAX helpers
-database/{courses,hadees}/       JSON source data
+database/{courses,hadith,hadees}/  JSON source data
 tests/Feature/{Cms,Api,Web}/     feature tests
 ```
 
@@ -156,9 +156,10 @@ Every unique key in the database needs a matching validation rule, so a duplicat
 | `chapters` | `course_id + slug` | `Chapter/StoreRequest` |
 | `lessons` | `chapter_id + slug` | `Lesson/StoreRequest` |
 | `lesson_contents` | `lesson_id + lang` | `LessonContent/StoreRequest` |
-| `*_translations` (all 8 tables) | `parent_id + lang` | `{Entity}Translation/StoreRequest` ¹ |
+| `*_translations` (all 9 tables) | `parent_id + lang` | `{Entity}Translation/StoreRequest` ¹ |
 | `quran_chapters` | `name`; `slug` | `QuranChapter/StoreRequest`; slug is not editable |
 | `quran_verses` | `quran_chapter_id + number_in_chapter` | not editable |
+| `hadith_collections` | `name`; `slug` | `HadithCollection/StoreRequest`; slug is set on create, then fixed |
 | `hadith_books` | `slug` | not editable |
 | `hadith_chapters` | `hadith_book_id + slug`; `hadith_book_id + chapter_number` | `HadithChapter/StoreRequest` |
 | `hadith_verses` | `hadith_book_id + hadith_chapter_id + hadith_number` | `HadithVerse/StoreRequest` |
@@ -196,7 +197,8 @@ Base `/api/v1`. GET only, no login, 60 requests per minute per IP (per user when
 | `/quran/chapters` | `chapter_name`, `revelation`, `all`, `minimal` + common | 15 |
 | `/quran/chapters/{slug}/verses` | common | 15 |
 | `/quran/chapters/{slug}/verses/{number}` | `translation` | – |
-| `/hadith/books` | `book_name` + common | 10 |
+| `/hadith/collections` | `translation`, `per_page`, `cursor` | 15 |
+| `/hadith/books` | `book_name`, `collection` (slug) + common | 10 |
 | `/hadith/books/{slug}/chapters` | `chapter_name`, `all`, `minimal` + common | 15 |
 | `/hadith/books/{slug}/chapters/{slug}/hadiths` | common | 3 |
 | `/hadith/books/{slug}/hadiths/{number}` | `translation` | – |
@@ -219,6 +221,7 @@ Common: `translation` (language code), `active` (default true), `per_page` (1–
 /quran/chapters                 {data: [chapter], links, meta, meccan_count, medinan_count}
 /quran/…/verses                 {chapter, verses: {data: [verse], links, meta}}
 /quran/…/verses/{n}             {chapter, verses: {data: [verse]}}          ← array with one item
+/hadith/collections             {data: [{id, name, slug, book_count, translations}], links, meta}
 /hadith/books                   {data: [book], links, meta}
 /hadith/books/{b}/chapters      {chapters: {data: [chapter], links, meta}, book}   ← no "book" when minimal=1
 /hadith/…/hadiths               {book, chapter, verses: {data: [hadith], links, meta}}
@@ -230,6 +233,8 @@ Common: `translation` (language code), `active` (default true), `per_page` (1–
 
 - `minimal=1` items: `id, slug, title, translation, name` (Hadith chapters add `hadith_book_id, chapter_number, hadith_count`).
 - Quran and Hadith items have `translations` (an array). Course items have `translation` (one object) plus `arabic_title`.
+- A book has `collection: {id, slug, name}` or null. `group` repeats the collection name for older clients.
+- Switching a collection off hides it from `/hadith/collections` and empties `?collection=`. Its books stay in every other response.
 - **A "module" in the API is a row of the `chapters` table.** A "surah" is a `quran_chapters` row.
 - Exact fields: `app/Http/Resources/Api/`. Return data through a resource, never a raw model.
 
@@ -245,11 +250,13 @@ External clients depend on this contract. Adding a field is safe. Renaming, remo
 
 ## 9. Database
 
-All parent → child links below cascade on delete: **deleting a course deletes its chapters, lessons, contents and references.**
+Parent → child links below cascade on delete unless noted: **deleting a course deletes its chapters, lessons, contents and references.**
 
 ```
 quran_chapters ─┬─ quran_chapter_translations
                 └─ quran_verses ── quran_verse_translations
+hadith_collections ─┬─ hadith_collection_translations
+                    └─ hadith_books                (nullable link; a collection with books cannot be deleted)
 hadith_books ─┬─ hadith_book_translations
               ├─ hadith_chapters ─┬─ hadith_chapter_translations
               │                   └─ hadith_verses ── hadith_verse_translations
@@ -293,10 +300,10 @@ The seeder runs only on an empty database. A new permission needs **both** the s
 - Extend `layouts.cms`; push scripts to the `scripts` stack.
 - Components: `<x-cms.page-header>`, `<x-cms.table :headers="[]">`, `<x-cms.modal>`, `<x-cms.button>`, `<x-cms.alert>`, `<x-cms.input>`.
 - Helpers in `public/cms/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. Use `ajaxError` in every custom error handler, so users see the field message.
-- `toggleActive(url)` is defined inside each view and calls `updateStatus`.
+- `toggleActive(url)` is defined in `layouts/cms.blade.php` and calls `updateStatus`.
 - Hide buttons with `@can('update courses')`, and protect the controller too. `@can` alone protects nothing.
 - Assets in `public/cms` are plain files with no build step. Vite and Tailwind are installed, but the CMS does not use them.
-- Import endpoints return `status`, `message`, `warnings`, `log`. The import screens read those keys.
+- Import endpoints return `status`, `message`, `warnings`, and some also `log`. The import screens read those keys.
 
 **Language:** `SetLocale` uses `session('lang')`, default `ml`, on web and CMS pages. The API ignores it and uses `?translation=`.
 
@@ -305,11 +312,14 @@ The seeder runs only on an empty database. A new permission needs **both** the s
 | Data | Source | Code |
 |---|---|---|
 | Courses, chapters, lessons | `database/courses/chapters_and_lessons.json` | `CourseSeeder`, `ChapterLessonSeeder` |
+| Hadith collections | `database/hadith/collections.json` (names, translations and the books of each) | `HadithCollectionImportService` |
 | Hadith by API | hadithapi.com, needs `HADITH_API_KEY` | `Hadith{Book,Chapter,Verse}ImportService` |
 | Hadith by file | `database/hadees/*.json` | `HadithJsonImportService` |
 | Quran | api.alquran.cloud | `QuranSeeder`, `QuranVerseSeeder` |
 
-`DatabaseSeeder` runs roles, users, courses and lessons. The Quran and Hadith seeders are commented out because they are slow and need the internet.
+`DatabaseSeeder` runs roles, users, courses and lessons. The Quran seeders are commented out because they are slow and need the internet.
+
+Hadith data has no seeder. A fresh database has no collections, books, chapters or hadiths; staff fill them in the CMS in this order: **Import Collections → Import Books → Import Chapters → import verses** (or the JSON import for the files in `database/hadees`). A book import links a book to its collection only when it has none, so a staff choice is never overwritten.
 
 ## 13. Checklists
 
@@ -361,7 +371,6 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 - `?active=0` lets anyone list inactive Quran, Hadith and course records.
 - Public Quran and Hadith **pages** show the first active translation, not the visitor's language.
 - Some older rules allow `max:255` on 191-character columns. A longer value gives a 500.
-- `HadithBookTranslation` lists `group_romanized` as fillable, but the column does not exist.
 
 **CMS**
 - `Staff/StoreRequest` accepts any existing role, including `Developer` and `Owner`. The form does not offer them, but a user with `store staff` or `update staff` could send one and gain full access.

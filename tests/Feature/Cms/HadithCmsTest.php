@@ -4,6 +4,8 @@ use App\Models\HadithBook;
 use App\Models\HadithBookTranslation;
 use App\Models\HadithChapter;
 use App\Models\HadithChapterTranslation;
+use App\Models\HadithCollection;
+use App\Models\HadithCollectionTranslation;
 use App\Models\HadithVerse;
 use App\Models\HadithVerseTranslation;
 
@@ -51,6 +53,7 @@ it('stores, updates and toggles a hadith translation', function (string $route, 
 
     expect($model::sole()->lang)->toBe('ml')->and((bool) $model::sole()->is_active)->toBeFalse();
 })->with([
+    'collection' => ['hadith-collection-translations', HadithCollectionTranslation::class, fn($t) => ['hadith_collection_id' => HadithCollection::create(['name' => 'C', 'slug' => 'c'])->id, 'lang' => 'en', 'name' => 'N', 'description' => 'D']],
     'book'    => ['hadith-book-translations', HadithBookTranslation::class, fn($t) => ['hadith_book_id' => $t->book->id, 'lang' => 'en', 'name' => 'N', 'writer' => 'W']],
     'chapter' => ['hadith-chapter-translations', HadithChapterTranslation::class, fn($t) => ['hadith_chapter_id' => $t->chapter->id, 'lang' => 'en', 'name' => 'N']],
     'verse'   => ['hadith-verse-translations', HadithVerseTranslation::class, fn($t) => ['hadith_verse_id' => $t->verse->id, 'lang' => 'en', 'text' => 'T']],

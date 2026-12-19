@@ -2,17 +2,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class HadithBook extends Model
 {
     protected $fillable = [
+        'hadith_collection_id',
         'name',
         'slug',
         'abbreviation',
         'writer',
         'status',
-        'group',
         'life_span',
         'chapter_count',
         'hadith_count',
@@ -27,6 +28,11 @@ class HadithBook extends Model
     public function scopeActive($query)
     {
         return $query->where('is_active', true);
+    }
+
+    public function collection(): BelongsTo
+    {
+        return $this->belongsTo(HadithCollection::class, 'hadith_collection_id');
     }
 
     // --------------------

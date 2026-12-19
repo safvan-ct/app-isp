@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\HadithBook\StoreRequest;
 use App\Models\HadithBook;
 use App\Repository\Hadith\HadithBookInterface;
+use App\Repository\Hadith\HadithCollectionInterface;
 use App\Services\HadithBookImportService;
 use Exception;
 use Illuminate\Http\JsonResponse;
@@ -19,6 +20,7 @@ class HadithBookController extends Controller implements HasMiddleware
 {
     public function __construct(
         protected HadithBookInterface $hadithBookRepository,
+        protected HadithCollectionInterface $hadithCollectionRepository,
         protected HadithBookImportService $importService,
     ) {}
 
@@ -45,7 +47,10 @@ class HadithBookController extends Controller implements HasMiddleware
             return response()->json(compact('books', 'stats'));
         }
 
-        return view('cms.hadith.book', compact('books', 'stats'));
+        $collections          = $this->hadithCollectionRepository->getOptions();
+        $selectedCollectionId = $request->filled('collection_id') ? (int) $request->collection_id : null;
+
+        return view('cms.hadith.book', compact('books', 'stats', 'collections', 'selectedCollectionId'));
     }
 
     public function dataTable(): JsonResponse
