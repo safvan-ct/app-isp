@@ -66,6 +66,7 @@ it('resets book and chapter counts from real rows', function () {
     $this->postJson(route('cms.hadith-chapters.reset-counts'), ['book_id' => $this->book->id])->assertOk()->assertJson(['status' => true]);
 
     expect($this->book->refresh()->chapter_count)->toBe(1)
-        ->and($this->book->hadith_count)->toBe(1)
+        ->and($this->book->only('hadith_count', 'imported_hadith_count'))->toBe(['hadith_count' => null, 'imported_hadith_count' => 1])
+        ->and($this->book->collection->only('book_count', 'chapter_count', 'imported_hadith_count'))->toBe(['book_count' => 1, 'chapter_count' => 1, 'imported_hadith_count' => 1])
         ->and($this->chapter->refresh()->hadith_count)->toBe(1);
 });

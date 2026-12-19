@@ -87,6 +87,8 @@ it('imports the hadiths of every book of sunnah.com', function () {
         ->toBe(['hadith_chapter_id' => $this->one->id, 'source_key' => '100010', 'text' => 'نص', 'status' => 'Sahih', 'graded_by' => 'Al-Albani'])
         ->and($hadiths[0]->translation->text)->toBe("He & she said\n\ntwo\nthree")
         ->and($this->one->refresh()->hadith_count)->toBe(4)
+        ->and($this->faith->refresh()->imported_hadith_count)->toBe(4)
+        ->and($this->muslim->refresh()->only('book_count', 'chapter_count', 'imported_hadith_count'))->toBe(['book_count' => 2, 'chapter_count' => 1, 'imported_hadith_count' => 5])
         ->and($this->purity->verses()->sole()->only('hadith_chapter_id', 'hadith_number'))->toBe(['hadith_chapter_id' => null, 'hadith_number' => '4513, 4514'])
         ->and(HadithImportLog::sole()->status)->toBe(HadithImportStatus::COMPLETED);
 
@@ -108,7 +110,9 @@ it('imports one book or collection again without touching the choices of staff, 
     expect(hadithLog()->only('new_count', 'updated_count'))->toBe(['new_count' => 4, 'updated_count' => 1])
         ->and($hadith->refresh()->only('text', 'is_active', 'hadith_chapter_id'))->toBe(['text' => 'نص', 'is_active' => false, 'hadith_chapter_id' => $chapter->id])
         ->and($hadith->translation->narrator)->toBe('Umar')
-        ->and(HadithVerse::count())->toBe(5);
+        ->and(HadithVerse::count())->toBe(5)
+        ->and($this->purity->refresh()->imported_hadith_count)->toBe(1)
+        ->and($this->muslim->refresh()->imported_hadith_count)->toBe(5);
 });
 
 it('imports from hadithapi.com, where book 0 gives the whole collection and an empty book gives 404', function () {
@@ -135,7 +139,8 @@ it('imports from hadithapi.com, where book 0 gives the whole collection and an e
     expect(HadithVerse::pluck('hadith_number')->all())->toBe(['1', '2'])
         ->and($first->only('volume', 'status', 'heading'))->toBe(['volume' => 1, 'status' => 'Sahih', 'heading' => 'باب'])
         ->and($first->translation->only('narrator', 'heading', 'text'))->toBe(['narrator' => 'Narrated Umar:', 'heading' => 'H', 'text' => 'One'])
-        ->and($this->intro->refresh()->hadith_count)->toBe(2);
+        ->and($this->intro->refresh()->only('hadith_count', 'imported_hadith_count'))->toBe(['hadith_count' => null, 'imported_hadith_count' => 2])
+        ->and($this->intro->hadithTotal())->toBe(2);
 });
 
 it('imports from a JSON file', function () {
@@ -173,7 +178,8 @@ it('keeps the other books when one fails, and never shows the key', function () 
     fakeSunnahHadiths(['sunnah.test/v1/collections/muslim/books/2/hadiths*' => Http::response([], 500)]);
     importHadiths('sunnah', $this->muslim->id)->assertAccepted();
     expect(HadithImportLog::sole()->only('message', 'status', 'done_parts', 'failed_parts'))
-        ->toBe(['message' => '1 book(s) failed. New: 4, Updated: 0', 'status' => HadithImportStatus::PARTIAL, 'done_parts' => ['muslim 1'], 'failed_parts' => ['muslim 2']]);
+        ->toBe(['message' => '1 book(s) failed. New: 4, Updated: 0', 'status' => HadithImportStatus::PARTIAL, 'done_parts' => ['muslim 1'], 'failed_parts' => ['muslim 2']])
+        ->and($this->muslim->refresh()->imported_hadith_count)->toBe(4);
     $this->get(route('cms.hadith-import-logs.index'))->assertSee('Import hadiths again');
 
     Http::fake(['hadithapi.test/*' => Http::failedConnection('Timeout for https://hadithapi.test/?apiKey=hadith-key')]);

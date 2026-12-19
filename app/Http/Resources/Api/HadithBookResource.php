@@ -17,7 +17,7 @@ class HadithBookResource extends JsonResource
             'hadith_start'  => $this->hadith_start,
             'hadith_end'    => $this->hadith_end,
             'chapter_count' => $this->chapter_count,
-            'hadith_count'  => $this->hadith_count,
+            'hadith_count'  => $this->hadithTotal(),
             // 'priority'      => $this->priority,
             // 'is_active'     => $this->is_active,
             'translations'  => HadithBookTranslationResource::collection($this->whenLoaded('translations')),

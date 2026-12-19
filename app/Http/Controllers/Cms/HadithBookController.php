@@ -53,7 +53,7 @@ class HadithBookController extends Controller implements HasMiddleware
         $books = $this->hadithBookRepository->getByCollection($selectedCollectionId);
         $stats = [
             'total_books'   => $books->count(),
-            'total_hadiths' => $books->sum('hadith_count'),
+            'total_hadiths' => $books->sum('imported_hadith_count'),
             'active_books'  => $books->where('is_active', true)->count(),
             'all_books'     => $collections->sum('books_count'),
         ];
@@ -120,7 +120,7 @@ class HadithBookController extends Controller implements HasMiddleware
     }
 
     /**
-     * Reset chapter_count and hadith_count on all books (or one book) from real DB counts.
+     * Count the imported chapters and hadiths of all books (or one book) again, also for their collections.
      */
     public function resetCounts(Request $request): JsonResponse
     {

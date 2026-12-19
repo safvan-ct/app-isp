@@ -3,13 +3,11 @@ namespace App\Services;
 
 use App\Enums\HadithImportType;
 use App\Models\HadithBook;
-use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use App\Models\HadithVerse;
 use App\Models\HadithVerseTranslation;
 use App\Services\HadithCollection\CollectionSource;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 
 /**
  * Imports hadiths. A hadith is recognised by its id at the source, because numbers repeat or are missing.
@@ -64,15 +62,6 @@ class HadithVerseImportService extends HadithPerBookImportService
                 ])
                 ->values()
         ));
-
-        HadithChapter::where('hadith_book_id', $book->id)->update([
-            'hadith_count' => DB::raw('(select count(*) from hadith_verses where hadith_verses.hadith_chapter_id = hadith_chapters.id)'),
-        ]);
-
-        // hadithapi.com does not say how many hadiths a book has.
-        if ($book->hadith_count === null) {
-            $book->update(['hadith_count' => $ids->count()]);
-        }
 
         $updated  = $hadiths->filter(fn(array $row) => $existing->has($row['key']))->count();
         $skipped  = count($rows) - $hadiths->count();

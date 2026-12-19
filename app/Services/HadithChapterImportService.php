@@ -54,8 +54,6 @@ class HadithChapterImportService extends HadithPerBookImportService
             }
         }
 
-        $book->update(['chapter_count' => $book->chapters()->count()]);
-
         return $counts;
     }
 

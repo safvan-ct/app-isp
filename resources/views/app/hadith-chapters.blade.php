@@ -6,7 +6,7 @@
     <x-app.banner :title="$book->translation?->name ?? $book->name">
         <p class="small m-0 mb-2">
             {{ $book->collection->name }} •
-            {{ __('app.hadiths') }}: <strong>{{ $book->hadith_count }}</strong> •
+            {{ __('app.hadiths') }}: <strong>{{ $book->hadithTotal() }}</strong> •
             {{ __('app.chapters') }}: <strong>{{ $book->chapter_count }}</strong>
         </p>
 

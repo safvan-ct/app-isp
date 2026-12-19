@@ -2,9 +2,12 @@
 namespace App\Repository\Hadith;
 
 use App\Enums\HadithCollectionType;
+use App\Models\HadithBook;
+use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class HadithCollectionRepository implements HadithCollectionInterface
 {
@@ -35,11 +38,33 @@ class HadithCollectionRepository implements HadithCollectionInterface
         return $collection->update(['is_active' => ! $collection->is_active]);
     }
 
+    public function refreshStats(int $collectionId, array $bookIds = []): void
+    {
+        // toBase(): new numbers are no change by staff, so updated_at stays.
+        HadithChapter::whereIn('hadith_book_id', $bookIds)->toBase()->update([
+            'hadith_count' => DB::raw('(select count(*) from hadith_verses where hadith_verses.hadith_chapter_id = hadith_chapters.id)'),
+        ]);
+
+        HadithBook::whereIn('id', $bookIds)->toBase()->update([
+            'chapter_count'         => DB::raw('(select nullif(count(*), 0) from hadith_chapters where hadith_chapters.hadith_book_id = hadith_books.id)'),
+            'imported_hadith_count' => DB::raw('(select count(*) from hadith_verses where hadith_verses.hadith_book_id = hadith_books.id)'),
+        ]);
+
+        $inCollection = fn(string $table) => DB::raw(
+            "(select count(*) from {$table} inner join hadith_books on hadith_books.id = {$table}.hadith_book_id where hadith_books.hadith_collection_id = hadith_collections.id)"
+        );
+
+        HadithCollection::whereKey($collectionId)->toBase()->update([
+            'book_count'            => DB::raw('(select count(*) from hadith_books where hadith_books.hadith_collection_id = hadith_collections.id)'),
+            'chapter_count'         => $inCollection('hadith_chapters'),
+            'imported_hadith_count' => $inCollection('hadith_verses'),
+        ]);
+    }
+
     public function getAllWithBookCount(): Collection
     {
         return HadithCollection::query()
             ->withCount(['books', 'books as books_with_chapters_count' => fn($q) => $q->where('chapter_count', '>', 0), 'books as books_with_hadiths_count' => fn($q) => $q->whereHas('verses')])
-            ->withSum('books as chapters_total', 'chapter_count')
             ->orderBy('priority')
             ->orderBy('id')
             ->get();

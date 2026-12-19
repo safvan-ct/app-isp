@@ -196,7 +196,7 @@ it('links each level of the screens to the next', function () {
     $chapter    = HadithChapter::create(['hadith_book_id' => $book->id, 'chapter_number' => 1, 'slug' => 'c1', 'name' => 'C1']);
 
     $this->get(route('cms.hadith-collections.index'))->assertOk()
-        ->assertSee('1,234')->assertSee('of 5,678')
+        ->assertSee('0 of 1,234')
         ->assertSee(route('cms.hadith-books.index', ['collection_id' => $collection->id]))
         ->assertDontSee('Import books</a>', false);
     $collection->update(['type' => 'sunnah', 'has_books' => true, 'has_chapters' => true]);

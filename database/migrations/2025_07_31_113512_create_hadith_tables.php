@@ -22,6 +22,9 @@ return new class extends Migration
             $table->boolean('has_chapters')->default(false);
             $table->unsignedInteger('total_hadith')->default(0);
             $table->unsignedInteger('available_hadith')->default(0);
+            $table->unsignedInteger('book_count')->default(0)->comment('Imported here');
+            $table->unsignedInteger('chapter_count')->default(0)->comment('Imported here');
+            $table->unsignedInteger('imported_hadith_count')->default(0);
             $table->integer('priority')->default(0);
 
             $table->boolean('is_active')->default(true);
@@ -60,8 +63,9 @@ return new class extends Migration
             $table->string('name');
             $table->unsignedInteger('hadith_start')->nullable()->comment('First hadith number, when the source has it');
             $table->unsignedInteger('hadith_end')->nullable();
-            $table->unsignedSmallInteger('chapter_count')->nullable();
-            $table->unsignedSmallInteger('hadith_count')->nullable();
+            $table->unsignedSmallInteger('chapter_count')->nullable()->comment('Imported here, null = none');
+            $table->unsignedSmallInteger('hadith_count')->nullable()->comment('According to the source, null = it does not say');
+            $table->unsignedSmallInteger('imported_hadith_count')->default(0);
             $table->integer('priority')->default(0);
 
             $table->boolean('is_active')->default(true);
@@ -106,7 +110,7 @@ return new class extends Migration
             $table->string('chapter_number', 30)->comment('As the source writes it: 1, 5B. Can repeat in a book');
             $table->string('slug');
             $table->text('name');
-            $table->unsignedSmallInteger('hadith_count')->nullable();
+            $table->unsignedSmallInteger('hadith_count')->nullable()->comment('Imported here');
             $table->integer('sort')->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();

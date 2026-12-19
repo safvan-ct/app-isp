@@ -111,7 +111,7 @@
                                 @endcan
                                 @can('update hadith-chapter')
                                     <li><button type="button" class="dropdown-item"
-                                            onclick="openEditModal({{ json_encode($chapter->only('id', 'chapter_number', 'name', 'slug', 'hadith_count', 'sort')) }})">Edit</button></li>
+                                            onclick="openEditModal({{ json_encode($chapter->only('id', 'chapter_number', 'name', 'slug', 'sort')) }})">Edit</button></li>
                                 @endcan
                             </x-cms.row-menu>
                         @endcanany
@@ -163,13 +163,7 @@
                                     placeholder="chapter-slug">
                             </div>
 
-                            <div class="col-md-3">
-                                <label for="modal_hadith_count" class="form-label fw-semibold">Hadiths Count</label>
-                                <input type="number" id="modal_hadith_count" class="form-control rounded-3"
-                                    placeholder="0">
-                            </div>
-
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <label for="modal_sort" class="form-label fw-semibold">Sort Order</label>
                                 <input type="number" id="modal_sort" class="form-control rounded-3" placeholder="1">
                             </div>
@@ -193,7 +187,6 @@
             $('#modal_chapter_number').val(chap.chapter_number);
             $('#modal_chapter_name').val(chap.name);
             $('#modal_slug').val(chap.slug);
-            $('#modal_hadith_count').val(chap.hadith_count ?? '');
             $('#modal_sort').val(chap.sort || 1);
 
             $('#editChapterModal').modal('show');
@@ -213,7 +206,6 @@
                 chapter_number: $('#modal_chapter_number').val(),
                 name: name,
                 slug: $('#modal_slug').val(),
-                hadith_count: $('#modal_hadith_count').val(),
                 sort: $('#modal_sort').val(),
             };
 

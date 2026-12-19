@@ -26,7 +26,7 @@
                         </div>
 
                         <p class="small text-muted mb-2">
-                            {{ __('app.hadiths') }}: <strong>{{ $item->hadith_count }}</strong> •
+                            {{ __('app.hadiths') }}: <strong>{{ $item->hadithTotal() }}</strong> •
                             {{ __('app.chapters') }}: <strong>{{ $item->chapter_count }}</strong>
                         </p>
 

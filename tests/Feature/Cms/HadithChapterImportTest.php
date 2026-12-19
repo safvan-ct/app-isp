@@ -77,7 +77,8 @@ it('imports the chapters of every book that has them', function () {
         ->and($chapters[2]->name)->toBe('باب')
         ->and($chapters[2]->translations->pluck('lang')->all())->toBe(['ar'])
         ->and($this->faith->refresh()->chapter_count)->toBe(4)
-        ->and($this->look->refresh()->chapter_count)->toBeNull();
+        ->and($this->look->refresh()->chapter_count)->toBeNull()
+        ->and($this->muslim->refresh()->only('book_count', 'chapter_count'))->toBe(['book_count' => 2, 'chapter_count' => 5]);
     $this->assertDatabaseHas('hadith_chapter_translations', ['hadith_chapter_id' => $chapters[0]->id, 'lang' => 'en', 'description' => 'It & its parts']);
 
     $this->get(route('cms.hadith-import-logs.index'))->assertOk()->assertSee('3 of 3 books done')->assertSee('View the chapters');

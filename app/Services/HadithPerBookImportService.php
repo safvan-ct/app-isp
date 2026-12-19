@@ -6,6 +6,7 @@ use App\Enums\HadithImportType;
 use App\Models\HadithBook;
 use App\Models\HadithCollection;
 use App\Models\HadithImportLog;
+use App\Repository\Hadith\HadithCollectionInterface;
 use App\Services\HadithCollection\CollectionSource;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -28,6 +29,7 @@ abstract class HadithPerBookImportService
     public function __construct(
         protected HadithCollectionImportService $collectionImportService,
         protected HadithImportLogService $importLogService,
+        protected HadithCollectionInterface $hadithCollectionRepository,
     ) {}
 
     abstract protected function type(): HadithImportType;
@@ -140,6 +142,9 @@ abstract class HadithPerBookImportService
                         $this->importLogService->partFailed($log, $part);
                     }
                 }
+
+                // After every group, so the numbers are also right when the import is cut off.
+                $this->hadithCollectionRepository->refreshStats($collection->id, $books->modelKeys());
 
                 if ($inARow >= self::MAX_FAILURES) {
                     $warnings[] = "Stopped after {$inARow} failed books in a row. The books after them were not requested.";

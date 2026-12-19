@@ -65,6 +65,8 @@ it('imports the books of every collection of a source', function () {
         ->toBe(['number' => '-8', 'name' => 'Eight b', 'hadith_start' => 15, 'hadith_end' => 19, 'hadith_count' => 5])
         ->and($books[2]->translations->pluck('name', 'lang')->all())->toBe(['en' => 'Eight b', 'ar' => 'Eight b عربي']);
 
+    expect($this->shamail->refresh()->book_count)->toBe(4);
+
     $log = HadithImportLog::sole();
     expect($log->only('title', 'hadith_collection_id', 'status', 'total_parts', 'done_parts', 'results', 'issues'))->toBe([
         'title'                => 'All collections',
@@ -80,6 +82,7 @@ it('imports the books of every collection of a source', function () {
     $books[1]->update(['priority' => 50, 'is_active' => false, 'name' => 'Old', 'hadith_count' => 1]);
     importBooks('sunnah', $this->shamail->id)->assertOk()->assertJson(['new_count' => 0, 'updated_count' => 4]);
     expect(HadithBook::count())->toBe(4)
+        ->and($this->shamail->refresh()->book_count)->toBe(4)
         ->and($books[1]->refresh()->only('name', 'priority', 'is_active', 'hadith_count'))->toBe(['name' => 'Eight', 'priority' => 50, 'is_active' => false, 'hadith_count' => 5])
         ->and(HadithImportLog::latest('id')->first()->only('title', 'hadith_collection_id'))->toBe(['title' => "Ash-Shama'il", 'hadith_collection_id' => $this->shamail->id]);
 

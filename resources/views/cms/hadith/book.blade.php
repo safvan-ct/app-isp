@@ -7,7 +7,11 @@
     $importOptions = $collections
         ->groupBy(fn($collection) => $collection->type->value)
         ->map(fn($group) => $group->map(fn($collection) => $collection->only('id', 'name')));
-    $range = fn($book) => $book->hadith_start ? "{$book->hadith_start}–{$book->hadith_end}" : ($book->hadith_count ? number_format($book->hadith_count) : '–');
+    // Imported here, and how many the source has when that differs: "6,678 of 7,276"
+    $count = fn(int $imported, ?int $source) => match (true) {
+        $source && $source !== $imported => number_format($imported) . ' of ' . number_format($source),
+        default => $imported ? number_format($imported) : '–',
+    };
     $waiting = $states->countBy(fn($state) => $state->value);
     // The import that comes next for the whole collection: chapters before hadiths.
     $next = collect([HadithSetupState::NEEDS_CHAPTERS, HadithSetupState::NEEDS_HADITHS])->first(fn($state) => $waiting->has($state->value));
@@ -18,7 +22,7 @@
     ]));
     $cards = [
         ['Books', $stats['total_books']],
-        ['Hadiths in these books', $stats['total_hadiths']],
+        ['Hadiths imported', $stats['total_hadiths']],
         $next === HadithSetupState::NEEDS_CHAPTERS
             ? ['Waiting for chapters', $waiting['needs_chapters'], ['filter' => ['import', 'needs_chapters']]]
             : ['Waiting for hadiths', $waiting->get('needs_hadiths', 0), ['filter' => ['import', 'needs_hadiths']]],
@@ -102,10 +106,15 @@
                         <a class="row-title"
                             href="{{ route($selected->has_chapters || $book->chapter_count ? 'cms.hadith-chapters.index' : 'cms.hadith-verses.index', ['book_id' => $book->id]) }}">{{ $book->name }}</a>
                         <div class="row-meta d-md-none">
-                            Book {{ $book->number }}{{ $range($book) !== '–' ? ', hadiths ' . $range($book) : '' }}{{ $book->chapter_count ? ", {$book->chapter_count} chapters" : '' }}
+                            Book {{ $book->number }}{{ $book->hadithTotal() ? ', ' . $count($book->imported_hadith_count, $book->hadith_count) . ' hadiths' : '' }}{{ $book->chapter_count ? ", {$book->chapter_count} chapters" : '' }}
                         </div>
                     </td>
-                    <td class="num">{{ $range($book) }}</td>
+                    <td class="num">
+                        {{ $count($book->imported_hadith_count, $book->hadith_count) }}
+                        @if ($book->hadith_start)
+                            <div class="row-meta">No. {{ $book->hadith_start }}–{{ $book->hadith_end }}</div>
+                        @endif
+                    </td>
                     <td class="num">{{ $book->chapter_count ?: '–' }}</td>
                     <td class="step">
                         @if ($state->isWaiting() && Auth::user()->can($state->permission()))

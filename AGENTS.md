@@ -248,7 +248,7 @@ Common: `translation` (language code), `active` (default true), `per_page` (1–
 - `hadith_number` is **text** (`1`, `8 a`, `4513, 4514`), can repeat inside a book and can be null. A lookup by number gives the first match. `hadith_chapter_id` is null for a hadith without chapter. `status` is the grading and `graded_by` who gave it.
 - Hadiths come in the order of the source (`sort`). Those in a chapter that is switched off are left out.
 - A collection has `type, has_books, has_chapters, total_hadith, available_hadith` (from its source) and `book_count` (active books linked here). The same slug can exist in two types.
-- A hadith book has `number` (text: `1`, `35b`, `introduction`), `hadith_start`, `hadith_end` and `hadith_count` (null when the source does not say) and `collection: {id, type, slug, name}`. The writer is on the collection.
+- A hadith book has `number` (text: `1`, `35b`, `introduction`), `hadith_start`, `hadith_end` and `hadith_count` (the number of the source, or what is imported here when the source does not say) and `collection: {id, type, slug, name}`. The writer is on the collection.
 - Switching a collection off hides it from `/hadith/collections` and empties `?collection=`. Its books stay in every other response.
 - **A "module" in the API is a row of the `chapters` table.** A "surah" is a `quran_chapters` row.
 - Exact fields: `app/Http/Resources/Api/`. Return data through a resource, never a raw model.
@@ -285,7 +285,7 @@ courses ─┬─ course_translations ── author_id → instructors (set null
 ```
 
 - Quran and Hadith translations store `created_by → users`. A user who created one cannot be hard-deleted; `users` uses soft deletes.
-- `hadith_books.chapter_count`, `hadith_books.hadith_count` and `hadith_chapters.hadith_count` are stored numbers. `resetCounts` recalculates them from real rows. The books and chapters screens hide that button: the hadith import sets the count of chapters, and `hadith_count` of a book comes from the source (from the real rows when the source does not say).
+- **Hadith stats** are stored numbers of two kinds. From the source: `hadith_collections.total_hadith` and `available_hadith`, `hadith_books.hadith_count` (null when the source does not say). Imported here, hidden rows included: `hadith_collections.book_count`, `chapter_count` and `imported_hadith_count`, `hadith_books.chapter_count` and `imported_hadith_count`, `hadith_chapters.hadith_count`. Only `HadithCollectionRepository::refreshStats()` writes the imported ones: every import calls it, and so does `hadith-books/reset-counts`. The CMS shows both: "6,678 of 7,276". Visitors and the API get `HadithBook::hadithTotal()`.
 - `hadith_chapters.source_key` is the id of the chapter at the source (`1.10`). Sort chapters by `sort`, then `id`, never by `chapter_number`: as text, 10 comes before 2. The same goes for hadiths: `hadith_verses.source_key` is their id at the source (`urn` of sunnah.com), and `hadith_number` is text.
 - `hadith_verses.hadith_chapter_id` is null when the book has no chapters. Deleting a chapter keeps its hadiths.
 - `quran_verse_translations` repeats `quran_chapter_id` and `number_in_chapter`. Keep them equal to the verse.

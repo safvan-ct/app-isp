@@ -7,6 +7,7 @@ use App\Models\HadithBook;
 use App\Models\HadithBookTranslation;
 use App\Models\HadithCollection;
 use App\Models\HadithImportLog;
+use App\Repository\Hadith\HadithCollectionInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -24,6 +25,7 @@ class HadithBookImportService
     public function __construct(
         protected HadithCollectionImportService $collectionImportService,
         protected HadithImportLogService $importLogService,
+        protected HadithCollectionInterface $hadithCollectionRepository,
     ) {}
 
     /**
@@ -62,6 +64,7 @@ class HadithBookImportService
 
                 if ($rows) {
                     $results[] = ['name' => $collection->name] + DB::transaction(fn() => $this->save($collection, $rows, $userId));
+                    $this->hadithCollectionRepository->refreshStats($collection->id);
                 } else {
                     $warnings[] = "Collection \"{$collection->name}\": The source has no books.";
                 }

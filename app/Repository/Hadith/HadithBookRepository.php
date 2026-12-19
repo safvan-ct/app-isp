@@ -8,9 +8,13 @@ use Illuminate\Support\Collection;
 
 class HadithBookRepository implements HadithBookInterface
 {
+    public function __construct(
+        protected HadithCollectionInterface $hadithCollectionRepository
+    ) {}
+
     public function dataTable(): Builder
     {
-        return HadithBook::select('id', 'hadith_collection_id', 'number', 'name', 'slug', 'hadith_start', 'hadith_end', 'chapter_count', 'hadith_count', 'priority', 'is_active');
+        return HadithBook::select('id', 'hadith_collection_id', 'number', 'name', 'slug', 'hadith_start', 'hadith_end', 'chapter_count', 'hadith_count', 'imported_hadith_count', 'priority', 'is_active');
     }
 
     public function find(int | string $id): ?HadithBook
@@ -41,14 +45,10 @@ class HadithBookRepository implements HadithBookInterface
     {
         $books = HadithBook::query()
             ->when($bookId, fn($q) => $q->where('id', $bookId))
-            ->withCount(['chapters', 'verses'])
-            ->get();
+            ->get(['id', 'hadith_collection_id']);
 
-        foreach ($books as $book) {
-            $book->update([
-                'chapter_count' => $book->chapters_count,
-                'hadith_count'  => $book->verses_count,
-            ]);
+        foreach ($books->groupBy('hadith_collection_id') as $collectionId => $ofCollection) {
+            $this->hadithCollectionRepository->refreshStats($collectionId, $ofCollection->modelKeys());
         }
 
         return $books->count();
@@ -71,7 +71,7 @@ class HadithBookRepository implements HadithBookInterface
 
     public function getWithTranslations(): Collection
     {
-        return HadithBook::select('id', 'hadith_collection_id', 'name', 'slug', 'chapter_count', 'hadith_count')
+        return HadithBook::select('id', 'hadith_collection_id', 'name', 'slug', 'chapter_count', 'hadith_count', 'imported_hadith_count')
             ->with(['translations', 'collection:id,name'])
             ->whereHas('verses', fn($q) => $q->active())
             ->active()
@@ -83,7 +83,7 @@ class HadithBookRepository implements HadithBookInterface
 
     public function getWithChapters(int | string $id): ?HadithBook
     {
-        return HadithBook::select('id', 'hadith_collection_id', 'name', 'slug', 'chapter_count', 'hadith_count')
+        return HadithBook::select('id', 'hadith_collection_id', 'name', 'slug', 'chapter_count', 'hadith_count', 'imported_hadith_count')
             ->with([
                 'translations',
                 'collection:id,name',
@@ -101,7 +101,7 @@ class HadithBookRepository implements HadithBookInterface
     public function getPaginatedWithFilters(array $filters, int $perPage): CursorPaginator
     {
         $query = HadithBook::query()
-            ->select('id', 'hadith_collection_id', 'number', 'name', 'slug', 'hadith_start', 'hadith_end', 'chapter_count', 'hadith_count', 'priority', 'is_active');
+            ->select('id', 'hadith_collection_id', 'number', 'name', 'slug', 'hadith_start', 'hadith_end', 'chapter_count', 'hadith_count', 'imported_hadith_count', 'priority', 'is_active');
 
         // Filter by active status (defaults to true)
         $active = isset($filters['active']) ? filter_var($filters['active'], FILTER_VALIDATE_BOOLEAN) : true;

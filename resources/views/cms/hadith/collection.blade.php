@@ -1,6 +1,11 @@
 @extends('layouts.cms')
 
 @php
+    // Imported here, and how many the source has when that differs: "6,678 of 7,276"
+    $count = fn(int $imported, ?int $source) => match (true) {
+        $source && $source !== $imported => number_format($imported) . ' of ' . number_format($source),
+        default => $imported ? number_format($imported) : '–',
+    };
     $waiting = $states->countBy(fn($state) => $state->filter());
     $stats = [
         ['Collections', $collections->count()],
@@ -92,9 +97,9 @@
                 @php
                     $state = $states[$collection->id];
                     $facts = array_filter([
-                        $collection->books_count ? number_format($collection->books_count) . ' books' : null,
-                        $collection->chapters_total ? number_format($collection->chapters_total) . ' chapters' : null,
-                        $collection->available_hadith ? number_format($collection->available_hadith) . ' hadiths' : null,
+                        $collection->book_count ? number_format($collection->book_count) . ' books' : null,
+                        $collection->chapter_count ? number_format($collection->chapter_count) . ' chapters' : null,
+                        $collection->available_hadith || $collection->imported_hadith_count ? $count($collection->imported_hadith_count, $collection->available_hadith) . ' hadiths' : null,
                     ]);
                 @endphp
                 <tr data-row data-search="{{ Str::lower("{$collection->name} {$collection->slug} {$collection->writer}") }}"
@@ -111,15 +116,9 @@
                             <span class="d-block d-md-none">{{ implode(', ', $facts) }}</span>
                         </div>
                     </td>
-                    <td class="num">{{ $collection->books_count ? number_format($collection->books_count) : '–' }}</td>
-                    <td class="num">{{ $collection->chapters_total ? number_format($collection->chapters_total) : '–' }}</td>
-                    <td class="num">
-                        {{-- Sources are often a few hadiths off: name the total only when a real part is missing. --}}
-                        {{ $collection->available_hadith ? number_format($collection->available_hadith) : '–' }}
-                        @if ($collection->available_hadith && $collection->available_hadith < $collection->total_hadith * 0.95)
-                            <div class="row-meta">of {{ number_format($collection->total_hadith) }}</div>
-                        @endif
-                    </td>
+                    <td class="num">{{ $collection->book_count ? number_format($collection->book_count) : '–' }}</td>
+                    <td class="num">{{ $collection->chapter_count ? number_format($collection->chapter_count) : '–' }}</td>
+                    <td class="num">{{ $count($collection->imported_hadith_count, $collection->available_hadith) }}</td>
                     <td class="step">
                         @if ($state->isWaiting() && Auth::user()->can($state->permission()))
                             <a class="btn btn-sm btn-outline-primary"

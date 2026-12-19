@@ -28,7 +28,6 @@ class StoreRequest extends FormRequest
                     ->where(fn($q) => $q->where('hadith_book_id', $chapter?->hadith_book_id))
                     ->ignore($chapter?->id),
             ],
-            'hadith_count'   => ['nullable', 'integer', 'min:0'],
             'sort'           => ['sometimes', 'required', 'integer', 'min:0'],
         ];
     }

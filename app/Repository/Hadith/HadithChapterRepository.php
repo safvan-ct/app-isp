@@ -101,7 +101,7 @@ class HadithChapterRepository implements HadithChapterInterface
             ->with([
                 'translations',
                 'book' => fn($q) => $q
-                    ->select('id', 'name', 'slug', 'hadith_collection_id', 'hadith_count', 'chapter_count')
+                    ->select('id', 'name', 'slug', 'hadith_collection_id', 'hadith_count', 'imported_hadith_count', 'chapter_count')
                     ->with(['translations', 'collection:id,name'])
                     ->active(),
             ])

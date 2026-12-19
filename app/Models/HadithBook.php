@@ -41,6 +41,12 @@ class HadithBook extends Model
         return "{$this->collection->name}: {$this->name}";
     }
 
+    /** For visitors: the number of the source, or what is imported here when the source does not say. */
+    public function hadithTotal(): ?int
+    {
+        return $this->hadith_count ?? ($this->imported_hadith_count ?: null);
+    }
+
     // --------------------
     // Translations
     // --------------------

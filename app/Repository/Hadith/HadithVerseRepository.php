@@ -103,7 +103,7 @@ class HadithVerseRepository implements HadithVerseInterface
             ->with([
                 'translations',
                 'chapter' => fn($q) => $q->select('id', 'hadith_book_id', 'chapter_number', 'name')->with('translations'),
-                'book'    => fn($q) => $q->select('id', 'name', 'slug', 'hadith_count', 'chapter_count')->with('translations'),
+                'book'    => fn($q) => $q->select('id', 'name', 'slug', 'hadith_count', 'imported_hadith_count', 'chapter_count')->with('translations'),
             ])
             ->where('hadith_book_id', $bookId)
             ->where('hadith_number', $hadithNumber)
