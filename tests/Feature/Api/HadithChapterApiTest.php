@@ -17,15 +17,10 @@ it('can fetch paginated active chapters of a book with translations by default',
     $user = User::factory()->create();
 
     // Create active book
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'          => 'Sahih Al-Bukhari',
         'slug'          => 'sahih-al-bukhari',
-        'abbreviation'  => 'Bukhari',
-        'writer'        => 'Al-Bukhari',
-        'status'        => 'Sahih',
-        'group' => 'Sihah al-Sittah',
         'hadith_collection_id' => HadithCollection::create(['type' => 'sunnah', 'name' => 'Sihah al-Sittah', 'slug' => 'sihah-al-sittah'])->id,
-        'life_span'     => '194-256 AH',
         'chapter_count' => 97,
         'hadith_count'  => 7563,
         'priority'      => 1,
@@ -36,7 +31,6 @@ it('can fetch paginated active chapters of a book with translations by default',
         'hadith_book_id' => $book->id,
         'lang'           => 'en',
         'name'           => 'English Sahih Al-Bukhari',
-        'writer'         => 'Translator Bukhari',
         'created_by'     => $user->id,
         'is_active'      => true,
     ]);
@@ -85,12 +79,10 @@ it('can fetch paginated active chapters of a book with translations by default',
             'id',
             'name',
             'slug',
-            'abbreviation',
-            'writer',
-            'status',
-            'group',
             'collection' => ['id', 'type', 'slug', 'name'],
-            'life_span',
+            'number',
+            'hadith_start',
+            'hadith_end',
             'chapter_count',
             'hadith_count',
             'translations' => [
@@ -100,10 +92,6 @@ it('can fetch paginated active chapters of a book with translations by default',
                     'lang',
                     'name',
                     'name_romanized',
-                    'writer',
-                    'writer_romanized',
-                    'status_romanized',
-                    'life_span_romanized',
                     'chapter_count_romanized',
                     'hadith_count_romanized',
                     'description',
@@ -155,7 +143,7 @@ it('returns 404 for invalid or inactive book slug', function () {
     $response = $this->getJson('/api/v1/hadith/books/invalid-slug/chapters');
     $response->assertStatus(404);
 
-    $inactiveBook = HadithBook::create([
+    $inactiveBook = createHadithBook([
         'name'      => 'Inactive Book',
         'slug'      => 'inactive-book',
         'is_active' => false,
@@ -168,7 +156,7 @@ it('returns 404 for invalid or inactive book slug', function () {
 it('can filter chapters by chapter name', function () {
     $user = User::factory()->create();
 
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -223,7 +211,7 @@ it('can filter chapters by chapter name', function () {
 it('loads only the requested translation without hiding untranslated chapters', function () {
     $user = User::factory()->create();
 
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -279,7 +267,7 @@ it('loads only the requested translation without hiding untranslated chapters', 
 });
 
 it('validates request parameters', function () {
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -295,7 +283,7 @@ it('validates request parameters', function () {
 });
 
 it('limits request rate', function () {
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -313,7 +301,7 @@ it('limits request rate', function () {
 it('can fetch all active chapters of Hadith book non-paginated', function () {
     $user = User::factory()->create();
 
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -346,7 +334,7 @@ it('can fetch all active chapters of Hadith book non-paginated', function () {
 it('can fetch minimal fields for Hadith chapters', function () {
     $user = User::factory()->create();
 
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,

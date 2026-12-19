@@ -29,7 +29,7 @@ it('renders quran pages and references', function () {
 });
 
 it('renders hadith pages and references', function () {
-    $book    = HadithBook::create(['name' => 'Bukhari', 'slug' => 'sahih-bukhari']);
+    $book    = createHadithBook(['name' => 'Bukhari', 'slug' => 'sahih-bukhari']);
     $chapter = HadithChapter::create(['hadith_book_id' => $book->id, 'chapter_number' => 1, 'slug' => 'revelation', 'name' => 'Revelation']);
     HadithVerse::create(['hadith_book_id' => $book->id, 'hadith_chapter_id' => $chapter->id, 'hadith_number' => 5, 'text' => 'hadith-five']);
 

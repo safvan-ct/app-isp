@@ -5,8 +5,7 @@
 @section('content')
     <x-app.banner :title="$book->translation?->name ?? $book->name">
         <p class="small m-0 mb-2">
-            {{ $book->translation?->writer ?? $book->writer }}
-            <span class="text-muted">({{ $book->life_span }}H)</span> •
+            {{ $book->collection->name }} •
             {{ __('app.hadiths') }}: <strong>{{ $book->hadith_count }}</strong> •
             {{ __('app.chapters') }}: <strong>{{ $book->chapter_count }}</strong>
         </p>

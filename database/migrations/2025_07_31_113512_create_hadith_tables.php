@@ -38,6 +38,7 @@ return new class extends Migration
 
             $table->string('name');
             $table->string('name_romanized')->nullable();
+            $table->string('writer')->nullable();
             $table->text('description')->nullable();
             $table->foreignId('created_by')->constrained('users')->onDelete('RESTRICT');
 
@@ -49,18 +50,16 @@ return new class extends Migration
             $table->index('created_by');
         });
 
-        // 2. Books
+        // 2. Books: the parts of a collection, such as "Revelation" in Sahih al-Bukhari
         Schema::create('hadith_books', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('hadith_collection_id')->nullable()->constrained('hadith_collections')->onDelete('RESTRICT');
+            $table->foreignId('hadith_collection_id')->constrained('hadith_collections')->onDelete('RESTRICT');
 
+            $table->string('number', 30)->comment('As the source writes it: 1, 35b, introduction, -8');
+            $table->string('slug')->unique()->comment('{type}-{collection}-{number}');
             $table->string('name');
-            $table->string('slug')->unique();
-            $table->string('abbreviation')->nullable();
-            $table->string('writer')->nullable();
-            $table->string('status')->nullable();
-            $table->string('group')->nullable();
-            $table->string('life_span')->nullable();
+            $table->unsignedInteger('hadith_start')->nullable()->comment('First hadith number, when the source has it');
+            $table->unsignedInteger('hadith_end')->nullable();
             $table->unsignedSmallInteger('chapter_count')->nullable();
             $table->unsignedSmallInteger('hadith_count')->nullable();
             $table->integer('priority')->default(0);
@@ -68,6 +67,7 @@ return new class extends Migration
             $table->boolean('is_active')->default(true);
             $table->timestamps();
 
+            $table->unique(['hadith_collection_id', 'number']);
             $table->index('is_active');
         });
 
@@ -78,11 +78,6 @@ return new class extends Migration
 
             $table->string('name');
             $table->string('name_romanized')->nullable();
-            $table->string('writer')->nullable();
-            $table->string('writer_romanized')->nullable();
-            $table->string('status_romanized')->nullable();
-
-            $table->string('life_span_romanized')->nullable();
             $table->string('chapter_count_romanized')->nullable();
             $table->string('hadith_count_romanized')->nullable();
 
@@ -178,44 +173,34 @@ return new class extends Migration
             $table->index('created_by');
         });
 
-        // 5. Import logs
-        Schema::create('hadith_verse_import_logs', function (Blueprint $table) {
+        // 5. Import log: one row for every run of any hadith import
+        Schema::create('hadith_import_logs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('hadith_book_id')->constrained('hadith_books')->onDelete('CASCADE');
-            $table->foreignId('hadith_chapter_id')->nullable()->constrained('hadith_chapters')->onDelete('CASCADE');
-
-            // Page tracking
-            $table->unsignedInteger('total_pages')->default(0);
-            $table->json('success_pages')->nullable()->comment('Array of successfully imported page numbers');
-            $table->json('failed_pages')->nullable()->comment('Array of page numbers that failed');
-            $table->json('failed_hadiths')->nullable()->comment('Array of {page, hadith_id, reason}');
-
-            // Status: pending | in_progress | completed | failed
-            $table->string('status', 20)->default('pending');
-            $table->timestamp('started_at')->nullable();
-            $table->timestamp('completed_at')->nullable();
-            $table->timestamps();
-
-            // One log per book+chapter combo (null chapter = whole-book import)
-            $table->unique(['hadith_book_id', 'hadith_chapter_id'], 'unique_book_chapter_log');
-            $table->index('status');
-        });
-
-        Schema::create('hadith_json_import_logs', function (Blueprint $table) {
-            $table->id();
-            $table->string('source_file')->unique();
+            $table->string('type', 20)->comment('collections | books | verses');
+            $table->string('source', 20)->comment('sunnah | hadith | other');
+            $table->string('title')->comment('Readable name, kept when the collection or book is deleted');
+            $table->foreignId('hadith_collection_id')->nullable()->constrained('hadith_collections')->nullOnDelete();
             $table->foreignId('hadith_book_id')->nullable()->constrained('hadith_books')->nullOnDelete();
+            $table->foreignId('hadith_chapter_id')->nullable()->constrained('hadith_chapters')->nullOnDelete();
 
-            $table->unsignedTinyInteger('total_steps')->default(3);
-            $table->json('success_steps')->nullable();
-            $table->json('failed_steps')->nullable();
-            $table->json('failed_items')->nullable();
+            $table->string('status', 20)->comment('running | completed | partial | failed');
+            $table->unsignedInteger('total_parts')->nullable()->comment('Collections or pages, depending on type');
+            $table->json('done_parts')->nullable()->comment('Also used to resume an import');
+            $table->json('failed_parts')->nullable();
 
-            $table->string('status', 20)->default('pending');
+            $table->unsignedInteger('new_count')->default(0);
+            $table->unsignedInteger('updated_count')->default(0);
+            $table->unsignedInteger('skipped_count')->default(0);
+            $table->text('message')->nullable();
+            $table->json('results')->nullable()->comment('[{name, new, updated}], one per collection');
+            $table->json('issues')->nullable()->comment('[{reason, unit, count, refs}]');
+
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('started_at')->nullable();
             $table->timestamp('completed_at')->nullable();
             $table->timestamps();
 
+            $table->index(['type', 'source', 'title']);
             $table->index('status');
         });
     }
@@ -225,8 +210,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('hadith_json_import_logs');
-        Schema::dropIfExists('hadith_verse_import_logs');
+        Schema::dropIfExists('hadith_import_logs');
         Schema::dropIfExists('hadith_verse_translations');
         Schema::dropIfExists('hadith_verses');
         Schema::dropIfExists('hadith_chapter_translations');

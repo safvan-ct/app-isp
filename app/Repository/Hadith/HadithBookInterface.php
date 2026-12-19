@@ -17,11 +17,13 @@ interface HadithBookInterface
     /** Recount chapters and hadiths from real rows. Returns the number of books updated. */
     public function resetCounts(?int $bookId = null): int;
 
-    /** Every book, active or not, in CMS display order. */
-    public function getAllByPriority(): Collection;
+    /** Every book of one collection, active or not, in display order. */
+    public function getByCollection(?int $collectionId): Collection;
 
-    /** Id, name and translations only, for book pickers. */
+    /** Id, name and collection of every book, for CMS book pickers (see HadithBook::displayName). */
     public function getOptions(): Collection;
+
+    /** For the public site: active books that have hadiths. */
     public function getWithTranslations(): Collection;
     public function getWithChapters(int | string $id): ?HadithBook;
     public function getPaginatedWithFilters(array $filters, int $perPage): CursorPaginator;

@@ -1,7 +1,9 @@
 <?php
 namespace App\Http\Requests\Api;
 
+use App\Enums\HadithCollectionType;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class GetHadithBooksRequest extends FormRequest
 {
@@ -20,6 +22,7 @@ class GetHadithBooksRequest extends FormRequest
     {
         return [
             'book_name'   => ['nullable', 'string', 'max:255'],
+            'type'        => ['nullable', Rule::enum(HadithCollectionType::class)],
             'collection'  => ['nullable', 'string', 'max:191'],
             'translation' => ['nullable', 'string', 'max:10'],
             'active'      => ['nullable', 'boolean'],

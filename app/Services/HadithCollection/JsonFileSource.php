@@ -1,31 +1,25 @@
 <?php
 namespace App\Services\HadithCollection;
 
-use App\Services\HadithJsonImportService;
+use App\Models\HadithCollection;
 use RuntimeException;
 
-/** database/hadees/*.json, the same files the JSON verse import reads */
+/** database/hadees/{collection slug}.json. The "chapters" of a file are the books of its collection. */
 class JsonFileSource implements CollectionSource
 {
-    public function __construct(protected HadithJsonImportService $jsonImportService)
-    {}
-
     public function collections(): array
     {
-        return array_map(function (string $file) {
-            $data = json_decode(file_get_contents(database_path("hadees/{$file}.json")), true);
-            $meta = $data['metadata'] ?? null;
-
-            if (! $meta || empty($meta['english']['title'])) {
-                throw new RuntimeException("{$file}.json is not valid JSON or has no English title.");
-            }
+        return array_map(function (string $path) {
+            $slug = basename($path, '.json');
+            $data = $this->read($slug);
+            $meta = $data['metadata'];
 
             return [
-                'slug'             => $this->jsonImportService->bookSlug($file, $meta['english']['title']),
+                'slug'             => $slug,
                 'name'             => $meta['english']['title'],
                 'writer'           => $meta['english']['author'] ?? null,
-                'has_books'        => false,
-                'has_chapters'     => ! empty($data['chapters']),
+                'has_books'        => ! empty($data['chapters']),
+                'has_chapters'     => false,
                 'total_hadith'     => (int) ($meta['length'] ?? 0),
                 'available_hadith' => count($data['hadiths'] ?? []),
                 'translations'     => collect(['en' => 'english', 'ar' => 'arabic'])
@@ -34,6 +28,45 @@ class JsonFileSource implements CollectionSource
                         'description' => ($meta[$key]['introduction'] ?? null) ?: null,
                     ])->all(),
             ];
-        }, $this->jsonImportService->availableFiles());
+        }, glob(database_path('hadees/*.json')) ?: []);
+    }
+
+    public function books(HadithCollection $collection): array
+    {
+        // A collection of type Other that staff added by hand has no file.
+        if (! is_file($this->path($collection->slug))) {
+            return [];
+        }
+
+        $data    = $this->read($collection->slug);
+        $numbers = collect($data['hadiths'] ?? [])->groupBy('chapterId')->map->pluck('idInBook');
+
+        return array_map(function (array $chapter) use ($numbers) {
+            $hadiths = $numbers->get($chapter['id']);
+
+            return [
+                'number'       => (string) $chapter['id'],
+                'hadith_start' => $hadiths?->min(),
+                'hadith_end'   => $hadiths?->max(),
+                'hadith_count' => $hadiths?->count() ?? 0,
+                'names'        => ['en' => $chapter['english'] ?? null, 'ar' => $chapter['arabic'] ?? null],
+            ];
+        }, $data['chapters'] ?? []);
+    }
+
+    private function read(string $slug): array
+    {
+        $data = json_decode(file_get_contents($this->path($slug)), true);
+
+        if (empty($data['metadata']['english']['title'])) {
+            throw new RuntimeException("{$slug}.json is not valid JSON or has no English title.");
+        }
+
+        return $data;
+    }
+
+    private function path(string $slug): string
+    {
+        return database_path('hadees/' . basename($slug) . '.json');
     }
 }

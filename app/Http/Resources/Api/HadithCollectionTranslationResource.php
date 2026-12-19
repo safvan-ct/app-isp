@@ -14,6 +14,7 @@ class HadithCollectionTranslationResource extends JsonResource
             'lang'                 => $this->lang,
             'name'                 => $this->name,
             'name_romanized'       => $this->name_romanized,
+            'writer'               => $this->writer,
             'description'          => $this->description,
         ];
     }

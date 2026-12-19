@@ -178,179 +178,127 @@
 @endpush
 
 @section('content')
-    <x-cms.page-header title="Hadith Books Management" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Hadith Books']]" />
+    <x-cms.page-header title="Hadith Books" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Hadith Books']]" />
+
+    @php
+        $selected = $collections->firstWhere('id', $selectedCollectionId);
+        $cards = [
+            ['Books in this Collection', 'ti-book', 'primary', number_format($stats['total_books'])],
+            ['Hadiths', 'ti-notes', 'success', $stats['total_hadiths'] ? number_format($stats['total_hadiths']) : '–'],
+            ['Active', 'ti-circle-check', 'warning', $stats['active_books'] . ' / ' . $stats['total_books']],
+            ['Books in all Collections', 'ti-folders', 'info', number_format($stats['all_books'])],
+        ];
+        $range = fn($book) => $book->hadith_start ? "{$book->hadith_start}–{$book->hadith_end}" : '–';
+        $count = fn($value) => $value === null ? '–' : number_format($value);
+    @endphp
 
     {{-- Stats Cards Bar --}}
     <div class="row g-3 mb-4">
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center">
-                <div class="stats-icon-bg bg-light-primary text-primary me-3">
-                    <i class="ti ti-book"></i>
-                </div>
-                <div>
-                    <h6 class="text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.75rem; letter-spacing: 0.5px;">
-                        Total Books</h6>
-                    <h3 class="mb-0 fw-bold" id="stat-total-books">{{ $stats['total_books'] }}</h3>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center">
-                <div class="stats-icon-bg bg-light-success text-success me-3">
-                    <i class="ti ti-notes"></i>
-                </div>
-                <div>
-                    <h6 class="text-muted mb-1 text-uppercase fw-semibold"
-                        style="font-size: 0.75rem; letter-spacing: 0.5px;">Total Hadiths</h6>
-                    <h3 class="mb-0 fw-bold" id="stat-total-hadiths">{{ number_format($stats['total_hadiths']) }}</h3>
+        @foreach ($cards as [$label, $icon, $color, $value])
+            <div class="col-xl-3 col-md-6">
+                <div class="stats-card p-3 d-flex align-items-center">
+                    <div class="stats-icon-bg bg-light-{{ $color }} text-{{ $color }} me-3">
+                        <i class="ti {{ $icon }}"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-1 text-uppercase fw-semibold"
+                            style="font-size: 0.75rem; letter-spacing: 0.5px;">{{ $label }}</h6>
+                        <h3 class="mb-0 fw-bold">{{ $value }}</h3>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center">
-                <div class="stats-icon-bg bg-light-info text-info me-3">
-                    <i class="ti ti-layout-list"></i>
-                </div>
-                <div>
-                    <h6 class="text-muted mb-1 text-uppercase fw-semibold"
-                        style="font-size: 0.75rem; letter-spacing: 0.5px;">Total Chapters</h6>
-                    <h3 class="mb-0 fw-bold" id="stat-total-chapters">{{ number_format($stats['total_chapters']) }}</h3>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-            <div class="stats-card p-3 d-flex align-items-center">
-                <div class="stats-icon-bg bg-light-warning text-warning me-3">
-                    <i class="ti ti-circle-check"></i>
-                </div>
-                <div>
-                    <h6 class="text-muted mb-1 text-uppercase fw-semibold"
-                        style="font-size: 0.75rem; letter-spacing: 0.5px;">Active Status</h6>
-                    <h3 class="mb-0 fw-bold" id="stat-active-books">{{ $stats['active_books'] }} /
-                        {{ $stats['total_books'] }}</h3>
-                </div>
-            </div>
-        </div>
+        @endforeach
     </div>
 
     {{-- Controls & Actions Toolbar --}}
     <div class="card border-0 shadow-sm rounded-4 mb-4">
-        <div class="card-body p-3">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="card-body p-3 d-flex flex-wrap align-items-center gap-2">
+            <label for="collectionFilter" class="fw-semibold me-1">Collection</label>
+            <select id="collectionFilter" class="form-select rounded-3 w-auto" style="max-width: 340px"
+                onchange="location.href = '{{ route('cms.hadith-books.index') }}?collection_id=' + this.value">
+                @if (!$selected)
+                    <option value="">No books yet</option>
+                @endif
+                @foreach ($collections->groupBy(fn($collection) => $collection->type->label()) as $label => $group)
+                    <optgroup label="{{ $label }}">
+                        @foreach ($group as $collection)
+                            <option value="{{ $collection->id }}" @selected($selectedCollectionId === $collection->id)>
+                                {{ $collection->name }} ({{ $collection->books_count }})</option>
+                        @endforeach
+                    </optgroup>
+                @endforeach
+            </select>
 
-                {{-- Left: Filter Chips --}}
-                <div class="d-flex flex-wrap align-items-center gap-2" id="filter-chips">
-                    <button class="filter-btn active" data-filter="all">All Books</button>
-                    <button class="filter-btn" data-filter="Kutub al-Sittah">Kutub al-Sittah</button>
-                    <button class="filter-btn" data-filter="sahih">Sahih</button>
-                    <button class="filter-btn" data-filter="sunan">Sunan</button>
-                    <button class="filter-btn" data-filter="active">Active Only</button>
+            <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
+                <div class="search-box-custom">
+                    <i class="ti ti-search"></i>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search book name or number..."
+                        aria-label="Search book name or number">
                 </div>
 
-                {{-- Right: Search & Actions --}}
-                <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
-                    <select id="collectionFilter" class="form-select rounded-3 w-auto" style="max-width: 240px"
-                        aria-label="Collection">
-                        <option value="">All collections</option>
-                        @foreach ($collections->groupBy(fn($collection) => $collection->type->label()) as $label => $group)
-                            <optgroup label="{{ $label }}">
-                                @foreach ($group as $collection)
-                                    <option value="{{ $collection->id }}" @selected($selectedCollectionId === $collection->id)>
-                                        {{ $collection->name }}</option>
-                                @endforeach
-                            </optgroup>
-                        @endforeach
-                    </select>
+                <button class="view-btn active" id="btn-grid-view" onclick="switchView('grid')" title="Grid View">
+                    <i class="ti ti-layout-grid"></i>
+                </button>
+                <button class="view-btn" id="btn-table-view" onclick="switchView('table')" title="List View">
+                    <i class="ti ti-list"></i>
+                </button>
 
-                    <div class="search-box-custom">
-                        <i class="ti ti-search"></i>
-                        <input type="text" id="searchInput" class="form-control"
-                            placeholder="Search book name, writer...">
-                    </div>
-
-                    <button class="view-btn active" id="btn-grid-view" onclick="switchView('grid')" title="Grid View">
-                        <i class="ti ti-layout-grid"></i>
-                    </button>
-                    <button class="view-btn" id="btn-table-view" onclick="switchView('table')" title="List View">
-                        <i class="ti ti-list"></i>
-                    </button>
-
-                    <button id="importBooksBtn" onclick="importBooks()" class="import-btn-gradient ms-2">
+                @can('update hadith-book')
+                    <button data-bs-toggle="modal" data-bs-target="#importModal" class="import-btn-gradient ms-2">
                         <i class="ti ti-cloud-download me-1"></i> Import Books
                     </button>
-
-                    <button id="resetAllCountsBtn" onclick="resetCounts()"
-                        class="btn btn-outline-warning rounded-3 fw-semibold ms-1"
-                        title="Recalculate chapter and hadith counts for all books">
-                        <i class="ti ti-refresh me-1"></i> Reset Counts
-                    </button>
-                </div>
+                @endcan
             </div>
         </div>
     </div>
 
+    @if ($books->isEmpty())
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center py-5">
+                <h5 class="fw-bold">{{ $selected ? "{$selected->name} has no books yet" : 'No books yet' }}</h5>
+                <p class="text-muted mb-0">
+                    @if ($collections->isEmpty())
+                        Books belong to a collection.
+                        <a href="{{ route('cms.hadith-collections.index') }}">Import collections</a> first.
+                    @else
+                        Use <strong>Import Books</strong> to load the books of one collection, or of all of them.
+                    @endif
+                </p>
+            </div>
+        </div>
+    @endif
+
     {{-- Grid View Container --}}
     <div id="grid-view-container" class="row g-4 mb-4">
         @foreach ($books as $book)
-            <div class="col-xl-4 col-md-6 book-item" data-name="{{ strtolower($book->name) }}"
-                data-writer="{{ strtolower($book->writer) }}" data-group="{{ strtolower($book->group) }}"
-                data-collection="{{ $book->hadith_collection_id }}"
-                data-status="{{ strtolower($book->status) }}" data-active="{{ (int) $book->is_active }}">
-
+            <div class="col-xl-4 col-md-6 book-item" data-search="{{ mb_strtolower("{$book->number} {$book->name}") }}">
                 <div class="book-card">
                     <div class="book-card-header d-flex align-items-center justify-content-between">
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="badge-abbr">{{ $book->abbreviation ?? 'BK' }}</span>
-                            @if ($book->group)
-                                <span class="badge bg-light-secondary text-secondary rounded-pill fw-medium"
-                                    style="font-size: 0.75rem;">{{ $book->group }}</span>
-                            @endif
-                        </div>
+                        <span class="badge-abbr">Book {{ $book->number }}</span>
 
                         <div class="form-check form-switch custom-switch mb-0">
-                            <input class="form-check-input" type="checkbox" role="switch" id="switch-{{ $book->id }}"
-                                {{ $book->is_active ? 'checked' : '' }}
-                                onchange="toggleBookActive({{ $book->id }}, '{{ route('cms.hadith-books.status', $book->id) }}')">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                aria-label="Active: {{ $book->name }}" @checked($book->is_active)
+                                @cannot('active hadith-book') disabled @endcannot
+                                onchange="toggleBookActive('{{ route('cms.hadith-books.status', $book->id) }}')">
                         </div>
                     </div>
 
                     <div class="book-card-body">
-                        <div class="d-flex align-items-start justify-content-between mb-2">
-                            <h5 class="fw-bold mb-0 text-dark book-title-display">{{ $book->name }}</h5>
-                            @php
-                                $statusClass = match (strtolower($book->status ?? '')) {
-                                    'sahih' => 'badge-status-sahih',
-                                    'sunan' => 'badge-status-sunan',
-                                    'jami' => 'badge-status-jami',
-                                    default => 'badge-status-collection',
-                                };
-                            @endphp
-                            @if ($book->status)
-                                <span class="badge {{ $statusClass }} text-uppercase ms-2"
-                                    style="font-size: 0.7rem; padding: 4px 8px;">{{ $book->status }}</span>
-                            @endif
-                        </div>
-
-                        <p class="text-muted small mb-3">
-                            <i class="ti ti-user me-1 text-primary"></i> <span
-                                class="book-writer-display">{{ $book->writer ?? 'Unknown Writer' }}</span>
-                            @if ($book->life_span)
-                                <span class="badge bg-light-info text-info ms-1 font-monospace"
-                                    style="font-size: 0.7rem;">{{ $book->life_span }}</span>
-                            @endif
-                        </p>
+                        <h5 class="fw-bold mb-3 text-dark">{{ $book->name }}</h5>
 
                         <div class="row text-center g-2 pt-2 border-top">
-                            <div class="col-6 border-end">
-                                <span class="text-muted d-block small mb-1">Chapters</span>
-                                <span class="fw-bold text-dark fs-6">{{ number_format($book->chapter_count) }}</span>
+                            <div class="col-4 border-end">
+                                <span class="text-muted d-block small mb-1">Hadith no.</span>
+                                <span class="fw-bold text-dark fs-6">{{ $range($book) }}</span>
                             </div>
-                            <div class="col-6">
+                            <div class="col-4 border-end">
                                 <span class="text-muted d-block small mb-1">Hadiths</span>
-                                <span class="fw-bold text-dark fs-6">{{ number_format($book->hadith_count) }}</span>
+                                <span class="fw-bold text-dark fs-6">{{ $count($book->hadith_count) }}</span>
+                            </div>
+                            <div class="col-4">
+                                <span class="text-muted d-block small mb-1">Chapters</span>
+                                <span class="fw-bold text-dark fs-6">{{ $count($book->chapter_count) }}</span>
                             </div>
                         </div>
                     </div>
@@ -367,79 +315,56 @@
                             </a>
                         </div>
 
-                        <div class="d-flex gap-1">
-                            <button onclick="resetCounts({{ $book->id }})"
-                                class="btn btn-sm btn-outline-warning rounded-3" title="Reset counts for this book">
-                                <i class="ti ti-refresh"></i>
-                            </button>
-                            <button onclick="openEditModal({{ json_encode($book) }})"
+                        @can('update hadith-book')
+                            <button onclick="openEditModal({{ json_encode($book->only('id', 'name', 'priority')) }})"
                                 class="btn btn-sm btn-outline-secondary rounded-3">
                                 <i class="ti ti-edit me-1"></i> Edit
                             </button>
-                        </div>
+                        @endcan
                     </div>
                 </div>
             </div>
         @endforeach
     </div>
 
-    {{-- Table View Container (Custom Styled HTML Table, non-Datatable) --}}
+    {{-- Table View Container --}}
     <div id="table-view-container" class="card border-0 shadow-sm rounded-4 mb-4 d-none">
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="bg-light">
                         <tr>
-                            <th class="ps-4">#</th>
-                            <th>Abbr</th>
-                            <th>Book Name</th>
-                            <th>Writer</th>
-                            <th>Status / Group</th>
-                            <th>Chapters</th>
+                            <th class="ps-4">Book</th>
+                            <th>Name</th>
+                            <th>Hadith no.</th>
                             <th>Hadiths</th>
+                            <th>Chapters</th>
                             <th>Priority</th>
                             <th>Active</th>
                             <th class="text-end pe-4">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="table-body">
-                        @foreach ($books as $index => $book)
-                            <tr class="book-item-row" data-name="{{ strtolower($book->name) }}"
-                                data-writer="{{ strtolower($book->writer) }}"
-                                data-group="{{ strtolower($book->group) }}"
-                data-collection="{{ $book->hadith_collection_id }}"
-                                data-status="{{ strtolower($book->status) }}" data-active="{{ (int) $book->is_active }}">
-                                <td class="ps-4 text-muted font-monospace">{{ $index + 1 }}</td>
-                                <td><span class="badge-abbr">{{ $book->abbreviation ?? 'BK' }}</span></td>
+                    <tbody>
+                        @foreach ($books as $book)
+                            <tr class="book-item" data-search="{{ mb_strtolower("{$book->number} {$book->name}") }}">
+                                <td class="ps-4">{{ $book->number }}</td>
                                 <td>
                                     <div class="fw-bold text-dark">{{ $book->name }}</div>
                                     <small class="text-muted font-monospace">{{ $book->slug }}</small>
                                 </td>
-                                <td>
-                                    <div>{{ $book->writer ?? '-' }}</div>
-                                    <small class="text-muted">{{ $book->life_span }}</small>
-                                </td>
-                                <td>
-                                    @if ($book->status)
-                                        <span
-                                            class="badge bg-light-primary text-primary text-uppercase me-1">{{ $book->status }}</span>
-                                    @endif
-                                    @if ($book->group)
-                                        <span class="badge bg-light-secondary text-secondary">{{ $book->group }}</span>
-                                    @endif
-                                </td>
-                                <td class="fw-semibold">{{ number_format($book->chapter_count) }}</td>
-                                <td class="fw-semibold">{{ number_format($book->hadith_count) }}</td>
-                                <td><span class="badge bg-light text-dark font-monospace">{{ $book->priority }}</span>
-                                </td>
+                                <td>{{ $range($book) }}</td>
+                                <td>{{ $count($book->hadith_count) }}</td>
+                                <td>{{ $count($book->chapter_count) }}</td>
+                                <td>{{ $book->priority }}</td>
                                 <td>
                                     <div class="form-check form-switch custom-switch mb-0">
                                         <input class="form-check-input" type="checkbox" role="switch"
-                                            {{ $book->is_active ? 'checked' : '' }}
-                                            onchange="toggleBookActive({{ $book->id }}, '{{ route('cms.hadith-books.status', $book->id) }}')">
+                                            aria-label="Active: {{ $book->name }}" @checked($book->is_active)
+                                            @cannot('active hadith-book') disabled @endcannot
+                                            onchange="toggleBookActive('{{ route('cms.hadith-books.status', $book->id) }}')">
                                     </div>
                                 </td>
-                                <td class="text-end pe-4">
+                                <td class="text-end pe-4 text-nowrap">
                                     <a href="{{ route('cms.hadith-chapters.index', ['book_id' => $book->id]) }}"
                                         class="btn btn-sm btn-primary me-1" title="Chapters">
                                         <i class="ti ti-layout-list"></i>
@@ -448,14 +373,13 @@
                                         class="btn btn-sm btn-light-primary me-1" title="Translations">
                                         <i class="ti ti-language"></i>
                                     </a>
-                                    <button onclick="resetCounts({{ $book->id }})"
-                                        class="btn btn-sm btn-outline-warning me-1" title="Reset Counts">
-                                        <i class="ti ti-refresh"></i>
-                                    </button>
-                                    <button onclick="openEditModal({{ json_encode($book) }})"
-                                        class="btn btn-sm btn-light-secondary" title="Edit">
-                                        <i class="ti ti-edit"></i>
-                                    </button>
+                                    @can('update hadith-book')
+                                        <button
+                                            onclick="openEditModal({{ json_encode($book->only('id', 'name', 'priority')) }})"
+                                            class="btn btn-sm btn-light-secondary" title="Edit">
+                                            <i class="ti ti-edit"></i>
+                                        </button>
+                                    @endcan
                                 </td>
                             </tr>
                         @endforeach
@@ -465,86 +389,77 @@
         </div>
     </div>
 
-    {{-- Modern Creative Edit Modal --}}
-    <div class="modal fade" id="editBookModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
+    {{-- Import --}}
+    <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg rounded-4">
                 <div class="modal-header border-0 pb-0 pt-4 px-4">
-                    <div>
-                        <h4 class="modal-title fw-bold text-dark" id="editModalTitle">Edit Hadith Book</h4>
-                        <p class="text-muted small mb-0">Update book details and metadata</p>
-                    </div>
+                    <h4 class="modal-title fw-bold text-dark" id="importModalTitle">Import Books</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
-                    <form id="editBookForm">
+                    <div class="mb-3">
+                        <label for="import_type" class="form-label fw-semibold">1. Source</label>
+                        <select id="import_type" class="form-select rounded-3" onchange="fillImportCollections()">
+                            @foreach ($types as $type)
+                                <option value="{{ $type->value }}" @selected(($selected?->type ?? $types[0]) === $type)>
+                                    {{ $type->label() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div id="import_has_collections">
+                        <label for="import_collection" class="form-label fw-semibold">2. Collection (optional)</label>
+                        <select id="import_collection" class="form-select rounded-3"></select>
+                        <p class="text-muted small mt-3 mb-0">
+                            New books are added. Books that are already here get the latest names and counts; their
+                            priority and active switch stay as they are. All collections can take a few minutes.
+                        </p>
+                    </div>
+
+                    <p id="import_no_collections" class="mb-0 d-none">
+                        This source has no collections yet.
+                        <a href="{{ route('cms.hadith-collections.index') }}">Import collections</a> first.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                    <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="importSubmitBtn" onclick="importBooks()"
+                        class="btn btn-primary rounded-3 px-4">Import</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Edit --}}
+    <div class="modal fade" id="editBookModal" tabindex="-1" aria-labelledby="editModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h4 class="modal-title fw-bold text-dark" id="editModalTitle">Edit Book</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editBookForm" onsubmit="submitEditForm(); return false;">
+                    <div class="modal-body p-4">
                         <input type="hidden" id="edit_book_id">
 
-                        <div class="row g-3">
-                            <div class="col-md-8">
-                                <label for="modal_book_name" class="form-label fw-semibold">Book Name <span
-                                        class="text-danger">*</span></label>
-                                <input type="text" id="modal_book_name" class="form-control rounded-3"
-                                    placeholder="Book Name" required>
-                            </div>
-
-                            <div class="col-md-4">
-                                <label for="modal_abbreviation" class="form-label fw-semibold">Abbreviation</label>
-                                <input type="text" id="modal_abbreviation" class="form-control rounded-3"
-                                    placeholder="e.g. SB, SM">
-                            </div>
-
-                            <div class="col-md-6">
-                                <label for="modal_writer" class="form-label fw-semibold">Writer / Author</label>
-                                <input type="text" id="modal_writer" class="form-control rounded-3"
-                                    placeholder="Writer Name">
-                            </div>
-
-                            <div class="col-md-6">
-                                <label for="modal_life_span" class="form-label fw-semibold">Writer Life Span</label>
-                                <input type="text" id="modal_life_span" class="form-control rounded-3"
-                                    placeholder="e.g. 194-256 AH">
-                            </div>
-
-                            <div class="col-md-4">
-                                <label for="modal_status" class="form-label fw-semibold">Status / Type</label>
-                                <input type="text" id="modal_status" class="form-control rounded-3"
-                                    placeholder="e.g. sahih, sunan">
-                            </div>
-
-                            <div class="col-md-4">
-                                <label for="modal_group" class="form-label fw-semibold">Group</label>
-                                <input type="text" id="modal_group" class="form-control rounded-3"
-                                    placeholder="e.g. Kutub al-Sittah">
-                            </div>
-
-                            <div class="col-md-8">
-                                <label for="modal_collection" class="form-label fw-semibold">Collection</label>
-                                <select id="modal_collection" class="form-select rounded-3">
-                                    <option value="">No collection</option>
-                                    @foreach ($collections->groupBy(fn($collection) => $collection->type->label()) as $label => $group)
-                                        <optgroup label="{{ $label }}">
-                                            @foreach ($group as $collection)
-                                                <option value="{{ $collection->id }}">{{ $collection->name }}</option>
-                                            @endforeach
-                                        </optgroup>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="col-md-4">
-                                <label for="modal_priority" class="form-label fw-semibold">Priority Order</label>
-                                <input type="number" id="modal_priority" class="form-control rounded-3"
-                                    placeholder="0">
-                            </div>
+                        <div class="mb-3">
+                            <label for="modal_book_name" class="form-label fw-semibold">Name <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" id="modal_book_name" class="form-control rounded-3" maxlength="191" required>
+                            <div class="form-text">The next import of this collection puts the name of the source back.</div>
                         </div>
-                    </form>
-                </div>
-                <div class="modal-footer border-0 pt-0 pb-4 px-4 d-flex justify-content-end gap-2">
-                    <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" onclick="submitEditForm()" class="btn btn-primary rounded-3 px-4">Save
-                        Changes</button>
-                </div>
+
+                        <div>
+                            <label for="modal_priority" class="form-label fw-semibold">Priority (order in the list)</label>
+                            <input type="number" id="modal_priority" class="form-control rounded-3" min="0" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                        <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary rounded-3 px-4">Save Changes</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -552,120 +467,99 @@
 
 @push('scripts')
     <script>
-        let currentFilter = 'all';
+        const csrfToken = "{{ csrf_token() }}";
+        const importOptions = @json($collections->groupBy(fn($collection) => $collection->type->value)->map->map->only('id', 'name'));
 
         $(document).ready(function() {
-            // Live Search Filter
-            $('#searchInput').on('keyup', function() {
-                applyFilters();
+            $('#searchInput').on('input', function() {
+                const query = this.value.toLowerCase().trim();
+                $('.book-item').each(function() {
+                    $(this).toggleClass('d-none', !String($(this).attr('data-search')).includes(query));
+                });
             });
 
-            // Filter Chips Click
-            $('#filter-chips .filter-btn').on('click', function() {
-                $('#filter-chips .filter-btn').removeClass('active');
-                $(this).addClass('active');
-                currentFilter = $(this).data('filter');
-                applyFilters();
-            });
-
-            $('#collectionFilter').on('change', applyFilters);
-
-            // Opened from a collection card: that collection is already selected
-            applyFilters();
+            // "Import books again" in the import log opens this page with the same choice.
+            const params = new URLSearchParams(location.search);
+            if (params.has('import')) {
+                $('#import_type').val(params.get('import'));
+                fillImportCollections();
+                $('#import_collection').val(params.get('collection_id') || '');
+                $('#importModal').modal('show');
+            } else {
+                fillImportCollections();
+            }
         });
 
         function switchView(view) {
-            if (view === 'grid') {
-                $('#grid-view-container').removeClass('d-none');
-                $('#table-view-container').addClass('d-none');
-                $('#btn-grid-view').addClass('active');
-                $('#btn-table-view').removeClass('active');
-            } else {
-                $('#table-view-container').removeClass('d-none');
-                $('#grid-view-container').addClass('d-none');
-                $('#btn-table-view').addClass('active');
-                $('#btn-grid-view').removeClass('active');
-            }
+            const grid = view === 'grid';
+            $('#grid-view-container').toggleClass('d-none', !grid);
+            $('#table-view-container').toggleClass('d-none', grid);
+            $('#btn-grid-view').toggleClass('active', grid);
+            $('#btn-table-view').toggleClass('active', !grid);
         }
 
-        function applyFilters() {
-            const query = $('#searchInput').val().toLowerCase().trim();
-            const collection = $('#collectionFilter').val();
+        function fillImportCollections() {
+            const options = importOptions[$('#import_type').val()] || [];
+            const select = $('#import_collection').empty();
 
-            $('.book-item, .book-item-row').each(function() {
-                const name = $(this).data('name') || '';
-                const writer = $(this).data('writer') || '';
-                const group = $(this).data('group') || '';
-                const status = $(this).data('status') || '';
-                const active = $(this).data('active');
+            select.append(new Option('All collections (' + options.length + ')', ''));
+            options.forEach(collection => select.append(new Option(collection.name, collection.id)));
 
-                const matchesQuery = !query || name.includes(query) || writer.includes(query);
-
-                let matchesFilter = true;
-                if (currentFilter === 'active') {
-                    matchesFilter = active == 1 || active === true;
-                } else if (currentFilter !== 'all') {
-                    const cf = currentFilter.toLowerCase();
-                    matchesFilter = group.includes(cf) || status.includes(cf);
-                }
-
-                const matchesCollection = !collection || String($(this).data('collection')) === collection;
-
-                if (matchesQuery && matchesFilter && matchesCollection) {
-                    $(this).removeClass('d-none');
-                } else {
-                    $(this).addClass('d-none');
-                }
-            });
-        }
-
-        function toggleBookActive(id, url) {
-            $.ajax({
-                url: url,
-                type: "PATCH",
-                data: {
-                    _token: "{{ csrf_token() }}"
-                },
-                success: function(response) {
-                    toastr.success(response.message || 'Status updated');
-                    refreshData();
-                },
-                error: function(xhr) {
-                    toastr.error('Failed to update status.');
-                }
-            });
+            $('#import_has_collections').toggleClass('d-none', !options.length);
+            $('#import_no_collections').toggleClass('d-none', !!options.length);
+            $('#importSubmitBtn').prop('disabled', !options.length);
         }
 
         function importBooks() {
-            if (!confirm('Import/Update Hadith books from API?')) {
-                return;
-            }
-
-            const btn = $('#importBooksBtn');
-            const originalHtml = btn.html();
+            const btn = $('#importSubmitBtn');
+            const collection = $('#import_collection').val();
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Importing...');
 
             $.ajax({
                 url: "{{ route('cms.hadith-books.import') }}",
-                type: "POST",
+                type: 'POST',
                 data: {
-                    _token: "{{ csrf_token() }}"
+                    _token: csrfToken,
+                    type: $('#import_type').val(),
+                    collection_id: collection
                 },
                 success: function(response) {
-                    btn.prop('disabled', false).html(originalHtml);
-                    if (response.status) {
-                        toastr.success(response.message);
-                        if (response.warnings && response.warnings.length > 0) {
-                            response.warnings.forEach(w => toastr.warning(w));
-                        }
-                        refreshData();
-                    } else {
-                        toastr.error(response.message || 'Import failed.');
-                    }
+                    $('#importModal').modal('hide');
+                    toastr.success(response.message);
+                    response.warnings.slice(0, 3).forEach(w => toastr.warning(w));
+                    showBooks(collection, response.warnings.length ? 4000 : 1500);
                 },
                 error: function(xhr) {
-                    btn.prop('disabled', false).html(originalHtml);
+                    btn.prop('disabled', false).text('Import');
+                    const response = xhr.responseJSON || {};
                     toastr.error(ajaxError(xhr, 'Error during import.'));
+                    (response.warnings || []).slice(0, 3).forEach(w => toastr.warning(w));
+
+                    // Some collections were imported before another one failed.
+                    if (response.new_count || response.updated_count) showBooks(collection, 5000);
+                }
+            });
+        }
+
+        function showBooks(collection, delay) {
+            const url = "{{ route('cms.hadith-books.index') }}";
+            setTimeout(() => location.href = collection ? url + '?collection_id=' + collection : url, delay);
+        }
+
+        function toggleBookActive(url) {
+            $.ajax({
+                url: url,
+                type: 'PATCH',
+                data: {
+                    _token: csrfToken
+                },
+                success: function(response) {
+                    toastr.success(response.message);
+                    setTimeout(() => location.reload(), 1000);
+                },
+                error: function(xhr) {
+                    toastr.error(ajaxError(xhr, 'Failed to update status.'));
+                    setTimeout(() => location.reload(), 2000);
                 }
             });
         }
@@ -673,109 +567,26 @@
         function openEditModal(book) {
             $('#edit_book_id').val(book.id);
             $('#modal_book_name').val(book.name);
-            $('#modal_writer').val(book.writer || '');
-            $('#modal_abbreviation').val(book.abbreviation || '');
-            $('#modal_status').val(book.status || '');
-            $('#modal_group').val(book.group || '');
-            $('#modal_collection').val(book.hadith_collection_id || '');
-            $('#modal_life_span').val(book.life_span || '');
-            $('#modal_priority').val(book.priority || 0);
-
+            $('#modal_priority').val(book.priority);
             $('#editBookModal').modal('show');
         }
 
         function submitEditForm() {
-            const id = $('#edit_book_id').val();
-            const name = $('#modal_book_name').val().trim();
-
-            if (!name) {
-                toastr.error('Book name is required.');
-                return;
-            }
-
-            const data = {
-                _token: "{{ csrf_token() }}",
-                name: name,
-                writer: $('#modal_writer').val(),
-                abbreviation: $('#modal_abbreviation').val(),
-                status: $('#modal_status').val(),
-                group: $('#modal_group').val(),
-                hadith_collection_id: $('#modal_collection').val(),
-                life_span: $('#modal_life_span').val(),
-                priority: $('#modal_priority').val(),
-            };
-
-            const url = "{{ route('cms.hadith-books.update', ':id') }}".replace(':id', id);
-
             $.ajax({
-                url: url,
-                type: "PUT",
-                data: data,
+                url: "{{ route('cms.hadith-books.update', ':id') }}".replace(':id', $('#edit_book_id').val()),
+                type: 'PUT',
+                data: {
+                    _token: csrfToken,
+                    name: $('#modal_book_name').val().trim(),
+                    priority: $('#modal_priority').val()
+                },
                 success: function(response) {
                     $('#editBookModal').modal('hide');
-                    toastr.success(response.message || 'Book updated successfully');
-                    refreshData();
+                    toastr.success(response.message);
+                    setTimeout(() => location.reload(), 1000);
                 },
                 error: function(xhr) {
                     toastr.error(ajaxError(xhr, 'Failed to update book.'));
-                }
-            });
-        }
-
-        function refreshData() {
-            $.ajax({
-                url: "{{ route('cms.hadith-books.index') }}",
-                type: "GET",
-                dataType: "json",
-                success: function(response) {
-                    if (response.stats) {
-                        $('#stat-total-books').text(response.stats.total_books);
-                        $('#stat-total-hadiths').text(response.stats.total_hadiths.toLocaleString());
-                        $('#stat-total-chapters').text(response.stats.total_chapters.toLocaleString());
-                        $('#stat-active-books').text(response.stats.active_books + ' / ' + response.stats
-                            .total_books);
-                    }
-                    // Reload page smoothly or re-render grid
-                    location.reload();
-                }
-            });
-        }
-
-        function resetCounts(bookId) {
-            const scope = bookId ? 'this book' : 'ALL books';
-            if (!confirm(
-                    `Recalculate chapter and hadith counts for ${scope}? This reads from the database and updates stored counts.`
-                    )) return;
-
-            const btn = bookId ?
-                $(`button[onclick="resetCounts(${bookId})"]`).first() :
-                $('#resetAllCountsBtn');
-
-            const originalHtml = btn.html();
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Resetting...');
-
-            $.ajax({
-                url: "{{ route('cms.hadith-books.reset-counts') }}",
-                type: 'POST',
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    book_id: bookId || '',
-                },
-                success: function(r) {
-                    btn.prop('disabled', false).html(originalHtml);
-                    if (r.status) {
-                        toastr.success(r.message);
-                        setTimeout(() => location.reload(), 1000);
-                    } else {
-                        toastr.error(r.message || 'Reset failed.');
-                    }
-                },
-                error: function(xhr) {
-                    btn.prop('disabled', false).html(originalHtml);
-                    const msg = xhr.responseJSON && xhr.responseJSON.message ?
-                        xhr.responseJSON.message :
-                        'Error resetting counts.';
-                    toastr.error(msg);
                 }
             });
         }

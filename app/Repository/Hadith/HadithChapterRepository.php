@@ -62,7 +62,7 @@ class HadithChapterRepository implements HadithChapterInterface
 
     public function paginateForCms(?int $bookId, int $perPage): LengthAwarePaginator
     {
-        return HadithChapter::with(['book', 'translations'])
+        return HadithChapter::with(['book.collection:id,name', 'translations'])
             ->when($bookId, fn($q) => $q->where('hadith_book_id', $bookId))
             ->orderBy('sort', 'asc')
             ->orderBy('chapter_number', 'asc')
@@ -91,8 +91,8 @@ class HadithChapterRepository implements HadithChapterInterface
                     ->active(),
 
                 'book'   => fn($q)   => $q
-                    ->select('id', 'name', 'slug', 'writer', 'life_span', 'hadith_count', 'chapter_count')
-                    ->with('translations')
+                    ->select('id', 'name', 'slug', 'hadith_collection_id', 'hadith_count', 'chapter_count')
+                    ->with(['translations', 'collection:id,name'])
                     ->active(),
             ])
             ->whereHas('verses', fn($q) => $q->active()->when($hadithNumber, fn($q) => $q->where('hadith_number', $hadithNumber)))

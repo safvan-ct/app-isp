@@ -170,7 +170,7 @@
                     <h6 class="text-muted mb-1 text-uppercase fw-semibold"
                         style="font-size: 0.75rem; letter-spacing: 0.5px;">Selected Book</h6>
                     <h6 class="mb-0 fw-bold text-dark text-truncate" style="max-width: 160px;" id="stat-book-name">
-                        {{ $stats['selected_book'] ? $stats['selected_book']->name : 'All Hadith Books' }}
+                        {{ $stats['selected_book'] ? $stats['selected_book']->displayName() : 'All Hadith Books' }}
                     </h6>
                 </div>
             </div>
@@ -191,7 +191,7 @@
                         <option value="">All Hadith Books</option>
                         @foreach ($books as $b)
                             <option value="{{ $b->id }}" {{ $selectedBookId == $b->id ? 'selected' : '' }}>
-                                {{ $b->name }}
+                                {{ $b->displayName() }}
                             </option>
                         @endforeach
                     </select>
@@ -212,9 +212,9 @@
                         <i class="ti ti-list"></i>
                     </button>
 
-                    <button id="importChaptersBtn" onclick="importChapters()" class="import-btn-gradient ms-2">
-                        <i class="ti ti-cloud-download me-1"></i> <span id="importBtnText">Import Chapters</span>
-                    </button>
+                    <span class="text-muted small ms-2">
+                        <i class="ti ti-alert-triangle me-1"></i>Import is being rebuilt for the new book structure.
+                    </span>
 
                     <button id="resetAllCountsBtn" onclick="resetCounts()"
                         class="btn btn-outline-warning rounded-3 fw-semibold ms-1"
@@ -243,7 +243,7 @@
                         <div class="d-flex align-items-center gap-2">
                             <span class="chapter-badge-num">CH #{{ $chap->chapter_number }}</span>
                             <span
-                                class="badge bg-light-primary text-primary fw-medium small">{{ $chap->book?->abbreviation ?? 'BK' }}</span>
+                                class="badge bg-light-primary text-primary fw-medium small">{{ $chap->book->displayName() }}</span>
                         </div>
 
                         <div class="form-check form-switch custom-switch mb-0">
@@ -307,7 +307,7 @@
             <div class="col-12 text-center py-5">
                 <i class="ti ti-folder-off text-muted display-3 d-block mb-3"></i>
                 <h5 class="text-muted">No chapters found for this selection.</h5>
-                <p class="text-muted small mb-3">Click the "Import Chapters" button above to fetch chapters from API.</p>
+                <p class="text-muted small mb-3">This book has no chapters.</p>
             </div>
         @endforelse
     </div>
@@ -522,47 +522,6 @@
                 },
                 error: function(xhr) {
                     toastr.error('Failed to update status.');
-                }
-            });
-        }
-
-        function importChapters() {
-            const selectedBookId = $('#bookSelectFilter').val();
-            const bookText = selectedBookId ? $('#bookSelectFilter option:selected').text().trim() : 'ALL books';
-
-            if (!confirm(`Are you sure you want to import/sync chapters for ${bookText}?`)) {
-                return;
-            }
-
-            const btn = $('#importChaptersBtn');
-            const originalText = $('#importBtnText').text();
-            btn.prop('disabled', true);
-            $('#importBtnText').html('<span class="spinner-border spinner-border-sm me-1"></span> Importing...');
-
-            $.ajax({
-                url: "{{ route('cms.hadith-chapters.import') }}",
-                type: "POST",
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    book_id: selectedBookId
-                },
-                success: function(response) {
-                    btn.prop('disabled', false);
-                    $('#importBtnText').text(originalText);
-                    if (response.status) {
-                        toastr.success(response.message);
-                        if (response.warnings && response.warnings.length > 0) {
-                            response.warnings.forEach(w => toastr.warning(w));
-                        }
-                        setTimeout(() => location.reload(), 1200);
-                    } else {
-                        toastr.error(response.message || 'Import failed.');
-                    }
-                },
-                error: function(xhr) {
-                    btn.prop('disabled', false);
-                    $('#importBtnText').text(originalText);
-                    toastr.error(ajaxError(xhr, 'Error during import.'));
                 }
             });
         }

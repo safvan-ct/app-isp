@@ -38,7 +38,7 @@ class HadithVerseTranslationController extends Controller implements HasMiddlewa
     {
         $verse = $this->hadithVerseRepository->find($verseId);
         abort_if(! $verse, 404);
-        $verse->load(['chapter:id,hadith_book_id,chapter_number,name', 'book:id,name,abbreviation,slug']);
+        $verse->load(['chapter:id,hadith_book_id,chapter_number,name', 'book:id,hadith_collection_id,name,slug', 'book.collection:id,name']);
 
         $translation  = $translationId ? $this->hadithVerseTranslationRepository->find($translationId) : null;
         $translations = $this->hadithVerseTranslationRepository->dataTable($verseId)->get();

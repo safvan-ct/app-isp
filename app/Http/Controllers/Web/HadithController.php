@@ -27,7 +27,7 @@ class HadithController extends Controller
         $book = $this->hadithBookRepository->getWithChapters($bookId);
         abort_if(! $book, 404);
 
-        $books  = $this->hadithBookRepository->getOptions();
+        $books  = $this->hadithBookRepository->getWithTranslations();
         $verses = $this->hadithVerseRepository->paginateByChapter((int) ($chapterId ?? $book->chapters->first()?->id), 3);
 
         return view('app.hadith-chapters', compact('book', 'verses', 'books'));
@@ -38,7 +38,7 @@ class HadithController extends Controller
         $chapter = $this->hadithChapterRepository->getWithAll($chapterId);
         abort_if(! $chapter, 404);
 
-        $books  = $this->hadithBookRepository->getOptions();
+        $books  = $this->hadithBookRepository->getWithTranslations();
         $verses = $this->hadithVerseRepository->paginateByChapter($chapter->id, 500);
 
         return view('app.hadith-verses', compact('chapter', 'verses', 'books'));
@@ -52,7 +52,7 @@ class HadithController extends Controller
         $chapter = $this->hadithChapterRepository->getWithAll($hadithVerse->hadith_chapter_id, $verseNumber);
         abort_if(! $chapter, 404);
 
-        $books  = $this->hadithBookRepository->getOptions();
+        $books  = $this->hadithBookRepository->getWithTranslations();
         $verses = $this->hadithVerseRepository->paginateByChapter($chapter->id, 1, $verseNumber);
 
         return view('app.hadith-verses', compact('chapter', 'verses', 'books', 'verseNumber'));

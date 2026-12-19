@@ -1,7 +1,9 @@
 <?php
 namespace App\Http\Controllers\Cms;
 
+use App\Enums\HadithCollectionType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\HadithBook\ImportRequest;
 use App\Http\Requests\HadithBook\StoreRequest;
 use App\Models\HadithBook;
 use App\Repository\Hadith\HadithBookInterface;
@@ -12,6 +14,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Yajra\DataTables\Facades\DataTables;
@@ -33,24 +36,29 @@ class HadithBookController extends Controller implements HasMiddleware
         ];
     }
 
+    /** The books of one collection: the chosen one, or the first that has books. */
     public function index(Request $request): View | JsonResponse
     {
-        $books = $this->hadithBookRepository->getAllByPriority();
+        $collections          = $this->hadithCollectionRepository->getOptions();
+        $selectedCollectionId = $request->filled('collection_id')
+            ? (int) $request->collection_id
+            : $collections->firstWhere('books_count', '>', 0)?->id;
+
+        $books = $this->hadithBookRepository->getByCollection($selectedCollectionId);
         $stats = [
-            'total_books'    => $books->count(),
-            'total_chapters' => $books->sum('chapter_count'),
-            'total_hadiths'  => $books->sum('hadith_count'),
-            'active_books'   => $books->where('is_active', true)->count(),
+            'total_books'   => $books->count(),
+            'total_hadiths' => $books->sum('hadith_count'),
+            'active_books'  => $books->where('is_active', true)->count(),
+            'all_books'     => $collections->sum('books_count'),
         ];
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json(compact('books', 'stats'));
         }
 
-        $collections          = $this->hadithCollectionRepository->getOptions();
-        $selectedCollectionId = $request->filled('collection_id') ? (int) $request->collection_id : null;
-
-        return view('cms.hadith.book', compact('books', 'stats', 'collections', 'selectedCollectionId'));
+        return view('cms.hadith.book', compact('books', 'stats', 'collections', 'selectedCollectionId') + [
+            'types' => HadithCollectionType::cases(),
+        ]);
     }
 
     public function dataTable(): JsonResponse
@@ -78,23 +86,15 @@ class HadithBookController extends Controller implements HasMiddleware
         }
     }
 
-    public function import(): JsonResponse
+    public function import(ImportRequest $request): JsonResponse
     {
-        try {
-            $result = $this->importService->importBooks();
+        $result = $this->importService->importBooks(
+            HadithCollectionType::from($request->validated('type')),
+            $request->validated('collection_id'),
+            Auth::id()
+        );
 
-            if (! $result['status']) {
-                return response()->json(['status' => false, 'message' => $result['message']], 400);
-            }
-
-            return response()->json([
-                'status'   => true,
-                'message'  => $result['message'],
-                'warnings' => $result['warnings'] ?? [],
-            ]);
-        } catch (Exception $e) {
-            return response()->json(['status' => false, 'message' => $e->getMessage()], 500);
-        }
+        return response()->json($result, $result['status'] ? 200 : 500);
     }
 
     /**

@@ -5,17 +5,16 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** A part of a collection, such as "Revelation" in Sahih al-Bukhari. */
 class HadithBook extends Model
 {
     protected $fillable = [
         'hadith_collection_id',
-        'name',
+        'number',
         'slug',
-        'abbreviation',
-        'writer',
-        'status',
-        'group',
-        'life_span',
+        'name',
+        'hadith_start',
+        'hadith_end',
         'chapter_count',
         'hadith_count',
         'priority',
@@ -36,6 +35,12 @@ class HadithBook extends Model
         return $this->belongsTo(HadithCollection::class, 'hadith_collection_id');
     }
 
+    /** With the collection in front, because many collections have a "Belief" or an "Introduction". */
+    public function displayName(): string
+    {
+        return "{$this->collection->name}: {$this->name}";
+    }
+
     // --------------------
     // Translations
     // --------------------
@@ -47,7 +52,7 @@ class HadithBook extends Model
     public function translations(): HasMany
     {
         return $this->hasMany(HadithBookTranslation::class)
-            ->select('id', 'hadith_book_id', 'name', 'writer')
+            ->select('id', 'hadith_book_id', 'lang', 'name')
             ->active();
     }
 

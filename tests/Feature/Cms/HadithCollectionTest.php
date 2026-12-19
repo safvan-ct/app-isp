@@ -1,13 +1,10 @@
 <?php
 
 use App\Enums\HadithCollectionType;
-use App\Models\HadithBook;
 use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use App\Models\HadithCollectionTranslation;
 use App\Models\User;
-use App\Services\HadithBookImportService;
-use App\Services\HadithCollectionImportService;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Support\Facades\Http;
 
@@ -91,16 +88,22 @@ it('imports from hadithapi.com and from the JSON files', function () {
 
     $hadith = HadithCollection::where('type', 'hadith')->orderBy('priority')->get();
     expect($hadith->pluck('is_active', 'slug')->all())->toBe(['sahih-bukhari' => true, 'mishkat' => true, 'musnad-ahmad' => false])
-        ->and($hadith[0]->only('writer', 'total_hadith', 'has_books', 'has_chapters'))->toBe(['writer' => 'Imam Bukhari', 'total_hadith' => 7276, 'has_books' => false, 'has_chapters' => true]);
+        ->and($hadith[0]->only('writer', 'total_hadith', 'has_books', 'has_chapters'))->toBe(['writer' => 'Imam Bukhari', 'total_hadith' => 7276, 'has_books' => true, 'has_chapters' => false]);
 
     $other = HadithCollection::where('type', 'other')->get()->keyBy('slug');
     expect($other->keys()->sort()->values()->all())->toBe(collect(glob(database_path('hadees/*.json')))->map(fn($f) => basename($f, '.json'))->sort()->values()->all())
         ->and($other['muwatta-malik']->only('name', 'writer', 'available_hadith'))->toBe(['name' => 'Muwatta Malik', 'writer' => 'Imam Malik ibn Anas', 'available_hadith' => 1985])
-        ->and($other['muwatta-malik']->translations->pluck('name', 'lang')->all())->toBe(['en' => 'Muwatta Malik', 'ar' => 'موطأ مالك']);
+        ->and($other['muwatta-malik']->translations->pluck('name', 'lang')->all())->toBe(['en' => 'Muwatta Malik', 'ar' => 'موطأ مالك', 'ml' => 'അൽ-മുവത്ത']);
+
+    // Texts the source does not have never replace what staff typed in.
+    $ml = $other['muwatta-malik']->translations->firstWhere('lang', 'ml');
+    $ml->update(['name' => 'Staff']);
+    importCollections('other')->assertOk();
+    expect($ml->refresh()->only('name', 'writer'))->toBe(['name' => 'Staff', 'writer' => 'മാലിക് ഇബ്നു അനസ് (93-179 ഹി)']);
 });
 
 it('keeps one row per source, and staff choices when importing again', function () {
-    $user = actingAsDeveloper();
+    actingAsDeveloper();
     fakeSunnah();
     fakeHadithApi();
 
@@ -110,16 +113,17 @@ it('keeps one row per source, and staff choices when importing again', function 
 
     $mishkat = HadithCollection::where(['type' => 'sunnah', 'slug' => 'mishkat'])->sole();
     $mishkat->update(['name' => 'Old', 'writer' => 'Typed by staff', 'priority' => 99, 'is_active' => false, 'total_hadith' => 1]);
-    HadithCollectionTranslation::create(['hadith_collection_id' => $mishkat->id, 'lang' => 'ml', 'name' => 'മിഷ്കാത്ത്', 'created_by' => $user->id]);
+    $mishkat->translations()->where('lang', 'ml')->update(['name' => 'Typed by staff']);
     $mishkat->translations()->where('lang', 'ar')->update(['description' => 'وصف']);
 
-    importCollections('sunnah')->assertOk()->assertJsonPath('message', 'Sunnah import completed. New: 0, Updated: 3, Books linked: 0');
+    importCollections('sunnah')->assertOk()->assertJsonPath('message', 'Sunnah import completed. New: 0, Updated: 3');
 
     expect(HadithCollection::count())->toBe(6)
         ->and($mishkat->refresh()->only('name', 'writer', 'priority', 'is_active', 'total_hadith'))
         ->toBe(['name' => 'Mishkat', 'writer' => 'Typed by staff', 'priority' => 99, 'is_active' => false, 'total_hadith' => 20])
         ->and($mishkat->translations()->pluck('lang')->sort()->values()->all())->toBe(['ar', 'en', 'ml'])
-        ->and($mishkat->translations()->where('lang', 'ar')->sole()->description)->toBe('وصف');
+        ->and($mishkat->translations()->where('lang', 'ar')->sole()->description)->toBe('وصف')
+        ->and($mishkat->translations()->where('lang', 'ml')->sole()->name)->toBe('Typed by staff');
 });
 
 it('changes nothing and hides the key when a source fails', function () {
@@ -154,38 +158,6 @@ it('needs a valid type to import', function () {
     importCollections('wikipedia')->assertJsonValidationErrors('type');
 });
 
-it('links books to the collection of the same source', function () {
-    actingAsDeveloper();
-    fakeSunnah();
-    fakeHadithApi();
-    $books = app(HadithBookImportService::class);
-
-    // No collections yet, and the sunnah.com ones do not count.
-    importCollections('sunnah')->assertOk();
-    $first = $books->importBooks();
-    expect(implode($first['warnings']))->toContain("choose 'Hadith'")
-        ->and(HadithBook::whereNotNull('hadith_collection_id')->count())->toBe(0)
-        ->and(HadithBook::where('slug', 'sahih-bukhari')->sole()->group)->toBe('Kutub al-Sittah');
-
-    // Importing collections later links the waiting books.
-    importCollections('hadith')->assertJsonPath('message', 'Hadith import completed. New: 3, Updated: 0, Books linked: 2');
-    $mishkat = HadithBook::where('slug', 'mishkat')->sole();
-    expect($mishkat->collection->type)->toBe(HadithCollectionType::HADITH);
-
-    // A book moved by staff stays where it is.
-    $mine = HadithCollection::create(['type' => 'other', 'name' => 'Mine', 'slug' => 'mine']);
-    $mishkat->update(['hadith_collection_id' => $mine->id]);
-    importCollections('hadith')->assertOk();
-    $books->importBooks();
-    expect($mishkat->refresh()->hadith_collection_id)->toBe($mine->id);
-
-    // A JSON book links to type Other.
-    importCollections('other')->assertOk();
-    $malik = HadithBook::create(['name' => 'Malik', 'slug' => 'muwatta-malik']);
-    expect(app(HadithCollectionImportService::class)->linkBook($malik, HadithCollectionType::OTHER))->toBeNull()
-        ->and($malik->collection->slug)->toBe('muwatta-malik');
-});
-
 it('creates, updates and toggles a collection of type Other', function () {
     actingAsDeveloper();
 
@@ -218,7 +190,7 @@ it('rejects a slug used in type Other, but not one of another source', function 
 it('links each level of the screens to the next', function () {
     actingAsDeveloper();
     $collection = HadithCollection::create(['type' => 'other', 'name' => 'Six', 'slug' => 'six', 'total_hadith' => 1234]);
-    $book       = HadithBook::create(['name' => 'B1', 'slug' => 'b1', 'hadith_collection_id' => $collection->id]);
+    $book       = createHadithBook(['name' => 'B1', 'slug' => 'b1', 'hadith_collection_id' => $collection->id]);
     $chapter    = HadithChapter::create(['hadith_book_id' => $book->id, 'chapter_number' => 1, 'slug' => 'c1', 'name' => 'C1']);
 
     $this->get(route('cms.hadith-collections.index'))->assertOk()
@@ -228,20 +200,6 @@ it('links each level of the screens to the next', function () {
         ->assertSee(route('cms.hadith-chapters.index', ['book_id' => $book->id]));
     $this->get(route('cms.hadith-chapters.index', ['book_id' => $book->id]))->assertOk()
         ->assertSee(route('cms.hadith-verses.index', ['book_id' => $book->id, 'chapter_id' => $chapter->id]));
-});
-
-it('sets and clears the collection of a book', function () {
-    actingAsDeveloper();
-    $collection = HadithCollection::create(['type' => 'other', 'name' => 'Six', 'slug' => 'six']);
-    $book       = HadithBook::create(['name' => 'B', 'slug' => 'b']);
-    $url        = route('cms.hadith-books.update', $book->id);
-
-    $this->putJson($url, ['name' => 'B', 'group' => 'G', 'hadith_collection_id' => $collection->id])->assertOk();
-    expect($book->refresh()->collection->name)->toBe('Six')->and($book->group)->toBe('G');
-
-    $this->putJson($url, ['name' => 'B', 'hadith_collection_id' => 999])->assertJsonValidationErrors('hadith_collection_id');
-    $this->putJson($url, ['name' => 'B', 'hadith_collection_id' => ''])->assertOk();
-    expect($book->refresh()->hadith_collection_id)->toBeNull();
 });
 
 it('requires a permission for every collection action', function () {

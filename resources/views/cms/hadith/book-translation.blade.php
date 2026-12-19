@@ -93,21 +93,12 @@
     <div class="book-banner-card mb-4">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
-                <div class="d-flex align-items-center gap-2 mb-2">
-                    <span
-                        class="badge bg-white text-primary fw-bold px-3 py-1 rounded-3">{{ $book->abbreviation ?? 'HADITH' }}</span>
-                    @if ($book->group)
-                        <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3">{{ $book->group }}</span>
-                    @endif
+                <div class="mb-2">
+                    <span class="badge bg-white text-primary fw-bold px-3 py-1 rounded-3">Book {{ $book->number }}</span>
                 </div>
 
                 <h2 class="fw-bold text-white mb-1">{{ $book->name }}</h2>
-                <p class="text-white text-opacity-75 mb-0">
-                    <i class="ti ti-user me-1"></i> Author: {{ $book->writer ?? 'Unknown' }}
-                    @if ($book->life_span)
-                        <span class="badge bg-white bg-opacity-10 text-white ms-2">{{ $book->life_span }}</span>
-                    @endif
-                </p>
+                <p class="text-white text-opacity-75 mb-0">{{ $book->collection->name }}</p>
             </div>
 
             <div class="d-flex align-items-center gap-3">
@@ -116,7 +107,7 @@
                     <h3 class="text-white fw-bold mb-0">{{ $translations->count() }}</h3>
                 </div>
 
-                <a href="{{ route('cms.hadith-books.index') }}" class="btn btn-light rounded-3 font-semibold shadow-sm">
+                <a href="{{ route('cms.hadith-books.index', ['collection_id' => $book->hadith_collection_id]) }}" class="btn btn-light rounded-3 font-semibold shadow-sm">
                     <i class="ti ti-arrow-left me-1"></i> Back to Books
                 </a>
             </div>
@@ -176,7 +167,6 @@
                         <select class="form-select rounded-3 @error('lang') is-invalid @enderror" name="lang" required>
                             <option value="">Select language</option>
                             @foreach (config('app.languages') as $key => $langName)
-                                @continue($key == 'ar')
                                 <option value="{{ $key }}"
                                     {{ old('lang', $translation?->lang) == $key ? 'selected' : '' }}>
                                     {{ $langName }} ({{ strtoupper($key) }})
@@ -198,36 +188,7 @@
                         <label for="name_romanized" class="form-label fw-semibold">Name (Romanized)</label>
                         <input type="text" class="form-control rounded-3" name="name_romanized"
                             value="{{ old('name_romanized', $translation?->name_romanized) }}"
-                            placeholder="e.g. Sahih al-Bukhari">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label for="writer" class="form-label fw-semibold">Writer <span
-                                class="text-danger">*</span></label>
-                        <input type="text" class="form-control rounded-3 @error('writer') is-invalid @enderror"
-                            name="writer" value="{{ old('writer', $translation?->writer) }}" placeholder="Writer Name"
-                            required>
-                    </div>
-
-                    <div class="col-md-6">
-                        <label for="writer_romanized" class="form-label fw-semibold">Writer (Romanized)</label>
-                        <input type="text" class="form-control rounded-3" name="writer_romanized"
-                            value="{{ old('writer_romanized', $translation?->writer_romanized) }}"
-                            placeholder="Writer Romanized">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label for="life_span_romanized" class="form-label fw-semibold">Life Span (Romanized)</label>
-                        <input type="text" class="form-control rounded-3" name="life_span_romanized"
-                            value="{{ old('life_span_romanized', $translation?->life_span_romanized) }}"
-                            placeholder="e.g. 194-256 AH">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label for="status_romanized" class="form-label fw-semibold">Status (Romanized)</label>
-                        <input type="text" class="form-control rounded-3" name="status_romanized"
-                            value="{{ old('status_romanized', $translation?->status_romanized) }}"
-                            placeholder="e.g. Sahih">
+                            placeholder="e.g. Kitab al-Iman">
                     </div>
 
                     <div class="col-12">
@@ -281,13 +242,7 @@
 
                                         <div>
                                             <h6 class="fw-bold text-dark mb-1">{{ $item->name }}</h6>
-                                            <p class="text-muted small mb-0">
-                                                <i class="ti ti-user me-1"></i> {{ $item->writer ?? 'N/A' }}
-                                                @if ($item->life_span_romanized)
-                                                    <span
-                                                        class="ms-2 badge bg-light text-secondary font-monospace">{{ $item->life_span_romanized }}</span>
-                                                @endif
-                                            </p>
+                                            <p class="text-muted small mb-0">{{ $item->name_romanized }}</p>
                                         </div>
                                     </div>
 

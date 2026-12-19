@@ -6,7 +6,6 @@ use App\Http\Requests\HadithChapter\StoreRequest;
 use App\Models\HadithChapter;
 use App\Repository\Hadith\HadithBookInterface;
 use App\Repository\Hadith\HadithChapterInterface;
-use App\Services\HadithChapterImportService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,14 +20,13 @@ class HadithChapterController extends Controller implements HasMiddleware
     public function __construct(
         protected HadithBookInterface $hadithBookRepository,
         protected HadithChapterInterface $hadithChapterRepository,
-        protected HadithChapterImportService $importService,
     ) {}
 
     public static function middleware(): array
     {
         return [
             new Middleware(PermissionMiddleware::using('view hadith-chapters'), only: ['index', 'dataTable']),
-            new Middleware(PermissionMiddleware::using('update hadith-chapter'), only: ['update', 'import', 'resetCounts']),
+            new Middleware(PermissionMiddleware::using('update hadith-chapter'), only: ['update', 'resetCounts']),
             new Middleware(PermissionMiddleware::using('active hadith-chapter'), only: ['status']),
         ];
     }
@@ -37,7 +35,7 @@ class HadithChapterController extends Controller implements HasMiddleware
     {
         $selectedBookId = $request->filled('book_id') ? (int) $request->book_id : null;
 
-        $books    = $this->hadithBookRepository->getAllByPriority();
+        $books    = $this->hadithBookRepository->getOptions();
         $chapters = $this->hadithChapterRepository->paginateForCms($selectedBookId, (int) $request->get('per_page', 12));
         $stats    = $this->hadithChapterRepository->getStats($selectedBookId) + [
             'selected_book' => $selectedBookId ? $books->firstWhere('id', $selectedBookId) : null,
@@ -72,25 +70,6 @@ class HadithChapterController extends Controller implements HasMiddleware
             return response()->json(['message' => 'Hadith chapter status updated successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
-        }
-    }
-
-    public function import(Request $request): JsonResponse
-    {
-        try {
-            $result = $this->importService->importChapters($request->filled('book_id') ? (int) $request->book_id : null);
-
-            if (! $result['status']) {
-                return response()->json(['status' => false, 'message' => $result['message']], 400);
-            }
-
-            return response()->json([
-                'status'   => true,
-                'message'  => $result['message'],
-                'warnings' => $result['warnings'] ?? [],
-            ]);
-        } catch (Exception $e) {
-            return response()->json(['status' => false, 'message' => $e->getMessage()], 500);
         }
     }
 

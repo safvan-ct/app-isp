@@ -21,7 +21,7 @@ beforeEach(function () {
     $this->surah   = QuranChapter::create(['name' => 'S1', 'slug' => 's1', 'no_of_verses' => 1, 'revelation' => 'Meccan']);
     $this->surah2  = QuranChapter::create(['name' => 'S2', 'slug' => 's2', 'no_of_verses' => 1, 'revelation' => 'Meccan']);
     $this->collection = HadithCollection::create(['type' => 'other', 'name' => 'C', 'slug' => 'c']);
-    $this->book    = HadithBook::create(['name' => 'B', 'slug' => 'b']);
+    $this->book    = createHadithBook(['name' => 'B', 'slug' => 'b']);
     $this->hadithChapter  = HadithChapter::create(['hadith_book_id' => $this->book->id, 'chapter_number' => 1, 'slug' => 'c1', 'name' => 'C1']);
     $this->hadithChapter2 = HadithChapter::create(['hadith_book_id' => $this->book->id, 'chapter_number' => 2, 'slug' => 'c2', 'name' => 'C2']);
     $this->verse   = HadithVerse::create(['hadith_book_id' => $this->book->id, 'hadith_chapter_id' => $this->hadithChapter->id, 'hadith_number' => 1, 'text' => 'a']);
@@ -43,7 +43,7 @@ it('rejects a second translation in the same language', function (string $route,
 })->with([
     'quran chapter'  => ['quran-chapter-translations', fn($t) => ['quran_chapter_id' => $t->surah->id, 'lang' => 'en', 'name' => 'N', 'name_tr' => 'N']],
     'hadith collection' => ['hadith-collection-translations', fn($t) => ['hadith_collection_id' => $t->collection->id, 'lang' => 'en', 'name' => 'N']],
-    'hadith book'    => ['hadith-book-translations', fn($t) => ['hadith_book_id' => $t->book->id, 'lang' => 'en', 'name' => 'N', 'writer' => 'W']],
+    'hadith book'    => ['hadith-book-translations', fn($t) => ['hadith_book_id' => $t->book->id, 'lang' => 'en', 'name' => 'N']],
     'hadith chapter' => ['hadith-chapter-translations', fn($t) => ['hadith_chapter_id' => $t->hadithChapter->id, 'lang' => 'en', 'name' => 'N']],
     'hadith verse'   => ['hadith-verse-translations', fn($t) => ['hadith_verse_id' => $t->verse->id, 'lang' => 'en', 'text' => 'T']],
     'course'         => ['course-translations', fn($t) => ['course_id' => $t->course->id, 'lang' => 'en', 'title' => 'T']],

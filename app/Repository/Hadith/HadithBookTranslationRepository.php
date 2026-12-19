@@ -11,7 +11,7 @@ class HadithBookTranslationRepository implements HadithBookTranslationInterface
     {
         return HadithBookTranslation::query()
             ->where('hadith_book_id', $bookId)
-            ->select(['id', 'hadith_book_id', 'lang', 'name', 'name_romanized', 'writer', 'writer_romanized', 'life_span_romanized', 'status_romanized', 'description', 'is_active']);
+            ->select(['id', 'hadith_book_id', 'lang', 'name', 'name_romanized', 'description', 'is_active']);
     }
 
     public function find(int | string $id): ?HadithBookTranslation

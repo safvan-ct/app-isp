@@ -13,14 +13,9 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'hadith_collection_id' => ['nullable', 'exists:hadith_collections,id'],
-            'name'                 => ['required', 'string', 'max:255'],
-            'writer'               => ['nullable', 'string', 'max:255'],
-            'abbreviation'         => ['nullable', 'string', 'max:50'],
-            'status'               => ['nullable', 'string', 'max:100'], // hadith grading, not the active flag
-            'group'                => ['nullable', 'string', 'max:100'],
-            'life_span'            => ['nullable', 'string', 'max:100'],
-            'priority'             => ['sometimes', 'required', 'integer', 'min:0'],
+            // Collection, number and slug are fixed: they decide which book the next import updates.
+            'name'     => ['required', 'string', 'max:191'],
+            'priority' => ['sometimes', 'required', 'integer', 'min:0'],
         ];
     }
 }

@@ -15,26 +15,12 @@
                 <div class="col-12 col-sm-6 col-lg-4 {{ $loop->remaining < 3 ? 'mb-4' : '' }}">
                     <div class="base-card d-flex flex-column h-100 justify-content-between rounded-2 border border-gold">
                         <div class="d-flex align-items-center mb-1">
-                            @php
-                                $ignore = ['the', 'of', 'and', 'in'];
-                                $string = $item->slug;
-                                $words = explode('-', $string);
-                                $acronym = '';
-
-                                foreach ($words as $word) {
-                                    if (!in_array(strtolower($word), $ignore)) {
-                                        $acronym .= strtoupper($word[0]);
-                                    }
-                                }
-                            @endphp
-
-                            <div class="icon-thumb accent me-3">{{ $acronym }}</div>
+                            <div class="icon-thumb accent me-3">{{ $loop->iteration }}</div>
 
                             <div class="flex-1">
                                 <h6 class="text-black fw-bold m-0">{{ $item->translation?->name ?: $item->name }}</h6>
                                 <p class="small m-0">
-                                    {{ $item->translation?->writer ?: $item->writer }}
-                                    {{ $item->life_span ? "({$item->life_span}H)" : '' }}
+                                    {{ $item->collection->name }}
                                 </p>
                             </div>
                         </div>

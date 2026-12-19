@@ -24,6 +24,7 @@ class StoreRequest extends FormRequest
             ],
             'name'                 => ['required', 'string', 'max:191'],
             'name_romanized'       => ['nullable', 'string', 'max:191'],
+            'writer'               => ['nullable', 'string', 'max:191'],
             'description'          => ['nullable', 'string'],
         ];
     }

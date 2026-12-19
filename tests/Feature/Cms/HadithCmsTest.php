@@ -11,17 +11,19 @@ use App\Models\HadithVerseTranslation;
 
 beforeEach(function () {
     $this->admin   = actingAsDeveloper();
-    $this->book    = HadithBook::create(['name' => 'Bukhari', 'slug' => 'sahih-bukhari', 'status' => 'Sahih']);
+    $this->book    = createHadithBook(['name' => 'Bukhari', 'slug' => 'sahih-bukhari']);
     $this->chapter = HadithChapter::create(['hadith_book_id' => $this->book->id, 'chapter_number' => 1, 'slug' => 'revelation', 'name' => 'Revelation']);
-    $this->verse   = HadithVerse::create(['hadith_book_id' => $this->book->id, 'hadith_chapter_id' => $this->chapter->id, 'hadith_number' => 1, 'text' => 'old']);
+    $this->verse   = HadithVerse::create(['hadith_book_id' => $this->book->id, 'hadith_chapter_id' => $this->chapter->id, 'hadith_number' => 1, 'text' => 'old', 'status' => 'Sahih']);
 });
 
 it('updates a hadith book, chapter and verse', function () {
-    $this->putJson(route('cms.hadith-books.update', $this->book->id), ['name' => 'B2', 'status' => 'Hasan'])->assertOk();
+    $number = $this->book->number; // fixed after import
+
+    $this->putJson(route('cms.hadith-books.update', $this->book->id), ['name' => 'B2', 'priority' => 7, 'number' => '99'])->assertOk();
     $this->putJson(route('cms.hadith-chapters.update', $this->chapter->id), ['name' => 'C2'])->assertOk();
     $this->putJson(route('cms.hadith-verses.update', $this->verse->id), ['text' => 'new', 'status' => 'Daif'])->assertOk();
 
-    expect($this->book->refresh()->only('name', 'status'))->toBe(['name' => 'B2', 'status' => 'Hasan'])
+    expect($this->book->refresh()->only('name', 'priority', 'number'))->toBe(['name' => 'B2', 'priority' => 7, 'number' => $number])
         ->and($this->chapter->refresh()->name)->toBe('C2')
         ->and($this->verse->refresh()->only('text', 'status'))->toBe(['text' => 'new', 'status' => 'Daif']);
 });
@@ -32,7 +34,7 @@ it('toggles is_active without touching the hadith grading status', function () {
     $this->patchJson(route('cms.hadith-verses.status', $this->verse->id))->assertOk();
 
     expect((bool) $this->book->refresh()->is_active)->toBeFalse()
-        ->and($this->book->status)->toBe('Sahih')
+        ->and($this->verse->refresh()->status)->toBe('Sahih')
         ->and((bool) $this->chapter->refresh()->is_active)->toBeFalse()
         ->and((bool) $this->verse->refresh()->is_active)->toBeFalse();
 });
@@ -54,7 +56,7 @@ it('stores, updates and toggles a hadith translation', function (string $route, 
     expect($model::sole()->lang)->toBe('ml')->and((bool) $model::sole()->is_active)->toBeFalse();
 })->with([
     'collection' => ['hadith-collection-translations', HadithCollectionTranslation::class, fn($t) => ['hadith_collection_id' => HadithCollection::create(['type' => 'other', 'name' => 'C', 'slug' => 'c'])->id, 'lang' => 'en', 'name' => 'N', 'description' => 'D']],
-    'book'    => ['hadith-book-translations', HadithBookTranslation::class, fn($t) => ['hadith_book_id' => $t->book->id, 'lang' => 'en', 'name' => 'N', 'writer' => 'W']],
+    'book'    => ['hadith-book-translations', HadithBookTranslation::class, fn($t) => ['hadith_book_id' => $t->book->id, 'lang' => 'en', 'name' => 'N']],
     'chapter' => ['hadith-chapter-translations', HadithChapterTranslation::class, fn($t) => ['hadith_chapter_id' => $t->chapter->id, 'lang' => 'en', 'name' => 'N']],
     'verse'   => ['hadith-verse-translations', HadithVerseTranslation::class, fn($t) => ['hadith_verse_id' => $t->verse->id, 'lang' => 'en', 'text' => 'T']],
 ]);

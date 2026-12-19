@@ -18,7 +18,7 @@ it('can fetch paginated active verses of a chapter with translations by default'
     $user = User::factory()->create();
 
     // Create active book
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -178,7 +178,7 @@ it('returns 404 for invalid or inactive slugs', function () {
     $response = $this->getJson('/api/v1/hadith/books/invalid-book/chapters/invalid-chapter/hadiths');
     $response->assertStatus(404);
 
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -202,7 +202,7 @@ it('returns 404 for invalid or inactive slugs', function () {
 it('can filter verses by translation language', function () {
     $user = User::factory()->create();
 
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -267,7 +267,7 @@ it('can filter verses by translation language', function () {
 });
 
 it('validates request parameters', function () {
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -291,7 +291,7 @@ it('validates request parameters', function () {
 });
 
 it('limits request rate', function () {
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -317,7 +317,7 @@ it('limits request rate', function () {
 it('can fetch a single Hadith verse by hadith number', function () {
     $user = User::factory()->create();
 
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,
@@ -433,7 +433,7 @@ it('can fetch a single Hadith verse by hadith number', function () {
 });
 
 it('returns 404 for invalid hadith number or inactive verse', function () {
-    $book = HadithBook::create([
+    $book = createHadithBook([
         'name'      => 'Sahih Al-Bukhari',
         'slug'      => 'sahih-al-bukhari',
         'is_active' => true,

@@ -11,6 +11,7 @@ class HadithCollectionTranslation extends Model
         'lang',
         'name',
         'name_romanized',
+        'writer',
         'description',
         'created_by',
         'is_active',

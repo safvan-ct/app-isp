@@ -52,3 +52,13 @@ function actingAsDeveloper(): App\Models\User
 
     return $user;
 }
+
+/** A hadith book in the collection 'other / collection', unless the attributes name another one. */
+function createHadithBook(array $attributes): App\Models\HadithBook
+{
+    static $number = 0;
+
+    $attributes['hadith_collection_id'] ??= App\Models\HadithCollection::firstOrCreate(['type' => 'other', 'slug' => 'collection'], ['name' => 'Collection'])->id;
+
+    return App\Models\HadithBook::create($attributes + ['number' => (string) ++$number]);
+}

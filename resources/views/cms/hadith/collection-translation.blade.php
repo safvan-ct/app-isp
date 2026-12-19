@@ -188,6 +188,12 @@
                     </div>
 
                     <div class="col-12">
+                        <label for="writer" class="form-label fw-semibold">Writer</label>
+                        <input type="text" class="form-control rounded-3 @error('writer') is-invalid @enderror"
+                            id="writer" name="writer" value="{{ old('writer', $translation?->writer) }}" maxlength="191">
+                    </div>
+
+                    <div class="col-12">
                         <label for="description" class="form-label fw-semibold">Description</label>
                         <textarea class="form-control rounded-3" name="description" rows="3"
                             placeholder="Short description...">{{ old('description', $translation?->description) }}</textarea>

@@ -1,10 +1,11 @@
 <?php
 namespace App\Services\HadithCollection;
 
+use App\Models\HadithCollection;
 use App\Services\ApiService;
 use RuntimeException;
 
-/** https://api.sunnah.com/v1/collections */
+/** https://api.sunnah.com/v1 */
 class SunnahSource implements CollectionSource
 {
     private const PER_PAGE = 50;
@@ -14,33 +15,48 @@ class SunnahSource implements CollectionSource
 
     public function collections(): array
     {
+        return array_map($this->toRow(...), $this->getAll('collections'));
+    }
+
+    public function books(HadithCollection $collection): array
+    {
+        return array_map(fn(array $book) => [
+            'number'       => (string) $book['bookNumber'],
+            'hadith_start' => $book['hadithStartNumber'] ?? null,
+            'hadith_end'   => $book['hadithEndNumber'] ?? null,
+            'hadith_count' => $book['numberOfHadith'] ?? null,
+            'names'        => array_column($book['book'] ?? [], 'name', 'lang'),
+        ], $this->getAll('collections/' . rawurlencode($collection->slug) . '/books'));
+    }
+
+    /** The items of every page. */
+    private function getAll(string $path): array
+    {
         $apiKey = config('services.sunnah.api_key');
 
         if (empty($apiKey)) {
             throw new RuntimeException('SUNNAH_API_KEY is missing in the .env file.');
         }
 
-        $rows = [];
-        $page = 1;
+        $items = [];
+        $page  = 1;
 
         do {
-            $url      = config('services.sunnah.url') . '/collections?limit=' . self::PER_PAGE . "&page={$page}";
+            $url      = config('services.sunnah.url') . "/{$path}?limit=" . self::PER_PAGE . "&page={$page}";
             $response = $this->apiService->get($url, ['X-API-Key' => $apiKey]);
 
             if ($response['status'] !== 200) {
                 throw new RuntimeException("sunnah.com did not answer correctly (status {$response['status']}).");
             }
 
-            foreach ($response['result']['data'] ?? [] as $item) {
-                $rows[] = $this->toRow($item);
-            }
+            array_push($items, ...$response['result']['data'] ?? []);
 
             $next = (int) ($response['result']['next'] ?? 0);
             $more = $next > $page;
             $page = $next;
         } while ($more);
 
-        return $rows;
+        return $items;
     }
 
     private function toRow(array $item): array

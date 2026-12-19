@@ -43,6 +43,8 @@ class RolePermissionSeeder extends Seeder
 
             'view hadith-verses', 'update hadith-verse', 'active hadith-verse',
             'view hadith-verse-translations', 'store hadith-verse-translation', 'update hadith-verse-translation', 'active hadith-verse-translation',
+
+            'view hadith-import-logs',
         ];
 
         $menuPermission = [

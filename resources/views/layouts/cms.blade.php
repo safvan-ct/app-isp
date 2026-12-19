@@ -99,7 +99,8 @@
                             Str::is('cms.hadith-chapters.*', $route) ||
                             Str::is('cms.hadith-chapter-translations.*', $route) ||
                             Str::is('cms.hadith-verses.*', $route) ||
-                            Str::is('cms.hadith-verse-translations.*', $route)
+                            Str::is('cms.hadith-verse-translations.*', $route) ||
+                            Str::is('cms.hadith-import-logs.*', $route)
                                 ? 'active pc-trigger'
                                 : '' }}">
                             <a href="javascript:void(0)" class="pc-link">
@@ -135,6 +136,12 @@
                                         : '' }}">
                                     <a class="pc-link" href="{{ route('cms.hadith-verses.index') }}">Verses</a>
                                 </li>
+
+                                @can('view hadith-import-logs')
+                                    <li class="pc-item {{ Str::is('cms.hadith-import-logs.*', $route) ? 'active' : '' }}">
+                                        <a class="pc-link" href="{{ route('cms.hadith-import-logs.index') }}">Import Logs</a>
+                                    </li>
+                                @endcan
                             </ul>
                         </li>
                     @endhasanyrole

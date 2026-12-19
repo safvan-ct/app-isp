@@ -132,7 +132,7 @@
                     </span>
                     @if ($verse?->book)
                         <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3">
-                            {{ $verse->book->abbreviation ?? $verse->book->name }}
+                            {{ $verse->book->displayName() }}
                         </span>
                     @endif
                     @if ($verse?->chapter)

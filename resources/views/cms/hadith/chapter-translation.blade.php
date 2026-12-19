@@ -111,7 +111,7 @@
                     </span>
                     @if ($chapter->book)
                         <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3">
-                            {{ $chapter->book->abbreviation ?? $chapter->book->name }}
+                            {{ $chapter->book->displayName() }}
                         </span>
                     @endif
                 </div>

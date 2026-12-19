@@ -46,7 +46,7 @@ class HadithCollectionRepository implements HadithCollectionInterface
 
     public function getOptions(): Collection
     {
-        return HadithCollection::select('id', 'type', 'name')->orderBy('priority')->orderBy('id')->get();
+        return HadithCollection::select('id', 'type', 'name')->withCount('books')->orderBy('priority')->orderBy('id')->get();
     }
 
     public function getPaginatedWithFilters(array $filters, int $perPage): CursorPaginator
@@ -58,7 +58,7 @@ class HadithCollectionRepository implements HadithCollectionInterface
             ->withCount(['books' => fn($q) => $q->active()])
             // Collections without the requested language stay in the list.
             ->with(['translations' => function ($q) use ($filters) {
-                $q->select('id', 'hadith_collection_id', 'lang', 'name', 'name_romanized', 'description')
+                $q->select('id', 'hadith_collection_id', 'lang', 'name', 'name_romanized', 'writer', 'description')
                     ->when($filters['translation'] ?? null, fn($q, $lang) => $q->where('lang', $lang));
             }])
             ->orderBy('priority')

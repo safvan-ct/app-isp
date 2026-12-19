@@ -6,7 +6,7 @@
             style="height: 42px; border-color: var(--clr-gold);">
             @foreach ($books as $item)
                 <option value="{{ $item->id }}" @selected($book_id == $item->id)>
-                    {{ $item->translation?->name }}
+                    {{ $item->collection->name }}: {{ $item->translation?->name ?? $item->name }}
                 </option>
             @endforeach
         </select>

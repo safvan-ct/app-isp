@@ -15,15 +15,10 @@ it('can fetch paginated active hadith books with translations by default', funct
     $user = User::factory()->create();
 
     // Create active book
-    $book1 = HadithBook::create([
+    $book1 = createHadithBook([
         'name' => 'Sahih Al-Bukhari',
         'slug' => 'sahih-al-bukhari',
-        'abbreviation' => 'Bukhari',
-        'writer' => 'Al-Bukhari',
-        'status' => 'Sahih',
-        'group' => 'Sihah al-Sittah',
         'hadith_collection_id' => HadithCollection::create(['type' => 'sunnah', 'name' => 'Sihah al-Sittah', 'slug' => 'sihah-al-sittah'])->id,
-        'life_span' => '194-256 AH',
         'chapter_count' => 97,
         'hadith_count' => 7563,
         'priority' => 1,
@@ -34,13 +29,12 @@ it('can fetch paginated active hadith books with translations by default', funct
         'hadith_book_id' => $book1->id,
         'lang' => 'en',
         'name' => 'English Sahih Al-Bukhari',
-        'writer' => 'Translator Bukhari',
         'created_by' => $user->id,
         'is_active' => true,
     ]);
 
     // Create inactive book
-    $book2 = HadithBook::create([
+    $book2 = createHadithBook([
         'name' => 'Sahih Muslim Inactive',
         'slug' => 'sahih-muslim-inactive',
         'is_active' => false,
@@ -50,7 +44,6 @@ it('can fetch paginated active hadith books with translations by default', funct
         'hadith_book_id' => $book2->id,
         'lang' => 'en',
         'name' => 'English Sahih Muslim',
-        'writer' => 'Translator Muslim',
         'created_by' => $user->id,
         'is_active' => true,
     ]);
@@ -66,12 +59,10 @@ it('can fetch paginated active hadith books with translations by default', funct
                 'id',
                 'name',
                 'slug',
-                'abbreviation',
-                'writer',
-                'status',
-                'group',
                 'collection' => ['id', 'type', 'slug', 'name'],
-                'life_span',
+                'number',
+                'hadith_start',
+                'hadith_end',
                 'chapter_count',
                 'hadith_count',
                 // 'priority' and 'is_active' are commented out in HadithBookResource
@@ -82,10 +73,6 @@ it('can fetch paginated active hadith books with translations by default', funct
                         'lang',
                         'name',
                         'name_romanized',
-                        'writer',
-                        'writer_romanized',
-                        'status_romanized',
-                        'life_span_romanized',
                         'chapter_count_romanized',
                         'hadith_count_romanized',
                         'description',
@@ -111,7 +98,7 @@ it('can fetch paginated active hadith books with translations by default', funct
 it('can filter books by book name', function () {
     $user = User::factory()->create();
 
-    $bukhari = HadithBook::create([
+    $bukhari = createHadithBook([
         'name' => 'Sahih Al-Bukhari',
         'slug' => 'sahih-al-bukhari',
         'is_active' => true,
@@ -126,7 +113,7 @@ it('can filter books by book name', function () {
         'is_active' => true,
     ]);
 
-    $muslim = HadithBook::create([
+    $muslim = createHadithBook([
         'name' => 'Sahih Muslim',
         'slug' => 'sahih-muslim',
         'is_active' => true,
@@ -149,7 +136,7 @@ it('can filter books by book name', function () {
 it('loads only the requested translation without hiding untranslated books', function () {
     $user = User::factory()->create();
 
-    $bukhari = HadithBook::create([
+    $bukhari = createHadithBook([
         'name' => 'Sahih Al-Bukhari',
         'slug' => 'sahih-al-bukhari',
         'is_active' => true,
@@ -163,7 +150,7 @@ it('loads only the requested translation without hiding untranslated books', fun
         'is_active' => true,
     ]);
 
-    $muslim = HadithBook::create([
+    $muslim = createHadithBook([
         'name' => 'Sahih Muslim',
         'slug' => 'sahih-muslim',
         'is_active' => true,
