@@ -80,22 +80,6 @@
 
 @push('styles')
     <style>
-        .stats-card {
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        }
-
-        .stats-icon-bg {
-            width: 54px;
-            height: 54px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-        }
-
         .log-table td {
             vertical-align: middle;
             white-space: normal;
@@ -115,18 +99,7 @@
 
     <div class="row g-3 mb-4">
         @foreach ($cards as [$label, $icon, $color, $value])
-            <div class="col-xl-3 col-md-6">
-                <div class="stats-card p-3 d-flex align-items-center">
-                    <div class="stats-icon-bg bg-light-{{ $color }} text-{{ $color }} me-3">
-                        <i class="ti {{ $icon }}"></i>
-                    </div>
-                    <div>
-                        <h6 class="text-muted mb-1 text-uppercase fw-semibold"
-                            style="font-size: 0.75rem; letter-spacing: 0.5px;">{{ $label }}</h6>
-                        <h4 class="mb-0 fw-bold">{{ $value }}</h4>
-                    </div>
-                </div>
-            </div>
+            <x-cms.stat-card :label="$label" :icon="$icon" :color="$color" :value="$value" />
         @endforeach
     </div>
 
