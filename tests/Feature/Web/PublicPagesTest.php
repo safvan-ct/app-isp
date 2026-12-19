@@ -8,7 +8,7 @@ use App\Models\QuranVerse;
 
 it('renders the static public pages', function (string $url) {
     $this->get($url)->assertOk();
-})->with(['/', '/contact', '/login', '/register', '/quran', '/hadith']);
+})->with(['/', '/contact', '/register', '/quran', '/hadith']);
 
 it('switches language', function () {
     $this->get(route('change.language', 'en'))->assertRedirect()->assertSessionHas('lang', 'en');

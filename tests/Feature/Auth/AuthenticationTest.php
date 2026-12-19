@@ -2,10 +2,9 @@
 
 use App\Models\User;
 
-test('login screen can be rendered', function () {
-    $response = $this->get('/login');
-
-    $response->assertStatus(200);
+test('login redirects to the cms login screen', function () {
+    $this->get('/login')->assertRedirect(route('cms.login'));
+    $this->get('/cms/login')->assertOk();
 });
 
 test('users can authenticate using the login screen', function () {
@@ -46,4 +45,10 @@ test('users can logout', function () {
 
     $this->assertGuest();
     $response->assertRedirect('/');
+});
+
+test('guests are sent to the cms login by default', function () {
+    $this->get('/cms/dashboard')->assertRedirect(route('cms.login'));
+    $this->get('/confirm-password')->assertRedirect(route('cms.login'));
+    $this->get('/verify-email')->assertRedirect(route('cms.login'));
 });

@@ -22,17 +22,20 @@ It serves three content areas, each translated into `ar`, `en`, `hi`, `ml` (`con
 
 Main packages: spatie/laravel-permission 6, yajra/laravel-datatables 12, Laravel Breeze (login), Pest 3 (tests).
 
-## 2. Commands
+## 2. Commands and working rules
 
 ```bash
 composer install
-php artisan test                       # SQLite in memory, never touches MySQL
-php artisan test --filter=UniquenessTest
+php vendor/bin/pest tests/Feature/Cms/HadithBookImportTest.php   # SQLite in memory, never touches MySQL
 php artisan route:list --path=api
-php artisan migrate                    # changes the database in .env: ask first
 ```
 
-**The database in `.env` holds real content.** Never run `migrate:fresh`, `migrate:refresh`, `db:wipe`, a migration or a seeder on it unless the user asked for it, and back it up before a reset.
+**Working rules, set by the project owner:**
+
+- **Never reset or change the database in `.env`.** No `migrate:fresh`, `migrate:refresh`, `migrate:reset`, `db:wipe`, migration or seeder. An approval for an earlier task does not count for the next one. If a change needs one of these, finish the code, then tell the user which command is needed and what data it erases. The user decides. If they ask you to run it, back up first.
+- **No browser checks.** No headless browser, screenshots or click-throughs. Say in your report that the screens were not opened.
+- **Only the tests a change needs.** Run the test files that cover the changed code, once. No full suite and no extra checks. A change to text or docs needs no test.
+- Call Pest directly, as above: `php artisan test` can hang when a failing test prints a large error page.
 
 ## 3. Folder map
 
@@ -42,10 +45,12 @@ app/Http/Controllers/Api/        public API
 app/Http/Controllers/Web/        public Blade pages
 app/Http/Controllers/{Quran,Hadith}FetchController.php   AJAX endpoints of the public site (/fetch/*)
 app/Http/Requests/{Entity}/StoreRequest.php              validation for create AND update
+app/Http/Requests/{Entity}/ImportRequest.php             validation of an import (hadith collections and books)
 app/Http/Requests/Api/Get*Request.php                    validation of API query parameters
 app/Http/Resources/Api/          JSON shape of every API response
 app/Repository/{Area}/           XInterface + XRepository: the only place for queries
 app/Services/                    API composition, imports, image upload, outgoing HTTP
+app/Services/HadithCollection/   one class per hadith source (sunnah.com, hadithapi.com, JSON files)
 app/Providers/RepositoryServiceProvider.php              binds each interface to its repository
 app/Providers/AuthServiceProvider.php                    Developer/Owner bypass
 bootstrap/app.php                middleware aliases and JSON error format
@@ -54,6 +59,7 @@ resources/views/{cms,app}/       CMS and public views
 public/cms/js/custom.js          shared CMS AJAX helpers
 database/{courses,hadees}/       JSON source data
 tests/Feature/{Cms,Api,Web}/     feature tests
+tests/Pest.php                   test helpers: actingAsDeveloper(), createHadithBook([...])
 ```
 
 ## 4. The pattern
@@ -274,11 +280,11 @@ courses ─┬─ course_translations ── author_id → instructors (set null
 - `hadith_books.chapter_count`, `hadith_books.hadith_count` and `hadith_chapters.hadith_count` are stored numbers. `resetCounts` recalculates them from real rows. The books screen hides that button for now: `hadith_count` comes from the source, and no hadiths are imported yet.
 - `quran_verse_translations` repeats `quran_chapter_id` and `number_in_chapter`. Keep them equal to the verse.
 - `string()` columns are **191 characters** (`Schema::defaultStringLength(191)`). Use `max:191` in new rules.
-- **The project is still in development: change the schema in the existing migration of that area** (all hadith tables are in `2025_07_31_113512_create_hadith_tables.php`), not in a new "alter" file. The database then needs a reset, which erases its data: ask the user before running it, and back up first. Once there is a live server, switch to new migrations only. A migration must also run on SQLite, or every test fails. SQLite cannot drop an indexed column: see `2026_09_05_150000_update_lesson_references_relations.php`.
+- **The project is still in development: change the schema in the existing migration of that area** (all hadith tables are in `2025_07_31_113512_create_hadith_tables.php`), not in a new "alter" file. The database then needs a reset, which erases its data: do not run it, report it (section 2). Once there is a live server, switch to new migrations only. A migration must also run on SQLite, or every test fails. SQLite cannot drop an indexed column: see `2026_09_05_150000_update_lesson_references_relations.php`.
 
 ## 10. Login, roles and permissions
 
-- Customers sign in at `/login`, staff at `/cms/login`. Each is refused at the other's form.
+- `/cms/login` is the only login page and refuses customers. `GET /login` redirects there (`routes/auth.php`), and so does a protected page for a signed-out visitor (`redirectGuestsTo` in `bootstrap/app.php`). Customers have no sign-in page: `POST /login` still accepts them, but no screen uses it.
 - `users.role` (text) and the spatie role must match. `UserRepository` sets both; always go through it.
 - Roles: Developer, Owner, Admin, Customer, Quran Staff, Hadith Admin. "Admin" here is a person's role stored in the database; the panel itself is always called CMS.
 - The panel used to live under `/admin`. `routes/web.php` forwards old GET links to `/cms`.
@@ -360,7 +366,8 @@ API URLs and keys live in `.env` and are read through `config/services.php`.
 5. Add it to section 8
 
 **Before you finish**
-- `php artisan test` passes
+- The tests of the changed area pass (section 2), not the full suite
+- The report names any database command the user still has to run
 - `php artisan route:list` runs without error
 - No `env()` outside `config/`, and no new queries or inline `validate()` in controllers
 

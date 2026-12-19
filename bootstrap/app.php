@@ -20,6 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->appendToGroup('web', SetLocale::class);
+
+        // The CMS login is the only login page.
+        $middleware->redirectGuestsTo(fn() => route('cms.login'));
+
         $middleware->alias([
             'role'                   => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission'             => \Spatie\Permission\Middleware\PermissionMiddleware::class,
