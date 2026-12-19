@@ -101,6 +101,9 @@
                                 @checked($chapter->is_active) @cannot('active hadith-chapter') disabled @endcannot
                                 onchange="toggleRow(this, '{{ route('cms.hadith-chapters.status', $chapter->id) }}', '{{ csrf_token() }}')">
                         </div>
+                        @if ($chapter->auto_hidden)
+                            <div class="row-meta" data-auto-hidden>No hadiths</div>
+                        @endif
                     </td>
                     <td class="menu">
                         @canany(['view hadith-chapter-translations', 'update hadith-chapter'])

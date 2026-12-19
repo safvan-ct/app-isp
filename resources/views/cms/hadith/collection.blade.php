@@ -134,6 +134,9 @@
                                 @cannot('active hadith-collection') disabled @endcannot
                                 onchange="toggleRow(this, '{{ route('cms.hadith-collections.status', $collection->id) }}', csrfToken)">
                         </div>
+                        @if ($collection->auto_hidden)
+                            <div class="row-meta" data-auto-hidden>No hadiths</div>
+                        @endif
                     </td>
                     <td class="menu">
                         @canany(['view hadith-collection-translations', 'update hadith-collection'])

@@ -86,6 +86,8 @@ class HadithCollectionImportService
                 $new++;
                 $collection->priority  = ++$priority;
                 $collection->is_active = $row['available_hadith'] > 0;
+                // Shows up by itself when an import brings its first hadiths.
+                $collection->auto_hidden = $collection->is_active ? null : true;
             }
 
             $collection->fill($row)->save();

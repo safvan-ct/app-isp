@@ -12,7 +12,8 @@ use Illuminate\Support\Collection;
 /**
  * Imports hadiths. A hadith is recognised by its id at the source, because numbers repeat or are missing.
  *
- * Importing again refreshes numbers, texts and gradings. It never touches the active switch.
+ * Importing again refreshes numbers, texts and gradings. It never touches the active switch of a hadith, but books,
+ * chapters and collections that stay empty are hidden (HadithCollectionInterface::hideEmpty()).
  */
 class HadithVerseImportService extends HadithPerBookImportService
 {
@@ -22,6 +23,11 @@ class HadithVerseImportService extends HadithPerBookImportService
     protected function type(): HadithImportType
     {
         return HadithImportType::VERSES;
+    }
+
+    protected function hidesEmpty(): bool
+    {
+        return true;
     }
 
     protected function load(CollectionSource $source, HadithCollection $collection, Collection $books): array

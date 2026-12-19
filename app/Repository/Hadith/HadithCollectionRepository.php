@@ -6,6 +6,7 @@ use App\Models\HadithBook;
 use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use Illuminate\Contracts\Pagination\CursorPaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -35,7 +36,8 @@ class HadithCollectionRepository implements HadithCollectionInterface
             $collection = HadithCollection::findOrFail($collection);
         }
 
-        return $collection->update(['is_active' => ! $collection->is_active]);
+        // Hidden by an import: from now on staff decide, and imports leave it alone.
+        return $collection->update(['is_active' => ! $collection->is_active] + ($collection->auto_hidden ? ['auto_hidden' => false] : []));
     }
 
     public function refreshStats(int $collectionId, array $bookIds = []): void
@@ -59,6 +61,22 @@ class HadithCollectionRepository implements HadithCollectionInterface
             'chapter_count'         => $inCollection('hadith_chapters'),
             'imported_hadith_count' => $inCollection('hadith_verses'),
         ]);
+    }
+
+    public function hideEmpty(int $collectionId, array $bookIds, bool $wholeCollection): array
+    {
+        $apply = function (Builder $query, string $count): int {
+            (clone $query)->where('auto_hidden', true)->where($count, '>', 0)->update(['is_active' => true, 'auto_hidden' => null]);
+
+            return (clone $query)->where('is_active', true)->whereNull('auto_hidden')->where(fn($q) => $q->where($count, 0)->orWhereNull($count))
+                ->update(['is_active' => false, 'auto_hidden' => true]);
+        };
+
+        return [
+            'book'       => $apply(HadithBook::whereIn('id', $bookIds), 'imported_hadith_count'),
+            'chapter'    => $apply(HadithChapter::whereIn('hadith_book_id', $bookIds), 'hadith_count'),
+            'collection' => $wholeCollection ? $apply(HadithCollection::whereKey($collectionId), 'imported_hadith_count') : 0,
+        ];
     }
 
     public function getAllWithBookCount(): Collection

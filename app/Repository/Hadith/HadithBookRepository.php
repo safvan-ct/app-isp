@@ -38,7 +38,8 @@ class HadithBookRepository implements HadithBookInterface
             $book = HadithBook::findOrFail($book);
         }
 
-        return $book->update(['is_active' => ! $book->is_active]);
+        // Hidden by an import: from now on staff decide, and imports leave it alone.
+        return $book->update(['is_active' => ! $book->is_active] + ($book->auto_hidden ? ['auto_hidden' => false] : []));
     }
 
     public function resetCounts(?int $bookId = null): int

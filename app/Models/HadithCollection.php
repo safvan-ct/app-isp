@@ -18,6 +18,7 @@ class HadithCollection extends Model
         'available_hadith',
         'priority',
         'is_active',
+        'auto_hidden',
     ];
 
     protected $casts = [
@@ -28,6 +29,7 @@ class HadithCollection extends Model
         'available_hadith' => 'integer',
         'priority'         => 'integer',
         'is_active'        => 'boolean',
+        'auto_hidden'      => 'boolean',
     ];
 
     public function scopeActive($query)

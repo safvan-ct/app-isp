@@ -19,10 +19,12 @@ class HadithBook extends Model
         'hadith_count',
         'priority',
         'is_active',
+        'auto_hidden',
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
+        'is_active'   => 'boolean',
+        'auto_hidden' => 'boolean',
     ];
 
     public function scopeActive($query)

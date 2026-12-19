@@ -242,6 +242,8 @@ function toggleRow(input, url, token) {
         success: function (res) {
             toastr.success(res.message);
             $(input).closest("tr").attr("data-visible", input.checked ? "yes" : "no");
+            // Hidden by an import until now: from here on staff decide.
+            $(input).closest("td").find("[data-auto-hidden]").remove();
 
             const counter = $("[data-visible-count]");
             const count = Number(counter.text().replace(/\D/g, "")) + (input.checked ? 1 : -1);

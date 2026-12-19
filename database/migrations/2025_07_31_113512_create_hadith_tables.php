@@ -28,6 +28,7 @@ return new class extends Migration
             $table->integer('priority')->default(0);
 
             $table->boolean('is_active')->default(true);
+            $table->boolean('auto_hidden')->nullable()->comment('1 = an import hid it because it has no hadiths, 0 = staff decided after that');
             $table->timestamps();
 
             $table->unique(['type', 'slug']);
@@ -69,6 +70,7 @@ return new class extends Migration
             $table->integer('priority')->default(0);
 
             $table->boolean('is_active')->default(true);
+            $table->boolean('auto_hidden')->nullable()->comment('1 = an import hid it because it has no hadiths, 0 = staff decided after that');
             $table->timestamps();
 
             $table->unique(['hadith_collection_id', 'number']);
@@ -113,6 +115,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('hadith_count')->nullable()->comment('Imported here');
             $table->integer('sort')->default(0);
             $table->boolean('is_active')->default(true);
+            $table->boolean('auto_hidden')->nullable()->comment('1 = an import hid it because it has no hadiths, 0 = staff decided after that');
             $table->timestamps();
 
             $table->unique(['hadith_book_id', 'source_key']);

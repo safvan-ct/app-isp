@@ -73,7 +73,8 @@ it('imports every page from sunnah.com', function () {
             'total_hadith' => 20, 'available_hadith' => 10, 'is_active' => true,
         ])
         // Nothing to read yet: starts switched off.
-        ->and(HadithCollection::where('slug', 'darimi')->sole()->is_active)->toBeFalse();
+        ->and(HadithCollection::where('slug', 'darimi')->sole()->only('is_active', 'auto_hidden'))->toBe(['is_active' => false, 'auto_hidden' => true])
+        ->and($bukhari->auto_hidden)->toBeNull();
 
     $texts = $bukhari->translations->keyBy('lang');
     expect($texts['en']->description)->toBe("About Sahih al-Bukhari.\n\nSecond & last")

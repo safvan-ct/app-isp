@@ -31,7 +31,8 @@ class HadithChapterRepository implements HadithChapterInterface
             $chapter = HadithChapter::findOrFail($chapter);
         }
 
-        return $chapter->update(['is_active' => ! $chapter->is_active]);
+        // Hidden by an import: from now on staff decide, and imports leave it alone.
+        return $chapter->update(['is_active' => ! $chapter->is_active] + ($chapter->auto_hidden ? ['auto_hidden' => false] : []));
     }
 
     public function resetCounts(?int $chapterId = null, ?int $bookId = null): int

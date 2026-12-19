@@ -131,7 +131,8 @@ it('imports from hadithapi.com, where book 0 gives the whole collection and an e
     ]);
 
     importHadiths('hadith')->assertAccepted();
-    expect(hadithLog()->only('status', 'new_count', 'issues'))->toBe(['status' => HadithImportStatus::COMPLETED, 'new_count' => 2, 'issues' => []]);
+    expect(hadithLog()->only('status', 'new_count'))->toBe(['status' => HadithImportStatus::COMPLETED, 'new_count' => 2])
+        ->and(array_column(hadithLog()->issues, 'refs', 'reason'))->toBe(['1 book without hadiths hidden.' => ['Muslim']]);
     Sleep::assertSequence([Sleep::for(7)->seconds(), Sleep::for(60)->seconds()]);
     Http::assertSentCount(5);
 
@@ -186,6 +187,41 @@ it('keeps the other books when one fails, and never shows the key', function () 
     importHadiths('hadith')->assertAccepted();
     expect(hadithLog()->status)->toBe(HadithImportStatus::FAILED)
         ->and(json_encode(HadithImportLog::all()->toArray()))->not->toContain('hadith-key');
+});
+
+it('hides what has no hadiths, shows it again when they arrive, and keeps the choice of staff', function () {
+    $state  = fn($model) => $model->refresh()->only('is_active', 'auto_hidden');
+    $hidden = ['is_active' => false, 'auto_hidden' => true];
+    $shown  = ['is_active' => true, 'auto_hidden' => null];
+    $hadith = ['id' => 1, 'hadithNumber' => '1', 'hadithArabic' => 'نص', 'hadithEnglish' => 'One', 'chapter' => ['chapterNumber' => 0]];
+    $chapter = HadithChapter::create(['hadith_book_id' => $this->faith->id, 'source_key' => '9.00', 'chapter_number' => '9', 'slug' => '9', 'name' => 'C9']);
+
+    fakeSunnahHadiths([
+        'sunnah.test/v1/collections/muslim/books/2/hadiths*' => Http::response([], 500),
+        'hadithapi.test/*chapter=0&*' => Http::sequence()->push([], 404)->push(['hadiths' => ['last_page' => 1, 'data' => [$hadith]]]),
+        'hadithapi.test/*chapter=9&*' => Http::response([], 404),
+    ]);
+
+    // One book tells nothing about the collection.
+    importHadiths('hadith', null, $this->empty->id)->assertAccepted();
+    expect($state($this->empty))->toBe($hidden)->and($state($this->api))->toBe($shown);
+
+    importHadiths('hadith')->assertAccepted();
+    expect($state($this->intro))->toBe($hidden)->and($state($this->api))->toBe($hidden);
+    $this->get(route('cms.hadith-books.index', ['collection_id' => $this->api->id]))->assertOk()->assertSee('data-auto-hidden', false);
+
+    $this->patchJson(route('cms.hadith-books.status', $this->empty->id))->assertOk();
+    importHadiths('hadith')->assertAccepted();
+    expect($state($this->intro))->toBe($shown)
+        ->and($state($this->api))->toBe($shown)
+        ->and($state($this->empty))->toBe(['is_active' => true, 'auto_hidden' => false]);
+
+    // A failed book is not an empty book.
+    importHadiths('sunnah')->assertAccepted();
+    expect($state($chapter))->toBe($hidden)
+        ->and($state($this->one))->toBe($shown)
+        ->and($state($this->purity))->toBe($shown)
+        ->and($state($this->muslim))->toBe($shown);
 });
 
 it('waits for the queue worker, refuses a second start, and does not stay open when the job crashes', function () {

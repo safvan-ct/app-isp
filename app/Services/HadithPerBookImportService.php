@@ -43,6 +43,12 @@ abstract class HadithPerBookImportService
     /** @return array{new:int, updated:int, skipped?:int, warnings?:string[]} */
     abstract protected function save(HadithBook $book, array $rows, int $userId): array;
 
+    /** Whether this import tells what stays empty, so that it can be hidden. */
+    protected function hidesEmpty(): bool
+    {
+        return false;
+    }
+
     /** Hand the import to the queue worker. The log shows its progress and result. */
     public function queue(HadithCollectionType $type, ?int $collectionId, ?int $bookId, int $userId): HadithImportLog
     {
@@ -104,6 +110,7 @@ abstract class HadithPerBookImportService
         foreach ($collections as $collection) {
             $counts       = ['new' => 0, 'updated' => 0];
             $failedBefore = $failed;
+            $hidden       = ['book' => 0, 'chapter' => 0, 'collection' => 0];
 
             foreach ($collection->books->chunk(self::GROUP) as $books) {
                 try {
@@ -111,6 +118,8 @@ abstract class HadithPerBookImportService
                 } catch (Throwable $e) {
                     $answers = $books->mapWithKeys(fn(HadithBook $book) => [$book->id => $e])->all();
                 }
+
+                $asked = [];
 
                 foreach ($books as $book) {
                     $part = "{$collection->slug} {$book->number}";
@@ -133,7 +142,8 @@ abstract class HadithPerBookImportService
                             }
                         }
 
-                        $inARow = 0;
+                        $inARow  = 0;
+                        $asked[] = $book->id;
                         $this->importLogService->partDone($log, $part);
                     } catch (Throwable $e) {
                         $failed++;
@@ -146,10 +156,26 @@ abstract class HadithPerBookImportService
                 // After every group, so the numbers are also right when the import is cut off.
                 $this->hadithCollectionRepository->refreshStats($collection->id, $books->modelKeys());
 
+                if ($this->hidesEmpty()) {
+                    // After the last book: true when none of them failed.
+                    $isComplete = ! $oneBook && $failed === $failedBefore && $books->last()->is($collection->books->last());
+
+                    foreach ($this->hadithCollectionRepository->hideEmpty($collection->id, $asked, $isComplete) as $level => $count) {
+                        $hidden[$level] += $count;
+                    }
+                }
+
                 if ($inARow >= self::MAX_FAILURES) {
                     $warnings[] = "Stopped after {$inARow} failed books in a row. The books after them were not requested.";
                     break;
                 }
+            }
+
+            foreach (array_filter($hidden) as $level => $count) {
+                $warnings[] = "Collection \"{$collection->name}\": " . match ($level) {
+                    'collection' => 'The collection has no hadiths, so it is hidden now.',
+                    default      => "{$count} " . Str::plural($level, $count) . ' without hadiths hidden.',
+                };
             }
 
             if (array_sum($counts)) {

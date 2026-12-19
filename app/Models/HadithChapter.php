@@ -16,11 +16,13 @@ class HadithChapter extends Model
         'hadith_count',
         'sort',
         'is_active',
+        'auto_hidden',
     ];
 
     protected $casts = [
         'chapter_number' => 'string',
         'is_active'      => 'boolean',
+        'auto_hidden'    => 'boolean',
     ];
 
     public function scopeActive($query)

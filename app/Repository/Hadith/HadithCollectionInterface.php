@@ -22,6 +22,16 @@ interface HadithCollectionInterface
      */
     public function refreshStats(int $collectionId, array $bookIds = []): void;
 
+    /**
+     * Switch off what has no hadiths, and switch on again what an import had switched off but has hadiths now.
+     * What staff decided stays. Call it after refreshStats(), because it uses those numbers.
+     *
+     * @param  int[]  $bookIds  Books that were asked for without an error; their chapters are included
+     * @param  bool  $wholeCollection  Every book was asked for, so the collection itself can be judged too
+     * @return array{book:int, chapter:int, collection:int} How many were hidden
+     */
+    public function hideEmpty(int $collectionId, array $bookIds, bool $wholeCollection): array;
+
     /** Every collection, active or not, with books_count, books_with_chapters_count and books_with_hadiths_count. */
     public function getAllWithBookCount(): Collection;
 
