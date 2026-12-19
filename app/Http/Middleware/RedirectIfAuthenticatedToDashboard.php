@@ -16,7 +16,7 @@ class RedirectIfAuthenticatedToDashboard
     public function handle(Request $request, Closure $next): Response
     {
         if (Auth::check() && Auth::user()->role != 'Customer') {
-            return redirect()->route('admin.dashboard');
+            return redirect()->route('cms.dashboard');
         }
 
         if (Auth::check() && Auth::user()->role == 'Customer') {

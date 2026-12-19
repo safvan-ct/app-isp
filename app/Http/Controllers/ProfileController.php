@@ -15,7 +15,7 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        return view('admin.profile.index', [
+        return view('cms.profile.index', [
             'user' => $request->user(),
         ]);
     }
@@ -33,7 +33,7 @@ class ProfileController extends Controller
 
         $request->user()->save();
 
-        return Redirect::route('admin.profile.edit')->with('success', 'Profile updated successfully.');
+        return Redirect::route('cms.profile.edit')->with('success', 'Profile updated successfully.');
     }
 
     /**

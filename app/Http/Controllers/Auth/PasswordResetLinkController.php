@@ -15,7 +15,7 @@ class PasswordResetLinkController extends Controller
      */
     public function create(): View
     {
-        return view('admin.auth.forgot-password');
+        return view('cms.auth.forgot-password');
     }
 
     /**

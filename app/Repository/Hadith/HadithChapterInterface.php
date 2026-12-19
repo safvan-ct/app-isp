@@ -20,7 +20,7 @@ interface HadithChapterInterface
 
     /** @return array{total_chapters:int, active_chapters:int, total_hadiths:int|string} */
     public function getStats(?int $bookId = null): array;
-    public function paginateForAdmin(?int $bookId, int $perPage): LengthAwarePaginator;
+    public function paginateForCms(?int $bookId, int $perPage): LengthAwarePaginator;
     public function getByBook(int | string $bookId): Collection;
     public function getWithAll(int | string $id, int | string | null $hadithNumber = null): ?HadithChapter;
     public function getChapters(int | string | null $bookId, ?string $name = null): Collection;

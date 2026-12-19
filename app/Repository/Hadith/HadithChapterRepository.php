@@ -60,7 +60,7 @@ class HadithChapterRepository implements HadithChapterInterface
         ];
     }
 
-    public function paginateForAdmin(?int $bookId, int $perPage): LengthAwarePaginator
+    public function paginateForCms(?int $bookId, int $perPage): LengthAwarePaginator
     {
         return HadithChapter::with(['book', 'translations'])
             ->when($bookId, fn($q) => $q->where('hadith_book_id', $bookId))

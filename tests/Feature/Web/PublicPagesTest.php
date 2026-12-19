@@ -42,3 +42,11 @@ it('renders hadith pages and references', function () {
     $this->getJson("/fetch/hadith-verses?hadith_chapter_id={$chapter->id}&search=5")->assertOk()->assertJsonCount(1);
     expect($this->getJson('/fetch/hadith-reference/sahih-bukhari/5')->assertOk()->json('html'))->toContain('hadith-five');
 });
+
+it('forwards old admin links to the cms', function (string $old, string $new) {
+    $this->get($old)->assertRedirect($new);
+})->with([
+    ['/admin', '/cms/dashboard'],
+    ['/admin/login', '/cms/login'],
+    ['/admin/hadith-verses?book_id=1&chapter_id=2', '/cms/hadith-verses?book_id=1&chapter_id=2'],
+]);

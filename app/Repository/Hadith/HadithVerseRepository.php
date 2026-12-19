@@ -49,7 +49,7 @@ class HadithVerseRepository implements HadithVerseInterface
         ];
     }
 
-    public function paginateForAdmin(int $bookId, ?int $chapterId, int $perPage): LengthAwarePaginator
+    public function paginateForCms(int $bookId, ?int $chapterId, int $perPage): LengthAwarePaginator
     {
         return $this->scoped($bookId, $chapterId)
             ->orderBy('hadith_number', 'asc')

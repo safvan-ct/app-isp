@@ -7,10 +7,18 @@ use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\QuranController;
 use App\Http\Controllers\Web\HadithController;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-require __DIR__ . '/admin.php';
+require __DIR__ . '/cms.php';
 require __DIR__ . '/auth.php';
+
+// The CMS used to live under /admin: forward old links and bookmarks.
+Route::get('admin/{path?}', function (Request $request, string $path = 'dashboard') {
+    $query = $request->getQueryString();
+
+    return redirect('/cms/' . $path . ($query ? '?' . $query : ''));
+})->where('path', '.*')->name('legacy.admin');
 
 // ------------------------------
 // General Pages

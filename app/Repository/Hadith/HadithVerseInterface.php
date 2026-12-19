@@ -18,7 +18,7 @@ interface HadithVerseInterface
 
     /** @return array{total_verses:int, active_verses:int, total_in_scope:int} */
     public function getStats(int $bookId, ?int $chapterId = null): array;
-    public function paginateForAdmin(int $bookId, ?int $chapterId, int $perPage): LengthAwarePaginator;
+    public function paginateForCms(int $bookId, ?int $chapterId, int $perPage): LengthAwarePaginator;
     public function paginateByChapter(int $chapterId, int $perPage, int | string | null $hadithNumber = null): LengthAwarePaginator;
     public function findByBookAndNumber(int | string $bookId, int | string $hadithNumber): ?HadithVerse;
     public function getReference(int $bookId, int | string $hadithNumber): Collection;

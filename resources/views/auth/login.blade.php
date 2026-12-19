@@ -7,7 +7,7 @@
                 <h3 class="text-center mb-4 text-primary">Login</h3>
 
                 @if ($errors->get('email'))
-                    <x-admin.alert type="error" :message="$errors->first('email')" />
+                    <x-cms.alert type="error" :message="$errors->first('email')" />
                 @endif
 
                 <form action="{{ route('login') }}" method="POST">

@@ -22,7 +22,7 @@ class SetLocale
 
         app()->setLocale(session('lang', 'ml'));
 
-        if (! request()->routeIs('admin.*')) {
+        if (! request()->routeIs('cms.*')) {
             return $next($request);
         }
 

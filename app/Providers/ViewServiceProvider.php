@@ -21,7 +21,7 @@ class ViewServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('*', function ($view) {
-            if (request()->routeIs('admin.*')) {
+            if (request()->routeIs('cms.*')) {
                 return;
             }
 

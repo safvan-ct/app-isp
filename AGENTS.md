@@ -11,7 +11,7 @@ A Laravel 12 app (PHP 8.2+, MySQL) with three faces:
 | Face | URL | Output | Used by |
 |---|---|---|---|
 | Public API | `/api/v1/*` | JSON, read-only, no login | Frontend and mobile clients |
-| Admin panel | `/admin/*` | Blade pages + AJAX JSON | Staff |
+| CMS (staff panel) | `/cms/*` | Blade pages + AJAX JSON | Staff |
 | Public site | `/`, `/quran`, `/hadith`, `/contact` | Blade | Visitors |
 
 It serves three content areas, each translated into `ar`, `en`, `hi`, `ml` (`config('app.languages')`):
@@ -37,7 +37,7 @@ php artisan migrate                    # changes the database in .env: ask first
 ## 3. Folder map
 
 ```
-app/Http/Controllers/Admin/      admin panel, one controller per entity
+app/Http/Controllers/Cms/        staff panel, one controller per entity
 app/Http/Controllers/Api/        public API
 app/Http/Controllers/Web/        public Blade pages
 app/Http/Controllers/{Quran,Hadith}FetchController.php   AJAX endpoints of the public site (/fetch/*)
@@ -49,11 +49,11 @@ app/Services/                    API composition, imports, image upload, outgoin
 app/Providers/RepositoryServiceProvider.php              binds each interface to its repository
 app/Providers/AuthServiceProvider.php                    Developer/Owner bypass
 bootstrap/app.php                middleware aliases and JSON error format
-routes/{api,admin,web,auth}.php  web.php includes admin.php and auth.php
-resources/views/{admin,app}/     admin and public views
-public/admin/js/custom.js        shared admin AJAX helpers
+routes/{api,cms,web,auth}.php    web.php includes cms.php and auth.php
+resources/views/{cms,app}/       CMS and public views
+public/cms/js/custom.js          shared CMS AJAX helpers
 database/{courses,hadees}/       JSON source data
-tests/Feature/{Admin,Api,Web}/   feature tests
+tests/Feature/{Cms,Api,Web}/     feature tests
 ```
 
 ## 4. The pattern
@@ -61,7 +61,7 @@ tests/Feature/{Admin,Api,Web}/   feature tests
 There is exactly one way to build each kind of feature. Do not add a second one.
 
 ```
-Admin:  route → Admin\XController → XInterface → XRepository → Model
+CMS:    route → Cms\XController → XInterface → XRepository → Model
                      ↑ XStoreRequest (validation + uniqueness)
 
 API:    route → Api\XController → XService → XInterface → XRepository → Model
@@ -74,14 +74,14 @@ Web:    route → Web\XController → XInterface → XRepository → Model → B
 
 | Need | Reference |
 |---|---|
-| Admin controller | `app/Http/Controllers/Admin/CourseController.php` |
+| CMS controller | `app/Http/Controllers/Cms/CourseController.php` |
 | Interface + repository | `app/Repository/Course/CourseInterface.php`, `app/Repository/Course/CourseRepository.php` |
 | Request with a scoped unique rule | `app/Http/Requests/CourseTranslation/StoreRequest.php` |
 | API controller + service | `app/Http/Controllers/Api/CourseController.php`, `app/Services/CourseService.php` |
 | API request | `app/Http/Requests/Api/GetCoursesRequest.php` |
 | API resource | `app/Http/Resources/Api/CourseListResource.php` |
-| Admin view | `resources/views/admin/course/index.blade.php` |
-| Admin test | `tests/Feature/Admin/QuranAdminTest.php` |
+| CMS view | `resources/views/cms/course/index.blade.php` |
+| CMS test | `tests/Feature/Cms/QuranCmsTest.php` |
 | API test | `tests/Feature/Api/CourseApiTest.php` |
 
 ## 5. Rules per layer
@@ -89,7 +89,7 @@ Web:    route → Web\XController → XInterface → XRepository → Model → B
 Two exceptions exist: `DashboardController` counts rows directly, and `Controllers/Auth` is Laravel Breeze code with inline validation. Do not copy either.
 
 ### Routes
-- Admin routes sit in the `admin.` group of `routes/admin.php`, behind `auth` and `not.customer`.
+- CMS routes sit in the `cms.` group of `routes/cms.php`, behind `auth` and `not.customer`.
 - URLs are plural kebab-case: `hadith-chapter-translations`.
 - Per entity: `X/dataTable`, `X/status/{model}` (PATCH), `X/sort` (POST, courses area), then `Route::resource(...)->only(...)`.
 - Put fixed paths such as `courses/dataTable` **above** routes with a parameter, or the parameter swallows them.
@@ -140,7 +140,7 @@ Standard method names. Use them, do not invent synonyms:
 - Lesson contents and references share one `LessonDetailInterface` with suffixed names (`storeContent`, `updateQuranReference`).
 
 ### Services
-Only for API composition, imports, files and outgoing HTTP. Admin CRUD goes from controller straight to repository. Read settings with `config()`, never `env()`, outside `config/`.
+Only for API composition, imports, files and outgoing HTTP. CMS CRUD goes from controller straight to repository. Read settings with `config()`, never `env()`, outside `config/`.
 
 ### Models
 - `$fillable`, `$casts` (booleans always cast), typed relations, `scopeActive()`.
@@ -148,7 +148,7 @@ Only for API composition, imports, files and outgoing HTTP. Admin CRUD goes from
 
 ## 6. Uniqueness
 
-Every unique key in the database needs a matching validation rule, so a duplicate returns **422 with a field error, not a 500 SQL error**. `tests/Feature/Admin/UniquenessTest.php` checks this.
+Every unique key in the database needs a matching validation rule, so a duplicate returns **422 with a field error, not a 500 SQL error**. `tests/Feature/Cms/UniquenessTest.php` checks this.
 
 | Table | Unique key | Checked by |
 |---|---|---|
@@ -166,7 +166,7 @@ Every unique key in the database needs a matching validation rule, so a duplicat
 | `roles`, `permissions` | `name + guard_name` | `Role`, `Permission` |
 | `settings` | `key` (stored lowercase) | `Settings/StoreRequest` |
 
-¹ A Quran verse translation can be edited but not created in the admin, and its language is fixed.
+¹ A Quran verse translation can be edited but not created in the CMS, and its language is fixed.
 
 Form of a scoped rule:
 
@@ -270,11 +270,12 @@ courses ─┬─ course_translations ── author_id → instructors (set null
 
 ## 10. Login, roles and permissions
 
-- Customers sign in at `/login`, staff at `/admin/login`. Each is refused at the other's form.
+- Customers sign in at `/login`, staff at `/cms/login`. Each is refused at the other's form.
 - `users.role` (text) and the spatie role must match. `UserRepository` sets both; always go through it.
-- Roles: Developer, Owner, Admin, Customer, Quran Staff, Hadith Admin.
-- **Developer and Owner pass every permission check on `admin.*` routes** (`AuthServiceProvider`). To test a permission, use another role.
-- `/admin/permissions` is for Developer only.
+- Roles: Developer, Owner, Admin, Customer, Quran Staff, Hadith Admin. "Admin" here is a person's role stored in the database; the panel itself is always called CMS.
+- The panel used to live under `/admin`. `routes/web.php` forwards old GET links to `/cms`.
+- **Developer and Owner pass every permission check on `cms.*` routes** (`AuthServiceProvider`). To test a permission, use another role.
+- `/cms/permissions` is for Developer only.
 
 Permission names are `{action} {entity}`, with actions `view store update active sort delete`. The spelling differs by area, so **copy the exact name from `database/seeders/RolePermissionSeeder.php`**:
 
@@ -287,17 +288,17 @@ Permission names are `{action} {entity}`, with actions `view store update active
 
 The seeder runs only on an empty database. A new permission needs **both** the seeder and a migration: copy `2026_12_19_100000_add_missing_permissions.php`.
 
-## 11. Admin screens
+## 11. CMS screens
 
-- Extend `layouts.admin`; push scripts to the `scripts` stack.
-- Components: `<x-admin.page-header>`, `<x-admin.table :headers="[]">`, `<x-admin.modal>`, `<x-admin.button>`, `<x-admin.alert>`, `<x-admin.input>`.
-- Helpers in `public/admin/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. Use `ajaxError` in every custom error handler, so users see the field message.
+- Extend `layouts.cms`; push scripts to the `scripts` stack.
+- Components: `<x-cms.page-header>`, `<x-cms.table :headers="[]">`, `<x-cms.modal>`, `<x-cms.button>`, `<x-cms.alert>`, `<x-cms.input>`.
+- Helpers in `public/cms/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. Use `ajaxError` in every custom error handler, so users see the field message.
 - `toggleActive(url)` is defined inside each view and calls `updateStatus`.
 - Hide buttons with `@can('update courses')`, and protect the controller too. `@can` alone protects nothing.
-- Assets in `public/admin` are plain files with no build step. Vite and Tailwind are installed, but the admin does not use them.
+- Assets in `public/cms` are plain files with no build step. Vite and Tailwind are installed, but the CMS does not use them.
 - Import endpoints return `status`, `message`, `warnings`, `log`. The import screens read those keys.
 
-**Language:** `SetLocale` uses `session('lang')`, default `ml`, on web and admin. The API ignores it and uses `?translation=`.
+**Language:** `SetLocale` uses `session('lang')`, default `ml`, on web and CMS pages. The API ignores it and uses `?translation=`.
 
 ## 12. Data sources
 
@@ -312,13 +313,13 @@ The seeder runs only on an empty database. A new permission needs **both** the s
 
 ## 13. Checklists
 
-**New admin entity**
+**New CMS entity**
 1. Migration, with its unique keys
 2. Model: `$fillable`, `$casts`, relations, `scopeActive`
 3. Interface + repository, bound in `RepositoryServiceProvider`
 4. `Requests/{Entity}/StoreRequest.php`, with a rule for every unique key
 5. Permissions: seeder + migration
-6. Controller, routes, view, sidebar link in `resources/views/layouts/admin.blade.php`
+6. Controller, routes, view, sidebar link in `resources/views/layouts/cms.blade.php`
 7. Tests: create, update, status, duplicate → 422, missing permission → 403
 
 **New field**
@@ -362,7 +363,7 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 - Some older rules allow `max:255` on 191-character columns. A longer value gives a 500.
 - `HadithBookTranslation` lists `group_romanized` as fillable, but the column does not exist.
 
-**Admin**
+**CMS**
 - `Staff/StoreRequest` accepts any existing role, including `Developer` and `Owner`. The form does not offer them, but a user with `store staff` or `update staff` could send one and gain full access.
 - `users/{user}` and `staffs/{staff}` accept any user id, so one screen can edit the other's users.
 - `courses/sort`, `chapters/sort` and `lessons/sort` work, but no screen uses them. The unused `sortData()` helper sends `{order: [{id, position}]}`, while the endpoints expect `[{id, sort}]`.

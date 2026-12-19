@@ -20,7 +20,7 @@ class AuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::before(function ($user, $ability) {
-            if (request()->routeIs('admin.*')) {
+            if (request()->routeIs('cms.*')) {
                 return $user->hasAnyRole('Developer', 'Owner') ? true : null;
             }
         });

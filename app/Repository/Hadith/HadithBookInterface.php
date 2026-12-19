@@ -17,7 +17,7 @@ interface HadithBookInterface
     /** Recount chapters and hadiths from real rows. Returns the number of books updated. */
     public function resetCounts(?int $bookId = null): int;
 
-    /** Every book, active or not, in admin display order. */
+    /** Every book, active or not, in CMS display order. */
     public function getAllByPriority(): Collection;
 
     /** Id, name and translations only, for book pickers. */

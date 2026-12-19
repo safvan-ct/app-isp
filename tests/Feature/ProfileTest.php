@@ -8,7 +8,7 @@ test('profile page is displayed', function () {
     $response = $this
         ->actingAs($user)
         ->withSession(['auth.password_confirmed_at' => time()])
-        ->get('/admin/profile');
+        ->get('/cms/profile');
 
     $response->assertOk();
 });
@@ -19,7 +19,7 @@ test('profile information can be updated', function () {
     $response = $this
         ->actingAs($user)
         ->withSession(['auth.password_confirmed_at' => time()])
-        ->patch('/admin/profile', [
+        ->patch('/cms/profile', [
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => 'test@example.com',
@@ -27,7 +27,7 @@ test('profile information can be updated', function () {
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect('/admin/profile');
+        ->assertRedirect('/cms/profile');
 
     $user->refresh();
 
@@ -42,7 +42,7 @@ test('email verification status is unchanged when the email address is unchanged
     $response = $this
         ->actingAs($user)
         ->withSession(['auth.password_confirmed_at' => time()])
-        ->patch('/admin/profile', [
+        ->patch('/cms/profile', [
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => $user->email,
@@ -50,7 +50,7 @@ test('email verification status is unchanged when the email address is unchanged
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect('/admin/profile');
+        ->assertRedirect('/cms/profile');
 
     $this->assertNotNull($user->refresh()->email_verified_at);
 });
@@ -61,7 +61,7 @@ test('user can delete their account', function () {
     $response = $this
         ->actingAs($user)
         ->withSession(['auth.password_confirmed_at' => time()])
-        ->delete('/admin/profile', [
+        ->delete('/cms/profile', [
             'password' => 'password',
         ]);
 
@@ -79,14 +79,14 @@ test('correct password must be provided to delete account', function () {
     $response = $this
         ->actingAs($user)
         ->withSession(['auth.password_confirmed_at' => time()])
-        ->from('/admin/profile')
-        ->delete('/admin/profile', [
+        ->from('/cms/profile')
+        ->delete('/cms/profile', [
             'password' => 'wrong-password',
         ]);
 
     $response
         ->assertSessionHasErrorsIn('userDeletion', 'password')
-        ->assertRedirect('/admin/profile');
+        ->assertRedirect('/cms/profile');
 
     $this->assertNotNull($user->fresh());
 });

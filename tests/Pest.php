@@ -41,7 +41,7 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-/** Sign in as a Developer, who passes every admin permission check. */
+/** Sign in as a Developer, who passes every CMS permission check. */
 function actingAsDeveloper(): App\Models\User
 {
     test()->seed(Database\Seeders\RolePermissionSeeder::class);

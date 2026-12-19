@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * Local seed entry point that shares the exact same import path as the
- * admin JSON import UI.
+ * CMS JSON import UI.
  */
 class HadithVerseJsonSeeder extends Seeder
 {
