@@ -7,6 +7,7 @@ use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -63,19 +64,30 @@ class HadithCollectionRepository implements HadithCollectionInterface
         ]);
     }
 
-    public function hideEmpty(int $collectionId, array $bookIds, bool $wholeCollection): array
+    public function hideEmpty(int $collectionId, array $bookIds, bool $wholeCollection): void
     {
-        $apply = function (Builder $query, string $count): int {
+        $apply = function (Builder $query, string $count): void {
             (clone $query)->where('auto_hidden', true)->where($count, '>', 0)->update(['is_active' => true, 'auto_hidden' => null]);
-
-            return (clone $query)->where('is_active', true)->whereNull('auto_hidden')->where(fn($q) => $q->where($count, 0)->orWhereNull($count))
+            (clone $query)->where('is_active', true)->whereNull('auto_hidden')->where(fn($q) => $q->where($count, 0)->orWhereNull($count))
                 ->update(['is_active' => false, 'auto_hidden' => true]);
         };
 
+        $apply(HadithBook::whereIn('id', $bookIds), 'imported_hadith_count');
+        $apply(HadithChapter::whereIn('hadith_book_id', $bookIds), 'hadith_count');
+
+        if ($wholeCollection) {
+            $apply(HadithCollection::whereKey($collectionId), 'imported_hadith_count');
+        }
+    }
+
+    public function countHiddenSince(int $collectionId, Carbon $since): array
+    {
+        $count = fn(Builder $query) => $query->where('auto_hidden', true)->where('updated_at', '>=', $since)->count();
+
         return [
-            'book'       => $apply(HadithBook::whereIn('id', $bookIds), 'imported_hadith_count'),
-            'chapter'    => $apply(HadithChapter::whereIn('hadith_book_id', $bookIds), 'hadith_count'),
-            'collection' => $wholeCollection ? $apply(HadithCollection::whereKey($collectionId), 'imported_hadith_count') : 0,
+            'book'       => $count(HadithBook::where('hadith_collection_id', $collectionId)),
+            'chapter'    => $count(HadithChapter::whereHas('book', fn($q) => $q->where('hadith_collection_id', $collectionId))),
+            'collection' => $count(HadithCollection::whereKey($collectionId)),
         ];
     }
 

@@ -82,7 +82,9 @@ it('imports the chapters, and again without touching switches and Malayalam name
     $this->get(route('cms.import-logs.index', ['type' => 'quran_chapters']))->assertOk()->assertSee('Next: import verses');
 });
 
-it('imports the verses of every chapter in four languages', function () {
+it('imports the verses of every chapter in four languages', function (int $stepSeconds) {
+    // With 0 seconds there is one group of five chapters per step.
+    config(['queue.import_step_seconds' => $stepSeconds]);
     ($this->importChapters)();
     ($this->importVerses)()->assertStatus(202)->assertJsonStructure(['message', 'log_id']);
 
@@ -100,7 +102,7 @@ it('imports the verses of every chapter in four languages', function () {
         ->and($verse->allTranslations->pluck('text', 'lang')->sortKeys()->all())->toBe(['en' => 'en 2:2', 'hi' => 'hi 2:2', 'ml' => 'ml 2:2']);
 
     $this->get(route('cms.import-logs.index'))->assertOk()->assertSee('4 of 4 chapters done')->assertSee('View the verses');
-});
+})->with([240, 0]);
 
 it('imports one chapter again without touching its switches', function () {
     ($this->importChapters)();

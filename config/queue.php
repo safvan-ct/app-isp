@@ -15,6 +15,9 @@ return [
 
     'default' => env('QUEUE_CONNECTION', 'database'),
 
+    // A background import works this long, then puts its next step in the queue. Short, because shared hosting cuts off long processes.
+    'import_step_seconds' => (int) env('IMPORT_STEP_SECONDS', 240),
+
     /*
     |--------------------------------------------------------------------------
     | Queue Connections
@@ -39,8 +42,8 @@ return [
             'connection' => env('DB_QUEUE_CONNECTION'),
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
             'queue' => env('DB_QUEUE', 'default'),
-            // Above the timeout of the longest job (App\Jobs\RunImport), or that job starts twice.
-            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 11400),
+            // A job that was cut off starts again after this time. Keep it above App\Jobs\RunImport::LOCK_SECONDS.
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 1200),
             'after_commit' => false,
         ],
 

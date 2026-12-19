@@ -28,7 +28,7 @@ Main packages: spatie/laravel-permission 6, yajra/laravel-datatables 12, Laravel
 composer install
 php vendor/bin/pest tests/Feature/Cms/HadithBookImportTest.php   # SQLite in memory, never touches MySQL
 php artisan route:list --path=api
-php artisan queue:work --timeout=0 --memory=512                   # runs the imports of Quran verses, hadith chapters and hadiths; restart it after a code change
+php artisan queue:work --timeout=0 --memory=512                   # runs the imports of Quran verses, hadith chapters and hadiths; restart it after a code change. Shared hosting: section 12
 ```
 
 **Working rules, set by the project owner:**
@@ -351,13 +351,21 @@ Hadith: staff fill it in the CMS: **Import Collections → Import Books → Impo
 - A book is recognised by collection + `number`, as the source writes it. Its slug is `{type}-{collection}-{number}`. API ids are not used as our ids.
 - Importing again refreshes names and counts. Priority (`sort` for chapters), slug and the active switch belong to staff. The one exception is `auto_hidden` (section 9).
 - Only sunnah.com has chapters inside a book. The import runs for every source, but saves nothing for a book without chapters. A chapter is recognised by book + `source_key`, because numbers repeat; its slug is that key (`1-10`).
-- Chapters and hadiths share `HadithPerBookImportService`: 5 books are requested at a time (`ApiService::getMany`), each book is saved by itself, and the import stops after 5 failed books in a row. `queue()` creates the log and starts `App\Jobs\RunImport`; the job calls `perform()`. Without a running queue worker an import stays on "Waiting", and Import Logs shows the command. The same import of one source cannot be started twice (422).
+- Chapters and hadiths share `HadithPerBookImportService`: 5 books are requested at a time (`ApiService::getMany`), each book is saved by itself, and the import stops after 5 failed books in a row. `queue()` creates the log and starts `App\Jobs\RunImport`; the job calls `perform()`, as described under "Background steps". Without a running queue worker an import stays on "Waiting", and Import Logs shows the command. The same import of one source cannot be started twice (422).
 - A hadith is recognised by book + `source_key`. Its chapter is found by the `source_key` of the chapter: without that chapter it is saved with a warning, and importing again links it. Importing again refreshes texts and gradings; the active switch, and fields that the source never fills, belong to staff.
 - hadithapi.com allows 60 requests per minute. `ApiService` waits after a 429 and repeats only the refused requests, for every source.
 - hadithapi.com: at most 200 hadiths per page (more silently gives 25), `chapter=0` is ignored and gives the whole collection, and 404 means that a book has no hadiths.
 - `CollectionTexts` holds Arabic and Malayalam names, writers and descriptions. They only fill empty fields.
 
-**Import log:** every Quran and hadith import runs inside `ImportLogService::run()` (at once) or `queue()` and `perform()` (background), the only place that writes `import_logs`. The screen is `/cms/import-logs` (its own menu item). A new import adds a case to `ImportType` (and `ImportSource` for a new source) and returns `status`, `message`, `warnings`, `new_count`, `updated_count`, `skipped_count`, `results` (per collection or Quran chapter). Start a warning with `Hadith #12: `, `Page 3: `, `Collection "Name": `, `Chapter "2": ` (Quran) or `Book "bukhari 65": ` and the log groups equal reasons. Imports with parts call `partDone()` / `partFailed()`.
+**Import log:** every Quran and hadith import runs inside `ImportLogService::run()` (at once) or `queue()` and `perform()` (background), the only place that writes `import_logs`. The screen is `/cms/import-logs` (its own menu item). A new import adds a case to `ImportType` (and `ImportSource` for a new source) and returns `status`, `message`, `warnings`, `new_count`, `updated_count`, `skipped_count`, `results` (per collection or Quran chapter). Start a warning with `Hadith #12: `, `Page 3: `, `Collection "Name": `, `Chapter "2": ` (Quran) or `Book "bukhari 65": ` and the log groups equal reasons. Imports with parts call `addProgress()` (background) or `partDone()` / `partFailed()` (at once).
+
+**Background steps:** an import in the queue works for `queue.import_step_seconds` (240), and then queues its next step, because shared hosting cuts off long processes. A step skips what is in `done_parts` and `failed_parts`, and `perform()` returns null while work is left. So keep nothing in variables between groups: `addProgress()` writes the parts with their counts and notes into the log after each group. A step that was cut off is repeated after `retry_after` (1200 s), at most 3 times. Keep this order: `RunImport::LOCK_SECONDS` < `retry_after` < `ImportLog::STALE_AFTER_MINUTES`.
+
+On shared hosting a cron job every minute replaces the worker. `--max-time` ends the process after a step:
+
+```bash
+/usr/bin/php /home/USERNAME/domains/DOMAIN/public_html/artisan queue:work --stop-when-empty --max-time=240 --timeout=0 --memory=512
+```
 
 **New collection source:** add a case to `HadithCollectionType` and `ImportSource`, write a class that implements `CollectionSource`, and add it to `HadithCollectionImportService::source()`. Nothing else changes.
 

@@ -49,13 +49,10 @@ class QuranVerseImportService
         );
     }
 
-    /** The import itself, called by the job. */
-    public function perform(ImportLog $log): array
+    /** One step of the import itself, called by the job. Null when there are chapters left for a next step. */
+    public function perform(ImportLog $log): ?array
     {
-        return $this->importLogService->perform(
-            $log,
-            fn() => $this->import($this->chapters($log->quran_chapter_id), (int) $log->created_by, $log)
-        );
+        return $this->importLogService->perform($log, fn() => $this->import($this->chapters($log->quran_chapter_id), $log));
     }
 
     /** @return Collection<int, QuranChapter> */
@@ -68,15 +65,22 @@ class QuranVerseImportService
     }
 
     /** @param Collection<int, QuranChapter> $chapters */
-    private function import(Collection $chapters, int $userId, ImportLog $log): array
+    private function import(Collection $chapters, ImportLog $log): ?array
     {
-        $results  = [];
-        $warnings = [];
-        $failed   = 0;
+        $deadline = $this->importLogService->stepDeadline();
+        $open     = $chapters->whereNotIn('id', [...$log->done_parts ?? [], ...$log->failed_parts ?? []]);
         $inARow   = 0;
 
-        foreach ($chapters->chunk(self::GROUP) as $group) {
-            $answers = $this->source->verses($group->pluck('no_of_verses', 'id')->all(), $log->languages);
+        foreach ($open->chunk(self::GROUP)->values() as $index => $group) {
+            // At least one group per step, or the import would never end.
+            if ($index && now()->gte($deadline)) {
+                return null;
+            }
+
+            $answers  = $this->source->verses($group->pluck('no_of_verses', 'id')->all(), $log->languages);
+            $progress = ['results' => [], 'warnings' => []];
+            $done     = [];
+            $failed   = [];
 
             foreach ($group as $chapter) {
                 try {
@@ -86,38 +90,42 @@ class QuranVerseImportService
                         throw $rows;
                     }
 
-                    $results[] = ['name' => $this->title($chapter)] + DB::transaction(fn() => $this->save($chapter, $rows, $userId, $log->languages));
+                    $saved = DB::transaction(fn() => $this->save($chapter, $rows, (int) $log->created_by, $log->languages));
 
                     foreach ($this->missingLanguages($rows, $log->languages) as $language) {
-                        $warnings[] = "Chapter \"{$chapter->id}\": The source does not have every verse in {$language}.";
+                        $progress['warnings'][] = "Chapter \"{$chapter->id}\": The source does not have every verse in {$language}.";
                     }
 
-                    $inARow = 0;
-                    $this->importLogService->partDone($log, $chapter->id);
+                    $progress['results'][] = ['name' => $this->title($chapter)] + $saved;
+                    $done[]                = $chapter->id;
+                    $inARow                = 0;
                 } catch (Throwable $e) {
-                    $failed++;
+                    $progress['warnings'][] = "Chapter \"{$chapter->id}\": " . $this->importLogService->explain($e);
+                    $failed[]               = $chapter->id;
                     $inARow++;
-                    $warnings[] = "Chapter \"{$chapter->id}\": " . $this->importLogService->explain($e);
-                    $this->importLogService->partFailed($log, $chapter->id);
                 }
             }
 
-            if ($inARow >= self::MAX_FAILURES) {
-                $warnings[] = "Stopped after {$inARow} failed chapters in a row. The chapters after them were not requested.";
+            $stop = $inARow >= self::MAX_FAILURES;
+            if ($stop) {
+                $progress['warnings'][] = "Stopped after {$inARow} failed chapters in a row. The chapters after them were not requested.";
+            }
+
+            $this->importLogService->addProgress($log, $progress + [
+                'new_count'     => array_sum(array_column($progress['results'], 'new')),
+                'updated_count' => array_sum(array_column($progress['results'], 'updated')),
+            ], $done, $failed);
+
+            if ($stop) {
                 break;
             }
         }
 
-        $new     = array_sum(array_column($results, 'new'));
-        $updated = array_sum(array_column($results, 'updated'));
+        $failed = count($log->failed_parts ?? []);
 
         return [
-            'status'        => $failed === 0,
-            'message'       => ($failed ? "{$failed} chapter(s) failed." : 'Verses import completed.') . " New: {$new}, Updated: {$updated}",
-            'warnings'      => $warnings,
-            'results'       => $results,
-            'new_count'     => $new,
-            'updated_count' => $updated,
+            'status'  => $failed === 0,
+            'message' => ($failed ? "{$failed} chapter(s) failed." : 'Verses import completed.') . " New: {$log->new_count}, Updated: {$log->updated_count}",
         ];
     }
 

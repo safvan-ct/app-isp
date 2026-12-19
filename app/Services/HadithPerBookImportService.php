@@ -71,19 +71,16 @@ abstract class HadithPerBookImportService
     }
 
     /**
-     * The import itself, called by the job.
+     * One step of the import itself, called by the job. Books that the log has already are skipped.
      *
-     * @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, log_id:int}
+     * @return ?array{status:bool, message:string, log_id:int} Null when there are books left for a next step
      */
-    public function perform(ImportLog $log): array
+    public function perform(ImportLog $log): ?array
     {
         $type        = $log->source->collectionType();
         $collections = $this->collections($type, $log->hadith_collection_id, $log->hadith_book_id);
 
-        return $this->importLogService->perform(
-            $log,
-            fn() => $this->import($type, $collections, (bool) $log->hadith_book_id, (int) $log->created_by, $log)
-        );
+        return $this->importLogService->perform($log, fn() => $this->import($type, $collections, $log));
     }
 
     /** @return Collection<int, HadithCollection> With the books to import */
@@ -99,115 +96,162 @@ abstract class HadithPerBookImportService
     }
 
     /** @param Collection<int, HadithCollection> $collections With the books to import */
-    private function import(HadithCollectionType $type, Collection $collections, bool $oneBook, int $userId, ImportLog $log): array
+    private function import(HadithCollectionType $type, Collection $collections, ImportLog $log): ?array
     {
         $what     = $this->type() === ImportType::CHAPTERS ? 'chapters' : 'hadiths';
         $source   = $this->collectionImportService->source($type);
-        $results  = [];
-        $warnings = [];
-        $skipped  = 0;
-        $failed   = 0;
+        $deadline = $this->importLogService->stepDeadline();
+        $handled  = [...$log->done_parts ?? [], ...$log->failed_parts ?? []];
+        $worked   = false;
         $inARow   = 0;
 
         foreach ($collections as $collection) {
-            $counts       = ['new' => 0, 'updated' => 0];
-            $failedBefore = $failed;
-            $hidden       = ['book' => 0, 'chapter' => 0, 'collection' => 0];
+            $open = $collection->books->reject(fn(HadithBook $book) => in_array($this->part($collection, $book), $handled, true));
 
-            foreach ($collection->books->chunk(self::GROUP) as $books) {
-                try {
-                    $answers = $this->load($source, $collection, $books);
-                } catch (Throwable $e) {
-                    $answers = $books->mapWithKeys(fn(HadithBook $book) => [$book->id => $e])->all();
+            foreach ($open->chunk(self::GROUP) as $books) {
+                // At least one group per step, or the import would never end.
+                if ($worked && now()->gte($deadline)) {
+                    return null;
                 }
 
-                $asked = [];
+                $worked = true;
+                $result = $this->importGroup($source, $collection, $books, $log);
+                $inARow = $result['done'] ? $result['failed_at_end'] : $inARow + count($result['failed']);
+                $stop   = $inARow >= self::MAX_FAILURES;
+                $isLast = $books->last()->is($open->last());
 
-                foreach ($books as $book) {
-                    $part = "{$collection->slug} {$book->number}";
+                $this->updateCollection($collection, $books, $result, $isLast, $log);
 
-                    try {
-                        $rows = $answers[$book->id] ?? [];
-
-                        if ($rows instanceof Throwable) {
-                            throw $rows;
-                        }
-
-                        if ($rows) {
-                            $saved = DB::transaction(fn() => $this->save($book, $rows, $userId));
-                            $counts['new'] += $saved['new'];
-                            $counts['updated'] += $saved['updated'];
-                            $skipped += $saved['skipped'] ?? 0;
-
-                            foreach ($saved['warnings'] ?? [] as $warning) {
-                                $warnings[] = "Book \"{$part}\": {$warning}";
-                            }
-                        }
-
-                        $inARow  = 0;
-                        $asked[] = $book->id;
-                        $this->importLogService->partDone($log, $part);
-                    } catch (Throwable $e) {
-                        $failed++;
-                        $inARow++;
-                        $warnings[] = "Book \"{$part}\": " . $this->importLogService->explain($e);
-                        $this->importLogService->partFailed($log, $part);
-                    }
+                if ($isLast || $stop) {
+                    array_push($result['warnings'], ...$this->collectionNotes($collection, $result, $what, $log));
+                }
+                if ($stop) {
+                    $result['warnings'][] = "Stopped after {$inARow} failed books in a row. The books after them were not requested.";
                 }
 
-                // After every group, so the numbers are also right when the import is cut off.
-                $this->hadithCollectionRepository->refreshStats($collection->id, $books->modelKeys());
+                $this->importLogService->addProgress($log, $result, $result['done'], $result['failed']);
 
-                if ($this->hidesEmpty()) {
-                    // After the last book: true when none of them failed.
-                    $isComplete = ! $oneBook && $failed === $failedBefore && $books->last()->is($collection->books->last());
-
-                    foreach ($this->hadithCollectionRepository->hideEmpty($collection->id, $asked, $isComplete) as $level => $count) {
-                        $hidden[$level] += $count;
-                    }
-                }
-
-                if ($inARow >= self::MAX_FAILURES) {
-                    $warnings[] = "Stopped after {$inARow} failed books in a row. The books after them were not requested.";
-                    break;
+                if ($stop) {
+                    break 2;
                 }
             }
+        }
 
-            foreach (array_filter($hidden) as $level => $count) {
-                $warnings[] = "Collection \"{$collection->name}\": " . match ($level) {
+        $failed = count($log->failed_parts ?? []);
+
+        return [
+            'status'  => $failed === 0,
+            'message' => match (true) {
+                $failed > 0     => "{$failed} book(s) failed. New: {$log->new_count}, Updated: {$log->updated_count}",
+                ! $log->results => "The source has no {$what} here. Nothing was saved.",
+                default         => ucfirst($what) . " import completed. New: {$log->new_count}, Updated: {$log->updated_count}",
+            },
+        ];
+    }
+
+    /**
+     * Request some books at the same time and save them one by one.
+     *
+     * @param  Collection<int, HadithBook>  $books
+     * @return array{new_count:int, updated_count:int, skipped_count:int, results:array, warnings:string[], done:string[], failed:string[], asked:int[], failed_at_end:int}
+     */
+    private function importGroup(CollectionSource $source, HadithCollection $collection, Collection $books, ImportLog $log): array
+    {
+        $result = [
+            'new_count' => 0, 'updated_count' => 0, 'skipped_count' => 0, 'results' => [], 'warnings' => [],
+            'done'      => [], 'failed'       => [], 'asked'        => [], 'failed_at_end' => 0,
+        ];
+
+        try {
+            $answers = $this->load($source, $collection, $books);
+        } catch (Throwable $e) {
+            $answers = $books->mapWithKeys(fn(HadithBook $book) => [$book->id => $e])->all();
+        }
+
+        foreach ($books as $book) {
+            $part = $this->part($collection, $book);
+
+            try {
+                $rows = $answers[$book->id] ?? [];
+
+                if ($rows instanceof Throwable) {
+                    throw $rows;
+                }
+
+                if ($rows) {
+                    $saved = DB::transaction(fn() => $this->save($book, $rows, (int) $log->created_by));
+                    $result['new_count'] += $saved['new'];
+                    $result['updated_count'] += $saved['updated'];
+                    $result['skipped_count'] += $saved['skipped'] ?? 0;
+
+                    foreach ($saved['warnings'] ?? [] as $warning) {
+                        $result['warnings'][] = "Book \"{$part}\": {$warning}";
+                    }
+                }
+
+                $result['done'][]        = $part;
+                $result['asked'][]       = $book->id;
+                $result['failed_at_end'] = 0;
+            } catch (Throwable $e) {
+                $result['failed'][]   = $part;
+                $result['warnings'][] = "Book \"{$part}\": " . $this->importLogService->explain($e);
+                $result['failed_at_end']++;
+            }
+        }
+
+        if ($result['new_count'] + $result['updated_count']) {
+            $result['results'][] = ['name' => $collection->name, 'new' => $result['new_count'], 'updated' => $result['updated_count']];
+        }
+
+        return $result;
+    }
+
+    /** Stats, and what is hidden because it is empty. After every group, so it is also right when the import is cut off. */
+    private function updateCollection(HadithCollection $collection, Collection $books, array $result, bool $isLast, ImportLog $log): void
+    {
+        $this->hadithCollectionRepository->refreshStats($collection->id, $books->modelKeys());
+
+        if ($this->hidesEmpty()) {
+            $isComplete = $isLast && ! $log->hadith_book_id && ! $this->hasFailures($collection, $result, $log);
+            $this->hadithCollectionRepository->hideEmpty($collection->id, $result['asked'], $isComplete);
+        }
+    }
+
+    /** @return string[] What to say when the last book of a collection is done */
+    private function collectionNotes(HadithCollection $collection, array $result, string $what, ImportLog $log): array
+    {
+        $notes = [];
+
+        if ($this->hidesEmpty()) {
+            foreach (array_filter($this->hadithCollectionRepository->countHiddenSince($collection->id, $log->started_at)) as $level => $count) {
+                $notes[] = "Collection \"{$collection->name}\": " . match ($level) {
                     'collection' => 'The collection has no hadiths, so it is hidden now.',
                     default      => "{$count} " . Str::plural($level, $count) . ' without hadiths hidden.',
                 };
             }
-
-            if (array_sum($counts)) {
-                $results[] = ['name' => $collection->name] + $counts;
-            } elseif ($failed === $failedBefore) {
-                $warnings[] = $oneBook
-                    ? "The source has no {$what} for this book."
-                    : "Collection \"{$collection->name}\": The source has no {$what}.";
-            }
-
-            if ($inARow >= self::MAX_FAILURES) {
-                break;
-            }
         }
 
-        $new     = array_sum(array_column($results, 'new'));
-        $updated = array_sum(array_column($results, 'updated'));
+        $hasResults = $result['results'] || in_array($collection->name, array_column($log->results ?? [], 'name'), true);
 
-        return [
-            'status'        => $failed === 0,
-            'message'       => match (true) {
-                $failed > 0 => "{$failed} book(s) failed. New: {$new}, Updated: {$updated}",
-                ! $results  => "The source has no {$what} here. Nothing was saved.",
-                default     => ucfirst($what) . " import completed. New: {$new}, Updated: {$updated}",
-            },
-            'warnings'      => $warnings,
-            'results'       => $results,
-            'new_count'     => $new,
-            'updated_count' => $updated,
-            'skipped_count' => $skipped,
-        ];
+        if (! $hasResults && ! $this->hasFailures($collection, $result, $log)) {
+            $notes[] = $log->hadith_book_id
+                ? "The source has no {$what} for this book."
+                : "Collection \"{$collection->name}\": The source has no {$what}.";
+        }
+
+        return $notes;
+    }
+
+    /** In this group, or in an earlier one. */
+    private function hasFailures(HadithCollection $collection, array $result, ImportLog $log): bool
+    {
+        return $result['failed']
+            || collect($log->failed_parts)->contains(fn(string $part) => str_starts_with($part, "{$collection->slug} "));
+    }
+
+    /** How the log names a book: "bukhari 65". */
+    private function part(HadithCollection $collection, HadithBook $book): string
+    {
+        return "{$collection->slug} {$book->number}";
     }
 }

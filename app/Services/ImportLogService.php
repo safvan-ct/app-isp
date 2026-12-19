@@ -8,6 +8,7 @@ use App\Jobs\RunImport;
 use App\Models\ImportLog;
 use App\Repository\ImportLog\ImportLogInterface;
 use Closure;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
@@ -84,16 +85,27 @@ class ImportLogService
         return $log;
     }
 
-    /** Do the work of a log that exists already, and write down how it ended. */
-    public function perform(ImportLog $log, Closure $import): array
+    /**
+     * Do the work of a log that exists already, or one step of it, and write down how it ended.
+     *
+     * @param  Closure(ImportLog): ?array  $import  Returns null when there is work left for a next step
+     */
+    public function perform(ImportLog $log, Closure $import): ?array
     {
-        $this->importLogRepository->update(['status' => ImportStatus::RUNNING, 'started_at' => now()], $log);
+        $this->importLogRepository->update(
+            ['status' => ImportStatus::RUNNING] + ($log->status === ImportStatus::QUEUED ? ['started_at' => now()] : []),
+            $log
+        );
 
         try {
             $result = $import($log);
         } catch (Throwable $e) {
-            $this->finish($log, ['status' => false, 'message' => $this->hideKeys($e->getMessage())]);
+            $this->finish($log, ['status' => false, 'message' => $e->getMessage()]);
             throw $e;
+        }
+
+        if ($result === null) {
+            return null;
         }
 
         $result['message']  = $this->hideKeys($result['message'] ?? '');
@@ -103,6 +115,40 @@ class ImportLogService
         return $result + ['log_id' => $log->id];
     }
 
+    /** When the step of a background import that starts now should end. */
+    public function stepDeadline(): Carbon
+    {
+        return now()->addSeconds(config('queue.import_step_seconds'));
+    }
+
+    /**
+     * Add what a part of an import did to the numbers and notes of the log. Also shows that the import is still alive.
+     *
+     * @param  array{new_count?:int, updated_count?:int, skipped_count?:int, results?:array, warnings?:string[]}  $progress
+     * @param  array<int|string>  $done  Parts that are imported now. Write them together with their numbers: a next step skips them.
+     * @param  array<int|string>  $failed
+     */
+    public function addProgress(ImportLog $log, array $progress, array $done = [], array $failed = []): void
+    {
+        $results = array_column($log->results ?? [], null, 'name');
+
+        foreach ($progress['results'] ?? [] as $result) {
+            $results[$result['name']] ??= ['name' => $result['name'], 'new' => 0, 'updated' => 0];
+            $results[$result['name']]['new'] += $result['new'];
+            $results[$result['name']]['updated'] += $result['updated'];
+        }
+
+        $this->importLogRepository->update([
+            'new_count'     => $log->new_count + ($progress['new_count'] ?? 0),
+            'updated_count' => $log->updated_count + ($progress['updated_count'] ?? 0),
+            'skipped_count' => $log->skipped_count + ($progress['skipped_count'] ?? 0),
+            'results'       => array_values($results) ?: null,
+            'issues'        => $this->groupIssues($progress['warnings'] ?? [], $log->issues ?? []),
+            'done_parts'    => $done ? [...$log->done_parts ?? [], ...$done] : $log->done_parts,
+            'failed_parts'  => $failed ? [...$log->failed_parts ?? [], ...$failed] : $log->failed_parts,
+        ], $log);
+    }
+
     /** The background job ended without finishing its log. */
     public function crashed(ImportLog $log, ?Throwable $e): void
     {
@@ -110,7 +156,7 @@ class ImportLogService
             $this->explain($e);
         }
 
-        if (in_array($log->status, [ImportStatus::QUEUED, ImportStatus::RUNNING], true)) {
+        if ($log->isOpen()) {
             $this->finish($log, ['status' => false, 'message' => 'The import ended unexpectedly. Start it again: what is here already is not doubled.']);
         }
     }
@@ -146,21 +192,17 @@ class ImportLogService
 
     private function finish(ImportLog $log, array $result): void
     {
+        $this->addProgress($log, $result);
         $somethingFailed = ! $result['status'] || $log->failed_parts;
 
         $this->importLogRepository->update([
-            'status'        => match (true) {
+            'status'       => match (true) {
                 ! $somethingFailed => ImportStatus::COMPLETED,
                 ! $log->done_parts => ImportStatus::FAILED,
                 default            => ImportStatus::PARTIAL,
             },
-            'new_count'     => $result['new_count'] ?? 0,
-            'updated_count' => $result['updated_count'] ?? 0,
-            'skipped_count' => $result['skipped_count'] ?? 0,
-            'message'       => $result['message'],
-            'results'       => $result['results'] ?? null,
-            'issues'        => $this->groupIssues($result['warnings'] ?? []),
-            'completed_at'  => now(),
+            'message'      => $this->hideKeys($result['message']),
+            'completed_at' => now(),
         ], $log);
     }
 
@@ -169,15 +211,17 @@ class ImportLogService
      * "Page 3: ...", 'Collection "Name": ...' and 'Book "bukhari 65": ...' and 'Chapter "2": ...' are grouped the same way.
      *
      * @param  string[]  $warnings
+     * @param  array  $known  What the log has already
      * @return array<int, array{reason:string, unit:?string, count:int, refs:string[]}>
      */
-    private function groupIssues(array $warnings): array
+    private function groupIssues(array $warnings, array $known): array
     {
-        $issues = [];
+        $issues = array_column($known, null, 'reason');
 
         foreach ($warnings as $warning) {
-            $hasRef = preg_match('/^(Hadith #|Page |Collection "|Book "|Chapter ")([^":]+)"?: /', $warning, $match);
-            $reason = ucfirst($hasRef ? substr($warning, strlen($match[0])) : $warning);
+            $warning = $this->hideKeys($warning);
+            $hasRef  = preg_match('/^(Hadith #|Page |Collection "|Book "|Chapter ")([^":]+)"?: /', $warning, $match);
+            $reason  = ucfirst($hasRef ? substr($warning, strlen($match[0])) : $warning);
 
             $issues[$reason] ??= ['reason' => $reason, 'unit' => $hasRef ? strtolower(trim($match[1], ' #"')) : null, 'count' => 0, 'refs' => []];
             $issues[$reason]['count']++;

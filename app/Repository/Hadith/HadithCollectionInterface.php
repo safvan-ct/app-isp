@@ -3,6 +3,7 @@ namespace App\Repository\Hadith;
 
 use App\Models\HadithCollection;
 use Illuminate\Contracts\Pagination\CursorPaginator;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 interface HadithCollectionInterface
@@ -28,9 +29,11 @@ interface HadithCollectionInterface
      *
      * @param  int[]  $bookIds  Books that were asked for without an error; their chapters are included
      * @param  bool  $wholeCollection  Every book was asked for, so the collection itself can be judged too
-     * @return array{book:int, chapter:int, collection:int} How many were hidden
      */
-    public function hideEmpty(int $collectionId, array $bookIds, bool $wholeCollection): array;
+    public function hideEmpty(int $collectionId, array $bookIds, bool $wholeCollection): void;
+
+    /** @return array{book:int, chapter:int, collection:int} How many hideEmpty() has hidden since then, in this collection */
+    public function countHiddenSince(int $collectionId, Carbon $since): array;
 
     /** Every collection, active or not, with books_count, books_with_chapters_count and books_with_hadiths_count. */
     public function getAllWithBookCount(): Collection;

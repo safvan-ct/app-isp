@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /** One run of any Quran or hadith import. Written only by ImportLogService. */
 class ImportLog extends Model
 {
-    /** A running import that shows no progress for this long was cut off. */
-    public const STALE_AFTER_MINUTES = 15;
+    /** A running import that shows no progress for this long was cut off. Longer than "retry_after" of the queue, which continues it. */
+    public const STALE_AFTER_MINUTES = 30;
 
     protected $fillable = [
         'type',
@@ -68,6 +68,12 @@ class ImportLog extends Model
     public function isCompleted(): bool
     {
         return $this->status === ImportStatus::COMPLETED;
+    }
+
+    /** Waiting or not finished yet. */
+    public function isOpen(): bool
+    {
+        return in_array($this->status, [ImportStatus::QUEUED, ImportStatus::RUNNING], true);
     }
 
     public function displayStatus(): ImportStatus

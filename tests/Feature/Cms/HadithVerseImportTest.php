@@ -7,6 +7,7 @@ use App\Models\ImportLog;
 use App\Models\HadithVerse;
 use App\Jobs\RunImport;
 use App\Models\User;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Sleep;
@@ -238,6 +239,61 @@ it('waits for the queue worker, refuses a second start, and does not stay open w
     (new RunImport(hadithLog()->id))->failed(new LogicException('Broken'));
     expect(hadithLog()->status)->toBe(ImportStatus::FAILED);
     importHadiths('sunnah')->assertAccepted();
+});
+
+it('gives the same result in several short steps', function () {
+    // One group of five books per step.
+    config(['queue.import_step_seconds' => 0]);
+    foreach (range(3, 12) as $number) {
+        createHadithBook(['hadith_collection_id' => $this->muslim->id, 'number' => (string) $number, 'name' => "Book {$number}", 'slug' => "muslim-{$number}"]);
+    }
+    fakeSunnahHadiths([
+        'sunnah.test/v1/collections/muslim/books/4/hadiths*'  => Http::response([], 500),
+        'sunnah.test/v1/collections/muslim/books/12/hadiths*' => Http::response(['data' => [sunnahHadith(70, '70')], 'next' => null]),
+        'sunnah.test/v1/collections/muslim/books/*'           => function ($request) {
+            // The books 1 and 2 have their own answers.
+            return preg_match('#/books/[12]/#', $request->url()) ? null : Http::response(['data' => [], 'next' => null]);
+        },
+    ]);
+
+    importHadiths('sunnah')->assertAccepted();
+
+    $log   = hadithLog();
+    $notes = array_column($log->issues, 'count', 'reason');
+    expect($log->only('new_count', 'status', 'failed_parts'))->toBe(['new_count' => 7, 'status' => ImportStatus::PARTIAL, 'failed_parts' => ['muslim 4']])
+        ->and($log->done_parts)->toHaveCount(12)
+        ->and($log->results)->toBe([['name' => 'Sahih Muslim', 'new' => 6, 'updated' => 0], ['name' => 'Nawawi', 'new' => 1, 'updated' => 0]])
+        // Books 3 and 5 to 11, spread over three steps.
+        ->and($notes)->toHaveKey('8 books without hadiths hidden.')
+        ->and($this->muslim->refresh()->only('is_active', 'imported_hadith_count'))->toBe(['is_active' => true, 'imported_hadith_count' => 6]);
+});
+
+it('continues an import that was cut off, and never runs it twice', function () {
+    fakeSunnahHadiths();
+    $log = ImportLog::create([
+        'type'       => 'verses', 'source'     => 'sunnah', 'title'        => 'Sahih Muslim', 'hadith_collection_id' => $this->muslim->id, 'status' => 'running', 'total_parts' => 2,
+        'done_parts' => ['muslim 1'], 'new_count' => 4, 'results'  => [['name' => 'Sahih Muslim', 'new' => 4, 'updated' => 0]],
+        'created_by' => auth()->id(), 'started_at' => now(),
+    ]);
+
+    // Another worker is busy with it.
+    $lock = Cache::lock("import-{$log->id}", 60);
+    $lock->get();
+    RunImport::dispatch($log->id);
+    expect($log->refresh()->status)->toBe(ImportStatus::RUNNING);
+    Http::assertNothingSent();
+
+    $lock->release();
+    RunImport::dispatch($log->id);
+    expect($log->refresh()->only('status', 'new_count', 'done_parts', 'results'))->toBe([
+        'status'  => ImportStatus::COMPLETED, 'new_count' => 5, 'done_parts' => ['muslim 1', 'muslim 2'],
+        'results' => [['name' => 'Sahih Muslim', 'new' => 5, 'updated' => 0]],
+    ]);
+    Http::assertSentCount(1);
+
+    // A step that is left over in the queue does nothing.
+    RunImport::dispatch($log->id);
+    Http::assertSentCount(1);
 });
 
 it('checks the choice and the permission', function () {
