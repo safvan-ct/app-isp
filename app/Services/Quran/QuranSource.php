@@ -37,14 +37,16 @@ class QuranSource
     }
 
     /**
-     * The verses of several chapters, requested at the same time. Each answer has every language.
+     * The verses of several chapters, requested at the same time. Each answer has every chosen language, and always Arabic.
      *
      * @param  array<int, int>  $verseCounts  Number of verses by chapter number
+     * @param  string[]|null  $languages  Null = all
      * @return array<int, array<int, array>|RuntimeException> By chapter number, then by verse number
      */
-    public function verses(array $verseCounts): array
+    public function verses(array $verseCounts, ?array $languages = null): array
     {
-        $editions = implode(',', $this->editions());
+        $chosen   = array_filter($this->editions(), fn(string $lang) => $lang === 'ar' || ! $languages || in_array($lang, $languages, true), ARRAY_FILTER_USE_KEY);
+        $editions = implode(',', $chosen);
         $urls     = [];
 
         foreach (array_keys($verseCounts) as $chapter) {
@@ -55,7 +57,7 @@ class QuranSource
 
         foreach ($this->apiService->getMany($urls) as $chapter => $response) {
             try {
-                $verses[$chapter] = $this->combine($chapter, $verseCounts[$chapter], $this->data($response));
+                $verses[$chapter] = $this->combine($chapter, $verseCounts[$chapter], $this->data($response), $chosen);
             } catch (RuntimeException $e) {
                 $verses[$chapter] = $e;
             }
@@ -71,15 +73,14 @@ class QuranSource
     }
 
     /** One row per verse, with the Arabic text and the translations by language. */
-    private function combine(int $chapter, int $count, array $answers): array
+    private function combine(int $chapter, int $count, array $answers, array $editions): array
     {
         $texts = [];
         foreach ($answers as $answer) {
             $texts[$answer['edition']['identifier'] ?? ''] = array_column($answer['ayahs'] ?? [], null, 'numberInSurah');
         }
 
-        $editions = $this->editions();
-        $arabic   = $texts[$editions['ar']] ?? [];
+        $arabic = $texts[$editions['ar']] ?? [];
 
         if (array_keys($arabic) !== range(1, $count)) {
             throw new RuntimeException('alquran.cloud sent ' . count($arabic) . " Arabic verses instead of {$count}.");

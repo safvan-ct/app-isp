@@ -26,7 +26,7 @@
         'permission' => 'update quran-verse',
         'text' => $text,
         'url' => route('cms.quran-verses.import'),
-        'choice' => ['chapter_id' => $log->quran_chapter_id],
+        'choice' => array_filter(['chapter_id' => $log->quran_chapter_id, 'languages' => $log->languages]) ?: new stdClass(),
     ];
     $nextStep = fn($log) => match ($log->type) {
         ImportType::QURAN_CHAPTERS => $log->isCompleted()
@@ -253,6 +253,9 @@
                                 <i class="ti {{ $status->icon() }} me-1"></i>{{ $status->label() }}
                             </span>
                             <span class="text-muted small">{{ $log->type->label() }}, source: {{ $log->source->label() }}</span>
+                            @if ($log->languages)
+                                <div class="text-muted small mt-1">Languages: {{ implode(', ', array_map(fn($lang) => config("app.languages.{$lang}", $lang), $log->languages)) }}</div>
+                            @endif
                         </div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>

@@ -176,7 +176,7 @@ Every unique key in the database needs a matching validation rule, so a duplicat
 | `roles`, `permissions` | `name + guard_name` | `Role`, `Permission` |
 | `settings` | `key` (stored lowercase) | `Settings/StoreRequest` |
 
-¹ A Quran verse translation can be edited but not created in the CMS, and its language is fixed.
+¹ A Quran verse has no `ar` translation: Arabic is `quran_verses.text`. The verse and the language of an existing translation are fixed.
 
 Form of a scoped rule:
 
@@ -317,7 +317,7 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 ## 11. CMS screens
 
 - Extend `layouts.cms`; push scripts to the `scripts` stack.
-- Components: `<x-cms.page-header>`, `<x-cms.table :headers="[]">`, `<x-cms.modal>`, `<x-cms.button>`, `<x-cms.alert>`, `<x-cms.input>`, `<x-cms.back-button>` (the only Back button: first in the pill row of a banner, beside `.banner-pill` labels). The four hadith translation screens show `<x-cms.translation-list>` at the left (4 columns) and the form at the right (8).
+- Components: `<x-cms.page-header>`, `<x-cms.table :headers="[]">`, `<x-cms.modal>`, `<x-cms.button>`, `<x-cms.alert>`, `<x-cms.input>`, `<x-cms.back-button>` (the only Back button: first in the pill row of a banner, beside `.banner-pill` labels). The four hadith translation screens and the Quran verse one show `<x-cms.translation-list>` at the left (4 columns) and the form at the right (8).
 - The Quran Chapters and Verses and the Hadith Collections, Books, Chapters and Verses screens share one design: `<x-cms.list-head>` (title, buttons, stats) and `<x-cms.list>` (filters, table, 10/25/50/100 rows per page; a block per row on a phone) with `<x-cms.row-menu>` (the `…` menu) per row. `App\Enums\HadithSetupState` decides what a collection or book still needs ("Next step"); a finished import in the log counts as done, also when the source had nothing. Reference: `resources/views/cms/hadith/collection.blade.php`. The name of a row opens the next level. Chapters and hadiths also share `<x-cms.hadith-book-filter>` (collection and book) and `<x-cms.hadith-import>` (import dialog).
 - Helpers in `public/cms/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. For `<x-cms.list>`: `filterRows()` filters and pages by itself from `data-filter` fields (lists that are fully on the page; chapters filter on the server), `toggleRow(input, url, token)` saves a switch without a reload. Use `ajaxError` in every custom error handler, so users see the field message.
 - `toggleActive(url)` is defined in `layouts/cms.blade.php` and calls `updateStatus`.
@@ -341,6 +341,7 @@ Quran: staff run **Import Chapters → Import Verses** (all chapters or one).
 
 - `services.quran` holds the URL and one edition (translator) per language. One request brings a chapter in every language; 5 chapters are requested at a time.
 - `quran_chapters.id` is the chapter number and `quran_verses.id` the verse number in the whole Quran.
+- Staff choose the languages of a verse import (`import_logs.languages`, null = all). Arabic is always requested, because a new verse needs it; existing Arabic texts change only when Arabic was chosen.
 - Importing again refreshes texts, also those that staff edited. Switches, slugs and the Malayalam chapter names (`ChapterNames`, not from the source) stay.
 - The source puts the Bismillah before verse 1 of every chapter but 9. `QuranSource` removes it, except in chapter 1 where it is a verse.
 - A chapter with a wrong number of Arabic verses counts as failed; a missing translation is only a note in the log.

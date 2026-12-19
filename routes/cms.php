@@ -58,8 +58,9 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     Route::patch('quran-verses/status/{quran_verse}', [QuranVerseController::class, 'status'])->name('quran-verses.status');
     Route::resource('quran-verses', QuranVerseController::class)->only('index', 'update');
 
-    Route::patch('quran-verse-translations/{quran_verse_translation}/status', [QuranVerseTranslationController::class, 'status'])->name('quran-verse-translations.status');
-    Route::put('quran-verse-translations/update/{quran_verse_translation}', [QuranVerseTranslationController::class, 'update'])->name('quran-verse-translations.update');
+    Route::get('quran-verse-translations/{verse}/{translation?}', [QuranVerseTranslationController::class, 'index'])->name('quran-verse-translations.index')->whereNumber(['verse', 'translation']);
+    Route::patch('quran-verse-translations/status/{quran_verse_translation}', [QuranVerseTranslationController::class, 'status'])->name('quran-verse-translations.status');
+    Route::resource('quran-verse-translations', QuranVerseTranslationController::class)->only('store', 'update');
     // End Quran
 
     // Hadith

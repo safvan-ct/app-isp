@@ -108,26 +108,16 @@
                         </div>
                     </td>
                     <td class="menu">
-                        @canany(['update quran-verse', 'update quran-verse-translation', 'active quran-verse-translation'])
+                        @canany(['view quran-verse-translations', 'update quran-verse'])
                             <x-cms.row-menu label="verse {{ $number }}">
+                                @can('view quran-verse-translations')
+                                    <li><a class="dropdown-item" href="{{ route('cms.quran-verse-translations.index', [$verse->id]) }}">Translations</a></li>
+                                @endcan
                                 @can('update quran-verse')
                                     <li><button type="button" class="dropdown-item" data-title="Arabic text of {{ $number }}" data-text="{{ $verse->text }}"
-                                            data-dir="rtl" data-url="{{ route('cms.quran-verses.update', $verse->id) }}"
+                                            data-url="{{ route('cms.quran-verses.update', $verse->id) }}"
                                             onclick="openEditModal(this.dataset)">Edit Arabic text</button></li>
                                 @endcan
-                                @if ($translation)
-                                    @can('update quran-verse-translation')
-                                        <li><button type="button" class="dropdown-item" data-title="{{ $language }} text of {{ $number }}"
-                                                data-text="{{ $translation->text }}" data-dir="ltr"
-                                                data-url="{{ route('cms.quran-verse-translations.update', $translation->id) }}"
-                                                onclick="openEditModal(this.dataset)">Edit {{ $language }} text</button></li>
-                                    @endcan
-                                    @can('active quran-verse-translation')
-                                        <li><button type="button" class="dropdown-item"
-                                                onclick="saveVerse('{{ route('cms.quran-verse-translations.status', $translation->id) }}', 'PATCH')">{{ $translation->is_active ? 'Hide' : 'Show' }}
-                                                {{ $language }} text</button></li>
-                                    @endcan
-                                @endif
                             </x-cms.row-menu>
                         @endcanany
                     </td>
@@ -156,9 +146,21 @@
                                     ({{ $isComplete($chapter) ? 'done' : "{$chapter->verses_count} of {$chapter->no_of_verses}" }})</option>
                             @endforeach
                         </select>
+                        <fieldset class="mt-3">
+                            <legend class="form-label fw-semibold fs-6 mb-2">Languages</legend>
+                            <div class="d-flex flex-wrap gap-3">
+                                @foreach ($importLanguages as $key => $name)
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="checkbox" name="import_languages" value="{{ $key }}"
+                                            id="import_lang_{{ $key }}" checked>
+                                        <label class="form-check-label" for="import_lang_{{ $key }}">{{ $name }}</label>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </fieldset>
                         <p class="text-muted small mt-3 mb-0">
-                            Verses that are already here get the texts of the source again, also where a text was edited here. What
-                            is hidden stays hidden.
+                            The chosen languages get the texts of the source again, also where a text was edited here. New verses
+                            always get the Arabic text.
                         </p>
                     @endif
                 </div>
@@ -172,16 +174,16 @@
         </div>
     </div>
 
-    {{-- Edit the Arabic text or the translation --}}
+    {{-- Edit the Arabic text --}}
     <div class="modal fade" id="editVerseModal" tabindex="-1" aria-labelledby="editVerseTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <form class="modal-content border-0 shadow-lg rounded-4" onsubmit="saveVerse(this.dataset.url, 'PUT'); return false;">
+            <form class="modal-content border-0 shadow-lg rounded-4" onsubmit="saveVerse(this.dataset.url); return false;">
                 <div class="modal-header border-0 pt-4 pb-0 px-4">
                     <h4 class="modal-title fw-bold text-dark" id="editVerseTitle"></h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
-                    <textarea id="edit_text" class="form-control rounded-3" rows="8" aria-labelledby="editVerseTitle" required></textarea>
+                    <textarea id="edit_text" class="form-control rounded-3" rows="8" dir="rtl" aria-labelledby="editVerseTitle" required></textarea>
                 </div>
                 <div class="modal-footer border-0 pt-0 pb-4 px-4">
                     <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
@@ -195,24 +197,27 @@
 @push('scripts')
     <script>
         function importVerses(button) {
+            const languages = $('[name=import_languages]:checked').map((_, box) => box.value).get();
+
             button.dataset.choice = JSON.stringify({
-                chapter_id: $('#import_chapter').val()
+                chapter_id: $('#import_chapter').val(),
+                // jQuery leaves an empty list out, and that would mean "all".
+                languages: languages.length ? languages : ''
             });
             runImport(button);
         }
 
         function openEditModal(verse) {
             $('#editVerseTitle').text(verse.title);
-            $('#edit_text').val(verse.text).attr('dir', verse.dir);
+            $('#edit_text').val(verse.text);
             $('#editVerseModal form').attr('data-url', verse.url);
             $('#editVerseModal').modal('show');
         }
 
-        // The text only matters for PUT; the switch of a translation ignores it.
-        function saveVerse(url, method) {
+        function saveVerse(url) {
             $.ajax({
                 url: url,
-                type: method,
+                type: 'PUT',
                 data: {
                     _token: "{{ csrf_token() }}",
                     text: $('#edit_text').val()

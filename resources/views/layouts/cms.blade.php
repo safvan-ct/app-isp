@@ -67,7 +67,8 @@
                         <li
                             class="pc-item pc-hasmenu {{ Str::is('cms.quran-chapters.*', $route) ||
                             Str::is('cms.quran-chapter-translations.*', $route) ||
-                            Str::is('cms.quran-verses.*', $route)
+                            Str::is('cms.quran-verses.*', $route) ||
+                            Str::is('cms.quran-verse-translations.*', $route)
                                 ? 'active pc-trigger'
                                 : '' }}">
                             <a href="javascript:void(0)" class="pc-link">
@@ -83,7 +84,7 @@
                                     <a class="pc-link" href="{{ route('cms.quran-chapters.index') }}">Chapters</a>
                                 </li>
 
-                                <li class="pc-item {{ Str::is('cms.quran-verses.*', $route) ? 'active' : '' }}">
+                                <li class="pc-item {{ Str::is('cms.quran-verses.*', $route) || Str::is('cms.quran-verse-translations.*', $route) ? 'active' : '' }}">
                                     <a class="pc-link" href="{{ route('cms.quran-verses.index') }}">Verses</a>
                                 </li>
                             </ul>

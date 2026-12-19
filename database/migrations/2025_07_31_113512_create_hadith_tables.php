@@ -196,6 +196,7 @@ return new class extends Migration
             $table->foreignId('hadith_book_id')->nullable()->constrained('hadith_books')->nullOnDelete();
             $table->foreignId('hadith_chapter_id')->nullable()->constrained('hadith_chapters')->nullOnDelete();
             $table->foreignId('quran_chapter_id')->nullable()->constrained('quran_chapters')->nullOnDelete();
+            $table->json('languages')->nullable()->comment('Chosen languages of a Quran verse import, null = all');
 
             $table->string('status', 20)->comment('running | completed | partial | failed');
             $table->unsignedInteger('total_parts')->nullable()->comment('Collections, books or Quran chapters, depending on type');

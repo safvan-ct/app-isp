@@ -4,6 +4,7 @@ use App\Models\QuranChapter;
 use App\Models\QuranChapterTranslation;
 use App\Models\QuranVerse;
 use App\Models\QuranVerseTranslation;
+use App\Models\User;
 
 beforeEach(function () {
     $this->admin   = actingAsDeveloper();
@@ -33,10 +34,11 @@ it('updates a quran verse translation and toggles its status', function () {
         'lang' => 'en', 'text' => 'old', 'created_by' => $this->admin->id,
     ]);
 
-    $this->putJson(route('cms.quran-verse-translations.update', $translation->id), ['text' => 'new'])->assertOk();
+    $this->putJson(route('cms.quran-verse-translations.update', $translation->id), ['text' => 'new', 'lang' => 'ml'])->assertRedirect();
     $this->patchJson(route('cms.quran-verse-translations.status', $translation->id))->assertOk();
 
-    expect($translation->refresh()->text)->toBe('new')
+    // The language stays what it was.
+    expect($translation->refresh()->only('text', 'lang'))->toBe(['text' => 'new', 'lang' => 'en'])
         ->and((bool) $translation->is_active)->toBeFalse();
 });
 
@@ -83,8 +85,41 @@ it('lists the quran verses with the chosen translation, also when that is switch
 
     $url = fn(array $filters = []) => route('cms.quran-verses.index', $filters);
     $this->get($url())->assertOk()->assertSee('ayah')->assertSee('English text')->assertDontSee('Malayalam text');
-    $this->get($url(['lang' => 'ml']))->assertSee('Malayalam text')->assertSee('Malayalam text hidden');
+    $this->get($url(['lang' => 'ml']))->assertSee('Malayalam text')->assertSee('Malayalam text hidden')
+        ->assertSee(route('cms.quran-verse-translations.index', $this->verse->id));
     $this->get($url(['lang' => 'hi']))->assertSee('No Hindi text');
     $this->get($url(['search' => '2']))->assertSee('No verse matches these filters');
     $this->get($url(['chapter_id' => $this->chapter->id, 'search' => 'english']))->assertSee('Showing 1 to 1 of 1');
+});
+
+it('shows every translation of a verse, and adds a missing one', function () {
+    $url  = route('cms.quran-verse-translations.index', $this->verse->id);
+    $data = ['quran_verse_id' => $this->verse->id, 'text' => 'Hindi words'];
+    QuranVerseTranslation::create([
+        'quran_chapter_id' => $this->chapter->id, 'quran_verse_id' => $this->verse->id, 'number_in_chapter' => 1,
+        'lang' => 'en', 'text' => 'English words', 'created_by' => $this->admin->id,
+    ]);
+
+    $this->postJson(route('cms.quran-verse-translations.store'), ['lang' => 'ar'] + $data)->assertJsonValidationErrors('lang');
+    $this->post(route('cms.quran-verse-translations.store'), ['lang' => 'hi'] + $data)->assertRedirect($url)->assertSessionHas('success');
+
+    $translation = QuranVerseTranslation::firstWhere('lang', 'hi');
+    expect($translation->only('quran_chapter_id', 'number_in_chapter', 'created_by'))
+        ->toBe(['quran_chapter_id' => $this->chapter->id, 'number_in_chapter' => 1, 'created_by' => $this->admin->id]);
+
+    $this->get($url)->assertOk()->assertSee('ayah')->assertSee('English words')->assertSee('Hindi words')
+        ->assertSee('<option value="ml"', false)->assertDontSee('<option value="hi"', false);
+    $this->get(route('cms.quran-verse-translations.index', [$this->verse->id, $translation->id]))->assertOk()->assertSee('Edit Translation');
+    $this->get(route('cms.quran-verse-translations.index', [$this->verse->id, 999]))->assertNotFound();
+});
+
+it('needs the permissions for the translations of a verse', function () {
+    $user = User::factory()->create(['role' => 'Hadith Admin']);
+    $user->assignRole('Hadith Admin');
+    $this->actingAs($user)->get(route('cms.quran-verse-translations.index', $this->verse->id))->assertForbidden();
+    $this->postJson(route('cms.quran-verse-translations.store'))->assertForbidden();
+
+    $user = User::factory()->create(['role' => 'Quran Staff']);
+    $user->assignRole('Quran Staff');
+    $this->actingAs($user)->get(route('cms.quran-verse-translations.index', $this->verse->id))->assertOk();
 });

@@ -27,7 +27,7 @@ class RolePermissionSeeder extends Seeder
             'view quran-chapter-translations', 'store quran-chapter-translation', 'update quran-chapter-translation', 'active quran-chapter-translation',
 
             'view quran-verses', 'update quran-verse', 'active quran-verse',
-            'update quran-verse-translation', 'active quran-verse-translation',
+            'view quran-verse-translations', 'store quran-verse-translation', 'update quran-verse-translation', 'active quran-verse-translation',
         ];
 
         $hadithPermission = [

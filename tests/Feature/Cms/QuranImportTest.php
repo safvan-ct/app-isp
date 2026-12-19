@@ -59,7 +59,7 @@ beforeEach(function () {
     });
 
     $this->importChapters = fn() => $this->postJson(route('cms.quran-chapters.import'));
-    $this->importVerses   = fn(?int $chapter = null) => $this->postJson(route('cms.quran-verses.import'), ['chapter_id' => $chapter]);
+    $this->importVerses   = fn(?int $chapter = null, array $more = []) => $this->postJson(route('cms.quran-verses.import'), ['chapter_id' => $chapter] + $more);
 });
 
 it('imports the chapters, and again without touching switches and Malayalam names', function () {
@@ -115,6 +115,41 @@ it('imports one chapter again without touching its switches', function () {
     expect(QuranVerse::find(21)->only('text', 'is_active'))->toBe(['text' => 'ar 2:2', 'is_active' => false])
         ->and($translation->only('text', 'is_active'))->toBe(['text' => 'en 2:2', 'is_active' => false])
         ->and(ImportLog::latest('id')->first()->only('new_count', 'updated_count'))->toBe(['new_count' => 0, 'updated_count' => 2]);
+});
+
+it('imports only the chosen languages', function () {
+    ($this->importChapters)();
+    ($this->importVerses)(2, ['languages' => ['hi']])->assertStatus(202);
+    Http::assertSent(fn($request) => str_ends_with($request->url(), '/surah/2/editions/quran-uthmani,hi.hindi'));
+
+    // New verses get their Arabic text anyway.
+    expect(QuranVerse::pluck('text')->all())->toBe(['الٓمٓ', 'ar 2:2'])
+        ->and(ImportLog::latest('id')->first()->languages)->toBe(['hi']);
+
+    // Existing texts change only when their language is chosen.
+    ($this->importVerses)(2);
+    QuranVerse::whereKey(21)->update(['text' => 'Edited']);
+    QuranVerseTranslation::where('quran_verse_id', 21)->update(['text' => 'Edited']);
+    ($this->importVerses)(2, ['languages' => ['ml']])->assertStatus(202);
+
+    expect(QuranVerse::find(21)->text)->toBe('Edited')
+        ->and(QuranVerseTranslation::where('quran_verse_id', 21)->orderBy('lang')->pluck('text', 'lang')->all())
+        ->toBe(['en' => 'Edited', 'hi' => 'Edited', 'ml' => 'ml 2:2']);
+
+    ($this->importVerses)(2, ['languages' => ['ar']])->assertStatus(202);
+    expect(QuranVerse::find(21)->text)->toBe('ar 2:2');
+});
+
+it('refuses an empty or unknown choice of languages, and keeps the choice for the next try', function () {
+    ($this->importChapters)();
+    ($this->importVerses)(2, ['languages' => ''])->assertStatus(422)->assertJsonValidationErrors('languages');
+    ($this->importVerses)(2, ['languages' => ['fr']])->assertStatus(422)->assertJsonValidationErrors('languages.0');
+
+    $this->answers[2] = Http::response([], 500);
+    ($this->importVerses)(2, ['languages' => ['ml']])->assertStatus(202);
+
+    $this->get(route('cms.import-logs.index'))->assertOk()->assertSee('Languages: Malayalam')
+        ->assertSee('data-choice="' . e(json_encode(['chapter_id' => 2, 'languages' => ['ml']])) . '"', false);
 });
 
 it('keeps the other chapters when some fail, and notes a missing translation', function () {

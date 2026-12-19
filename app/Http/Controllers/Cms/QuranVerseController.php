@@ -7,6 +7,7 @@ use App\Http\Requests\QuranVerse\StoreRequest;
 use App\Models\QuranVerse;
 use App\Repository\Quran\QuranChapterInterface;
 use App\Repository\Quran\QuranVerseInterface;
+use App\Services\Quran\QuranSource;
 use App\Services\QuranVerseImportService;
 use Exception;
 use Illuminate\Http\JsonResponse;
@@ -24,6 +25,7 @@ class QuranVerseController extends Controller implements HasMiddleware
         protected QuranVerseInterface $quranVerseRepository,
         protected QuranChapterInterface $quranChapterRepository,
         protected QuranVerseImportService $importService,
+        protected QuranSource $quranSource,
     ) {}
 
     public static function middleware(): array
@@ -49,6 +51,8 @@ class QuranVerseController extends Controller implements HasMiddleware
         ];
 
         return view('cms.quran.chapter-verse', compact('chapters', 'languages', 'filters') + [
+            // What the source can bring, with Arabic.
+            'importLanguages' => Arr::only(config('app.languages'), array_keys($this->quranSource->editions())),
             'verses' => $this->quranVerseRepository->paginateForCms($filters, $this->perPage($request)),
             'stats'  => $this->quranVerseRepository->getStats($filters),
         ]);
@@ -56,7 +60,7 @@ class QuranVerseController extends Controller implements HasMiddleware
 
     public function import(ImportRequest $request): JsonResponse
     {
-        $log = $this->importService->queue($request->validated('chapter_id'), Auth::id());
+        $log = $this->importService->queue($request->validated('chapter_id'), Auth::id(), $request->validated('languages'));
 
         return response()->json(['status' => true, 'message' => 'Import started: ' . $log->title, 'log_id' => $log->id], 202);
     }
