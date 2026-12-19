@@ -2,36 +2,43 @@
 namespace App\Repository\Hadith;
 
 use App\Models\HadithBookTranslation;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 class HadithBookTranslationRepository implements HadithBookTranslationInterface
 {
-    public function getById($id)
+    public function dataTable(int | string | null $bookId): Builder
+    {
+        return HadithBookTranslation::query()
+            ->where('hadith_book_id', $bookId)
+            ->select(['id', 'hadith_book_id', 'lang', 'name', 'name_romanized', 'writer', 'writer_romanized', 'life_span_romanized', 'status_romanized', 'description', 'is_active']);
+    }
+
+    public function find(int | string $id): ?HadithBookTranslation
     {
         return HadithBookTranslation::find($id);
     }
 
-    public function dataTable($bookId)
+    public function store(array $data): HadithBookTranslation
     {
-        return HadithBookTranslation::where('hadith_book_id', $bookId)->select(['id', 'lang', 'name', 'name_romanized', 'writer', 'writer_romanized', 'life_span_romanized', 'status_romanized', 'description', 'is_active']);
+        return HadithBookTranslation::create($data);
     }
 
-    public function updateOrCreate(array $data, ?HadithBookTranslation $hadithBookTranslation = null)
+    public function update(array $data, HadithBookTranslation $translation): bool
     {
-        return HadithBookTranslation::updateOrCreate(['id' => $hadithBookTranslation?->id], $data);
+        return $translation->update($data);
     }
 
-    public function status($id)
+    public function status(HadithBookTranslation | string $translation): bool
     {
-        $query = $this->getById($id);
-        if (! $query) {
-            throw new \Exception('Item not found');
+        if (! $translation instanceof HadithBookTranslation) {
+            $translation = HadithBookTranslation::findOrFail($translation);
         }
 
-        $query->update(['is_active' => ! $query->is_active]);
-        return $query;
+        return $translation->update(['is_active' => ! $translation->is_active]);
     }
 
-    public function getBooks(?string $name, string $lang = 'en')
+    public function getBooks(?string $name, string $lang = 'en'): Collection
     {
         return HadithBookTranslation::select(['hadith_book_id', 'name'])
             ->when($name, fn($q) => $q->where('name', 'like', '%' . $name . '%'))

@@ -3,21 +3,23 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Role\StoreRequest;
+use App\Repository\Permission\PermissionInterface;
 use App\Repository\Role\RoleInterface;
 use Exception;
-use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use illuminate\Support\Str;
+use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
-use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Yajra\DataTables\Facades\DataTables;
 
 class RoleController extends Controller implements HasMiddleware
 {
-    public function __construct(protected RoleInterface $roleRepository)
-    {}
+    public function __construct(
+        protected RoleInterface $roleRepository,
+        protected PermissionInterface $permissionRepository
+    ) {}
 
     public static function middleware(): array
     {
@@ -29,55 +31,41 @@ class RoleController extends Controller implements HasMiddleware
         ];
     }
 
-    public function index()
+    public function index(): View
     {
-        $results     = Permission::select('id', 'name')->get();
-        $permissions = $results->groupBy(function ($permission) {
-            $data = explode(' ', $permission->name);
-            $name = implode(' ', array_slice($data, 1));
-            return Str::singular($name);
-        })->map(function ($group) {
-            return $group->map(fn($perm) => ['id' => $perm->id, 'name' => $perm->name])->values();
-        })->sortKeys();
+        $permissions = $this->permissionRepository->getGrouped();
 
         return view('admin.role.index', compact('permissions'));
     }
 
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request): JsonResponse
     {
         try {
-            $this->persist($request);
+            $this->roleRepository->store($request->validated());
             return response()->json(['message' => 'Role created successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    public function update(StoreRequest $request, Role $role)
+    public function update(StoreRequest $request, Role $role): JsonResponse
     {
         try {
-            $this->persist($request, $role);
+            $this->roleRepository->update($request->validated(), $role);
             return response()->json(['message' => 'Role updated successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    public function destroy(Role $role)
+    public function destroy(Role $role): JsonResponse
     {
         $this->roleRepository->destroy($role);
         return response()->json(['message' => 'Role deleted successfully']);
     }
 
-    public function dataTable(Request $request)
+    public function dataTable(): JsonResponse
     {
         return DataTables::of($this->roleRepository->dataTable())->make(true);
-    }
-
-    // ───────── Helpers ─────────
-    private function persist(StoreRequest $request, ?Role $role = null): Role
-    {
-        $data = $request->validated();
-        return $this->roleRepository->updateOrCreate($data, $role);
     }
 }

@@ -13,6 +13,15 @@ toastr.options = {
     timeOut: 5000, // 5 seconds
 };
 
+// Best message for a failed request: field errors first, so a 422 says what to fix
+function ajaxError(xhr, fallback = "Server error. Please try again.") {
+    const res = xhr.responseJSON || {};
+
+    if (res.errors) return Object.values(res.errors).flat().join("<br>");
+
+    return res.error || res.message || fallback;
+}
+
 // Data Create /Update
 function storeData(data, url, method, table = "dataTable") {
     toastr.clear();
@@ -32,25 +41,7 @@ function storeData(data, url, method, table = "dataTable") {
             }
         },
         error: function (xhr, status, error) {
-            toastr.error(
-                xhr.responseJSON?.error || // custom `error`
-                    xhr.responseJSON?.message || // general `message`
-                    (xhr.responseJSON?.errors
-                        ? Object.values(xhr.responseJSON.errors)
-                              .flat()
-                              .join("<br>")
-                        : null) || // validation errors
-                    "Server error. Please try again." // fallback
-            );
-
-            // if (xhr.responseJSON?.errors) {
-            //     Object.values(xhr.responseJSON.errors).forEach((messages) => {
-            //         messages.forEach((msg) => allMessages.push(msg));
-            //     });
-            // }
-            // errorMessage = allMessages.join("<br>");
-
-            // toastr.error(errorMessage);
+            toastr.error(ajaxError(xhr));
         },
         complete: function () {
             hideLoader();
@@ -109,16 +100,7 @@ function updateStatus(url, token, table = "dataTable") {
             }
         },
         error: function (xhr) {
-            toastr.error(
-                xhr.responseJSON?.error || // custom `error`
-                    xhr.responseJSON?.message || // general `message`
-                    (xhr.responseJSON?.errors
-                        ? Object.values(xhr.responseJSON.errors)
-                              .flat()
-                              .join("<br>")
-                        : null) || // validation errors
-                    "Server error. Please try again." // fallback
-            );
+            toastr.error(ajaxError(xhr));
         },
         complete: function () {
             hideLoader();

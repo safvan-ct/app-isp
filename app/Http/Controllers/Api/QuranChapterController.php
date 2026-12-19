@@ -11,7 +11,7 @@ class QuranChapterController extends Controller
         protected QuranChapterService $quranChapterService
     ) {}
 
-    public function index(GetQuranChaptersRequest $request)
+    public function index(GetQuranChaptersRequest $request): array
     {
         $validated = $request->validated();
 

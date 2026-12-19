@@ -37,25 +37,7 @@
 
 <body>
     @php
-        $menu = isset($menu) ? $menu : null;
         $route = Route::currentRouteName();
-
-        $ICTR = Str::startsWith($route, ['admin.category.', 'admin.category-translation.']) && $menu === 'islam';
-        $ITR = Str::startsWith($route, ['admin.topic.', 'admin.topic-translation.']) && $menu === 'islam';
-        $ICR = Str::startsWith($route, ['admin.content.', 'admin.content-translation.']) && $menu === 'islam';
-
-        $BCTR = Str::startsWith($route, ['admin.category.', 'admin.category-translation.']) && $menu === 'belief';
-        $BTR = Str::startsWith($route, ['admin.topic.', 'admin.topic-translation.']) && $menu === 'belief';
-        $BCR = Str::startsWith($route, ['admin.content.', 'admin.content-translation.']) && $menu === 'belief';
-
-        $HCTR = Str::startsWith($route, ['admin.category.', 'admin.category-translation.']) && $menu === 'history';
-        $HTR = Str::startsWith($route, ['admin.topic.', 'admin.topic-translation.']) && $menu === 'history';
-
-        $LCTR = Str::startsWith($route, ['admin.category.', 'admin.category-translation.']) && $menu === 'life';
-        $LTR = Str::startsWith($route, ['admin.topic.', 'admin.topic-translation.']) && $menu === 'life';
-        $LCR = Str::startsWith($route, ['admin.content.', 'admin.content-translation.']) && $menu === 'life';
-
-        $topicType = isset($type) ? $type : null;
     @endphp
 
     <div class="loader-bg">
@@ -197,7 +179,7 @@
                     @endcan
 
                     @if (auth()->user()->hasRole('Developer') ||
-                            auth()->user()->hasAnyPermission('view staffs', 'view roles', 'view activity-logs'))
+                            auth()->user()->hasAnyPermission('view staffs', 'view roles'))
                         <li
                             class="pc-item pc-hasmenu
                         {{ Str::is('permissions.*', Route::currentRouteName()) ||

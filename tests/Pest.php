@@ -41,7 +41,14 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/** Sign in as a Developer, who passes every admin permission check. */
+function actingAsDeveloper(): App\Models\User
 {
-    // ..
+    test()->seed(Database\Seeders\RolePermissionSeeder::class);
+
+    $user = App\Models\User::factory()->create(['role' => 'Developer']);
+    $user->assignRole('Developer');
+    test()->actingAs($user);
+
+    return $user;
 }

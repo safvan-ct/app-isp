@@ -2,21 +2,27 @@
 namespace App\Repository\Settings;
 
 use App\Models\Settings;
+use Illuminate\Database\Eloquent\Builder;
 
 class SettingsRepository implements SettingsInterface
 {
-    public function dataTable()
+    public function dataTable(): Builder
     {
         return Settings::select('id', 'key', 'value');
     }
 
-    public function updateOrCreate(array $data, ?Settings $settings = null): Settings
+    public function store(array $data): Settings
     {
-        return Settings::updateOrCreate(['id' => $settings?->id], ['key' => strtolower($data['key']), 'value' => $data['value']]);
+        return Settings::create($data);
     }
 
-    public function destroy(Settings $settings): void
+    public function update(array $data, Settings $setting): bool
     {
-        $settings->delete();
+        return $setting->update($data);
+    }
+
+    public function destroy(Settings $setting): bool
+    {
+        return (bool) $setting->delete();
     }
 }

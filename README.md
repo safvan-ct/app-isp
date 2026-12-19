@@ -1,5 +1,7 @@
 # LARAVEL PROJECT SETUP GUIDE
 
+Architecture, conventions and API reference: [AGENTS.md](AGENTS.md)
+
 1. Clone the Repository
 
 ---

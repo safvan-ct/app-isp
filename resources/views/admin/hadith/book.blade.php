@@ -284,7 +284,7 @@
         @foreach ($books as $book)
             <div class="col-xl-4 col-md-6 book-item" data-name="{{ strtolower($book->name) }}"
                 data-writer="{{ strtolower($book->writer) }}" data-group="{{ strtolower($book->group) }}"
-                data-status="{{ strtolower($book->status) }}" data-active="{{ $book->is_active }}">
+                data-status="{{ strtolower($book->status) }}" data-active="{{ (int) $book->is_active }}">
 
                 <div class="book-card">
                     <div class="book-card-header d-flex align-items-center justify-content-between">
@@ -387,7 +387,7 @@
                             <tr class="book-item-row" data-name="{{ strtolower($book->name) }}"
                                 data-writer="{{ strtolower($book->writer) }}"
                                 data-group="{{ strtolower($book->group) }}"
-                                data-status="{{ strtolower($book->status) }}" data-active="{{ $book->is_active }}">
+                                data-status="{{ strtolower($book->status) }}" data-active="{{ (int) $book->is_active }}">
                                 <td class="ps-4 text-muted font-monospace">{{ $index + 1 }}</td>
                                 <td><span class="badge-abbr">{{ $book->abbreviation ?? 'BK' }}</span></td>
                                 <td>
@@ -618,9 +618,7 @@
                 },
                 error: function(xhr) {
                     btn.prop('disabled', false).html(originalHtml);
-                    const msg = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message :
-                        'Error during import.';
-                    toastr.error(msg);
+                    toastr.error(ajaxError(xhr, 'Error during import.'));
                 }
             });
         }
@@ -670,9 +668,7 @@
                     refreshData();
                 },
                 error: function(xhr) {
-                    const msg = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message :
-                        'Failed to update book.';
-                    toastr.error(msg);
+                    toastr.error(ajaxError(xhr, 'Failed to update book.'));
                 }
             });
         }

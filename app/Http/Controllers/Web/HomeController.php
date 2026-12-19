@@ -2,58 +2,38 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Contact\StoreRequest;
 use App\Mail\ContactMail;
-use App\Repository\Topic\TopicInterface;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function __construct(protected TopicInterface $topicRepository)
-    {}
-
-    public function changeLanguage($lang)
+    public function changeLanguage(string $lang): RedirectResponse
     {
-        if (in_array($lang, array_keys(config('app.languages')))) {
+        if (array_key_exists($lang, config('app.languages'))) {
             session()->put('lang', $lang);
-            app()->setLocale(session('lang', 'en'));
+            app()->setLocale($lang);
         }
 
         return redirect()->back();
     }
 
-    public function index()
+    public function index(): View
     {
-        $modules = $this->topicRepository->getModulesHasMenu();
-        return view("app.index", compact("modules"));
+        return view('app.index');
     }
 
-    public function calendar()
-    {
-        return view("app.calendar");
-    }
-
-    public function likes()
-    {
-        return view("app.likes");
-    }
-
-    public function showForm()
+    public function showForm(): View
     {
         return view('app.contact');
     }
 
-    public function sendMail(Request $request)
+    public function sendMail(StoreRequest $request): RedirectResponse
     {
-        $request->validate([
-            'name'    => 'required',
-            'email'   => 'required|email',
-            'message' => 'required|min:5',
-        ]);
-
-        Mail::to('islamicstudyportal@gmail.com')->send(new ContactMail($request->all()));
+        Mail::to('islamicstudyportal@gmail.com')->send(new ContactMail($request->validated()));
 
         return back()->with('success', 'Your message has been sent!');
     }
-
 }

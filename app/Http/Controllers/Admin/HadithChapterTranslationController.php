@@ -2,22 +2,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Hadith\HadithChapterTranslationStoreRequest;
+use App\Http\Requests\HadithChapterTranslation\StoreRequest;
 use App\Models\HadithChapterTranslation;
 use App\Repository\Hadith\HadithChapterInterface;
 use App\Repository\Hadith\HadithChapterTranslationInterface;
+use Exception;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Yajra\DataTables\Facades\DataTables;
 
 class HadithChapterTranslationController extends Controller implements HasMiddleware
 {
     public function __construct(
-        protected HadithChapterInterface $HadithChapterRepository,
-        protected HadithChapterTranslationInterface $HadithChapterTranslationRepository
+        protected HadithChapterInterface $hadithChapterRepository,
+        protected HadithChapterTranslationInterface $hadithChapterTranslationRepository,
     ) {}
 
     public static function middleware(): array
@@ -30,63 +34,56 @@ class HadithChapterTranslationController extends Controller implements HasMiddle
         ];
     }
 
-    public function index($chapterId, $translationId = null)
+    public function index(string | int $chapterId, ?string $translationId = null): View
     {
-        $chapter      = $this->HadithChapterRepository->getById($chapterId);
-        $translation  = $this->HadithChapterTranslationRepository->getById($translationId);
-        $translations = $this->HadithChapterTranslationRepository->dataTable($chapterId)->get();
+        $chapter = $this->hadithChapterRepository->find($chapterId);
+        abort_if(! $chapter, 404);
+
+        $translation  = $translationId ? $this->hadithChapterTranslationRepository->find($translationId) : null;
+        $translations = $this->hadithChapterTranslationRepository->dataTable($chapterId)->get();
 
         return view('admin.hadith.chapter-translation', compact('chapter', 'translation', 'translations'));
     }
 
-    public function store(HadithChapterTranslationStoreRequest $request)
+    public function dataTable(Request $request): JsonResponse
     {
+        $query = $this->hadithChapterTranslationRepository->dataTable($request->chapter_id);
+
+        return DataTables::of($query)->make(true);
+    }
+
+    public function store(StoreRequest $request): RedirectResponse
+    {
+        $redirect = to_route('admin.hadith-chapter-translations.index', [$request->hadith_chapter_id]);
+
         try {
-            $this->persist($request);
-            return redirect()->route('admin.hadith-chapter-translations.index', [$request->hadith_chapter_id])
-                ->with('success', 'Chapter translation created successfully');
-        } catch (\Exception $e) {
-            return redirect()->route('admin.hadith-chapter-translations.index', [$request->hadith_chapter_id])
-                ->withInput($request->all())
-                ->with('error', $e->getMessage());
+            $this->hadithChapterTranslationRepository->store($request->validated() + ['created_by' => Auth::id()]);
+            return $redirect->with('success', 'Chapter translation created successfully');
+        } catch (Exception $e) {
+            return $redirect->withInput()->with('error', $e->getMessage());
         }
     }
 
-    public function update(HadithChapterTranslationStoreRequest $request, HadithChapterTranslation $hadithChapterTranslation)
+    public function update(StoreRequest $request, HadithChapterTranslation $hadithChapterTranslation): RedirectResponse
     {
         try {
-            $this->persist($request, $hadithChapterTranslation);
+            $this->hadithChapterTranslationRepository->update($request->validated() + ['created_by' => Auth::id()], $hadithChapterTranslation);
             return to_route('admin.hadith-chapter-translations.index', [$request->hadith_chapter_id])
                 ->with('success', 'Chapter translation updated successfully');
-        } catch (\Exception $e) {
-            return redirect()->route('admin.hadith-chapter-translations.index', [$request->hadith_chapter_id, $hadithChapterTranslation->id])
-                ->withInput($request->all())
+        } catch (Exception $e) {
+            return to_route('admin.hadith-chapter-translations.index', [$request->hadith_chapter_id, $hadithChapterTranslation->id])
+                ->withInput()
                 ->with('error', $e->getMessage());
         }
     }
 
-    public function dataTable(Request $request)
-    {
-        $results = $this->HadithChapterTranslationRepository->dataTable($request->chapter_id);
-        return DataTables::of($results)->make(true);
-    }
-
-    public function status(string $id)
+    public function status(HadithChapterTranslation $hadithChapterTranslation): JsonResponse
     {
         try {
-            $this->HadithChapterTranslationRepository->status($id);
-            return response()->json(['message' => 'Status updated successfully']);
-        } catch (\Exception $e) {
+            $this->hadithChapterTranslationRepository->status($hadithChapterTranslation);
+            return response()->json(['message' => 'Chapter translation status updated successfully']);
+        } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
-    }
-
-    // ───────── Helpers ─────────
-    private function persist(HadithChapterTranslationStoreRequest $request, ?HadithChapterTranslation $hadithChapterTranslation = null): HadithChapterTranslation
-    {
-        $data               = $request->validated();
-        $data['created_by'] = Auth::user()->id;
-
-        return $this->HadithChapterTranslationRepository->updateOrCreate($data, $hadithChapterTranslation);
     }
 }

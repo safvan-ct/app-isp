@@ -13,7 +13,7 @@ class HadithChapterService
         protected HadithChapterInterface $hadithChapterRepository
     ) {}
 
-    public function getChapters(string $bookSlug, array $filters, int $perPage = 10)
+    public function getChapters(string $bookSlug, array $filters, int $perPage = 10): array
     {
         $book = $this->hadithBookRepository->getBySlugWithActiveTranslation($bookSlug, $filters['translation'] ?? null);
 

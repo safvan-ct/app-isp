@@ -2,6 +2,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 class HadithBookTranslation extends Model
 {
     protected $fillable = [
@@ -21,20 +23,22 @@ class HadithBookTranslation extends Model
         'is_active',
     ];
 
-    
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
 
     public function scopeActive($query)
     {
-        return $query->where('is_active', 1);
+        return $query->where('is_active', true);
     }
 
-    public function scopeLang($query, $lang = null)
+    public function scopeLang($query, ?string $lang = null)
     {
         $lang = $lang ?? app()->getLocale();
         return $query->where('lang', $lang);
     }
 
-    public function createdBy()
+    public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
     }

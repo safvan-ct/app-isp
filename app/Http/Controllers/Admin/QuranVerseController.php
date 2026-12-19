@@ -2,22 +2,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\QuranVerse\StoreRequest;
 use App\Models\QuranVerse;
 use App\Repository\Quran\QuranChapterInterface;
 use App\Repository\Quran\QuranVerseInterface;
 use App\Repository\Quran\QuranVerseTranslationInterface;
+use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Yajra\DataTables\Facades\DataTables;
 
 class QuranVerseController extends Controller implements HasMiddleware
 {
     public function __construct(
-        protected QuranVerseInterface $QuranVerseRepository,
-        protected QuranChapterInterface $QuranChapterRepository,
-        protected QuranVerseTranslationInterface $QuranVerseTranslationRepository
+        protected QuranVerseInterface $quranVerseRepository,
+        protected QuranChapterInterface $quranChapterRepository,
+        protected QuranVerseTranslationInterface $quranVerseTranslationRepository,
     ) {}
 
     public static function middleware(): array
@@ -29,41 +33,39 @@ class QuranVerseController extends Controller implements HasMiddleware
         ];
     }
 
-    public function index()
+    public function index(): View
     {
-        $chapters = $this->QuranChapterRepository->getAll();
+        $chapters = $this->quranChapterRepository->getAll();
+
         return view('admin.quran.chapter-verse', compact('chapters'));
     }
 
-    public function update(Request $request, QuranVerse $quranVerse)
+    /** Arabic text lives on the verse itself; every other language is a translation row. */
+    public function dataTable(Request $request): JsonResponse
     {
-        $request->validate(['text' => 'required']);
+        $query = $request->lang == 'ar'
+            ? $this->quranVerseRepository->dataTable($request->chapter_id)
+            : $this->quranVerseTranslationRepository->dataTable($request->chapter_id, $request->lang);
 
+        return DataTables::of($query)->make(true);
+    }
+
+    public function update(StoreRequest $request, QuranVerse $quranVerse): JsonResponse
+    {
         try {
-            $this->QuranVerseRepository->update($request->only(['text']), $quranVerse);
+            $this->quranVerseRepository->update($request->validated(), $quranVerse);
             return response()->json(['message' => 'Verse updated successfully']);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    public function dataTable(Request $request)
-    {
-        if ($request->lang == 'ar') {
-            $results = $this->QuranVerseRepository->dataTable($request->chapter_id);
-        } else {
-            $results = $this->QuranVerseTranslationRepository->dataTable($request->chapter_id, $request->lang);
-        }
-
-        return DataTables::of($results)->make(true);
-    }
-
-    public function status(string $id)
+    public function status(QuranVerse $quranVerse): JsonResponse
     {
         try {
-            $this->QuranVerseRepository->status($id);
-            return response()->json(['message' => 'Status updated successfully']);
-        } catch (\Exception $e) {
+            $this->quranVerseRepository->status($quranVerse);
+            return response()->json(['message' => 'Verse status updated successfully']);
+        } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }

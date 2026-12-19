@@ -13,7 +13,7 @@ class StoreRequest extends FormRequest
 
     public function rules(): array
     {
-        $chapterId = $this->route('chapter')?->id ?? $this->input('id');
+        $chapterId = $this->route('chapter')?->id;
         $courseId  = $this->input('course_id') ?? $this->route('chapter')?->course_id;
 
         return [

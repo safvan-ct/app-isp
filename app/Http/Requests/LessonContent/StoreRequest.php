@@ -19,7 +19,7 @@ class StoreRequest extends FormRequest
      */
     public function rules(): array
     {
-        $contentId = $this->route('content') ? $this->route('content')->id : $this->id;
+        $contentId = $this->route('content')?->id;
 
         return [
             'lesson_id'         => ['required', 'exists:lessons,id'],
@@ -28,7 +28,7 @@ class StoreRequest extends FormRequest
                 'string',
                 'max:10',
                 Rule::unique('lesson_contents')->where(function ($query) {
-                    return $query->where('lesson_id', $this->lesson_id);
+                    return $query->where('lesson_id', $this->route('lesson')?->id ?? $this->lesson_id);
                 })->ignore($contentId),
             ],
             'notes'             => ['nullable', 'string'],

@@ -475,6 +475,12 @@ class HadithVerseImportService
         ];
     }
 
+    /** Import log for a book, or for one chapter of it. */
+    public function findLog(int $bookId, ?int $chapterId = null): ?HadithVerseImportLog
+    {
+        return HadithVerseImportLog::forScope($bookId, $chapterId);
+    }
+
     public function logToArray(HadithVerseImportLog $log): array
     {
         return [

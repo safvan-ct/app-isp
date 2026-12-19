@@ -11,7 +11,7 @@ class HadithChapterController extends Controller
         protected HadithChapterService $hadithChapterService
     ) {}
 
-    public function index(GetHadithChaptersRequest $request, string $bookSlug)
+    public function index(GetHadithChaptersRequest $request, string $bookSlug): array
     {
         $validated = $request->validated();
 

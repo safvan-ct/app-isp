@@ -22,7 +22,6 @@ use App\Http\Controllers\Admin\QuranVerseTranslationController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\StaffController;
-
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -44,19 +43,19 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'not.customer'])->gr
 
     // Quran
     Route::get('quran-chapters/dataTable', [QuranChapterController::class, 'dataTable'])->name('quran-chapters.dataTable');
-    Route::patch('quran-chapters/status/{id}', [QuranChapterController::class, 'status'])->name('quran-chapters.status');
+    Route::patch('quran-chapters/status/{quran_chapter}', [QuranChapterController::class, 'status'])->name('quran-chapters.status');
     Route::resource('quran-chapters', QuranChapterController::class)->only('index', 'update');
 
     Route::get('quran-chapter-translations/dataTable', [QuranChapterTranslationController::class, 'dataTable'])->name('quran-chapter-translations.dataTable');
     Route::get('quran-chapter-translations/{chapter}/{translation?}', [QuranChapterTranslationController::class, 'index'])->name('quran-chapter-translations.index');
-    Route::patch('quran-chapter-translations/status/{id}', [QuranChapterTranslationController::class, 'status'])->name('quran-chapter-translations.status');
+    Route::patch('quran-chapter-translations/status/{quran_chapter_translation}', [QuranChapterTranslationController::class, 'status'])->name('quran-chapter-translations.status');
     Route::resource('quran-chapter-translations', QuranChapterTranslationController::class)->only('store', 'update');
 
     Route::get('quran-verses/dataTable', [QuranVerseController::class, 'dataTable'])->name('quran-verses.dataTable');
-    Route::patch('quran-verses/status/{id}', [QuranVerseController::class, 'status'])->name('quran-verses.status');
+    Route::patch('quran-verses/status/{quran_verse}', [QuranVerseController::class, 'status'])->name('quran-verses.status');
     Route::resource('quran-verses', QuranVerseController::class)->only('index', 'update');
 
-    Route::patch('quran-verse-translations/{id}/status', [QuranVerseTranslationController::class, 'status'])->name('quran-verse-translations.status');
+    Route::patch('quran-verse-translations/{quran_verse_translation}/status', [QuranVerseTranslationController::class, 'status'])->name('quran-verse-translations.status');
     Route::put('quran-verse-translations/update/{quran_verse_translation}', [QuranVerseTranslationController::class, 'update'])->name('quran-verse-translations.update');
     // End Quran
 
@@ -64,23 +63,23 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'not.customer'])->gr
     Route::get('hadith-books/dataTable', [HadithBookController::class, 'dataTable'])->name('hadith-books.dataTable');
     Route::post('hadith-books/import', [HadithBookController::class, 'import'])->name('hadith-books.import');
     Route::post('hadith-books/reset-counts', [HadithBookController::class, 'resetCounts'])->name('hadith-books.reset-counts');
-    Route::patch('hadith-books/status/{id}', [HadithBookController::class, 'status'])->name('hadith-books.status');
+    Route::patch('hadith-books/status/{hadith_book}', [HadithBookController::class, 'status'])->name('hadith-books.status');
     Route::resource('hadith-books', HadithBookController::class)->only('index', 'update');
 
     Route::get('hadith-book-translations/dataTable', [HadithBookTranslationController::class, 'dataTable'])->name('hadith-book-translations.dataTable');
     Route::get('hadith-book-translations/{chapter}/{translation?}', [HadithBookTranslationController::class, 'index'])->name('hadith-book-translations.index');
-    Route::patch('hadith-book-translations/status/{id}', [HadithBookTranslationController::class, 'status'])->name('hadith-book-translations.status');
+    Route::patch('hadith-book-translations/status/{hadith_book_translation}', [HadithBookTranslationController::class, 'status'])->name('hadith-book-translations.status');
     Route::resource('hadith-book-translations', HadithBookTranslationController::class)->only('store', 'update');
 
     Route::get('hadith-chapters/dataTable', [HadithChapterController::class, 'dataTable'])->name('hadith-chapters.dataTable');
     Route::post('hadith-chapters/import', [HadithChapterController::class, 'import'])->name('hadith-chapters.import');
     Route::post('hadith-chapters/reset-counts', [HadithChapterController::class, 'resetCounts'])->name('hadith-chapters.reset-counts');
-    Route::patch('hadith-chapters/status/{id}', [HadithChapterController::class, 'status'])->name('hadith-chapters.status');
+    Route::patch('hadith-chapters/status/{hadith_chapter}', [HadithChapterController::class, 'status'])->name('hadith-chapters.status');
     Route::resource('hadith-chapters', HadithChapterController::class)->only('index', 'update');
 
     Route::get('hadith-chapter-translations/dataTable', [HadithChapterTranslationController::class, 'dataTable'])->name('hadith-chapter-translations.dataTable');
     Route::get('hadith-chapter-translations/{chapter}/{translation?}', [HadithChapterTranslationController::class, 'index'])->name('hadith-chapter-translations.index');
-    Route::patch('hadith-chapter-translations/status/{id}', [HadithChapterTranslationController::class, 'status'])->name('hadith-chapter-translations.status');
+    Route::patch('hadith-chapter-translations/status/{hadith_chapter_translation}', [HadithChapterTranslationController::class, 'status'])->name('hadith-chapter-translations.status');
     Route::resource('hadith-chapter-translations', HadithChapterTranslationController::class)->only('store', 'update');
 
     Route::get('hadith-verses/dataTable', [HadithVerseController::class, 'dataTable'])->name('hadith-verses.dataTable');
@@ -88,12 +87,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'not.customer'])->gr
     Route::post('hadith-verses/import-json', [HadithVerseController::class, 'importJson'])->name('hadith-verses.import-json');
     Route::get('hadith-verses/import-log', [HadithVerseController::class, 'importLog'])->name('hadith-verses.import-log');
     Route::get('hadith-verses/chapter/{book}', [HadithVerseController::class, 'chapter'])->name('hadith-verses.chapter');
-    Route::patch('hadith-verses/status/{id}', [HadithVerseController::class, 'status'])->name('hadith-verses.status');
+    Route::patch('hadith-verses/status/{hadith_verse}', [HadithVerseController::class, 'status'])->name('hadith-verses.status');
     Route::resource('hadith-verses', HadithVerseController::class)->only('index', 'update');
 
     Route::get('hadith-verse-translations/dataTable', [HadithVerseTranslationController::class, 'dataTable'])->name('hadith-verse-translations.dataTable');
     Route::get('hadith-verse-translations/{chapter}/{translation?}', [HadithVerseTranslationController::class, 'index'])->name('hadith-verse-translations.index');
-    Route::patch('hadith-verse-translations/status/{id}', [HadithVerseTranslationController::class, 'status'])->name('hadith-verse-translations.status');
+    Route::patch('hadith-verse-translations/status/{hadith_verse_translation}', [HadithVerseTranslationController::class, 'status'])->name('hadith-verse-translations.status');
     Route::resource('hadith-verse-translations', HadithVerseTranslationController::class)->only('store', 'update');
     // End Hadith
 
@@ -169,11 +168,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'not.customer'])->gr
     Route::delete('lessons/{lesson}/hadith-references/{hadith}', [LessonDetailController::class, 'deleteHadith'])->name('lessons.hadith-references.destroy');
 
     Route::get('users/datatable', [UserController::class, 'dataTable'])->name('users.datatable');
-    Route::patch('users/{user}/active', [UserController::class, 'active'])->name('users.active');
+    Route::patch('users/{user}/active', [UserController::class, 'status'])->name('users.active');
     Route::resource('users', UserController::class)->except('show', 'create', 'edit');
 
     Route::get('staffs/datatable', [StaffController::class, 'dataTable'])->name('staffs.datatable');
-    Route::patch('staffs/{staff}/active', [StaffController::class, 'active'])->name('staffs.active');
+    Route::patch('staffs/{staff}/active', [StaffController::class, 'status'])->name('staffs.active');
     Route::resource('staffs', StaffController::class)->except('show', 'create', 'edit');
 
     Route::get('settings/datatable', [SettingsController::class, 'dataTable'])->name('settings.datatable');
@@ -186,6 +185,4 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'not.customer'])->gr
         Route::get('permissions/datatable', [PermissionController::class, 'dataTable'])->name('permissions.datatable');
         Route::resource('permissions', PermissionController::class)->except('show', 'create', 'edit');
     });
-
-    Route::get('activity-log/{logName?}/{eventName?}/{causerId?}/{subjectId?}', [DashboardController::class, 'activityLog'])->name('activity-log');
 });

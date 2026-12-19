@@ -2,36 +2,41 @@
 namespace App\Repository\Quran;
 
 use App\Models\QuranChapterTranslation;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 class QuranChapterTranslationRepository implements QuranChapterTranslationInterface
 {
-    public function getById($id)
+    public function dataTable(int | string | null $chapterId): Builder
+    {
+        return QuranChapterTranslation::query()->where('quran_chapter_id', $chapterId);
+    }
+
+    public function find(int | string $id): ?QuranChapterTranslation
     {
         return QuranChapterTranslation::find($id);
     }
 
-    public function dataTable($chapterId)
+    public function store(array $data): QuranChapterTranslation
     {
-        return QuranChapterTranslation::where('quran_chapter_id', $chapterId);
+        return QuranChapterTranslation::create($data);
     }
 
-    public function updateOrCreate(array $data, ?QuranChapterTranslation $quranChapterTranslation = null): QuranChapterTranslation
+    public function update(array $data, QuranChapterTranslation $translation): bool
     {
-        return QuranChapterTranslation::updateOrCreate(['id' => $quranChapterTranslation?->id], $data);
+        return $translation->update($data);
     }
 
-    public function status($id)
+    public function status(QuranChapterTranslation | string $translation): bool
     {
-        $query = $this->getById($id);
-        if (! $query) {
-            throw new \Exception('Item not found');
+        if (! $translation instanceof QuranChapterTranslation) {
+            $translation = QuranChapterTranslation::findOrFail($translation);
         }
 
-        $query->update(['is_active' => ! $query->is_active]);
-        return $query;
+        return $translation->update(['is_active' => ! $translation->is_active]);
     }
 
-    public function getChapters(?int $chapterId, string $lang = 'en')
+    public function getChapters(?int $chapterId, string $lang = 'en'): Collection
     {
         return QuranChapterTranslation::select(['quran_chapter_id', 'name'])
             ->lang($lang)

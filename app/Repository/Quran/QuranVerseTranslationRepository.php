@@ -2,33 +2,31 @@
 namespace App\Repository\Quran;
 
 use App\Models\QuranVerseTranslation;
+use Illuminate\Database\Eloquent\Builder;
 
 class QuranVerseTranslationRepository implements QuranVerseTranslationInterface
 {
-    public function getById($id)
+    public function dataTable(int | string | null $chapterId, ?string $lang): Builder
+    {
+        return QuranVerseTranslation::query()->where('quran_chapter_id', $chapterId)->where('lang', $lang);
+    }
+
+    public function find(int | string $id): ?QuranVerseTranslation
     {
         return QuranVerseTranslation::find($id);
     }
 
-    public function dataTable($chapterId, $lang)
+    public function update(array $data, QuranVerseTranslation $translation): bool
     {
-        return QuranVerseTranslation::where('quran_chapter_id', $chapterId)->where('lang', $lang);
+        return $translation->update($data);
     }
 
-    public function update(array $data, QuranVerseTranslation $quranVerseTranslation): QuranVerseTranslation
+    public function status(QuranVerseTranslation | string $translation): bool
     {
-        $quranVerseTranslation->update($data);
-        return $quranVerseTranslation;
-    }
-
-    public function status($id)
-    {
-        $query = $this->getById($id);
-        if (! $query) {
-            throw new \Exception('Item not found');
+        if (! $translation instanceof QuranVerseTranslation) {
+            $translation = QuranVerseTranslation::findOrFail($translation);
         }
 
-        $query->update(['is_active' => ! $query->is_active]);
-        return $query;
+        return $translation->update(['is_active' => ! $translation->is_active]);
     }
 }

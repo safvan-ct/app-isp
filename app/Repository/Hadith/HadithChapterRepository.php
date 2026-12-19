@@ -3,43 +3,89 @@ namespace App\Repository\Hadith;
 
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
+use Illuminate\Contracts\Pagination\CursorPaginator;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 class HadithChapterRepository implements HadithChapterInterface
 {
-    public function getById($id)
+    public function dataTable(int | string | null $bookId): Builder
+    {
+        return HadithChapter::query()->where('hadith_book_id', $bookId);
+    }
+
+    public function find(int | string $id): ?HadithChapter
     {
         return HadithChapter::find($id);
     }
 
-    public function dataTable($bookId)
+    public function update(array $data, HadithChapter $chapter): bool
     {
-        return HadithChapter::where('hadith_book_id', $bookId);
+        return $chapter->update($data);
     }
 
-    public function status($id)
+    public function status(HadithChapter | string $chapter): bool
     {
-        $query = $this->getById($id);
-        if (! $query) {
-            throw new \Exception('Item not found');
+        if (! $chapter instanceof HadithChapter) {
+            $chapter = HadithChapter::findOrFail($chapter);
         }
 
-        $query->update(['is_active' => ! $query->is_active]);
-        return $query;
+        return $chapter->update(['is_active' => ! $chapter->is_active]);
     }
 
-    public function update(array $data, HadithChapter $hadithChapter)
+    public function resetCounts(?int $chapterId = null, ?int $bookId = null): int
     {
-        $hadithChapter->update($data);
-        return $hadithChapter;
+        $chapters = HadithChapter::query()
+            ->when($chapterId, fn($q) => $q->where('id', $chapterId))
+            ->when(! $chapterId && $bookId, fn($q) => $q->where('hadith_book_id', $bookId))
+            ->withCount('verses')
+            ->get();
+
+        foreach ($chapters as $chapter) {
+            $chapter->update(['hadith_count' => $chapter->verses_count]);
+        }
+
+        return $chapters->count();
     }
 
-    public function getWithAll($id = null, $hadithNumber = null)
+    public function getStats(?int $bookId = null): array
     {
-        $query = HadithChapter::select('id', 'hadith_book_id', 'name', 'chapter_number')
+        $query = HadithChapter::query()->when($bookId, fn($q) => $q->where('hadith_book_id', $bookId));
+
+        return [
+            'total_chapters'  => (clone $query)->count(),
+            'active_chapters' => (clone $query)->active()->count(),
+            'total_hadiths'   => (clone $query)->sum('hadith_count'),
+        ];
+    }
+
+    public function paginateForAdmin(?int $bookId, int $perPage): LengthAwarePaginator
+    {
+        return HadithChapter::with(['book', 'translations'])
+            ->when($bookId, fn($q) => $q->where('hadith_book_id', $bookId))
+            ->orderBy('sort', 'asc')
+            ->orderBy('chapter_number', 'asc')
+            ->paginate($perPage)
+            ->withQueryString();
+    }
+
+    public function getByBook(int | string $bookId): Collection
+    {
+        return HadithChapter::select('id', 'hadith_book_id', 'chapter_number', 'name')
+            ->where('hadith_book_id', $bookId)
+            ->orderBy('sort', 'asc')
+            ->orderBy('chapter_number', 'asc')
+            ->get();
+    }
+
+    public function getWithAll(int | string $id, int | string | null $hadithNumber = null): ?HadithChapter
+    {
+        return HadithChapter::select('id', 'hadith_book_id', 'name', 'chapter_number')
             ->with([
                 'translations',
                 'verses' => fn($q) => $q
-                    ->select('id', 'hadith_chapter_id', 'heading', 'text', 'chapter_number', 'hadith_number', 'heading', 'text', 'volume', 'status')
+                    ->select('id', 'hadith_chapter_id', 'chapter_number', 'hadith_number', 'heading', 'text', 'volume', 'status')
                     ->with('translations')
                     ->when($hadithNumber, fn($q) => $q->where('hadith_number', $hadithNumber))
                     ->active(),
@@ -50,12 +96,11 @@ class HadithChapterRepository implements HadithChapterInterface
                     ->active(),
             ])
             ->whereHas('verses', fn($q) => $q->active()->when($hadithNumber, fn($q) => $q->where('hadith_number', $hadithNumber)))
-            ->active();
-
-        return $id ? $query->find($id) : $query->get();
+            ->active()
+            ->find($id);
     }
 
-    public function getChpaters($bookId, $name = null)
+    public function getChapters(int | string | null $bookId, ?string $name = null): Collection
     {
         return HadithChapter::select(['id', 'chapter_number', 'name'])
             ->with([
@@ -79,7 +124,7 @@ class HadithChapterRepository implements HadithChapterInterface
             ->get();
     }
 
-    public function getPaginatedChaptersWithFilters(\App\Models\HadithBook $book, array $filters, int $perPage)
+    public function getPaginatedChaptersWithFilters(HadithBook $book, array $filters, int $perPage): CursorPaginator | Collection
     {
         $query = HadithChapter::query()
             ->select('id', 'hadith_book_id', 'chapter_number', 'slug', 'name', 'hadith_count', 'sort', 'is_active')
@@ -105,15 +150,8 @@ class HadithChapterRepository implements HadithChapterInterface
             });
         }
 
-        // Filter by translation language
-        if (! empty($filters['translation'])) {
-            // $lang = $filters['translation'];
-            // $query->whereHas('translations', function ($q) use ($lang) {
-            //     $q->where('lang', $lang)->where('is_active', true);
-            // });
-        }
-
-        // Eager load translations (excluding created_at, updated_at, created_by)
+        // Eager load translations (excluding created_at, updated_at, created_by).
+        // Chapters without the requested language stay in the list.
         $query->with(['translations' => function ($q) use ($filters) {
             $q->select('id', 'hadith_chapter_id', 'lang', 'name', 'name_romanized', 'description', 'hadith_count_romanized', 'is_active');
 
@@ -135,7 +173,7 @@ class HadithChapterRepository implements HadithChapterInterface
         return $query->orderBy('chapter_number', 'asc')->cursorPaginate($perPage);
     }
 
-    public function getBySlugAndBook(string $slug, HadithBook $book, ?string $lang = null)
+    public function getBySlugAndBook(string $slug, HadithBook $book, ?string $lang = null): HadithChapter
     {
         return HadithChapter::where('hadith_book_id', $book->id)
             ->where('slug', $slug)

@@ -22,7 +22,7 @@ class StoreRequest extends FormRequest
      */
     public function rules(): array
     {
-        $courseId = $this->route('course')?->id ?? $this->input('id');
+        $courseId = $this->route('course')?->id;
 
         return [
             'slug'        => ['required', 'string', 'max:255', Rule::unique('courses', 'slug')->ignore($courseId)],

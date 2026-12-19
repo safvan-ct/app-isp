@@ -16,7 +16,7 @@ class HadithVerseService
         protected HadithVerseInterface $hadithVerseRepository
     ) {}
 
-    public function getVerses(string $bookSlug, string $chapterSlug, array $filters, int $perPage = 10)
+    public function getVerses(string $bookSlug, string $chapterSlug, array $filters, int $perPage = 10): array
     {
         $book    = $this->hadithBookRepository->getBySlugWithActiveTranslation($bookSlug, $filters['translation'] ?? null);
         $chapter = $this->hadithChapterRepository->getBySlugAndBook($chapterSlug, $book, $filters['translation'] ?? null);
@@ -30,7 +30,7 @@ class HadithVerseService
         ];
     }
 
-    public function getVerse(string $bookSlug, int $hadithNumber, array $filters)
+    public function getVerse(string $bookSlug, int $hadithNumber, array $filters): array
     {
         $lang = $filters['translation'] ?? null;
 

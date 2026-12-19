@@ -1,4 +1,4 @@
-@extends('layouts.web-auth')
+@extends('layouts.app')
 
 @section('content')
     <div id="loginWrapper" class="d-flex justify-content-center align-items-center py-3" style="height:100%; overflow-y:auto;">

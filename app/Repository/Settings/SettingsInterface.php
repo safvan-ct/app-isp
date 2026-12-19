@@ -2,12 +2,12 @@
 namespace App\Repository\Settings;
 
 use App\Models\Settings;
+use Illuminate\Database\Eloquent\Builder;
 
 interface SettingsInterface
 {
-    public function dataTable();
-
-    public function updateOrCreate(array $data, ?Settings $settings = null);
-
-    public function destroy(Settings $settings);
+    public function dataTable(): Builder;
+    public function store(array $data): Settings;
+    public function update(array $data, Settings $setting): bool;
+    public function destroy(Settings $setting): bool;
 }

@@ -12,7 +12,7 @@ class HadithVerseController extends Controller
         protected HadithVerseService $hadithVerseService
     ) {}
 
-    public function index(GetHadithVersesRequest $request, string $bookSlug, string $chapterSlug)
+    public function index(GetHadithVersesRequest $request, string $bookSlug, string $chapterSlug): array
     {
         $validated = $request->validated();
 
@@ -24,7 +24,7 @@ class HadithVerseController extends Controller
         return $this->hadithVerseService->getVerses($bookSlug, $chapterSlug, $filters, $perPage);
     }
 
-    public function show(GetHadithVerseRequest $request, string $bookSlug, int $hadithNumber)
+    public function show(GetHadithVerseRequest $request, string $bookSlug, int $hadithNumber): array
     {
         $validated = $request->validated();
 

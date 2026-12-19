@@ -7,9 +7,10 @@ use App\Models\User;
 use App\Repository\Role\RoleInterface;
 use App\Repository\User\UserInterface;
 use Exception;
-use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -31,58 +32,52 @@ class StaffController extends Controller implements HasMiddleware
         ];
     }
 
-    public function index()
+    public function index(): View
     {
         $roles = $this->roleRepository->getStaffRoles();
         return view('admin.staff.index', compact('roles'));
     }
 
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request): JsonResponse
     {
         try {
-            $this->persist($request);
+            $this->userRepository->store($request->validated());
             return response()->json(['message' => 'Staff created successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    public function update(StoreRequest $request, User $staff)
+    public function update(StoreRequest $request, User $staff): JsonResponse
     {
         try {
-            $this->persist($request, $staff);
+            $this->userRepository->update($request->validated(), $staff);
             return response()->json(['message' => 'Staff updated successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    public function destroy(User $staff)
+    public function destroy(User $staff): JsonResponse
     {
         $this->userRepository->destroy($staff);
         return response()->json(['message' => 'Staff deleted successfully']);
     }
 
-    public function dataTable(Request $request)
+    public function dataTable(): JsonResponse
     {
-        $roles = $this->roleRepository->getStaffRoles(true);
+        $roles = $this->roleRepository->getStaffRoles()->pluck('name')->toArray();
+
         return DataTables::of($this->userRepository->dataTable($roles, ['roles']))->make(true);
     }
 
-    public function status(User $staff)
+    public function status(User $staff): JsonResponse
     {
         try {
-            $this->userRepository->toggleActive($staff);
+            $this->userRepository->status($staff);
             return response()->json(['message' => 'Staff Status updated successfully']);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
-    }
-
-    // ───────── Helpers ─────────
-    private function persist(StoreRequest $request, ?User $staff = null): User
-    {
-        $data = $request->validated();
-        return $this->userRepository->updateOrCreate($data, $staff);
     }
 }

@@ -12,7 +12,7 @@ class QuranVerseController extends Controller
         protected QuranVerseService $quranVerseService
     ) {}
 
-    public function index(GetQuranVersesRequest $request, string $chapterSlug)
+    public function index(GetQuranVersesRequest $request, string $chapterSlug): array
     {
         $validated = $request->validated();
 
@@ -24,7 +24,7 @@ class QuranVerseController extends Controller
         return $this->quranVerseService->getVerses($chapterSlug, $filters, $perPage);
     }
 
-    public function show(GetQuranVerseRequest $request, string $chapterSlug, int $verseNumber)
+    public function show(GetQuranVerseRequest $request, string $chapterSlug, int $verseNumber): array
     {
         $validated = $request->validated();
 

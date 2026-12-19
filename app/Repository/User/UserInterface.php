@@ -2,14 +2,13 @@
 namespace App\Repository\User;
 
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 
 interface UserInterface
 {
-    public function dataTable(array $roles, array $with = []);
-
-    public function updateOrCreate(array $data, ?User $user = null);
-
-    public function toggleActive(User $user);
-
-    public function destroy(User $user);
+    public function dataTable(array $roles, array $with = []): Builder;
+    public function store(array $data): User;
+    public function update(array $data, User $user): bool;
+    public function status(User | string $user): bool;
+    public function destroy(User $user): bool;
 }

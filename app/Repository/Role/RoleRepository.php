@@ -1,31 +1,42 @@
 <?php
 namespace App\Repository\Role;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Spatie\Permission\Models\Role;
 
 class RoleRepository implements RoleInterface
 {
-    public function dataTable()
+    public function dataTable(): Builder
     {
+        // Ids follow RolePermissionSeeder: 1 Developer, 2 Owner, 4 Admin.
         return Role::with('permissions')->select('id', 'name')
             ->when(! auth()->user()->hasRole('Developer'), fn($q) => $q->whereNotIn('id', [1, 2, 4]));
     }
 
-    public function updateOrCreate(array $data, ?Role $role = null): Role
+    public function store(array $data): Role
     {
-        $query = Role::updateOrCreate(['id' => $role?->id], ['name' => $data['name']]);
-        $query->syncPermissions($data['permissions']);
-        return $query;
+        $role = Role::create(['name' => $data['name']]);
+        $role->syncPermissions($data['permissions']);
+
+        return $role;
     }
 
-    public function destroy(Role $role): void
+    public function update(array $data, Role $role): bool
     {
-        $role->delete();
+        $updated = $role->update(['name' => $data['name']]);
+        $role->syncPermissions($data['permissions']);
+
+        return $updated;
     }
 
-    public function getStaffRoles($onlyName = false)
+    public function destroy(Role $role): bool
     {
-        $query = Role::whereNotIn('name', ['Owner', 'Developer', 'Customer']);
-        return $onlyName ? $query->pluck('name')->toArray() : $query->get();
+        return (bool) $role->delete();
+    }
+
+    public function getStaffRoles(): Collection
+    {
+        return Role::whereNotIn('name', ['Owner', 'Developer', 'Customer'])->get();
     }
 }

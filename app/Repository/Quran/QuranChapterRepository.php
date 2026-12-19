@@ -2,43 +2,43 @@
 namespace App\Repository\Quran;
 
 use App\Models\QuranChapter;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 class QuranChapterRepository implements QuranChapterInterface
 {
-    public function getById($id)
-    {
-        return QuranChapter::find($id);
-    }
-
-    public function dataTable()
+    public function dataTable(): Builder
     {
         return QuranChapter::select('id', 'name', 'revelation', 'no_of_verses', 'is_active');
     }
 
-    public function status($id)
+    public function find(int | string $id): ?QuranChapter
     {
-        $query = $this->getById($id);
-        if (! $query) {
-            throw new \Exception('Item not found');
+        return QuranChapter::find($id);
+    }
+
+    public function update(array $data, QuranChapter $chapter): bool
+    {
+        return $chapter->update($data);
+    }
+
+    public function status(QuranChapter | string $chapter): bool
+    {
+        if (! $chapter instanceof QuranChapter) {
+            $chapter = QuranChapter::findOrFail($chapter);
         }
 
-        $query->update(['is_active' => ! $query->is_active]);
-        return $query;
+        return $chapter->update(['is_active' => ! $chapter->is_active]);
     }
 
-    public function update(array $data, QuranChapter $quranChapter): QuranChapter
-    {
-        return QuranChapter::updateOrCreate(['id' => $quranChapter->id], $data);
-    }
-
-    public function getAll()
+    public function getAll(): Collection
     {
         return QuranChapter::select('id', 'name')
             ->active()
             ->get();
     }
 
-    public function getWithTranslations()
+    public function getWithTranslations(): Collection
     {
         return QuranChapter::select('id', 'name', 'no_of_verses', 'revelation')
             ->with('translations')
@@ -46,9 +46,9 @@ class QuranChapterRepository implements QuranChapterInterface
             ->get();
     }
 
-    public function getWithVerses($id = null)
+    public function getWithVerses(int | string $id): ?QuranChapter
     {
-        $query = QuranChapter::select('id', 'name', 'no_of_verses', 'revelation')
+        return QuranChapter::select('id', 'name', 'no_of_verses', 'revelation')
             ->with([
                 'translations',
                 'verses' => fn($q) => $q
@@ -57,12 +57,11 @@ class QuranChapterRepository implements QuranChapterInterface
                     ->active(),
             ])
             ->whereHas('verses', fn($q) => $q->active())
-            ->active();
-
-        return $id ? $query->find($id) : $query->get();
+            ->active()
+            ->find($id);
     }
 
-    public function getPaginatedChaptersWithFilters(array $filters, int $perPage)
+    public function getPaginatedChaptersWithFilters(array $filters, int $perPage): array
     {
         $query = QuranChapter::query()
             ->select('id', 'slug', 'name', 'revelation', 'no_of_verses', 'juz', 'is_active');
@@ -83,15 +82,7 @@ class QuranChapterRepository implements QuranChapterInterface
             });
         }
 
-        // Filter by translation language
-        if (! empty($filters['translation'])) {
-            // $lang = $filters['translation'];
-            // $query->whereHas('translations', function ($q) use ($lang) {
-            //     $q->where('lang', $lang)->where('is_active', true);
-            // });
-        }
-
-        // Eager load translations
+        // Eager load translations. Chapters without the requested language stay in the list.
         $query->with(['translations' => function ($q) use ($filters) {
             $q->select('id', 'quran_chapter_id', 'lang', 'name', 'name_tr', 'revelation_romanized', 'no_of_verses_romanized', 'juz_romanized', 'direction', 'is_active');
 
@@ -132,7 +123,7 @@ class QuranChapterRepository implements QuranChapterInterface
         ];
     }
 
-    public function getBySlug(string $slug, ?string $lang = null)
+    public function getBySlug(string $slug, ?string $lang = null): QuranChapter
     {
         return QuranChapter::where('slug', $slug)
             ->active()

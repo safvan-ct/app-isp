@@ -13,7 +13,7 @@ class CourseService
         protected CourseInterface $courseRepository
     ) {}
 
-    public function getCourses(array $filters, int $perPage = 15)
+    public function getCourses(array $filters, int $perPage = 15): array
     {
         $courses = $this->courseRepository->getPaginatedCoursesWithFilters($filters, $perPage);
 
@@ -26,7 +26,7 @@ class CourseService
         ];
     }
 
-    public function getCourseBySlug(string $slug, string $lang)
+    public function getCourseBySlug(string $slug, string $lang): CourseDetailResource
     {
         $course = $this->courseRepository->getBySlugWithDetails($slug, $lang);
 

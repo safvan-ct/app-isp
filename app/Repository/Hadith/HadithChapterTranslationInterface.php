@@ -2,14 +2,13 @@
 namespace App\Repository\Hadith;
 
 use App\Models\HadithChapterTranslation;
+use Illuminate\Database\Eloquent\Builder;
 
 interface HadithChapterTranslationInterface
 {
-    public function getById($id);
-
-    public function dataTable($chapterId);
-
-    public function updateOrCreate(array $data, ?HadithChapterTranslation $hadithChapterTranslation = null);
-
-    public function status($id);
+    public function dataTable(int | string | null $chapterId): Builder;
+    public function find(int | string $id): ?HadithChapterTranslation;
+    public function store(array $data): HadithChapterTranslation;
+    public function update(array $data, HadithChapterTranslation $translation): bool;
+    public function status(HadithChapterTranslation | string $translation): bool;
 }

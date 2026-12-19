@@ -143,7 +143,7 @@ it('can filter books by book name', function () {
     $response->assertJsonPath('data.0.slug', 'sahih-al-bukhari');
 });
 
-it('can filter books by translation language', function () {
+it('loads only the requested translation without hiding untranslated books', function () {
     $user = User::factory()->create();
 
     $bukhari = HadithBook::create([
@@ -177,9 +177,10 @@ it('can filter books by translation language', function () {
     // Request english translation
     $response = $this->getJson('/api/v1/hadith/books?translation=en');
     $response->assertStatus(200);
-    $response->assertJsonCount(1, 'data');
+    $response->assertJsonCount(2, 'data');
     $response->assertJsonPath('data.0.slug', 'sahih-al-bukhari');
     $response->assertJsonPath('data.0.translations.0.lang', 'en');
+    $response->assertJsonPath('data.1.translations', []);
 });
 
 it('validates request parameters', function () {

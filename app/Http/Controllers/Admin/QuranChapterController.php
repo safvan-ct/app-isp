@@ -2,18 +2,21 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\QuranChapter\StoreRequest;
 use App\Models\QuranChapter;
 use App\Repository\Quran\QuranChapterInterface;
-use Illuminate\Http\Request;
+use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Yajra\DataTables\Facades\DataTables;
 
 class QuranChapterController extends Controller implements HasMiddleware
 {
     public function __construct(
-        protected QuranChapterInterface $QuranChapterRepository,
+        protected QuranChapterInterface $quranChapterRepository,
     ) {}
 
     public static function middleware(): array
@@ -25,35 +28,32 @@ class QuranChapterController extends Controller implements HasMiddleware
         ];
     }
 
-    public function index()
+    public function index(): View
     {
         return view('admin.quran.chapters');
     }
 
-    public function update(Request $request, QuranChapter $quranChapter)
+    public function dataTable(): JsonResponse
     {
-        $request->validate(['name' => 'required|string|max:255']);
+        return DataTables::of($this->quranChapterRepository->dataTable())->make(true);
+    }
 
+    public function update(StoreRequest $request, QuranChapter $quranChapter): JsonResponse
+    {
         try {
-            $this->QuranChapterRepository->update($request->only(['name']), $quranChapter);
-            return response()->json(['message' => 'Chpter updated successfully']);
-        } catch (\Exception $e) {
+            $this->quranChapterRepository->update($request->validated(), $quranChapter);
+            return response()->json(['message' => 'Chapter updated successfully']);
+        } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    public function dataTable()
-    {
-        $results = $this->QuranChapterRepository->dataTable();
-        return DataTables::of($results)->make(true);
-    }
-
-    public function status(string $id)
+    public function status(QuranChapter $quranChapter): JsonResponse
     {
         try {
-            $this->QuranChapterRepository->status($id);
-            return response()->json(['message' => 'Chpter status updated successfully']);
-        } catch (\Exception $e) {
+            $this->quranChapterRepository->status($quranChapter);
+            return response()->json(['message' => 'Chapter status updated successfully']);
+        } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }

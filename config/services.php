@@ -35,6 +35,11 @@ return [
         ],
     ],
 
+    // CA bundle used by ApiService when APP_ENV=local
+    'http'     => [
+        'local_ca_bundle' => env('HTTP_LOCAL_CA_BUNDLE', 'C:/wamp64/bin/php/php8.2.18/extras/ssl/cacert.pem'),
+    ],
+
     'hadith'   => [
         'books'   => "https://www.hadithapi.com/api/books?apiKey={api_key}",
         'chapter' => "https://www.hadithapi.com/api/{book_slug}/chapters?apiKey={api_key}",

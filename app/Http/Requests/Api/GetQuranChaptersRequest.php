@@ -1,10 +1,13 @@
 <?php
 namespace App\Http\Requests\Api;
 
+use App\Http\Requests\Api\Concerns\NormalizesBooleans;
 use Illuminate\Foundation\Http\FormRequest;
 
 class GetQuranChaptersRequest extends FormRequest
 {
+    use NormalizesBooleans;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -36,31 +39,10 @@ class GetQuranChaptersRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
-        $merge = [];
-        if ($this->has('all')) {
-            $val = filter_var($this->input('all'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-            if ($val !== null) {
-                $merge['all'] = $val;
-            }
-        }
-        if ($this->has('minimal')) {
-            $val = filter_var($this->input('minimal'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-            if ($val !== null) {
-                $merge['minimal'] = $val;
-            }
-        }
-        if ($this->has('active')) {
-            $val = filter_var($this->input('active'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-            if ($val !== null) {
-                $merge['active'] = $val;
-            }
-        }
-        if ($this->has('revelation')) {
-            $merge['revelation'] = strtolower($this->input('revelation'));
-        }
+        $this->normalizeBooleans('all', 'minimal', 'active');
 
-        if (! empty($merge)) {
-            $this->merge($merge);
+        if ($this->has('revelation')) {
+            $this->merge(['revelation' => strtolower($this->input('revelation'))]);
         }
     }
 }

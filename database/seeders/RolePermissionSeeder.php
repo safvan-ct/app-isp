@@ -15,7 +15,7 @@ class RolePermissionSeeder extends Seeder
         $generalPermissions = [
             // General
             'view users', 'store user', 'update user', 'active user', 'delete user',
-            'view staffs', 'store staff', 'update staff', 'delete staff',
+            'view staffs', 'store staff', 'update staff', 'active staff', 'delete staff',
             'view roles', 'store role', 'update role', 'delete role',
             'view permissions', 'store permission', 'update permission', 'delete permission',
             'view settings', 'store settings', 'update settings', 'active settings', 'delete settings',
@@ -43,18 +43,18 @@ class RolePermissionSeeder extends Seeder
         ];
 
         $menuPermission = [
-            'view courses', 'store courses', 'update courses', 'active courses', 'delete courses',
+            'view courses', 'store courses', 'update courses', 'active courses', 'sort courses', 'delete courses',
             'view courses-translations', 'store courses-translation', 'update courses-translation', 'active courses-translation', 'delete courses-translation',
         ];
 
         $modulePermission = [
-            'view chapters', 'store chapters', 'update chapters', 'active chapters', 'delete chapters',
+            'view chapters', 'store chapters', 'update chapters', 'active chapters', 'sort chapters', 'delete chapters',
             'view chapters-translations', 'store chapters-translation', 'update chapters-translation', 'active chapters-translation', 'delete chapters-translation',
 
         ];
 
         $questionPermission = [
-            'view lessons', 'store lessons', 'update lessons', 'active lessons', 'delete lessons',
+            'view lessons', 'store lessons', 'update lessons', 'active lessons', 'sort lessons', 'delete lessons',
             'view lessons-translations', 'store lessons-translation', 'update lessons-translation', 'active lessons-translation', 'delete lessons-translation',
         ];
 

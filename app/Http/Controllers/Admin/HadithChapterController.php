@@ -2,23 +2,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\HadithBook;
+use App\Http\Requests\HadithChapter\StoreRequest;
 use App\Models\HadithChapter;
 use App\Repository\Hadith\HadithBookInterface;
 use App\Repository\Hadith\HadithChapterInterface;
 use App\Services\HadithChapterImportService;
+use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Yajra\DataTables\Facades\DataTables;
 
 class HadithChapterController extends Controller implements HasMiddleware
 {
     public function __construct(
-        protected HadithBookInterface $HadithBookRepository,
-        protected HadithChapterInterface $HadithChapterRepository,
-        protected HadithChapterImportService $importService
+        protected HadithBookInterface $hadithBookRepository,
+        protected HadithChapterInterface $hadithChapterRepository,
+        protected HadithChapterImportService $importService,
     ) {}
 
     public static function middleware(): array
@@ -30,132 +33,89 @@ class HadithChapterController extends Controller implements HasMiddleware
         ];
     }
 
-    public function index(Request $request)
+    public function index(Request $request): View | JsonResponse
     {
-        $books          = HadithBook::orderBy('priority', 'asc')->get();
-        $selectedBookId = $request->get('book_id');
+        $selectedBookId = $request->filled('book_id') ? (int) $request->book_id : null;
 
-        $query = HadithChapter::with(['book', 'translations']);
-        if ($selectedBookId) {
-            $query->where('hadith_book_id', $selectedBookId);
-        }
-
-        // Calculate stats for current filter
-        $statsQuery = clone $query;
-        $stats      = [
-            'total_chapters'  => $statsQuery->count(),
-            'active_chapters' => (clone $statsQuery)->where('is_active', 1)->count(),
-            'total_hadiths'   => $statsQuery->sum('hadith_count'),
-            'selected_book'   => $selectedBookId ? $books->firstWhere('id', $selectedBookId) : null,
+        $books    = $this->hadithBookRepository->getAllByPriority();
+        $chapters = $this->hadithChapterRepository->paginateForAdmin($selectedBookId, (int) $request->get('per_page', 12));
+        $stats    = $this->hadithChapterRepository->getStats($selectedBookId) + [
+            'selected_book' => $selectedBookId ? $books->firstWhere('id', $selectedBookId) : null,
         ];
 
-        $perPage  = (int) $request->get('per_page', 12);
-        $chapters = $query->orderBy('sort', 'asc')->orderBy('chapter_number', 'asc')->paginate($perPage)->withQueryString();
-
         if ($request->wantsJson() || $request->ajax()) {
-            return response()->json([
-                'chapters' => $chapters,
-                'stats'    => $stats,
-            ]);
+            return response()->json(compact('chapters', 'stats'));
         }
 
         return view('admin.hadith.chapter', compact('books', 'chapters', 'stats', 'selectedBookId'));
     }
 
-    public function import(Request $request)
+    public function dataTable(Request $request): JsonResponse
     {
-        try {
-            $bookId = $request->get('book_id');
-            $result = $this->importService->importChapters($bookId ? (int) $bookId : null);
-
-            if ($result['status']) {
-                return response()->json([
-                    'status'   => true,
-                    'message'  => $result['message'],
-                    'warnings' => $result['warnings'] ?? [],
-                ]);
-            }
-
-            return response()->json(['status' => false, 'message' => $result['message']], 400);
-        } catch (\Exception $e) {
-            return response()->json(['status' => false, 'message' => $e->getMessage()], 500);
-        }
+        return DataTables::of($this->hadithChapterRepository->dataTable($request->book_id))->make(true);
     }
 
-    public function update(Request $request, HadithChapter $hadithChapter)
+    public function update(StoreRequest $request, HadithChapter $hadithChapter): JsonResponse
     {
-        $validated = $request->validate([
-            'name'           => 'required|string|max:255',
-            'chapter_number' => 'nullable|integer|min:0',
-            'slug'           => 'nullable|string|max:255',
-            'hadith_count'   => 'nullable|integer|min:0',
-            'sort'           => 'nullable|integer|min:0',
-        ]);
-
         try {
-            $this->HadithChapterRepository->update($validated, $hadithChapter);
+            $this->hadithChapterRepository->update($request->validated(), $hadithChapter);
             return response()->json(['message' => 'Hadith chapter updated successfully']);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    /**
-     * Reset hadith_count for all chapters (or a single chapter) from real DB verse counts.
-     */
-    public function resetCounts(Request $request)
+    public function status(HadithChapter $hadithChapter): JsonResponse
     {
         try {
-            $chapterId = $request->get('chapter_id');
-            $bookId    = $request->get('book_id');
+            $this->hadithChapterRepository->status($hadithChapter);
+            return response()->json(['message' => 'Hadith chapter status updated successfully']);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], 500);
+        }
+    }
 
-            $query = HadithChapter::query();
+    public function import(Request $request): JsonResponse
+    {
+        try {
+            $result = $this->importService->importChapters($request->filled('book_id') ? (int) $request->book_id : null);
 
-            if ($chapterId) {
-                $query->where('id', $chapterId);
-            } elseif ($bookId) {
-                $query->where('hadith_book_id', $bookId);
+            if (! $result['status']) {
+                return response()->json(['status' => false, 'message' => $result['message']], 400);
             }
 
-            $chapters = $query->get();
-            $updated  = 0;
+            return response()->json([
+                'status'   => true,
+                'message'  => $result['message'],
+                'warnings' => $result['warnings'] ?? [],
+            ]);
+        } catch (Exception $e) {
+            return response()->json(['status' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
 
-            foreach ($chapters as $chapter) {
-                $count = \App\Models\HadithVerse::where('hadith_chapter_id', $chapter->id)->count();
-                $chapter->update(['hadith_count' => $count]);
-                $updated++;
-            }
+    /**
+     * Reset hadith_count for all chapters (or one book / one chapter) from real DB verse counts.
+     */
+    public function resetCounts(Request $request): JsonResponse
+    {
+        try {
+            $chapterId = $request->filled('chapter_id') ? (int) $request->chapter_id : null;
+            $bookId    = $request->filled('book_id') ? (int) $request->book_id : null;
+            $updated   = $this->hadithChapterRepository->resetCounts($chapterId, $bookId);
 
-            if ($chapterId) {
-                $scope = "chapter ID {$chapterId}";
-            } elseif ($bookId) {
-                $scope = "all chapters of book ID {$bookId}";
-            } else {
-                $scope = 'all chapters';
-            }
+            $scope = match (true) {
+                (bool) $chapterId => "chapter ID {$chapterId}",
+                (bool) $bookId    => "all chapters of book ID {$bookId}",
+                default           => 'all chapters',
+            };
 
             return response()->json([
                 'status'  => true,
                 'message' => "Hadith counts reset for {$scope}. {$updated} chapter(s) updated.",
             ]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['status' => false, 'message' => $e->getMessage()], 500);
-        }
-    }
-
-    public function dataTable(Request $request)
-    {
-        $results = $this->HadithChapterRepository->dataTable($request->book_id);
-        return DataTables::of($results)->make(true);
-    }
-
-    public function status(string $id)
-    {
-        try {
-            $this->HadithChapterRepository->status($id);
-            return response()->json(['message' => 'Status updated successfully']);
-        } catch (\Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 }

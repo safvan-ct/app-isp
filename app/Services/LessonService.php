@@ -10,7 +10,7 @@ class LessonService
         protected LessonInterface $lessonRepository
     ) {}
 
-    public function getLessonBySlug(string $slug, string $lang)
+    public function getLessonBySlug(string $slug, string $lang): LessonDetailResource
     {
         $lesson = $this->lessonRepository->getBySlugWithDetails($slug, $lang);
 

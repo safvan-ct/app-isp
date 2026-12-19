@@ -10,7 +10,7 @@ class QuranChapterService
         protected QuranChapterInterface $quranChapterRepository
     ) {}
 
-    public function getChapters(array $filters, int $perPage = 15)
+    public function getChapters(array $filters, int $perPage = 15): array
     {
         $result = $this->quranChapterRepository->getPaginatedChaptersWithFilters($filters, $perPage);
 

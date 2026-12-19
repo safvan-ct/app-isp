@@ -87,13 +87,13 @@
                         </div>
 
                         <div class="col-md-4">
-                            <label for="translation" class="form-label">Name Translation</label>
-                            <input type="text" class="form-control  @error('translation') is-invalid @enderror"
-                                name="translation" value="{{ old('translation', $translation?->translation) }}"
+                            <label for="name_tr" class="form-label">Name Translation</label>
+                            <input type="text" class="form-control  @error('name_tr') is-invalid @enderror"
+                                name="name_tr" value="{{ old('name_tr', $translation?->name_tr) }}"
                                 placeholder="Name Translation" required>
 
                             <div class="invalid-feedback">
-                                @error('translation')
+                                @error('name_tr')
                                     {{ $message }}
                                 @else
                                     {{ 'This field is required.' }}
@@ -114,7 +114,7 @@
 
             <div class="card">
                 <div class="card-body">
-                    @can('create category')
+                    @can('store quran-chapter-translation')
                         <a href="{{ route('admin.quran-chapter-translations.index', [$chapter->id]) }}"
                             class="btn btn-primary btn-sm ms-1" id="createBtn">
                             Create
@@ -182,12 +182,12 @@
                         name: 'name'
                     },
                     {
-                        data: 'translation',
-                        name: 'translation'
+                        data: 'name_tr',
+                        name: 'name_tr'
                     },
                     {
                         data: 'is_active',
-                        name: 'status',
+                        name: 'is_active',
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row, meta) {

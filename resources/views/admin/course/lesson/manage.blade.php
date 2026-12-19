@@ -905,7 +905,7 @@
                     $('#contentsTable').DataTable().ajax.reload(null, false);
                 },
                 error: function(xhr) {
-                    toastr.error(xhr.responseJSON?.message || (xhr.responseJSON?.errors ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : 'Error occurred'));
+                    toastr.error(ajaxError(xhr));
                 },
                 complete: function() {
                     hideLoader();
@@ -1021,7 +1021,7 @@
                     refreshReferenceDropdowns();
                 },
                 error: function(xhr) {
-                    toastr.error(xhr.responseJSON?.message || (xhr.responseJSON?.errors ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : 'Error occurred'));
+                    toastr.error(ajaxError(xhr));
                 },
                 complete: function() {
                     hideLoader();
@@ -1135,7 +1135,7 @@
                     $('#referencesTable').DataTable().ajax.reload(null, false);
                 },
                 error: function(xhr) {
-                    toastr.error(xhr.responseJSON?.message || (xhr.responseJSON?.errors ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : 'Error occurred'));
+                    toastr.error(ajaxError(xhr));
                 },
                 complete: function() {
                     hideLoader();
@@ -1274,7 +1274,7 @@
                     $('#referencesTable').DataTable().ajax.reload(null, false);
                 },
                 error: function(xhr) {
-                    toastr.error(xhr.responseJSON?.message || (xhr.responseJSON?.errors ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : 'Error occurred'));
+                    toastr.error(ajaxError(xhr));
                 },
                 complete: function() {
                     hideLoader();

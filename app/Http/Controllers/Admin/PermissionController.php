@@ -2,18 +2,23 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Permission\StoreRequest;
+use App\Repository\Permission\PermissionInterface;
 use Exception;
-use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\Support\Str;
+use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Models\Permission;
-use Spatie\Permission\Models\Role;
 use Yajra\DataTables\Facades\DataTables;
 
 class PermissionController extends Controller implements HasMiddleware
 {
+    public function __construct(
+        protected PermissionInterface $permissionRepository
+    ) {}
+
     public static function middleware(): array
     {
         return [
@@ -24,47 +29,39 @@ class PermissionController extends Controller implements HasMiddleware
         ];
     }
 
-    public function index()
+    public function index(): View
     {
         return view('admin.permission.index');
     }
 
-    public function store(Request $request)
+    public function dataTable(): JsonResponse
     {
-        $request->validate(['name' => 'required|unique:permissions,name']);
+        return DataTables::of($this->permissionRepository->dataTable())->make(true);
+    }
 
+    public function store(StoreRequest $request): JsonResponse
+    {
         try {
-            $permission = Permission::create(['name' => Str::lower($request->name)]);
-            Role::whereIn('name', ['Owner', 'Developer'])->each(fn($role) => $role->givePermissionTo($permission->name));
-
+            $this->permissionRepository->store($request->validated());
             return response()->json(['message' => 'Permission created successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    public function update(Request $request, Permission $permission)
+    public function update(StoreRequest $request, Permission $permission): JsonResponse
     {
-        $request->validate(['name' => 'required|unique:permissions,name,' . $permission->id]);
-
         try {
-            $permission->name = Str::lower($request->name);
-            $permission->save();
-
+            $this->permissionRepository->update($request->validated(), $permission);
             return response()->json(['message' => 'Permission updated successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    public function destroy(Permission $permission)
+    public function destroy(Permission $permission): JsonResponse
     {
-        $permission->delete();
+        $this->permissionRepository->destroy($permission);
         return response()->json(['message' => 'Permission deleted successfully']);
-    }
-
-    public function dataTable(Request $request)
-    {
-        return DataTables::of(Permission::query())->make(true);
     }
 }

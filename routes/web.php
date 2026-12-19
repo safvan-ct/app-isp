@@ -16,7 +16,6 @@ require __DIR__ . '/auth.php';
 // General Pages
 // ------------------------------
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('calendar', [HomeController::class, 'calendar'])->name('calendar');
 Route::get('change-language/{lang}', [HomeController::class, 'changeLanguage'])->name('change.language');
 
 Route::get('/contact', [HomeController::class, 'showForm'])->name('contact.form');
@@ -30,7 +29,6 @@ Route::prefix('fetch')->name('fetch.')->group(function () {
     Route::controller(QuranFetchController::class)->group(function () {
         Route::get('quran-chapters', 'fetchChapters')->name('quran.chapters');
         Route::get('quran-ayahs', 'fetchVerses')->name('quran.ayahs');
-        Route::get('quran-verse/{id}', 'fetchVerseById')->name('quran.verse');
         Route::get('quran-reference/{slug}/{number}', 'fetchReference')->name('quran.reference');
     });
 
@@ -39,13 +37,9 @@ Route::prefix('fetch')->name('fetch.')->group(function () {
         Route::get('hadith-books', 'fetchBooks')->name('hadith.books');
         Route::get('hadith-chapters', 'fetchChapters')->name('hadith.chapters');
         Route::get('hadith-verses', 'fetchVerses')->name('hadith.verses');
-        Route::get('hadith-verse/{id}', 'fetchVerse')->name('hadith.verse');
         Route::get('hadith-reference/{slug}/{number}', 'fetchReference')->name('hadith.reference');
     });
-
 });
-
-
 
 // ------------------------------
 // Quran Routes

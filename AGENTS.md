@@ -1,0 +1,375 @@
+# Islamic Study Portal: guide for AI agents
+
+Read this before changing code. It describes the one pattern every module follows, what each layer may do, the API contract, the database and the traps.
+
+**If code and this file disagree, the code is right: fix this file in the same change.** See [section 14](#14-keep-this-file-true).
+
+## 1. What this is
+
+A Laravel 12 app (PHP 8.2+, MySQL) with three faces:
+
+| Face | URL | Output | Used by |
+|---|---|---|---|
+| Public API | `/api/v1/*` | JSON, read-only, no login | Frontend and mobile clients |
+| Admin panel | `/admin/*` | Blade pages + AJAX JSON | Staff |
+| Public site | `/`, `/quran`, `/hadith`, `/contact` | Blade | Visitors |
+
+It serves three content areas, each translated into `ar`, `en`, `hi`, `ml` (`config('app.languages')`):
+
+- **Quran**: chapters → verses
+- **Hadith**: books → chapters → verses (one verse row = one hadith)
+- **Courses** (menu label "LMS"): courses → chapters → lessons → contents and references
+
+Main packages: spatie/laravel-permission 6, yajra/laravel-datatables 12, Laravel Breeze (login), Pest 3 (tests), Telescope (local only).
+
+## 2. Commands
+
+```bash
+composer install
+php artisan test                       # SQLite in memory, never touches MySQL
+php artisan test --filter=UniquenessTest
+php artisan route:list --path=api
+php artisan migrate                    # changes the database in .env: ask first
+```
+
+**The database in `.env` holds real content.** Never run `migrate:fresh`, `migrate:refresh`, `db:wipe` or a seeder on it. Run migrations only when the user asks.
+
+## 3. Folder map
+
+```
+app/Http/Controllers/Admin/      admin panel, one controller per entity
+app/Http/Controllers/Api/        public API
+app/Http/Controllers/Web/        public Blade pages
+app/Http/Controllers/{Quran,Hadith}FetchController.php   AJAX endpoints of the public site (/fetch/*)
+app/Http/Requests/{Entity}/StoreRequest.php              validation for create AND update
+app/Http/Requests/Api/Get*Request.php                    validation of API query parameters
+app/Http/Resources/Api/          JSON shape of every API response
+app/Repository/{Area}/           XInterface + XRepository: the only place for queries
+app/Services/                    API composition, imports, image upload, outgoing HTTP
+app/Providers/RepositoryServiceProvider.php              binds each interface to its repository
+app/Providers/AuthServiceProvider.php                    Developer/Owner bypass
+bootstrap/app.php                middleware aliases and JSON error format
+routes/{api,admin,web,auth}.php  web.php includes admin.php and auth.php
+resources/views/{admin,app}/     admin and public views
+public/admin/js/custom.js        shared admin AJAX helpers
+database/{courses,hadees}/       JSON source data
+tests/Feature/{Admin,Api,Web}/   feature tests
+```
+
+## 4. The pattern
+
+There is exactly one way to build each kind of feature. Do not add a second one.
+
+```
+Admin:  route → Admin\XController → XInterface → XRepository → Model
+                     ↑ XStoreRequest (validation + uniqueness)
+
+API:    route → Api\XController → XService → XInterface → XRepository → Model
+                     ↑ GetX(s)Request          ↓ XResource (JSON shape)
+
+Web:    route → Web\XController → XInterface → XRepository → Model → Blade view
+```
+
+**Copy from these files** when you add something:
+
+| Need | Reference |
+|---|---|
+| Admin controller | `app/Http/Controllers/Admin/CourseController.php` |
+| Interface + repository | `app/Repository/Course/CourseInterface.php`, `app/Repository/Course/CourseRepository.php` |
+| Request with a scoped unique rule | `app/Http/Requests/CourseTranslation/StoreRequest.php` |
+| API controller + service | `app/Http/Controllers/Api/CourseController.php`, `app/Services/CourseService.php` |
+| API request | `app/Http/Requests/Api/GetCoursesRequest.php` |
+| API resource | `app/Http/Resources/Api/CourseListResource.php` |
+| Admin view | `resources/views/admin/course/index.blade.php` |
+| Admin test | `tests/Feature/Admin/QuranAdminTest.php` |
+| API test | `tests/Feature/Api/CourseApiTest.php` |
+
+## 5. Rules per layer
+
+Two exceptions exist: `DashboardController` counts rows directly, and `Controllers/Auth` is Laravel Breeze code with inline validation. Do not copy either.
+
+### Routes
+- Admin routes sit in the `admin.` group of `routes/admin.php`, behind `auth` and `not.customer`.
+- URLs are plural kebab-case: `hadith-chapter-translations`.
+- Per entity: `X/dataTable`, `X/status/{model}` (PATCH), `X/sort` (POST, courses area), then `Route::resource(...)->only(...)`.
+- Put fixed paths such as `courses/dataTable` **above** routes with a parameter, or the parameter swallows them.
+- The route parameter name must match the controller argument (`{hadith_book}` ↔ `HadithBook $hadithBook`). A missing record then returns 404 by itself.
+
+### Controllers
+- `implements HasMiddleware`; permissions are declared in `middleware()` with `PermissionMiddleware::using(...)`. Every public action needs one.
+- Inject interfaces, never repository classes. Property names are camelCase: `$courseRepository`.
+- Every method has a return type: `View`, `JsonResponse` or `RedirectResponse`.
+- No Eloquent queries and no `$request->validate()`. Pass `$request->validated()` on, never `$request->all()` (only `sort` reads the raw body).
+- Writes use this exact form:
+
+```php
+public function update(StoreRequest $request, Course $course): JsonResponse
+{
+    try {
+        $this->courseRepository->update($request->validated(), $course);
+        return response()->json(['message' => 'Course updated successfully']);
+    } catch (Exception $e) {
+        return response()->json(['message' => $e->getMessage()], 500);
+    }
+}
+```
+
+Exception: the Quran and Hadith **chapter/book/verse translation** screens post normal forms, so their `store` and `update` redirect with a `success` or `error` flash message.
+
+### Requests
+- One `StoreRequest` per entity for create and update. Tell them apart by the bound model: `$this->route('course')?->id`.
+- Rules are arrays, not `'a|b'` strings.
+- Clean input (lowercase keys and so on) in `prepareForValidation()`, so the unique check sees the final value.
+
+### Repositories
+Standard method names. Use them, do not invent synonyms:
+
+| Method | Signature | Notes |
+|---|---|---|
+| `dataTable` | `(...filters): Builder` | Unexecuted query for DataTables |
+| `find` | `(int\|string $id): ?Model` | |
+| `store` | `(array $data): Model` | Sets defaults such as `sort` |
+| `update` | `(array $data, Model $m): bool` | |
+| `status` | `(Model\|string $m): bool` | Toggles `status` or `is_active` |
+| `sort` | `(array $data): void` | `[{id, sort}, ...]` |
+| `destroy` | `(Model $m): bool` | |
+| `getPaginated…WithFilters` | `(…, array $filters, int $perPage)` | API lists |
+| `getBySlug…` | `(string $slug, …): Model` | API single record, throws 404 |
+
+- Type the method in the interface **and** the class. Bind new pairs in `RepositoryServiceProvider`.
+- Lesson contents and references share one `LessonDetailInterface` with suffixed names (`storeContent`, `updateQuranReference`).
+
+### Services
+Only for API composition, imports, files and outgoing HTTP. Admin CRUD goes from controller straight to repository. Read settings with `config()`, never `env()`, outside `config/`.
+
+### Models
+- `$fillable`, `$casts` (booleans always cast), typed relations, `scopeActive()`.
+- **`translations()` returns active rows only.** On some Quran and Hadith models it also has a fixed `select()`: a new translation column stays null on web pages until you add it there. Course models also offer `allTranslations()`.
+
+## 6. Uniqueness
+
+Every unique key in the database needs a matching validation rule, so a duplicate returns **422 with a field error, not a 500 SQL error**. `tests/Feature/Admin/UniquenessTest.php` checks this.
+
+| Table | Unique key | Checked by |
+|---|---|---|
+| `courses` | `slug` | `Course/StoreRequest` |
+| `chapters` | `course_id + slug` | `Chapter/StoreRequest` |
+| `lessons` | `chapter_id + slug` | `Lesson/StoreRequest` |
+| `lesson_contents` | `lesson_id + lang` | `LessonContent/StoreRequest` |
+| `*_translations` (all 8 tables) | `parent_id + lang` | `{Entity}Translation/StoreRequest` ¹ |
+| `quran_chapters` | `name`; `slug` | `QuranChapter/StoreRequest`; slug is not editable |
+| `quran_verses` | `quran_chapter_id + number_in_chapter` | not editable |
+| `hadith_books` | `slug` | not editable |
+| `hadith_chapters` | `hadith_book_id + slug`; `hadith_book_id + chapter_number` | `HadithChapter/StoreRequest` |
+| `hadith_verses` | `hadith_book_id + hadith_chapter_id + hadith_number` | `HadithVerse/StoreRequest` |
+| `users` | `email` (soft-deleted users still count) | `User`, `Staff`, `ProfileUpdateRequest`, registration |
+| `roles`, `permissions` | `name + guard_name` | `Role`, `Permission` |
+| `settings` | `key` (stored lowercase) | `Settings/StoreRequest` |
+
+¹ A Quran verse translation can be edited but not created in the admin, and its language is fixed.
+
+Form of a scoped rule:
+
+```php
+Rule::unique('course_translations', 'lang')
+    ->where(fn($q) => $q->where('course_id', $courseId))
+    ->ignore($this->route('course_translation')?->id),
+```
+
+Never pass request input to `ignore()`: that lets a client skip the check and is unsafe in SQL. Use the route model only.
+
+## 7. `status` or `is_active`?
+
+| Tables | "Visible" column |
+|---|---|
+| `quran_*`, `hadith_*`, `users` | `is_active` |
+| `courses`, `chapters`, `lessons`, `lesson_*`, `course_translations`, `chapter_translations`, `instructors` | `status` |
+
+**`hadith_books.status` and `hadith_verses.status` are text: the hadith grading, such as "Sahih".** Never toggle them or treat them as booleans. Do not merge the two names.
+
+## 8. API reference
+
+Base `/api/v1`. GET only, no login, 60 requests per minute per IP (per user when signed in).
+
+| Endpoint | Query parameters | Default `per_page` |
+|---|---|---|
+| `/quran/chapters` | `chapter_name`, `revelation`, `all`, `minimal` + common | 15 |
+| `/quran/chapters/{slug}/verses` | common | 15 |
+| `/quran/chapters/{slug}/verses/{number}` | `translation` | – |
+| `/hadith/books` | `book_name` + common | 10 |
+| `/hadith/books/{slug}/chapters` | `chapter_name`, `all`, `minimal` + common | 15 |
+| `/hadith/books/{slug}/chapters/{slug}/hadiths` | common | 3 |
+| `/hadith/books/{slug}/hadiths/{number}` | `translation` | – |
+| `/courses` | **`translation` required**, `type`, `search`, `all` + common | 15 |
+| `/courses/{slug}` | **`translation` required** | – |
+| `/lessons/{slug}` | **`translation` required** | – |
+
+Common: `translation` (language code), `active` (default true), `per_page` (1–100), `cursor`.
+
+- Lists use **cursor pagination**: follow `links.next` or `meta.next_cursor`. `page` is accepted but ignored, and there is no total.
+- `all=1` returns everything, without `links` and `meta`.
+- `revelation`: `all`, `mecca`, `meccan`, `median`, `medinan`. `type`: `beginner`, `intermediate`, `advanced`, `other`.
+- Booleans: `1`/`0` work everywhere. The words `true`/`false` work only where the request uses the `NormalizesBooleans` trait (Quran chapters, Hadith chapters, courses); elsewhere they give 422.
+
+**Language behaviour differs by area.** Quran and Hadith lists keep items that lack the requested language, with `translations: []`. Courses and lessons leave them out, and a single one returns 404.
+
+### Response shapes
+
+```
+/quran/chapters                 {data: [chapter], links, meta, meccan_count, medinan_count}
+/quran/…/verses                 {chapter, verses: {data: [verse], links, meta}}
+/quran/…/verses/{n}             {chapter, verses: {data: [verse]}}          ← array with one item
+/hadith/books                   {data: [book], links, meta}
+/hadith/books/{b}/chapters      {chapters: {data: [chapter], links, meta}, book}   ← no "book" when minimal=1
+/hadith/…/hadiths               {book, chapter, verses: {data: [hadith], links, meta}}
+/hadith/books/{b}/hadiths/{n}   {book, chapter, verses: {data: [hadith]}}
+/courses                        {data: [course], links, meta}
+/courses/{slug}                 {data: {…course, modules: [{id, slug, title, lessons: []}]}}
+/lessons/{slug}                 {data: {id, slug, course, module, translation, content, references: []}}
+```
+
+- `minimal=1` items: `id, slug, title, translation, name` (Hadith chapters add `hadith_book_id, chapter_number, hadith_count`).
+- Quran and Hadith items have `translations` (an array). Course items have `translation` (one object) plus `arabic_title`.
+- **A "module" in the API is a row of the `chapters` table.** A "surah" is a `quran_chapters` row.
+- Exact fields: `app/Http/Resources/Api/`. Return data through a resource, never a raw model.
+
+### Errors (from `bootstrap/app.php`)
+
+| Status | Body |
+|---|---|
+| 401, 403, 404, 429 | `{"message": "..."}` |
+| 422 | `{"message": "Validation failed.", "errors": {"field": ["..."]}}` |
+| 500 | `{"message": "Server error.", "error": null}` (`error` is filled when `APP_DEBUG=true`) |
+
+External clients depend on this contract. Adding a field is safe. Renaming, removing or retyping one, or changing a default, needs the user's approval.
+
+## 9. Database
+
+All parent → child links below cascade on delete: **deleting a course deletes its chapters, lessons, contents and references.**
+
+```
+quran_chapters ─┬─ quran_chapter_translations
+                └─ quran_verses ── quran_verse_translations
+hadith_books ─┬─ hadith_book_translations
+              ├─ hadith_chapters ─┬─ hadith_chapter_translations
+              │                   └─ hadith_verses ── hadith_verse_translations
+              └─ hadith_verse_import_logs
+courses ─┬─ course_translations ── author_id → instructors (set null)
+         └─ chapters ─┬─ chapter_translations
+                      └─ lessons ─┬─ lesson_translations
+                                  ├─ lesson_contents            (notes + key_notes, one per language)
+                                  └─ lesson_references ─┬─ lesson_reference_quran  → quran_chapters
+                                                        └─ lesson_reference_hadith → hadith_verses
+```
+
+- Quran and Hadith translations store `created_by → users`. A user who created one cannot be hard-deleted; `users` uses soft deletes.
+- `hadith_books.chapter_count`, `hadith_books.hadith_count` and `hadith_chapters.hadith_count` are stored numbers. The "Reset counts" buttons (`resetCounts`) recalculate them.
+- `quran_verse_translations` repeats `quran_chapter_id` and `number_in_chapter`. Keep them equal to the verse.
+- `string()` columns are **191 characters** (`Schema::defaultStringLength(191)`). Use `max:191` in new rules.
+- Change the schema with a **new** migration; never edit one that may have run. It must also run on SQLite, or every test fails. SQLite cannot drop an indexed column: see `2026_09_05_150000_update_lesson_references_relations.php`.
+
+## 10. Login, roles and permissions
+
+- Customers sign in at `/login`, staff at `/admin/login`. Each is refused at the other's form.
+- `users.role` (text) and the spatie role must match. `UserRepository` sets both; always go through it.
+- Roles: Developer, Owner, Admin, Customer, Quran Staff, Hadith Admin.
+- **Developer and Owner pass every permission check on `admin.*` routes** (`AuthServiceProvider`). To test a permission, use another role.
+- `/admin/permissions` is for Developer only.
+
+Permission names are `{action} {entity}`, with actions `view store update active sort delete`. The spelling differs by area, so **copy the exact name from `database/seeders/RolePermissionSeeder.php`**:
+
+| Area | `view` | Other actions |
+|---|---|---|
+| Quran, Hadith, users, staff, roles, permissions | plural: `view hadith-books` | singular: `update hadith-book` |
+| Courses, chapters, lessons | plural: `view courses` | plural: `update courses` |
+| Their translations | `view lessons-translations` | `update lessons-translation` |
+| Settings | `view settings` | `update settings` |
+
+The seeder runs only on an empty database. A new permission needs **both** the seeder and a migration: copy `2026_12_19_100000_add_missing_permissions.php`.
+
+## 11. Admin screens
+
+- Extend `layouts.admin`; push scripts to the `scripts` stack.
+- Components: `<x-admin.page-header>`, `<x-admin.table :headers="[]">`, `<x-admin.modal>`, `<x-admin.button>`, `<x-admin.alert>`, `<x-admin.input>`.
+- Helpers in `public/admin/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. Use `ajaxError` in every custom error handler, so users see the field message.
+- `toggleActive(url)` is defined inside each view and calls `updateStatus`.
+- Hide buttons with `@can('update courses')`, and protect the controller too. `@can` alone protects nothing.
+- Assets in `public/admin` are plain files with no build step. Vite and Tailwind are installed, but the admin does not use them.
+- Import endpoints return `status`, `message`, `warnings`, `log`. The import screens read those keys.
+
+**Language:** `SetLocale` uses `session('lang')`, default `ml`, on web and admin. The API ignores it and uses `?translation=`.
+
+## 12. Data sources
+
+| Data | Source | Code |
+|---|---|---|
+| Courses, chapters, lessons | `database/courses/chapters_and_lessons.json` | `CourseSeeder`, `ChapterLessonSeeder` |
+| Hadith by API | hadithapi.com, needs `HADITH_API_KEY` | `Hadith{Book,Chapter,Verse}ImportService` |
+| Hadith by file | `database/hadees/*.json` | `HadithJsonImportService` |
+| Quran | api.alquran.cloud | `QuranSeeder`, `QuranVerseSeeder` |
+
+`DatabaseSeeder` runs roles, users, courses and lessons. The Quran and Hadith seeders are commented out because they are slow and need the internet.
+
+## 13. Checklists
+
+**New admin entity**
+1. Migration, with its unique keys
+2. Model: `$fillable`, `$casts`, relations, `scopeActive`
+3. Interface + repository, bound in `RepositoryServiceProvider`
+4. `Requests/{Entity}/StoreRequest.php`, with a rule for every unique key
+5. Permissions: seeder + migration
+6. Controller, routes, view, sidebar link in `resources/views/layouts/admin.blade.php`
+7. Tests: create, update, status, duplicate → 422, missing permission → 403
+
+**New field**
+1. Migration → `$fillable` / `$casts` → `StoreRequest` (a field without a rule is **silently dropped**)
+2. `select([...])` lists in the repository **and** in model relations
+3. Admin form and table; API resource if public
+4. Test
+
+**New API endpoint**
+1. Route in `routes/api.php` inside the `v1` group
+2. `GetXRequest` → `Api\XController` → `XService` → interface method → `XResource`
+3. Eager-load everything the resource reads
+4. Test the exact JSON structure, plus 404 and 422
+5. Add it to section 8
+
+**Before you finish**
+- `php artisan test` passes
+- `php artisan route:list` runs without error
+- No `env()` outside `config/`, and no new queries or inline `validate()` in controllers
+
+## 14. Keep this file true
+
+| You changed | Update |
+|---|---|
+| An API route, parameter, default or field | Section 8 |
+| A table or unique key | Sections 6, 7, 9 |
+| A permission or role | Section 10 |
+| A shared helper or component | Section 11 |
+| The pattern itself | Sections 4, 5 and every module, not just one |
+| Fixed a known issue | Remove it from section 15 |
+
+## 15. Known issues
+
+Do not fix these silently. Each changes behaviour someone may rely on, so ask the user first.
+
+**API and data**
+- **Lesson slugs** are unique per chapter, but `/lessons/{slug}` searches all lessons and returns the first match. Live data already has repeats (`meaning-of-fiqh`, `sources-of-islamic-law`).
+- **Hadith numbers** are unique per chapter but looked up per book. No repeats exist today; a bad import could add one.
+- `?active=0` lets anyone list inactive Quran, Hadith and course records.
+- Public Quran and Hadith **pages** show the first active translation, not the visitor's language.
+- Some older rules allow `max:255` on 191-character columns. A longer value gives a 500.
+- `HadithBookTranslation` lists `group_romanized` as fillable, but the column does not exist.
+
+**Admin**
+- `Staff/StoreRequest` accepts any existing role, including `Developer` and `Owner`. The form does not offer them, but a user with `store staff` or `update staff` could send one and gain full access.
+- `users/{user}` and `staffs/{staff}` accept any user id, so one screen can edit the other's users.
+- `courses/sort`, `chapters/sort` and `lessons/sort` work, but no screen uses them. The unused `sortData()` helper sends `{order: [{id, position}]}`, while the endpoints expect `[{id, sort}]`.
+- Course translations check the `courses` permissions; chapter and lesson translations have their own. The seeded `courses-translation` permissions are unused.
+- `SetLocale` and the sidebar mention roles that are never seeded (`topic staff`, `hadith staff`, `quran staff`).
+
+**Leftovers**
+- Missing files: `public/img/user.png`, `public/assets/css/style-ml.css` (404 on page load).
+- Unused: `database/topics`, `database/topic-json`, `database/hadees-bk`, parts of `app/Helper.php`, the `razorpay` package.
+- `UserSeeder` creates accounts with a shared default password. Change them on any public server.

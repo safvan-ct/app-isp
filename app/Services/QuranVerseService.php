@@ -13,7 +13,7 @@ class QuranVerseService
         protected QuranVerseInterface $quranVerseRepository
     ) {}
 
-    public function getVerses(string $chapterSlug, array $filters, int $perPage = 15)
+    public function getVerses(string $chapterSlug, array $filters, int $perPage = 15): array
     {
         $chapter = $this->quranChapterRepository->getBySlug($chapterSlug, $filters['translation'] ?? null);
 
@@ -25,7 +25,7 @@ class QuranVerseService
         ];
     }
 
-    public function getVerse(string $chapterSlug, int $verseNumber, array $filters)
+    public function getVerse(string $chapterSlug, int $verseNumber, array $filters): array
     {
         $lang = $filters['translation'] ?? null;
 

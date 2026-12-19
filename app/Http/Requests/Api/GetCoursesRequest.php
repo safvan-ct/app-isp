@@ -1,10 +1,13 @@
 <?php
 namespace App\Http\Requests\Api;
 
+use App\Http\Requests\Api\Concerns\NormalizesBooleans;
 use Illuminate\Foundation\Http\FormRequest;
 
 class GetCoursesRequest extends FormRequest
 {
+    use NormalizesBooleans;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -35,25 +38,10 @@ class GetCoursesRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
-        $merge = [];
-        if ($this->has('all')) {
-            $val = filter_var($this->input('all'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-            if ($val !== null) {
-                $merge['all'] = $val;
-            }
-        }
-        if ($this->has('active')) {
-            $val = filter_var($this->input('active'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-            if ($val !== null) {
-                $merge['active'] = $val;
-            }
-        }
-        if ($this->has('type')) {
-            $merge['type'] = strtolower($this->input('type'));
-        }
+        $this->normalizeBooleans('all', 'active');
 
-        if (! empty($merge)) {
-            $this->merge($merge);
+        if ($this->has('type')) {
+            $this->merge(['type' => strtolower($this->input('type'))]);
         }
     }
 }

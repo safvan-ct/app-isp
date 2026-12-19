@@ -103,13 +103,6 @@
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ route('topic.index') }}"
-                            class="text-decoration-none {{ Str::is('topic.*', $routeName) || Str::is('module.*', $routeName) ? 'text-gold' : 'text-white' }}">
-                            {{ __('app.topics') }}
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
                         <a href="{{ route('contact.form') }}"
                             class="{{ Str::is('contact.*', $routeName) ? 'text-gold' : 'text-white' }} text-decoration-none">
                             {{ __('app.contact') }}
@@ -139,11 +132,6 @@
             <i class="fas fa-home"></i>{{ __('app.home') }}
         </a>
 
-        <a href="{{ route('topic.index') }}"
-            class="{{ Str::is('topic.*', $routeName) || Str::is('module.*', $routeName) ? 'active' : '' }}">
-            <i class="fas fa-search"></i>{{ __('app.topics') }}
-        </a>
-
         <a href="{{ route('contact.form') }}" class="{{ Str::is('contact.*', $routeName) ? 'active' : '' }}">
             <i class="fas fa-message"></i>Contact
         </a>
@@ -168,11 +156,6 @@
                     <li>
                         <a href="{{ route('home') }}" class="menu-item">
                             <i class="fa-solid fa-house me-2"></i>{{ __('app.home') }}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('topic.index') }}" class="menu-item">
-                            <i class="fa-solid fa-search me-2"></i>{{ __('app.topics') }}
                         </a>
                     </li>
                     <li>

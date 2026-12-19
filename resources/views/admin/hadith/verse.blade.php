@@ -811,8 +811,7 @@
                     setTimeout(() => location.reload(), 800);
                 },
                 error: function(xhr) {
-                    const msg = xhr.responseJSON?.message || 'Failed to update verse.';
-                    toastr.error(msg);
+                    toastr.error(ajaxError(xhr, 'Failed to update verse.'));
                 }
             });
         }

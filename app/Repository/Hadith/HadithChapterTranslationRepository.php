@@ -2,36 +2,38 @@
 namespace App\Repository\Hadith;
 
 use App\Models\HadithChapterTranslation;
+use Illuminate\Database\Eloquent\Builder;
 
 class HadithChapterTranslationRepository implements HadithChapterTranslationInterface
 {
-    public function getById($id)
+    public function dataTable(int | string | null $chapterId): Builder
+    {
+        return HadithChapterTranslation::query()
+            ->where('hadith_chapter_id', $chapterId)
+            ->select(['id', 'hadith_chapter_id', 'lang', 'name', 'name_romanized', 'description', 'is_active', 'created_at']);
+    }
+
+    public function find(int | string $id): ?HadithChapterTranslation
     {
         return HadithChapterTranslation::find($id);
     }
 
-    public function dataTable($chapterId)
+    public function store(array $data): HadithChapterTranslation
     {
-        return HadithChapterTranslation::where('hadith_chapter_id', $chapterId)
-            ->select('id', 'hadith_chapter_id', 'lang', 'name', 'name_romanized', 'description', 'is_active', 'created_at');
+        return HadithChapterTranslation::create($data);
     }
 
-    public function updateOrCreate(array $data, ?HadithChapterTranslation $hadithChapterTranslation = null): HadithChapterTranslation
+    public function update(array $data, HadithChapterTranslation $translation): bool
     {
-        $fillable = ['hadith_chapter_id', 'lang', 'name', 'name_romanized', 'description', 'created_by', 'is_active'];
-        $payload  = array_intersect_key($data, array_flip($fillable));
-
-        return HadithChapterTranslation::updateOrCreate(['id' => $hadithChapterTranslation?->id], $payload);
+        return $translation->update($data);
     }
 
-    public function status($id)
+    public function status(HadithChapterTranslation | string $translation): bool
     {
-        $query = $this->getById($id);
-        if (! $query) {
-            throw new \Exception('Item not found');
+        if (! $translation instanceof HadithChapterTranslation) {
+            $translation = HadithChapterTranslation::findOrFail($translation);
         }
 
-        $query->update(['is_active' => ! $query->is_active]);
-        return $query;
+        return $translation->update(['is_active' => ! $translation->is_active]);
     }
 }

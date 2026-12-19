@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\GetHadithBooksRequest;
 use App\Services\HadithBookService;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class HadithBookController extends Controller
 {
@@ -11,7 +12,7 @@ class HadithBookController extends Controller
         protected HadithBookService $hadithBookService
     ) {}
 
-    public function index(GetHadithBooksRequest $request)
+    public function index(GetHadithBooksRequest $request): AnonymousResourceCollection
     {
         $validated = $request->validated();
 

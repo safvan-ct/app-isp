@@ -2,6 +2,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 class QuranVerse extends Model
 {
     protected $fillable = [
@@ -16,11 +19,13 @@ class QuranVerse extends Model
         'is_active',
     ];
 
-    
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
 
     public function scopeActive($query)
     {
-        return $query->where('is_active', 1);
+        return $query->where('is_active', true);
     }
 
     // --------------------
@@ -31,7 +36,7 @@ class QuranVerse extends Model
         return $this->translations->first();
     }
 
-    public function translations()
+    public function translations(): HasMany
     {
         return $this->hasMany(QuranVerseTranslation::class)
             ->select('id', 'quran_chapter_id', 'quran_verse_id', 'number_in_chapter', 'lang', 'text', 'text_romanized', 'direction', 'is_active')
@@ -41,9 +46,8 @@ class QuranVerse extends Model
     // --------------------
     // Chapter
     // --------------------
-    public function chapter()
+    public function chapter(): BelongsTo
     {
         return $this->belongsTo(QuranChapter::class, 'quran_chapter_id');
     }
-
 }

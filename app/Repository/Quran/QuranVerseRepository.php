@@ -3,58 +3,37 @@ namespace App\Repository\Quran;
 
 use App\Models\QuranChapter;
 use App\Models\QuranVerse;
-use App\Services\ApiService;
+use Illuminate\Contracts\Pagination\CursorPaginator;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 class QuranVerseRepository implements QuranVerseInterface
 {
-    protected $apiService;
-
-    public function __construct(ApiService $apiService)
+    public function dataTable(int | string | null $chapterId): Builder
     {
-        $this->apiService = $apiService;
+        return QuranVerse::query()->where('quran_chapter_id', $chapterId);
     }
 
-    public function getById($id)
+    public function find(int | string $id): ?QuranVerse
     {
         return QuranVerse::find($id);
     }
 
-    public function dataTable($chapterId)
+    public function update(array $data, QuranVerse $verse): bool
     {
-        return QuranVerse::where('quran_chapter_id', $chapterId);
+        return $verse->update($data);
     }
 
-    public function status($id)
+    public function status(QuranVerse | string $verse): bool
     {
-        $query = $this->getById($id);
-        if (! $query) {
-            throw new \Exception('Item not found');
+        if (! $verse instanceof QuranVerse) {
+            $verse = QuranVerse::findOrFail($verse);
         }
 
-        $query->update(['is_active' => ! $query->is_active]);
-        return $query;
+        return $verse->update(['is_active' => ! $verse->is_active]);
     }
 
-    public function update(array $data, QuranVerse $quranVerse)
-    {
-        $quranVerse->update($data);
-        return $quranVerse;
-    }
-
-    public function getVerseById(array $id, $paginate = false)
-    {
-        $query = QuranVerse::select('id', 'quran_chapter_id', 'number_in_chapter', 'text')
-            ->with([
-                'translations',
-                'chapter' => fn($q) => $q->select('id', 'name')->with('translations'),
-            ])
-            ->whereIn('id', $id)
-            ->active();
-
-        return $paginate ? $query->paginate(5) : $query->get();
-    }
-
-    public function getVerses(int $chapterId, ?int $ayahNumber = null)
+    public function getVerses(int $chapterId, ?int $ayahNumber = null): Collection
     {
         return QuranVerse::select(['id', 'number_in_chapter', 'text'])
             ->where('quran_chapter_id', $chapterId)
@@ -63,8 +42,20 @@ class QuranVerseRepository implements QuranVerseInterface
             ->get();
     }
 
+    public function getByNumberRange(int $chapterId, int $from, int $to): Collection
+    {
+        return QuranVerse::select('id', 'quran_chapter_id', 'number_in_chapter', 'text')
+            ->with([
+                'translations',
+                'chapter' => fn($q) => $q->select('id', 'name')->with('translations'),
+            ])
+            ->where('quran_chapter_id', $chapterId)
+            ->whereBetween('number_in_chapter', [$from, $to])
+            ->active()
+            ->get();
+    }
 
-    public function getPaginatedVersesWithFilters(QuranChapter $chapter, array $filters, int $perPage)
+    public function getPaginatedVersesWithFilters(QuranChapter $chapter, array $filters, int $perPage): CursorPaginator
     {
         $query = QuranVerse::query()
             ->select('id', 'quran_chapter_id', 'number_in_chapter', 'text', 'juz', 'manzil', 'ruku', 'hizb_quarter', 'sajda', 'is_active')
@@ -87,7 +78,7 @@ class QuranVerseRepository implements QuranVerseInterface
         return $query->orderBy('number_in_chapter', 'asc')->cursorPaginate($perPage);
     }
 
-    public function getByChapterAndNumber(int $verseNumber, QuranChapter $chapter, ?string $lang = null)
+    public function getByChapterAndNumber(int $verseNumber, QuranChapter $chapter, ?string $lang = null): QuranVerse
     {
         return QuranVerse::where('quran_chapter_id', $chapter->id)
             ->where('number_in_chapter', $verseNumber)
@@ -98,17 +89,6 @@ class QuranVerseRepository implements QuranVerseInterface
                         ->when($lang, fn($q) => $q->where('lang', $lang))
                         ->where('is_active', true);
                 },
-                // 'chapter' => function ($q) use ($lang) {
-                //     $q->select('id', 'slug', 'name', 'revelation', 'no_of_verses', 'juz', 'is_active')
-                //         ->active()
-                //         ->with([
-                //             'translations' => function ($tQ) use ($lang) {
-                //                 $tQ->select('id', 'quran_chapter_id', 'lang', 'name', 'name_tr', 'revelation_romanized', 'no_of_verses_romanized', 'juz_romanized', 'direction', 'is_active')
-                //                     ->when($lang, fn($q) => $q->where('lang', $lang))
-                //                     ->where('is_active', true);
-                //             }
-                //         ]);
-                // }
             ])
             ->firstOrFail();
     }

@@ -217,7 +217,7 @@ it('can filter chapters by chapter name', function () {
     $response->assertJsonPath('chapters.data.0.slug', 'revelation');
 });
 
-it('can filter chapters by translation language', function () {
+it('loads only the requested translation without hiding untranslated chapters', function () {
     $user = User::factory()->create();
 
     $book = HadithBook::create([
@@ -268,9 +268,10 @@ it('can filter chapters by translation language', function () {
 
     $response = $this->getJson("/api/v1/hadith/books/{$book->slug}/chapters?translation=en");
     $response->assertStatus(200);
-    $response->assertJsonCount(1, 'chapters.data');
+    $response->assertJsonCount(2, 'chapters.data');
     $response->assertJsonPath('chapters.data.0.slug', 'revelation');
     $response->assertJsonPath('chapters.data.0.translations.0.lang', 'en');
+    $response->assertJsonPath('chapters.data.1.translations', []);
     $response->assertJsonPath('book.translations.0.lang', 'en');
 });
 

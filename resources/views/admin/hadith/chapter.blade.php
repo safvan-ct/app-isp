@@ -552,9 +552,7 @@
                 error: function(xhr) {
                     btn.prop('disabled', false);
                     $('#importBtnText').text(originalText);
-                    const msg = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message :
-                        'Error during import.';
-                    toastr.error(msg);
+                    toastr.error(ajaxError(xhr, 'Error during import.'));
                 }
             });
         }
@@ -600,9 +598,7 @@
                     setTimeout(() => location.reload(), 800);
                 },
                 error: function(xhr) {
-                    const msg = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message :
-                        'Failed to update chapter.';
-                    toastr.error(msg);
+                    toastr.error(ajaxError(xhr, 'Failed to update chapter.'));
                 }
             });
         }

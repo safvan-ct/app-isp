@@ -2,9 +2,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\QuranVerseTranslation\StoreRequest;
 use App\Models\QuranVerseTranslation;
 use App\Repository\Quran\QuranVerseTranslationInterface;
-use Illuminate\Http\Request;
+use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Spatie\Permission\Middleware\PermissionMiddleware;
@@ -12,7 +14,7 @@ use Spatie\Permission\Middleware\PermissionMiddleware;
 class QuranVerseTranslationController extends Controller implements HasMiddleware
 {
     public function __construct(
-        protected QuranVerseTranslationInterface $QuranVerseTranslationRepository
+        protected QuranVerseTranslationInterface $quranVerseTranslationRepository,
     ) {}
 
     public static function middleware(): array
@@ -23,24 +25,22 @@ class QuranVerseTranslationController extends Controller implements HasMiddlewar
         ];
     }
 
-    public function update(Request $request, QuranVerseTranslation $quranVerseTranslation)
+    public function update(StoreRequest $request, QuranVerseTranslation $quranVerseTranslation): JsonResponse
     {
-        $request->validate(['text' => 'required']);
-
         try {
-            $this->QuranVerseTranslationRepository->update($request->only(['text']), $quranVerseTranslation);
+            $this->quranVerseTranslationRepository->update($request->validated(), $quranVerseTranslation);
             return response()->json(['message' => 'Verse translation updated successfully']);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
 
-    public function status(string $id)
+    public function status(QuranVerseTranslation $quranVerseTranslation): JsonResponse
     {
         try {
-            $this->QuranVerseTranslationRepository->status($id);
-            return response()->json(['message' => 'Verse status updated successfully']);
-        } catch (\Exception $e) {
+            $this->quranVerseTranslationRepository->status($quranVerseTranslation);
+            return response()->json(['message' => 'Verse translation status updated successfully']);
+        } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }

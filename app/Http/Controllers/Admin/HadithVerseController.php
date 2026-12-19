@@ -2,27 +2,32 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\HadithBook;
-use App\Models\HadithChapter;
+use App\Http\Requests\HadithVerse\ImportJsonRequest;
+use App\Http\Requests\HadithVerse\StoreRequest;
 use App\Models\HadithVerse;
-use App\Models\HadithVerseImportLog;
 use App\Repository\Hadith\HadithBookInterface;
+use App\Repository\Hadith\HadithChapterInterface;
 use App\Repository\Hadith\HadithVerseInterface;
 use App\Services\HadithJsonImportService;
 use App\Services\HadithVerseImportService;
+use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
+use Throwable;
 use Yajra\DataTables\Facades\DataTables;
 
 class HadithVerseController extends Controller implements HasMiddleware
 {
     public function __construct(
-        protected HadithVerseInterface $HadithVerseRepository,
-        protected HadithBookInterface $HadithBookRepository,
+        protected HadithBookInterface $hadithBookRepository,
+        protected HadithChapterInterface $hadithChapterRepository,
+        protected HadithVerseInterface $hadithVerseRepository,
         protected HadithVerseImportService $importService,
-        protected HadithJsonImportService $jsonImportService
+        protected HadithJsonImportService $jsonImportService,
     ) {}
 
     public static function middleware(): array
@@ -34,56 +39,28 @@ class HadithVerseController extends Controller implements HasMiddleware
         ];
     }
 
-    // -----------------------------------------------------------------------
-    // Index
-    // -----------------------------------------------------------------------
-
-    public function index(Request $request)
+    public function index(Request $request): View
     {
-        $books             = HadithBook::orderBy('priority', 'asc')->get();
-        $selectedBookId    = $request->get('book_id');
-        $selectedChapterId = $request->get('chapter_id');
+        $selectedBookId    = $request->filled('book_id') ? (int) $request->book_id : null;
+        $selectedChapterId = $request->filled('chapter_id') ? (int) $request->chapter_id : null;
 
-        $chapters = collect();
+        $books     = $this->hadithBookRepository->getAllByPriority();
+        $chapters  = collect();
+        $verses    = collect();
+        $importLog = null;
+        $stats     = ['total_verses' => 0, 'active_verses' => 0, 'total_in_scope' => 0];
+
         if ($selectedBookId) {
-            $chapters = HadithChapter::where('hadith_book_id', $selectedBookId)
-                ->orderBy('sort', 'asc')
-                ->orderBy('chapter_number', 'asc')
-                ->get(['id', 'hadith_book_id', 'chapter_number', 'name']);
+            $chapters  = $this->hadithChapterRepository->getByBook($selectedBookId);
+            $verses    = $this->hadithVerseRepository->paginateForAdmin($selectedBookId, $selectedChapterId, 25);
+            $stats     = $this->hadithVerseRepository->getStats($selectedBookId, $selectedChapterId);
+            $importLog = $this->importService->findLog($selectedBookId, $selectedChapterId);
         }
 
-        $perPage = 25;
-        $verses  = collect();
-        $stats   = [
-            'total_verses'     => 0,
-            'active_verses'    => 0,
-            'total_in_scope'   => 0,
-            'selected_book'    => null,
-            'selected_chapter' => null,
+        $stats += [
+            'selected_book'    => $selectedBookId ? $books->firstWhere('id', $selectedBookId) : null,
+            'selected_chapter' => $selectedChapterId ? $chapters->firstWhere('id', $selectedChapterId) : null,
         ];
-
-        if ($selectedBookId) {
-            $query = HadithVerse::where('hadith_book_id', $selectedBookId);
-            if ($selectedChapterId) {
-                $query->where('hadith_chapter_id', $selectedChapterId);
-            }
-
-            $statsQuery = clone $query;
-            $stats      = [
-                'total_verses'     => $statsQuery->count(),
-                'active_verses'    => (clone $statsQuery)->where('is_active', 1)->count(),
-                'total_in_scope'   => $statsQuery->count(),
-                'selected_book'    => $books->firstWhere('id', $selectedBookId),
-                'selected_chapter' => $selectedChapterId ? $chapters->firstWhere('id', $selectedChapterId) : null,
-            ];
-
-            $verses = $query->orderBy('hadith_number', 'asc')->paginate($perPage)->withQueryString();
-        }
-
-        // Pass import log for the current scope (if any)
-        $importLog = $selectedBookId
-            ? HadithVerseImportLog::forScope((int) $selectedBookId, $selectedChapterId ? (int) $selectedChapterId : null)
-            : null;
 
         $jsonFiles = $this->jsonImportService->availableFiles();
 
@@ -93,27 +70,53 @@ class HadithVerseController extends Controller implements HasMiddleware
         ));
     }
 
-    // -----------------------------------------------------------------------
-    // Import
-    // -----------------------------------------------------------------------
+    public function dataTable(Request $request): JsonResponse
+    {
+        return DataTables::of($this->hadithVerseRepository->dataTable($request->book_id, $request->chapter_id))->make(true);
+    }
 
-    public function import(Request $request)
+    /** Chapters of a book, for the chapter picker. */
+    public function chapter(string $bookId): JsonResponse
+    {
+        return response()->json($this->hadithChapterRepository->getByBook($bookId));
+    }
+
+    public function update(StoreRequest $request, HadithVerse $hadithVerse): JsonResponse
     {
         try {
-            $bookId    = $request->get('book_id') ? (int) $request->get('book_id') : null;
-            $chapterId = $request->get('chapter_id') ? (int) $request->get('chapter_id') : null;
+            $this->hadithVerseRepository->update($request->validated(), $hadithVerse);
+            return response()->json(['message' => 'Hadith updated successfully']);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], 500);
+        }
+    }
 
-            $result = $this->importService->importVerses($bookId, $chapterId);
+    public function status(HadithVerse $hadithVerse): JsonResponse
+    {
+        try {
+            $this->hadithVerseRepository->status($hadithVerse);
+            return response()->json(['message' => 'Hadith status updated successfully']);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], 500);
+        }
+    }
 
-            $httpCode = $result['status'] ? 200 : 400;
+    // ───────── Import ─────────
+    public function import(Request $request): JsonResponse
+    {
+        try {
+            $result = $this->importService->importVerses(
+                $request->filled('book_id') ? (int) $request->book_id : null,
+                $request->filled('chapter_id') ? (int) $request->chapter_id : null
+            );
 
             return response()->json([
                 'status'   => $result['status'],
                 'message'  => $result['message'],
                 'warnings' => $result['warnings'] ?? [],
                 'log'      => $result['log'],
-            ], $httpCode);
-        } catch (\Exception $e) {
+            ], $result['status'] ? 200 : 400);
+        } catch (Exception $e) {
             return response()->json(['status' => false, 'message' => $e->getMessage()], 500);
         }
     }
@@ -122,21 +125,13 @@ class HadithVerseController extends Controller implements HasMiddleware
      * Import a local database/hadees/{file}.json file, including its book,
      * chapters, verses, and English translations.
      */
-    public function importJson(Request $request)
+    public function importJson(ImportJsonRequest $request): JsonResponse
     {
-        $validated = $request->validate([
-            'file'  => ['required', 'string'],
-            'force' => ['nullable', 'boolean'],
-        ]);
-
         try {
-            $result = $this->jsonImportService->importFromFile(
-                $validated['file'],
-                (bool) ($validated['force'] ?? false)
-            );
+            $result = $this->jsonImportService->importFromFile($request->validated('file'), $request->boolean('force'));
 
             return response()->json($result, $result['status'] ? 200 : 422);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             report($e);
 
             return response()->json([
@@ -150,72 +145,12 @@ class HadithVerseController extends Controller implements HasMiddleware
      * Return the import log for a given book + optional chapter as JSON.
      * Used by the UI on book/chapter change to display the current log state.
      */
-    public function importLog(Request $request)
+    public function importLog(Request $request): JsonResponse
     {
-        $bookId    = $request->get('book_id') ? (int) $request->get('book_id') : null;
-        $chapterId = $request->get('chapter_id') ? (int) $request->get('chapter_id') : null;
+        $log = $request->filled('book_id')
+            ? $this->importService->findLog((int) $request->book_id, $request->filled('chapter_id') ? (int) $request->chapter_id : null)
+            : null;
 
-        if (! $bookId) {
-            return response()->json(['log' => null]);
-        }
-
-        $log = HadithVerseImportLog::forScope($bookId, $chapterId);
-
-        return response()->json([
-            'log' => $log ? $this->importService->logToArray($log) : null,
-        ]);
-    }
-
-    // -----------------------------------------------------------------------
-    // Other actions
-    // -----------------------------------------------------------------------
-
-    public function update(Request $request, HadithVerse $hadithVerse)
-    {
-        $validated = $request->validate([
-            'heading'        => 'nullable|string',
-            'text'           => 'required|string',
-            'volume'         => 'nullable|string|max:100',
-            'status'         => 'nullable|string|max:100',
-            'hadith_number'  => 'nullable|integer|min:0',
-            'chapter_number' => 'nullable|integer|min:0',
-        ]);
-
-        try {
-            $this->HadithVerseRepository->update($validated, $hadithVerse);
-
-            return response()->json(['message' => 'Hadith updated successfully']);
-        } catch (\Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
-    }
-
-    public function dataTable(Request $request)
-    {
-        $results = $this->HadithVerseRepository->dataTable($request->book_id, $request->chapter_id);
-
-        return DataTables::of($results)->make(true);
-    }
-
-    public function chapter($bookId)
-    {
-        $results = HadithChapter::select('id', 'hadith_book_id', 'chapter_number', 'name')
-            ->where('hadith_book_id', $bookId)
-            ->orderBy('sort', 'asc')
-            ->orderBy('chapter_number', 'asc')
-            ->get();
-
-        return response()->json($results);
-    }
-
-    public function status(string $id)
-    {
-        try {
-            $this->HadithVerseRepository->status($id);
-
-            return response()->json(['message' => 'Status updated successfully']);
-        } catch (\Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+        return response()->json(['log' => $log ? $this->importService->logToArray($log) : null]);
     }
 }
