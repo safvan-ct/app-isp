@@ -1,7 +1,7 @@
 <?php
 namespace App\Enums;
 
-enum HadithImportStatus: string {
+enum ImportStatus: string {
     /** Waits for the queue worker. */
     case QUEUED    = 'queued';
     case RUNNING   = 'running';
@@ -9,7 +9,7 @@ enum HadithImportStatus: string {
     case PARTIAL   = 'partial';
     case FAILED    = 'failed';
 
-    /** Never stored: a running import without any progress for a while (see HadithImportLog::displayStatus). */
+    /** Never stored: a running import without any progress for a while (see ImportLog::displayStatus). */
     case STOPPED = 'stopped';
 
     public function label(): string

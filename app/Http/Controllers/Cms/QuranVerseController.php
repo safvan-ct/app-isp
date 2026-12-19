@@ -2,52 +2,63 @@
 namespace App\Http\Controllers\Cms;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\QuranVerse\ImportRequest;
 use App\Http\Requests\QuranVerse\StoreRequest;
 use App\Models\QuranVerse;
 use App\Repository\Quran\QuranChapterInterface;
 use App\Repository\Quran\QuranVerseInterface;
-use App\Repository\Quran\QuranVerseTranslationInterface;
+use App\Services\QuranVerseImportService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
-use Yajra\DataTables\Facades\DataTables;
 
 class QuranVerseController extends Controller implements HasMiddleware
 {
     public function __construct(
         protected QuranVerseInterface $quranVerseRepository,
         protected QuranChapterInterface $quranChapterRepository,
-        protected QuranVerseTranslationInterface $quranVerseTranslationRepository,
+        protected QuranVerseImportService $importService,
     ) {}
 
     public static function middleware(): array
     {
         return [
-            new Middleware(PermissionMiddleware::using('view quran-verses'), only: ['index', 'dataTable']),
-            new Middleware(PermissionMiddleware::using('update quran-verse'), only: ['update']),
+            new Middleware(PermissionMiddleware::using('view quran-verses'), only: ['index']),
+            new Middleware(PermissionMiddleware::using('update quran-verse'), only: ['update', 'import']),
             new Middleware(PermissionMiddleware::using('active quran-verse'), only: ['status']),
         ];
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $chapters = $this->quranChapterRepository->getAll();
+        // Arabic text lives on the verse itself; every other language is a translation row.
+        $languages = Arr::except(config('app.languages'), 'ar');
+        $chapters  = $this->quranChapterRepository->getOptions();
+        $lang      = $request->string('lang')->value();
+        $filters   = [
+            'chapter_id' => $chapters->firstWhere('id', $request->integer('chapter_id'))?->id,
+            'lang'       => isset($languages[$lang]) ? $lang : 'en',
+            'search'     => $request->string('search')->trim()->value(),
+            'status'     => $request->string('status')->value(),
+        ];
 
-        return view('cms.quran.chapter-verse', compact('chapters'));
+        return view('cms.quran.chapter-verse', compact('chapters', 'languages', 'filters') + [
+            'verses' => $this->quranVerseRepository->paginateForCms($filters, $this->perPage($request)),
+            'stats'  => $this->quranVerseRepository->getStats($filters),
+        ]);
     }
 
-    /** Arabic text lives on the verse itself; every other language is a translation row. */
-    public function dataTable(Request $request): JsonResponse
+    public function import(ImportRequest $request): JsonResponse
     {
-        $query = $request->lang == 'ar'
-            ? $this->quranVerseRepository->dataTable($request->chapter_id)
-            : $this->quranVerseTranslationRepository->dataTable($request->chapter_id, $request->lang);
+        $log = $this->importService->queue($request->validated('chapter_id'), Auth::id());
 
-        return DataTables::of($query)->make(true);
+        return response()->json(['status' => true, 'message' => 'Import started: ' . $log->title, 'log_id' => $log->id], 202);
     }
 
     public function update(StoreRequest $request, QuranVerse $quranVerse): JsonResponse

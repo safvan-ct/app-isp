@@ -43,6 +43,12 @@ class QuranVerse extends Model
             ->active();
     }
 
+    /** Also the translations that are switched off. */
+    public function allTranslations(): HasMany
+    {
+        return $this->hasMany(QuranVerseTranslation::class);
+    }
+
     // --------------------
     // Chapter
     // --------------------

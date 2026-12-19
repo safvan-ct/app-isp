@@ -14,7 +14,7 @@ use App\Http\Controllers\Cms\HadithChapterController;
 use App\Http\Controllers\Cms\HadithChapterTranslationController;
 use App\Http\Controllers\Cms\HadithCollectionController;
 use App\Http\Controllers\Cms\HadithCollectionTranslationController;
-use App\Http\Controllers\Cms\HadithImportLogController;
+use App\Http\Controllers\Cms\ImportLogController;
 use App\Http\Controllers\Cms\HadithVerseController;
 use App\Http\Controllers\Cms\HadithVerseTranslationController;
 use App\Http\Controllers\Cms\PermissionController;
@@ -45,7 +45,7 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     Route::post('logout', [CmsAuthController::class, 'destroy'])->name('logout');
 
     // Quran
-    Route::get('quran-chapters/dataTable', [QuranChapterController::class, 'dataTable'])->name('quran-chapters.dataTable');
+    Route::post('quran-chapters/import', [QuranChapterController::class, 'import'])->name('quran-chapters.import');
     Route::patch('quran-chapters/status/{quran_chapter}', [QuranChapterController::class, 'status'])->name('quran-chapters.status');
     Route::resource('quran-chapters', QuranChapterController::class)->only('index', 'update');
 
@@ -54,7 +54,7 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     Route::patch('quran-chapter-translations/status/{quran_chapter_translation}', [QuranChapterTranslationController::class, 'status'])->name('quran-chapter-translations.status');
     Route::resource('quran-chapter-translations', QuranChapterTranslationController::class)->only('store', 'update');
 
-    Route::get('quran-verses/dataTable', [QuranVerseController::class, 'dataTable'])->name('quran-verses.dataTable');
+    Route::post('quran-verses/import', [QuranVerseController::class, 'import'])->name('quran-verses.import');
     Route::patch('quran-verses/status/{quran_verse}', [QuranVerseController::class, 'status'])->name('quran-verses.status');
     Route::resource('quran-verses', QuranVerseController::class)->only('index', 'update');
 
@@ -104,7 +104,7 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     Route::patch('hadith-verse-translations/status/{hadith_verse_translation}', [HadithVerseTranslationController::class, 'status'])->name('hadith-verse-translations.status');
     Route::resource('hadith-verse-translations', HadithVerseTranslationController::class)->only('store', 'update');
 
-    Route::get('hadith-import-logs', [HadithImportLogController::class, 'index'])->name('hadith-import-logs.index');
+    Route::get('import-logs', [ImportLogController::class, 'index'])->name('import-logs.index');
     // End Hadith
 
     // Courses

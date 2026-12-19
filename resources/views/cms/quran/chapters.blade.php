@@ -1,128 +1,182 @@
 @extends('layouts.cms')
 
-@section('content')
-    <x-cms.page-header title="Chapters" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Chapters']]" />
+@php
+    $importsPage = auth()->user()->can('view import-logs') ? route('cms.import-logs.index') : route('cms.quran-verses.index');
+    $cards = [
+        ['Chapters', $stats['total']],
+        ['Verses', $stats['verses']],
+        ['Chapters with missing verses', $stats['incomplete']],
+        ['Visible to visitors', $stats['active'], ['url' => route('cms.quran-chapters.index', array_filter(['status' => 'active', 'per_page' => $chapters->perPage()] + $filters)), 'visible' => true]],
+    ];
+    $confirm = $stats['total'] ? 'Import the chapters again? Arabic and English names that were edited here are replaced.' : '';
+@endphp
 
-    <div class="row">
-        <div class="col-sm-12">
-            <div class="card">
-                <div class="card-body">
-                    <x-cms.alert type="success" />
-                    <x-cms.table :headers="['#', 'Title', 'Revelation Place', 'N.O of Verses', 'Status', 'Actions']"> </x-cms.table>
-                </div>
-            </div>
-        </div>
+@section('content')
+    <div class="list-page">
+        <x-cms.list-head title="Quran Chapters" :stats="$cards">
+            <x-slot:actions>
+                @can('update quran-chapter')
+                    <button class="btn btn-primary" data-import="{{ route('cms.quran-chapters.import') }}"
+                        data-after="{{ route('cms.quran-chapters.index') }}" data-confirm="{{ $confirm }}"
+                        onclick="runImport(this)">Import chapters</button>
+                @endcan
+            </x-slot:actions>
+        </x-cms.list-head>
+
+        <x-cms.list :is-empty="$chapters->isEmpty()" :pages="$chapters" form="chapterFilters">
+            @if ($chapters->isNotEmpty() || array_filter($filters))
+                <x-slot:filters>
+                    <form method="GET" action="{{ route('cms.quran-chapters.index') }}" class="list-filters" id="chapterFilters">
+                        <select class="form-select" name="revelation" aria-label="Revelation" onchange="this.form.submit()">
+                            <option value="">Meccan and Medinan</option>
+                            @foreach (['Meccan', 'Medinan'] as $revelation)
+                                <option value="{{ $revelation }}" @selected($filters['revelation'] === $revelation)>Only {{ $revelation }}</option>
+                            @endforeach
+                        </select>
+                        <select class="form-select" name="status" aria-label="Visibility" onchange="this.form.submit()">
+                            <option value="">Visible and hidden</option>
+                            <option value="active" @selected($filters['status'] === 'active')>Only visible</option>
+                            <option value="inactive" @selected($filters['status'] === 'inactive')>Only hidden</option>
+                        </select>
+                        <input type="search" class="form-control" name="search" value="{{ $filters['search'] }}"
+                            placeholder="Search name or number" aria-label="Search name or number">
+                        <button class="btn btn-outline-primary">Search</button>
+                        @if (array_filter($filters))
+                            <a class="px-2" href="{{ route('cms.quran-chapters.index', ['per_page' => $chapters->perPage()]) }}">Clear filters</a>
+                        @endif
+                    </form>
+                </x-slot:filters>
+            @endif
+
+            <x-slot:head>
+                <th>No.</th>
+                <th>Chapter</th>
+                <th>Revelation</th>
+                <th class="num">Verses</th>
+                <th class="step">Next step</th>
+                <th class="switch">Visible</th>
+                <th><span class="visually-hidden">More</span></th>
+            </x-slot:head>
+
+            <x-slot:empty>
+                @if (array_filter($filters))
+                    <p class="mb-0">No chapter matches these filters.</p>
+                @else
+                    <h5 class="fw-bold">No chapters yet</h5>
+                    <p class="mb-0">Use <strong>Import chapters</strong> to load all 114 chapters.</p>
+                @endif
+            </x-slot:empty>
+
+            @foreach ($chapters as $chapter)
+                @php
+                    $english = $chapter->translations->firstWhere('lang', 'en');
+                    $title = $english?->name ?? $chapter->name;
+                    $isComplete = $chapter->verses_count >= $chapter->no_of_verses;
+                    $count = "{$chapter->verses_count} of {$chapter->no_of_verses}";
+                @endphp
+                <tr>
+                    <td>{{ $chapter->id }}</td>
+                    <td class="main">
+                        <div class="row-titles">
+                            <a class="row-title {{ $english ? '' : 'row-arabic' }}"
+                                href="{{ route('cms.quran-verses.index', ['chapter_id' => $chapter->id]) }}"><bdi>{{ $title }}</bdi></a>
+                            @if ($english)
+                                <div class="row-arabic" dir="rtl" lang="ar">{{ $chapter->name }}</div>
+                            @endif
+                        </div>
+                        <div class="row-meta">
+                            {{ $english?->name_tr }}
+                            <div class="d-md-none">Chapter {{ $chapter->id }}, {{ $chapter->revelation }}, {{ $count }} verses</div>
+                        </div>
+                    </td>
+                    <td>{{ $chapter->revelation }}</td>
+                    <td class="num">{{ $count }}</td>
+                    <td class="step">
+                        @if ($isComplete)
+                            <span class="text-success"><i class="ti ti-check"></i> Done</span>
+                        @else
+                            @can('update quran-verse')
+                                <button type="button" class="btn btn-sm btn-outline-primary" data-import="{{ route('cms.quran-verses.import') }}"
+                                    data-choice="{{ json_encode(['chapter_id' => $chapter->id]) }}" data-after="{{ $importsPage }}"
+                                    onclick="runImport(this)">Import verses</button>
+                            @else
+                                Verses missing
+                            @endcan
+                        @endif
+                    </td>
+                    <td class="switch">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" aria-label="Visible: {{ $title }}"
+                                @checked($chapter->is_active) @cannot('active quran-chapter') disabled @endcannot
+                                onchange="toggleRow(this, '{{ route('cms.quran-chapters.status', $chapter->id) }}', '{{ csrf_token() }}')">
+                        </div>
+                    </td>
+                    <td class="menu">
+                        @canany(['view quran-chapter-translations', 'update quran-chapter'])
+                            <x-cms.row-menu :label="$title">
+                                @can('view quran-chapter-translations')
+                                    <li><a class="dropdown-item"
+                                            href="{{ route('cms.quran-chapter-translations.index', [$chapter->id]) }}">Translations</a></li>
+                                @endcan
+                                @can('update quran-chapter')
+                                    <li><button type="button" class="dropdown-item"
+                                            onclick="openEditModal({{ json_encode($chapter->only('id', 'name')) }})">Edit Arabic name</button></li>
+                                @endcan
+                            </x-cms.row-menu>
+                        @endcanany
+                    </td>
+                </tr>
+            @endforeach
+        </x-cms.list>
     </div>
 
-    <x-cms.modal>
-        <input type="hidden" id="edit_id">
-        <label for="name">Chapter Name</label>
-        <input type="text" id="name" class="form-control mb-2" placeholder="Chapter Name">
-
-        <div class="d-flex justify-content-end">
-            <x-cms.button class="btn btn-primary" onclick="createUpdatePost()">Save</x-cms.button>
+    {{-- Edit --}}
+    <div class="modal fade" id="editChapterModal" tabindex="-1" aria-labelledby="editChapterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content border-0 shadow-lg rounded-4" onsubmit="submitEdit(); return false;">
+                <div class="modal-header border-0 pt-4 pb-0 px-4">
+                    <h4 class="modal-title fw-bold text-dark" id="editChapterTitle">Edit Arabic name</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="hidden" id="edit_chapter_id">
+                    <label for="edit_name" class="form-label fw-semibold">Name</label>
+                    <input type="text" id="edit_name" class="form-control rounded-3" dir="rtl" maxlength="191" required>
+                </div>
+                <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                    <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-3 px-4">Save changes</button>
+                </div>
+            </form>
         </div>
-    </x-cms.modal>
+    </div>
 @endsection
 
 @push('scripts')
     <script>
-        $(document).ready(function() {
-            $('#dataTable').DataTable({
-                pageLength: 10,
-                processing: true,
-                serverSide: true,
-                ajax: {
-                    url: "{{ route('cms.quran-chapters.dataTable') }}",
-                },
-                columns: [{
-                        data: 'id',
-                        name: 'id'
-                    },
-                    {
-                        data: 'name',
-                        name: 'name'
-                    },
-                    {
-                        data: 'revelation',
-                        name: 'revelation',
-                    },
-                    {
-                        data: 'no_of_verses',
-                        name: 'no_of_verses',
-                    },
-                    {
-                        data: 'is_active',
-                        name: 'is_active',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row, meta) {
-                            let label = data ? 'Active' : 'Inactive';
-                            let text = data ? 'text-success' : 'text-danger';
-                            let url = "{{ route('cms.quran-chapters.status', ':id') }}".replace(
-                                ':id', row.id);
-
-                            return `<button onclick="toggleActive('${url}')" class="${text} btn btn-link">${label}</button>`;
-                        }
-                    },
-                    {
-                        data: null,
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row, meta) {
-                            const url =
-                                "{{ route('cms.quran-chapter-translations.index', [':id']) }}"
-                                .replace(':id', row.id);
-                            return `<a href="${url}" class="btn btn-link">Translations</a>|
-                                <button onclick="createUpdate(${row.id})" class="btn btn-link" id="editBtn${row.id}" data-name="${row.name}">Edit</button>`;
-                        }
-                    },
-                ],
-                columnDefs: [{
-                    targets: '_all',
-                    className: 'text-center'
-                }],
-            });
-        })
-
-        function createUpdate(id) {
-            toastr.clear();
-
-            const isCreate = id === 0;
-            if (isCreate) {
-                toastr.error('Chapter not found');
-                return;
-            }
-
-            $('.createUpdate').modal('show');
-            $('.modal-title').text(isCreate ? 'Create' : 'Update');
-            $('.create').toggleClass('d-none', !isCreate);
-
-            $('#edit_id').val(isCreate ? '' : id);
-            $('#name').val(isCreate ? '' : $(`#editBtn${id}`).data('name'));
+        function openEditModal(chapter) {
+            $('#edit_chapter_id').val(chapter.id);
+            $('#edit_name').val(chapter.name);
+            $('#editChapterModal').modal('show');
         }
 
-        function createUpdatePost() {
-            const data = {
-                _token: "{{ csrf_token() }}",
-                id: $('#edit_id').val(),
-                name: $('#name').val(),
-            };
-
-            if (!data.id) {
-                toastr.error('Chapter not found');
-                return;
-            }
-
-            if (!data.name.trim()) {
-                toastr.error('Please fill Name field');
-                return;
-            }
-
-            const url = "{{ route('cms.quran-chapters.update', ':id') }}".replace(':id', data.id);
-
-            storeData(data, url, "PUT");
+        function submitEdit() {
+            $.ajax({
+                url: "{{ route('cms.quran-chapters.update', ':id') }}".replace(':id', $('#edit_chapter_id').val()),
+                type: 'PUT',
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    name: $('#edit_name').val()
+                },
+                success: function(response) {
+                    $('#editChapterModal').modal('hide');
+                    toastr.success(response.message);
+                    setTimeout(() => location.reload(), 800);
+                },
+                error: function(xhr) {
+                    toastr.error(ajaxError(xhr, 'Failed to update chapter.'));
+                }
+            });
         }
     </script>
 @endpush

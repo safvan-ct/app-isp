@@ -2,15 +2,9 @@
 namespace App\Repository\Quran;
 
 use App\Models\QuranVerseTranslation;
-use Illuminate\Database\Eloquent\Builder;
 
 class QuranVerseTranslationRepository implements QuranVerseTranslationInterface
 {
-    public function dataTable(int | string | null $chapterId, ?string $lang): Builder
-    {
-        return QuranVerseTranslation::query()->where('quran_chapter_id', $chapterId)->where('lang', $lang);
-    }
-
     public function find(int | string $id): ?QuranVerseTranslation
     {
         return QuranVerseTranslation::find($id);

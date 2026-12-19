@@ -1,9 +1,9 @@
 <?php
 
-use App\Enums\HadithImportStatus;
+use App\Enums\ImportStatus;
 use App\Models\HadithBook;
 use App\Models\HadithCollection;
-use App\Models\HadithImportLog;
+use App\Models\ImportLog;
 use App\Models\User;
 use Illuminate\Support\Facades\Http;
 
@@ -67,11 +67,11 @@ it('imports the books of every collection of a source', function () {
 
     expect($this->shamail->refresh()->book_count)->toBe(4);
 
-    $log = HadithImportLog::sole();
+    $log = ImportLog::sole();
     expect($log->only('title', 'hadith_collection_id', 'status', 'total_parts', 'done_parts', 'results', 'issues'))->toBe([
         'title'                => 'All collections',
         'hadith_collection_id' => null,
-        'status'               => HadithImportStatus::COMPLETED,
+        'status'               => ImportStatus::COMPLETED,
         'total_parts'          => 2,
         'done_parts'           => ["Ash-Shama'il", 'Muwatta Malik'],
         'results'              => [['name' => "Ash-Shama'il", 'new' => 4, 'updated' => 0]],
@@ -84,9 +84,9 @@ it('imports the books of every collection of a source', function () {
     expect(HadithBook::count())->toBe(4)
         ->and($this->shamail->refresh()->book_count)->toBe(4)
         ->and($books[1]->refresh()->only('name', 'priority', 'is_active', 'hadith_count'))->toBe(['name' => 'Eight', 'priority' => 50, 'is_active' => false, 'hadith_count' => 5])
-        ->and(HadithImportLog::latest('id')->first()->only('title', 'hadith_collection_id'))->toBe(['title' => "Ash-Shama'il", 'hadith_collection_id' => $this->shamail->id]);
+        ->and(ImportLog::latest('id')->first()->only('title', 'hadith_collection_id'))->toBe(['title' => "Ash-Shama'il", 'hadith_collection_id' => $this->shamail->id]);
 
-    $this->get(route('cms.hadith-import-logs.index'))->assertOk()->assertSee('2 of 2 collections done')->assertSee('The source has no books');
+    $this->get(route('cms.import-logs.index'))->assertOk()->assertSee('2 of 2 collections done')->assertSee('The source has no books');
     $this->get(route('cms.hadith-books.index'))->assertOk()->assertSee('Eight b')->assertSee('15–19');
 });
 
@@ -114,13 +114,13 @@ it('keeps the other collections when one fails, and hides the key', function () 
     ]);
 
     $response = importBooks('hadith')->assertStatus(500)->assertJson(['message' => '1 of 2 collection(s) failed. New: 1, Updated: 0']);
-    $log      = HadithImportLog::sole();
+    $log      = ImportLog::sole();
 
     expect($response->getContent() . json_encode($log->getAttributes()))->not->toContain('hadith-key')
-        ->and($log->only('status', 'done_parts', 'failed_parts'))->toBe(['status' => HadithImportStatus::PARTIAL, 'done_parts' => ['Sahih Bukhari'], 'failed_parts' => ['Broken']])
+        ->and($log->only('status', 'done_parts', 'failed_parts'))->toBe(['status' => ImportStatus::PARTIAL, 'done_parts' => ['Sahih Bukhari'], 'failed_parts' => ['Broken']])
         ->and(HadithBook::count())->toBe(1);
 
-    $this->get(route('cms.hadith-import-logs.index'))->assertSee('Import books again')->assertSee('data-import="' . route('cms.hadith-books.import') . '"', false);
+    $this->get(route('cms.import-logs.index'))->assertSee('Import books again')->assertSee('data-import="' . route('cms.hadith-books.import') . '"', false);
 });
 
 it('checks the source, the collection and the permission', function () {
@@ -135,5 +135,5 @@ it('checks the source, the collection and the permission', function () {
     $staff->assignRole('Quran Staff');
     $this->actingAs($staff);
     importBooks('hadith')->assertForbidden();
-    expect(HadithImportLog::count())->toBe(0);
+    expect(ImportLog::count())->toBe(0);
 });

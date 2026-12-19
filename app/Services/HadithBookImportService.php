@@ -2,11 +2,12 @@
 namespace App\Services;
 
 use App\Enums\HadithCollectionType;
-use App\Enums\HadithImportType;
+use App\Enums\ImportSource;
+use App\Enums\ImportType;
 use App\Models\HadithBook;
 use App\Models\HadithBookTranslation;
 use App\Models\HadithCollection;
-use App\Models\HadithImportLog;
+use App\Models\ImportLog;
 use App\Repository\Hadith\HadithCollectionInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +25,7 @@ class HadithBookImportService
 {
     public function __construct(
         protected HadithCollectionImportService $collectionImportService,
-        protected HadithImportLogService $importLogService,
+        protected ImportLogService $importLogService,
         protected HadithCollectionInterface $hadithCollectionRepository,
     ) {}
 
@@ -42,16 +43,16 @@ class HadithBookImportService
             ->get();
 
         return $this->importLogService->run(
-            HadithImportType::BOOKS,
-            $type,
+            ImportType::BOOKS,
+            ImportSource::ofCollections($type),
             $collectionId ? $collections->sole()->name : 'All collections',
-            fn(HadithImportLog $log) => $this->import($type, $collections, $userId, $log),
+            fn(ImportLog $log) => $this->import($type, $collections, $userId, $log),
             ['hadith_collection_id' => $collectionId, 'total_parts' => $collections->count()]
         );
     }
 
     /** @param Collection<int, HadithCollection> $collections */
-    private function import(HadithCollectionType $type, Collection $collections, int $userId, HadithImportLog $log): array
+    private function import(HadithCollectionType $type, Collection $collections, int $userId, ImportLog $log): array
     {
         $source   = $this->collectionImportService->source($type);
         $results  = [];

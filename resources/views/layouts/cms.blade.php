@@ -99,8 +99,7 @@
                             Str::is('cms.hadith-chapters.*', $route) ||
                             Str::is('cms.hadith-chapter-translations.*', $route) ||
                             Str::is('cms.hadith-verses.*', $route) ||
-                            Str::is('cms.hadith-verse-translations.*', $route) ||
-                            Str::is('cms.hadith-import-logs.*', $route)
+                            Str::is('cms.hadith-verse-translations.*', $route)
                                 ? 'active pc-trigger'
                                 : '' }}">
                             <a href="javascript:void(0)" class="pc-link">
@@ -136,15 +135,18 @@
                                         : '' }}">
                                     <a class="pc-link" href="{{ route('cms.hadith-verses.index') }}">Verses</a>
                                 </li>
-
-                                @can('view hadith-import-logs')
-                                    <li class="pc-item {{ Str::is('cms.hadith-import-logs.*', $route) ? 'active' : '' }}">
-                                        <a class="pc-link" href="{{ route('cms.hadith-import-logs.index') }}">Import Logs</a>
-                                    </li>
-                                @endcan
                             </ul>
                         </li>
                     @endhasanyrole
+
+                    @can('view import-logs')
+                        <li class="pc-item {{ Str::is('cms.import-logs.*', $route) ? 'active' : '' }}">
+                            <a href="{{ route('cms.import-logs.index') }}" class="pc-link">
+                                <span class="pc-micon"><i class="ti ti-history"></i></span>
+                                <span class="pc-mtext">Import Logs</span>
+                            </a>
+                        </li>
+                    @endcan
 
                     @can('view courses')
                         <li

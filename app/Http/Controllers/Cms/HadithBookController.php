@@ -2,7 +2,7 @@
 namespace App\Http\Controllers\Cms;
 
 use App\Enums\HadithCollectionType;
-use App\Enums\HadithImportType;
+use App\Enums\ImportType;
 use App\Enums\HadithSetupState;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\HadithBook\ImportRequest;
@@ -11,7 +11,7 @@ use App\Models\HadithBook;
 use App\Models\HadithCollection;
 use App\Repository\Hadith\HadithBookInterface;
 use App\Repository\Hadith\HadithCollectionInterface;
-use App\Repository\Hadith\HadithImportLogInterface;
+use App\Repository\ImportLog\ImportLogInterface;
 use App\Services\HadithBookImportService;
 use Closure;
 use Exception;
@@ -29,7 +29,7 @@ class HadithBookController extends Controller implements HasMiddleware
     public function __construct(
         protected HadithBookInterface $hadithBookRepository,
         protected HadithCollectionInterface $hadithCollectionRepository,
-        protected HadithImportLogInterface $hadithImportLogRepository,
+        protected ImportLogInterface $importLogRepository,
         protected HadithBookImportService $importService,
     ) {}
 
@@ -63,8 +63,8 @@ class HadithBookController extends Controller implements HasMiddleware
         }
 
         $selected = $collections->firstWhere('id', $selectedCollectionId);
-        $chapters = $this->finishedBooks(HadithImportType::CHAPTERS, $selected);
-        $hadiths  = $this->finishedBooks(HadithImportType::VERSES, $selected);
+        $chapters = $this->finishedBooks(ImportType::CHAPTERS, $selected);
+        $hadiths  = $this->finishedBooks(ImportType::VERSES, $selected);
 
         return view('cms.hadith.book', compact('books', 'stats', 'collections', 'selected') + [
             'types'  => HadithCollectionType::cases(),
@@ -75,10 +75,10 @@ class HadithBookController extends Controller implements HasMiddleware
     }
 
     /** Tells for a book whether this import ran for it without errors, alone or with the whole collection. */
-    private function finishedBooks(HadithImportType $type, ?HadithCollection $collection): Closure
+    private function finishedBooks(ImportType $type, ?HadithCollection $collection): Closure
     {
-        $all = $collection && in_array($collection->id, $this->hadithImportLogRepository->finishedCollectionIds($type));
-        $ids = $collection ? $this->hadithImportLogRepository->finishedBookIds($type, $collection->id) : [];
+        $all = $collection && in_array($collection->id, $this->importLogRepository->finishedCollectionIds($type));
+        $ids = $collection ? $this->importLogRepository->finishedBookIds($type, $collection->id) : [];
 
         return fn(HadithBook $book) => $all || in_array($book->id, $ids);
     }

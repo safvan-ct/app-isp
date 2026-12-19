@@ -39,7 +39,7 @@ return [
             'connection' => env('DB_QUEUE_CONNECTION'),
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
             'queue' => env('DB_QUEUE', 'default'),
-            // Above the timeout of the longest job (App\Jobs\ImportHadithParts), or that job starts twice.
+            // Above the timeout of the longest job (App\Jobs\RunImport), or that job starts twice.
             'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 11400),
             'after_commit' => false,
         ],

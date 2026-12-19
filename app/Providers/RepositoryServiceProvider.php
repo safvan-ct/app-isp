@@ -27,8 +27,8 @@ use App\Repository\Hadith\HadithCollectionInterface;
 use App\Repository\Hadith\HadithCollectionRepository;
 use App\Repository\Hadith\HadithCollectionTranslationInterface;
 use App\Repository\Hadith\HadithCollectionTranslationRepository;
-use App\Repository\Hadith\HadithImportLogInterface;
-use App\Repository\Hadith\HadithImportLogRepository;
+use App\Repository\ImportLog\ImportLogInterface;
+use App\Repository\ImportLog\ImportLogRepository;
 use App\Repository\Hadith\HadithVerseInterface;
 use App\Repository\Hadith\HadithVerseRepository;
 use App\Repository\Hadith\HadithVerseTranslationInterface;
@@ -70,7 +70,7 @@ class RepositoryServiceProvider extends ServiceProvider
 
         $this->app->bind(HadithCollectionInterface::class, HadithCollectionRepository::class);
         $this->app->bind(HadithCollectionTranslationInterface::class, HadithCollectionTranslationRepository::class);
-        $this->app->bind(HadithImportLogInterface::class, HadithImportLogRepository::class);
+        $this->app->bind(ImportLogInterface::class, ImportLogRepository::class);
         $this->app->bind(HadithBookInterface::class, HadithBookRepository::class);
         $this->app->bind(HadithBookTranslationInterface::class, HadithBookTranslationRepository::class);
         $this->app->bind(HadithChapterInterface::class, HadithChapterRepository::class);

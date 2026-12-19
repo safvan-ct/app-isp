@@ -1,18 +1,18 @@
 <?php
-namespace App\Repository\Hadith;
+namespace App\Repository\ImportLog;
 
-use App\Enums\HadithCollectionType;
-use App\Enums\HadithImportType;
-use App\Models\HadithImportLog;
+use App\Enums\ImportSource;
+use App\Enums\ImportType;
+use App\Models\ImportLog;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
-interface HadithImportLogInterface
+interface ImportLogInterface
 {
-    public function store(array $data): HadithImportLog;
-    public function update(array $data, HadithImportLog $log): bool;
+    public function store(array $data): ImportLog;
+    public function update(array $data, ImportLog $log): bool;
 
     /** The import of this kind and source that is waiting or running now. */
-    public function findBusy(HadithImportType $type, HadithCollectionType $source): ?HadithImportLog;
+    public function findBusy(ImportType $type, ImportSource $source): ?ImportLog;
 
     /** An import has waited for more than a minute and nothing is running: the queue worker is probably off. */
     public function isWorkerMissing(): bool;
@@ -23,15 +23,15 @@ interface HadithImportLogInterface
      *
      * @return int[]
      */
-    public function finishedCollectionIds(HadithImportType $type): array;
+    public function finishedCollectionIds(ImportType $type): array;
 
     /** @return int[] Books of one collection whose chapters or hadiths were imported one by one, without errors. */
-    public function finishedBookIds(HadithImportType $type, int $collectionId): array;
+    public function finishedBookIds(ImportType $type, int $collectionId): array;
 
     /** @param array{type?:string, source?:string, status?:string, search?:string} $filters */
     public function paginateForCms(array $filters, int $perPage = 20): LengthAwarePaginator;
 
-    /** @return array{total:int, completed:int, attention:int, last:?HadithImportLog} */
+    /** @return array{total:int, completed:int, attention:int, last:?ImportLog} */
     public function getStats(): array;
 
     /**

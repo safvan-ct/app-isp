@@ -1,7 +1,7 @@
 <?php
 namespace App\Services;
 
-use App\Enums\HadithImportType;
+use App\Enums\ImportType;
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
 use App\Models\HadithChapterTranslation;
@@ -17,9 +17,9 @@ use Illuminate\Support\Str;
  */
 class HadithChapterImportService extends HadithPerBookImportService
 {
-    protected function type(): HadithImportType
+    protected function type(): ImportType
     {
-        return HadithImportType::CHAPTERS;
+        return ImportType::CHAPTERS;
     }
 
     protected function load(CollectionSource $source, HadithCollection $collection, Collection $books): array

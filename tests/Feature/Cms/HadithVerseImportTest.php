@@ -1,11 +1,11 @@
 <?php
 
-use App\Enums\HadithImportStatus;
+use App\Enums\ImportStatus;
 use App\Models\HadithChapter;
 use App\Models\HadithCollection;
-use App\Models\HadithImportLog;
+use App\Models\ImportLog;
 use App\Models\HadithVerse;
-use App\Jobs\ImportHadithParts;
+use App\Jobs\RunImport;
 use App\Models\User;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
@@ -67,9 +67,9 @@ function importHadiths(string $type, ?int $collectionId = null, ?int $bookId = n
 }
 
 /** The queue runs at once in tests, so the log is finished when the import was started. */
-function hadithLog(): HadithImportLog
+function hadithLog(): ImportLog
 {
-    return HadithImportLog::latest('id')->first();
+    return ImportLog::latest('id')->first();
 }
 
 it('imports the hadiths of every book of sunnah.com', function () {
@@ -90,9 +90,9 @@ it('imports the hadiths of every book of sunnah.com', function () {
         ->and($this->faith->refresh()->imported_hadith_count)->toBe(4)
         ->and($this->muslim->refresh()->only('book_count', 'chapter_count', 'imported_hadith_count'))->toBe(['book_count' => 2, 'chapter_count' => 1, 'imported_hadith_count' => 5])
         ->and($this->purity->verses()->sole()->only('hadith_chapter_id', 'hadith_number'))->toBe(['hadith_chapter_id' => null, 'hadith_number' => '4513, 4514'])
-        ->and(HadithImportLog::sole()->status)->toBe(HadithImportStatus::COMPLETED);
+        ->and(ImportLog::sole()->status)->toBe(ImportStatus::COMPLETED);
 
-    $this->get(route('cms.hadith-import-logs.index'))->assertOk()->assertSee('3 of 3 books done')->assertSee('View the hadiths');
+    $this->get(route('cms.import-logs.index'))->assertOk()->assertSee('3 of 3 books done')->assertSee('View the hadiths');
     $this->get(route('cms.hadith-verses.index', ['book_id' => $this->faith->id]))->assertOk()->assertSee('Showing 1 to 4 of 4')->assertSee('He &amp; she said', false);
     $this->get(route('cms.hadith-verses.index', ['collection_id' => $this->muslim->id, 'search' => '8']))->assertSee('Showing 1 to 2 of 2');
     $this->get(route('cms.hadith-books.index', ['collection_id' => $this->nawawi->id]))->assertSee(route('cms.hadith-verses.index', ['book_id' => $this->forty->id]));
@@ -131,7 +131,7 @@ it('imports from hadithapi.com, where book 0 gives the whole collection and an e
     ]);
 
     importHadiths('hadith')->assertAccepted();
-    expect(hadithLog()->only('status', 'new_count'))->toBe(['status' => HadithImportStatus::COMPLETED, 'new_count' => 2])
+    expect(hadithLog()->only('status', 'new_count'))->toBe(['status' => ImportStatus::COMPLETED, 'new_count' => 2])
         ->and(array_column(hadithLog()->issues, 'refs', 'reason'))->toBe(['1 book without hadiths hidden.' => ['Muslim']]);
     Sleep::assertSequence([Sleep::for(7)->seconds(), Sleep::for(60)->seconds()]);
     Http::assertSentCount(5);
@@ -178,15 +178,15 @@ it('hides the hadiths of a chapter that is switched off', function () {
 it('keeps the other books when one fails, and never shows the key', function () {
     fakeSunnahHadiths(['sunnah.test/v1/collections/muslim/books/2/hadiths*' => Http::response([], 500)]);
     importHadiths('sunnah', $this->muslim->id)->assertAccepted();
-    expect(HadithImportLog::sole()->only('message', 'status', 'done_parts', 'failed_parts'))
-        ->toBe(['message' => '1 book(s) failed. New: 4, Updated: 0', 'status' => HadithImportStatus::PARTIAL, 'done_parts' => ['muslim 1'], 'failed_parts' => ['muslim 2']])
+    expect(ImportLog::sole()->only('message', 'status', 'done_parts', 'failed_parts'))
+        ->toBe(['message' => '1 book(s) failed. New: 4, Updated: 0', 'status' => ImportStatus::PARTIAL, 'done_parts' => ['muslim 1'], 'failed_parts' => ['muslim 2']])
         ->and($this->muslim->refresh()->imported_hadith_count)->toBe(4);
-    $this->get(route('cms.hadith-import-logs.index'))->assertSee('Import hadiths again');
+    $this->get(route('cms.import-logs.index'))->assertSee('Import hadiths again');
 
     Http::fake(['hadithapi.test/*' => Http::failedConnection('Timeout for https://hadithapi.test/?apiKey=hadith-key')]);
     importHadiths('hadith')->assertAccepted();
-    expect(hadithLog()->status)->toBe(HadithImportStatus::FAILED)
-        ->and(json_encode(HadithImportLog::all()->toArray()))->not->toContain('hadith-key');
+    expect(hadithLog()->status)->toBe(ImportStatus::FAILED)
+        ->and(json_encode(ImportLog::all()->toArray()))->not->toContain('hadith-key');
 });
 
 it('hides what has no hadiths, shows it again when they arrive, and keeps the choice of staff', function () {
@@ -227,16 +227,16 @@ it('hides what has no hadiths, shows it again when they arrive, and keeps the ch
 it('waits for the queue worker, refuses a second start, and does not stay open when the job crashes', function () {
     Queue::fake();
     importHadiths('sunnah', $this->muslim->id)->assertAccepted()->assertJson(['message' => 'Import started: Sahih Muslim', 'log_id' => hadithLog()->id]);
-    expect(hadithLog()->status)->toBe(HadithImportStatus::QUEUED);
-    Queue::assertPushed(ImportHadithParts::class, fn(ImportHadithParts $job) => $job->logId === hadithLog()->id);
+    expect(hadithLog()->status)->toBe(ImportStatus::QUEUED);
+    Queue::assertPushed(RunImport::class, fn(RunImport $job) => $job->logId === hadithLog()->id);
 
     expect(importHadiths('sunnah')->assertUnprocessable()->json('errors.type.0'))->toContain('already being imported');
-    $this->get(route('cms.hadith-import-logs.index'))->assertOk()->assertSee('Waiting')->assertDontSee('queue:work');
+    $this->get(route('cms.import-logs.index'))->assertOk()->assertSee('Waiting')->assertDontSee('queue:work');
     $this->travel(2)->minutes();
-    $this->get(route('cms.hadith-import-logs.index'))->assertSee(ImportHadithParts::WORKER_COMMAND);
+    $this->get(route('cms.import-logs.index'))->assertSee(RunImport::WORKER_COMMAND);
 
-    (new ImportHadithParts(hadithLog()->id))->failed(new LogicException('Broken'));
-    expect(hadithLog()->status)->toBe(HadithImportStatus::FAILED);
+    (new RunImport(hadithLog()->id))->failed(new LogicException('Broken'));
+    expect(hadithLog()->status)->toBe(ImportStatus::FAILED);
     importHadiths('sunnah')->assertAccepted();
 });
 
@@ -250,5 +250,5 @@ it('checks the choice and the permission', function () {
     $staff->assignRole('Quran Staff');
     $this->actingAs($staff);
     importHadiths('sunnah')->assertForbidden();
-    expect(HadithImportLog::count())->toBe(0);
+    expect(ImportLog::count())->toBe(0);
 });

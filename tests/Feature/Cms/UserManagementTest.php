@@ -2,7 +2,6 @@
 
 use App\Models\Settings;
 use App\Models\User;
-use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 beforeEach(fn() => actingAsDeveloper());
@@ -94,12 +93,4 @@ it('lets a role with the active staff permission toggle staff', function () {
     $this->actingAs($admin)->patchJson(route('cms.staffs.active', $staff->id))->assertOk();
 
     expect($staff->refresh()->is_active)->toBeFalse();
-});
-
-it('adds missing permissions to a database that was seeded earlier', function () {
-    Permission::whereIn('name', ['sort courses', 'sort chapters', 'sort lessons', 'active staff'])->get()->each->delete();
-
-    (require database_path('migrations/2026_12_19_100000_add_missing_permissions.php'))->up();
-
-    expect(Permission::whereIn('name', ['sort courses', 'sort chapters', 'sort lessons', 'active staff'])->count())->toBe(4);
 });

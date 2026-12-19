@@ -1,163 +1,231 @@
 @extends('layouts.cms')
 
+@php
+    $selectedChapter = $chapters->firstWhere('id', $filters['chapter_id']);
+    $titleOf = fn($chapter) => "{$chapter->id}. " . ($chapter->translations->firstWhere('lang', 'en')?->name ?? $chapter->name);
+    $isComplete = fn($chapter) => $chapter->verses_count >= $chapter->no_of_verses;
+    $language = $languages[$filters['lang']];
+    // A language is always chosen, so it does not count as a filter.
+    $isFiltered = $filters['search'] || $filters['status'];
+    $cards = [
+        ['Verses', $stats['total']],
+        ['Chapters with missing verses', $chapters->reject($isComplete)->count()],
+        ["Without a {$language} text", $stats['untranslated']],
+        ['Visible to visitors', $stats['active'], ['url' => route('cms.quran-verses.index', array_filter(['status' => 'active', 'per_page' => $verses->perPage()] + $filters)), 'visible' => true]],
+    ];
+    $importsPage = auth()->user()->can('view import-logs') ? route('cms.import-logs.index') : route('cms.quran-verses.index');
+@endphp
+
 @section('content')
-    <x-cms.page-header title="Verses" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Verses']]" />
+    <div class="list-page">
+        <x-cms.list-head title="Quran Verses" :stats="$cards">
+            <x-slot:actions>
+                @can('update quran-verse')
+                    <button data-bs-toggle="modal" data-bs-target="#importModal" class="btn btn-primary">Import verses</button>
+                @endcan
+            </x-slot:actions>
+        </x-cms.list-head>
 
-    <div class="row">
-        <div class="col-sm-12">
-            <div class="card">
-                <select id="chapterFilter" class="form-select selectFilter form-select-sm w-auto">
-                    <option value="0">Select All Chapter</option>
-                    @foreach ($chapters as $item)
-                        <option value="{{ $item->id }}">{{ $item->name }}</option>
-                    @endforeach
-                </select>
+        <x-cms.list :is-empty="$verses->isEmpty()" :pages="$verses" form="verseFilters">
+            @if ($chapters->isNotEmpty())
+                <x-slot:filters>
+                    <form method="GET" action="{{ route('cms.quran-verses.index') }}" class="list-filters" id="verseFilters">
+                        <select class="form-select" name="chapter_id" aria-label="Chapter" style="max-width: 240px" onchange="this.form.submit()">
+                            <option value="">All chapters</option>
+                            @foreach ($chapters as $chapter)
+                                <option value="{{ $chapter->id }}" @selected($selectedChapter?->id === $chapter->id)>{{ $titleOf($chapter) }}</option>
+                            @endforeach
+                        </select>
+                        <select class="form-select" name="lang" aria-label="Translation" onchange="this.form.submit()">
+                            @foreach ($languages as $key => $name)
+                                <option value="{{ $key }}" @selected($filters['lang'] === $key)>{{ $name }}</option>
+                            @endforeach
+                        </select>
+                        <select class="form-select" name="status" aria-label="Visibility" onchange="this.form.submit()">
+                            <option value="">Visible and hidden</option>
+                            <option value="active" @selected($filters['status'] === 'active')>Only visible</option>
+                            <option value="inactive" @selected($filters['status'] === 'inactive')>Only hidden</option>
+                        </select>
+                        <input type="search" class="form-control" name="search" value="{{ $filters['search'] }}"
+                            placeholder="Search number or text" aria-label="Search number or text">
+                        <button class="btn btn-outline-primary">Search</button>
+                        @if ($isFiltered || $selectedChapter)
+                            <a class="px-2" href="{{ route('cms.quran-verses.index', ['lang' => $filters['lang'], 'per_page' => $verses->perPage()]) }}">Clear filters</a>
+                        @endif
+                    </form>
+                </x-slot:filters>
+            @endif
 
-                <select class="form-select selectFilter form-select-sm w-auto" id="languageFilter">
-                    @foreach (config('app.languages') as $key => $language)
-                        <option value="{{ $key }}">{{ $language }}</option>
-                    @endforeach
-                </select>
+            <x-slot:head>
+                <th>No.</th>
+                <th>Verse</th>
+                <th class="switch">Visible</th>
+                <th><span class="visually-hidden">More</span></th>
+            </x-slot:head>
 
-                <div class="card-body">
-                    <x-cms.alert type="success" />
-                    <x-cms.table :headers="['#', 'Title', 'Status', 'Actions']"> </x-cms.table>
+            <x-slot:empty>
+                @if ($isFiltered)
+                    <p class="mb-0">No verse matches these filters.</p>
+                @elseif ($chapters->isEmpty())
+                    <h5 class="fw-bold">There are no chapters yet</h5>
+                    <p>Verses belong to a chapter, so import those first.</p>
+                    <a href="{{ route('cms.quran-chapters.index') }}" class="btn btn-primary">Go to chapters</a>
+                @else
+                    <h5 class="fw-bold">{{ $selectedChapter ? $titleOf($selectedChapter) . ' has no verses yet' : 'No verses yet' }}</h5>
+                    <p class="mb-0">Use <strong>Import verses</strong> to load them.</p>
+                @endif
+            </x-slot:empty>
+
+            @foreach ($verses as $verse)
+                @php
+                    $translation = $verse->allTranslations->first();
+                    $number = "{$verse->quran_chapter_id}:{$verse->number_in_chapter}";
+                @endphp
+                <tr>
+                    <td class="text-nowrap">{{ $number }}</td>
+                    <td class="main">
+                        <div class="row-arabic" dir="rtl" lang="ar">{{ $verse->text }}</div>
+                        <div class="mt-1" lang="{{ $filters['lang'] }}">
+                            @if ($translation)
+                                {{ $translation->text }}
+                            @else
+                                <span class="row-meta">No {{ $language }} text</span>
+                            @endif
+                        </div>
+                        <div class="row-meta">
+                            <span class="d-md-none">{{ $number }}</span>
+                            {{ $selectedChapter ? '' : $titleOf($verse->chapter) }}
+                            @if ($translation && !$translation->is_active)
+                                <span class="badge bg-light-warning text-warning">{{ $language }} text hidden</span>
+                            @endif
+                        </div>
+                    </td>
+                    <td class="switch">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" aria-label="Visible: verse {{ $number }}"
+                                @checked($verse->is_active) @cannot('active quran-verse') disabled @endcannot
+                                onchange="toggleRow(this, '{{ route('cms.quran-verses.status', $verse->id) }}', '{{ csrf_token() }}')">
+                        </div>
+                    </td>
+                    <td class="menu">
+                        @canany(['update quran-verse', 'update quran-verse-translation', 'active quran-verse-translation'])
+                            <x-cms.row-menu label="verse {{ $number }}">
+                                @can('update quran-verse')
+                                    <li><button type="button" class="dropdown-item" data-title="Arabic text of {{ $number }}" data-text="{{ $verse->text }}"
+                                            data-dir="rtl" data-url="{{ route('cms.quran-verses.update', $verse->id) }}"
+                                            onclick="openEditModal(this.dataset)">Edit Arabic text</button></li>
+                                @endcan
+                                @if ($translation)
+                                    @can('update quran-verse-translation')
+                                        <li><button type="button" class="dropdown-item" data-title="{{ $language }} text of {{ $number }}"
+                                                data-text="{{ $translation->text }}" data-dir="ltr"
+                                                data-url="{{ route('cms.quran-verse-translations.update', $translation->id) }}"
+                                                onclick="openEditModal(this.dataset)">Edit {{ $language }} text</button></li>
+                                    @endcan
+                                    @can('active quran-verse-translation')
+                                        <li><button type="button" class="dropdown-item"
+                                                onclick="saveVerse('{{ route('cms.quran-verse-translations.status', $translation->id) }}', 'PATCH')">{{ $translation->is_active ? 'Hide' : 'Show' }}
+                                                {{ $language }} text</button></li>
+                                    @endcan
+                                @endif
+                            </x-cms.row-menu>
+                        @endcanany
+                    </td>
+                </tr>
+            @endforeach
+        </x-cms.list>
+    </div>
+
+    {{-- Import --}}
+    <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h4 class="modal-title fw-bold text-dark" id="importModalTitle">Import Verses</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    @if ($chapters->isEmpty())
+                        <p class="mb-0">There are no chapters yet. <a href="{{ route('cms.quran-chapters.index') }}">Import chapters</a> first.</p>
+                    @else
+                        <label for="import_chapter" class="form-label fw-semibold">Chapter</label>
+                        <select id="import_chapter" class="form-select rounded-3">
+                            <option value="">All chapters ({{ $chapters->count() }})</option>
+                            @foreach ($chapters as $chapter)
+                                <option value="{{ $chapter->id }}" @selected($selectedChapter?->id === $chapter->id)>{{ $titleOf($chapter) }}
+                                    ({{ $isComplete($chapter) ? 'done' : "{$chapter->verses_count} of {$chapter->no_of_verses}" }})</option>
+                            @endforeach
+                        </select>
+                        <p class="text-muted small mt-3 mb-0">
+                            Verses that are already here get the texts of the source again, also where a text was edited here. What
+                            is hidden stays hidden.
+                        </p>
+                    @endif
+                </div>
+                <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                    <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary rounded-3 px-4" @disabled($chapters->isEmpty())
+                        data-import="{{ route('cms.quran-verses.import') }}" data-after="{{ $importsPage }}"
+                        onclick="importVerses(this)">Import</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <x-cms.modal size="modal-lg">
-        <input type="hidden" id="edit_id">
-        <label for="text">Verse</label>
-        <textarea rows="10" id="text" class="form-control mb-2"></textarea>
-
-        <div class="d-flex justify-content-end">
-            <x-cms.button class="btn btn-primary" onclick="createUpdatePost()">Save</x-cms.button>
+    {{-- Edit the Arabic text or the translation --}}
+    <div class="modal fade" id="editVerseModal" tabindex="-1" aria-labelledby="editVerseTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <form class="modal-content border-0 shadow-lg rounded-4" onsubmit="saveVerse(this.dataset.url, 'PUT'); return false;">
+                <div class="modal-header border-0 pt-4 pb-0 px-4">
+                    <h4 class="modal-title fw-bold text-dark" id="editVerseTitle"></h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <textarea id="edit_text" class="form-control rounded-3" rows="8" aria-labelledby="editVerseTitle" required></textarea>
+                </div>
+                <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                    <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-3 px-4">Save changes</button>
+                </div>
+            </form>
         </div>
-    </x-cms.modal>
+    </div>
 @endsection
 
 @push('scripts')
     <script>
-        $(document).ready(function() {
-            if (localStorage.getItem("QuranVerseChapter")) {
-                $('#chapterFilter').val(localStorage.getItem("QuranVerseChapter"));
-            }
-
-            if (localStorage.getItem("QuranVerseLanguage")) {
-                $('#languageFilter').val(localStorage.getItem("QuranVerseLanguage"));
-            }
-
-            const table = $('#dataTable').DataTable({
-                pageLength: 25,
-                processing: true,
-                serverSide: true,
-                ajax: {
-                    url: "{{ route('cms.quran-verses.dataTable') }}",
-                    data: function(d) {
-                        d.chapter_id = $('#chapterFilter').val();
-                        d.lang = $('#languageFilter').val();
-                    }
-                },
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row, meta) {
-                            return meta.row + meta.settings._iDisplayStart + 1;
-                        }
-                    },
-                    {
-                        data: 'text',
-                        name: 'text'
-                    },
-                    {
-                        data: 'is_active',
-                        name: 'status',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row, meta) {
-                            let label = data ? 'Active' : 'Inactive';
-                            let text = data ? 'text-success' : 'text-danger';
-                            let url = "{{ route('cms.quran-verses.status', ':id') }}".replace(
-                                ':id', row.id);
-                            if ($('#languageFilter').val() != 'ar') {
-                                url = "{{ route('cms.quran-verse-translations.status', ':id') }}"
-                                    .replace(':id', row.id);
-                            }
-
-                            return `<button onclick="toggleActive('${url}')" class="${text} btn btn-link">${label}</button>`;
-                        }
-                    },
-                    {
-                        data: null,
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row, meta) {
-                            return `<button onclick="createUpdate(${row.id})" class="btn btn-link" id="editBtn${row.id}" data-text="${row.text}">Edit</button>`;
-                        }
-                    },
-                ],
-                columnDefs: [{
-                    targets: '_all',
-                    className: 'text-center'
-                }],
-                rowId: 'id'
+        function importVerses(button) {
+            button.dataset.choice = JSON.stringify({
+                chapter_id: $('#import_chapter').val()
             });
-
-            $('#chapterFilter').on('change', function() {
-                localStorage.setItem("QuranVerseChapter", $(this).val());
-                table.draw();
-            });
-
-            $('#languageFilter').on('change', function() {
-                localStorage.setItem("QuranVerseLanguage", $(this).val());
-                table.draw();
-            });
-        })
-
-        function createUpdate(id) {
-            toastr.clear();
-
-            const isCreate = id === 0;
-            if (isCreate) {
-                toastr.error('Verse not found');
-                return;
-            }
-
-            $('.createUpdate').modal('show');
-            $('.modal-title').text(isCreate ? 'Create' : 'Update');
-            $('.create').toggleClass('d-none', !isCreate);
-
-            $('#edit_id').val(isCreate ? '' : id);
-            $('#text').val(isCreate ? '' : $(`#editBtn${id}`).data('text'));
+            runImport(button);
         }
 
-        function createUpdatePost() {
-            const data = {
-                _token: "{{ csrf_token() }}",
-                id: $('#edit_id').val(),
-                text: $('#text').val(),
-            };
-            if (!data.id) {
-                toastr.error('Verse not found');
-                return;
-            }
+        function openEditModal(verse) {
+            $('#editVerseTitle').text(verse.title);
+            $('#edit_text').val(verse.text).attr('dir', verse.dir);
+            $('#editVerseModal form').attr('data-url', verse.url);
+            $('#editVerseModal').modal('show');
+        }
 
-            if (!data.text.trim()) {
-                toastr.error('Please fill Verse field');
-                return;
-            }
-
-            let url = "{{ route('cms.quran-verses.update', ':id') }}".replace(':id', data.id);
-            if ($('#languageFilter').val() != 'ar') {
-                url = "{{ route('cms.quran-verse-translations.update', ':id') }}".replace(':id', data.id);
-            }
-
-            storeData(data, url, 'PUT');
+        // The text only matters for PUT; the switch of a translation ignores it.
+        function saveVerse(url, method) {
+            $.ajax({
+                url: url,
+                type: method,
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    text: $('#edit_text').val()
+                },
+                success: function(response) {
+                    $('#editVerseModal').modal('hide');
+                    toastr.success(response.message);
+                    setTimeout(() => location.reload(), 800);
+                },
+                error: function(xhr) {
+                    toastr.error(ajaxError(xhr, 'The change could not be saved.'));
+                }
+            });
         }
     </script>
 @endpush

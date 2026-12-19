@@ -31,8 +31,8 @@
 @endphp
 
 @section('content')
-    <div class="hadith-page">
-        <x-cms.hadith-head title="Hadith Books" :stats="$cards">
+    <div class="list-page">
+        <x-cms.list-head title="Hadith Books" :stats="$cards">
             <x-slot:actions>
                 @if ($next && Auth::user()->can($next->permission()))
                     <a href="{{ $importUrl($next) }}" class="btn btn-outline-primary">{{ str_replace('Import', 'Import all', $next->label()) }}</a>
@@ -41,7 +41,7 @@
                     <button data-bs-toggle="modal" data-bs-target="#importModal" class="btn btn-primary">Import books</button>
                 @endcan
             </x-slot:actions>
-        </x-cms.hadith-head>
+        </x-cms.list-head>
 
         <x-cms.list :is-empty="$books->isEmpty()">
             @if ($collections->isNotEmpty())

@@ -60,3 +60,31 @@ it('saves both names of a quran chapter translation', function () {
     $this->put(route('cms.quran-chapter-translations.update', $translation->id), ['name_tr' => 'Opening'] + $data)->assertSessionHas('success');
     expect($translation->refresh()->name_tr)->toBe('Opening');
 });
+
+it('lists and filters the quran chapters', function () {
+    QuranChapterTranslation::create(['quran_chapter_id' => $this->chapter->id, 'lang' => 'en', 'name' => 'Opening', 'created_by' => $this->admin->id]);
+    QuranChapter::create(['slug' => 'al-baqara', 'name' => 'Second', 'revelation' => 'Medinan', 'no_of_verses' => 286, 'is_active' => false]);
+
+    $url = fn(array $filters = []) => route('cms.quran-chapters.index', $filters);
+    $this->get($url())->assertOk()->assertSee('1 of 7')->assertSee('0 of 286')->assertSee('Showing 1 to 2 of 2');
+    $this->get($url(['revelation' => 'Medinan']))->assertSee('Second')->assertDontSee('Opening');
+    $this->get($url(['search' => 'open']))->assertSee('Opening')->assertDontSee('Second');
+    $this->get($url(['status' => 'inactive']))->assertSee('Second')->assertDontSee('Opening');
+    $this->get($url(['search' => 'nothing like this']))->assertSee('No chapter matches these filters');
+});
+
+it('lists the quran verses with the chosen translation, also when that is switched off', function () {
+    foreach (['en' => 'English text', 'ml' => 'Malayalam text'] as $lang => $text) {
+        QuranVerseTranslation::create([
+            'quran_chapter_id' => $this->chapter->id, 'quran_verse_id' => $this->verse->id, 'number_in_chapter' => 1,
+            'lang' => $lang, 'text' => $text, 'is_active' => $lang === 'en', 'created_by' => $this->admin->id,
+        ]);
+    }
+
+    $url = fn(array $filters = []) => route('cms.quran-verses.index', $filters);
+    $this->get($url())->assertOk()->assertSee('ayah')->assertSee('English text')->assertDontSee('Malayalam text');
+    $this->get($url(['lang' => 'ml']))->assertSee('Malayalam text')->assertSee('Malayalam text hidden');
+    $this->get($url(['lang' => 'hi']))->assertSee('No Hindi text');
+    $this->get($url(['search' => '2']))->assertSee('No verse matches these filters');
+    $this->get($url(['chapter_id' => $this->chapter->id, 'search' => 'english']))->assertSee('Showing 1 to 1 of 1');
+});

@@ -1,14 +1,14 @@
 <?php
 namespace App\Models;
 
-use App\Enums\HadithCollectionType;
-use App\Enums\HadithImportStatus;
-use App\Enums\HadithImportType;
+use App\Enums\ImportSource;
+use App\Enums\ImportStatus;
+use App\Enums\ImportType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** One run of any hadith import. Written only by HadithImportLogService. */
-class HadithImportLog extends Model
+/** One run of any Quran or hadith import. Written only by ImportLogService. */
+class ImportLog extends Model
 {
     /** A running import that shows no progress for this long was cut off. */
     public const STALE_AFTER_MINUTES = 15;
@@ -20,6 +20,7 @@ class HadithImportLog extends Model
         'hadith_collection_id',
         'hadith_book_id',
         'hadith_chapter_id',
+        'quran_chapter_id',
         'status',
         'total_parts',
         'done_parts',
@@ -36,9 +37,9 @@ class HadithImportLog extends Model
     ];
 
     protected $casts = [
-        'type'         => HadithImportType::class,
-        'source'       => HadithCollectionType::class,
-        'status'       => HadithImportStatus::class,
+        'type'         => ImportType::class,
+        'source'       => ImportSource::class,
+        'status'       => ImportStatus::class,
         'done_parts'   => 'array',
         'failed_parts' => 'array',
         'results'      => 'array',
@@ -64,15 +65,15 @@ class HadithImportLog extends Model
 
     public function isCompleted(): bool
     {
-        return $this->status === HadithImportStatus::COMPLETED;
+        return $this->status === ImportStatus::COMPLETED;
     }
 
-    public function displayStatus(): HadithImportStatus
+    public function displayStatus(): ImportStatus
     {
-        $stale = $this->status === HadithImportStatus::RUNNING
+        $stale = $this->status === ImportStatus::RUNNING
             && $this->updated_at->lt(now()->subMinutes(self::STALE_AFTER_MINUTES));
 
-        return $stale ? HadithImportStatus::STOPPED : $this->status;
+        return $stale ? ImportStatus::STOPPED : $this->status;
     }
 
     public function progressPercent(): int

@@ -258,3 +258,39 @@ function toggleRow(input, url, token) {
         },
     });
 }
+
+/**
+ * Start an import from a button, without a dialog of its own.
+ *
+ * data-import: the endpoint. data-choice: what to import (JSON). data-after: the page that opens next.
+ * data-confirm: a question to ask first (optional).
+ */
+function runImport(button) {
+    if (button.dataset.confirm && !confirm(button.dataset.confirm)) return;
+
+    const text = button.textContent;
+    const next = () => (location.href = button.dataset.after);
+
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Starting...';
+
+    $.post(button.dataset.import, {
+        ...JSON.parse(button.dataset.choice || "{}"),
+        _token: $('meta[name="csrf-token"]').attr("content"),
+    })
+        .done(function (response) {
+            toastr.success(response.message);
+            next();
+        })
+        .fail(function (xhr) {
+            toastr.error(ajaxError(xhr, "The import could not be started."));
+
+            // An import that runs at once and fails has a log too.
+            if (xhr.responseJSON && xhr.responseJSON.log_id) {
+                setTimeout(next, 3000);
+                return;
+            }
+            button.disabled = false;
+            button.textContent = text;
+        });
+}

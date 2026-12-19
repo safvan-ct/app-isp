@@ -52,4 +52,15 @@ return [
         'url'     => env('SUNNAH_API_URL', 'https://api.sunnah.com/v1'),
         'api_key' => env('SUNNAH_API_KEY'),
     ],
+
+    // No key needed. One edition (translator) per language; the codes are listed at {url}/edition
+    'quran'    => [
+        'url'      => env('QURAN_API_URL', 'https://api.alquran.cloud/v1'),
+        'editions' => [
+            'ar' => env('QURAN_EDITION_AR', 'quran-uthmani'),
+            'en' => env('QURAN_EDITION_EN', 'en.asad'),
+            'ml' => env('QURAN_EDITION_ML', 'ml.abdulhameed'),
+            'hi' => env('QURAN_EDITION_HI', 'hi.hindi'),
+        ],
+    ],
 ];

@@ -46,7 +46,7 @@
                     <select id="import_book" class="form-select rounded-3"></select>
                     <p class="text-muted small mt-3 mb-0">
                         {{ $slot }}
-                        <a href="{{ route('cms.hadith-import-logs.index') }}" target="_blank">Import Logs</a>.
+                        <a href="{{ route('cms.import-logs.index') }}" target="_blank">Import Logs</a>.
                     </p>
                 </div>
 
@@ -118,7 +118,7 @@
                 },
                 success: function(response) {
                     toastr.success(response.message);
-                    location.href = "{{ auth()->user()->can('view hadith-import-logs') ? route('cms.hadith-import-logs.index') : $list }}";
+                    location.href = "{{ auth()->user()->can('view import-logs') ? route('cms.import-logs.index') : $list }}";
                 },
                 error: function(xhr) {
                     btn.prop('disabled', false).text('Import');

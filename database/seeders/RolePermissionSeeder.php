@@ -44,8 +44,10 @@ class RolePermissionSeeder extends Seeder
             'view hadith-verses', 'update hadith-verse', 'active hadith-verse',
             'view hadith-verse-translations', 'store hadith-verse-translation', 'update hadith-verse-translation', 'active hadith-verse-translation',
 
-            'view hadith-import-logs',
         ];
+
+        // The log shows the imports of both areas.
+        $importPermission = ['view import-logs'];
 
         $menuPermission = [
             'view courses', 'store courses', 'update courses', 'active courses', 'sort courses', 'delete courses',
@@ -63,7 +65,7 @@ class RolePermissionSeeder extends Seeder
             'view lessons-translations', 'store lessons-translation', 'update lessons-translation', 'active lessons-translation', 'delete lessons-translation',
         ];
 
-        $permissions = array_merge($generalPermissions, $quranPermission, $hadithPermission, $menuPermission, $modulePermission, $questionPermission);
+        $permissions = array_merge($generalPermissions, $quranPermission, $hadithPermission, $importPermission, $menuPermission, $modulePermission, $questionPermission);
 
         foreach ($permissions as $permission) {
             Permission::create(['name' => $permission]);
@@ -74,8 +76,8 @@ class RolePermissionSeeder extends Seeder
             'Owner'        => [],
             'Customer'     => [],
             'Admin'        => [],
-            'Quran Staff'  => $quranPermission,
-            'Hadith Admin' => $hadithPermission,
+            'Quran Staff'  => [...$quranPermission, ...$importPermission],
+            'Hadith Admin' => [...$hadithPermission, ...$importPermission],
         ];
         foreach ($roles as $role => $permissions) {
             $role = Role::create(['name' => $role]);

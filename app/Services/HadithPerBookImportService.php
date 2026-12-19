@@ -2,10 +2,11 @@
 namespace App\Services;
 
 use App\Enums\HadithCollectionType;
-use App\Enums\HadithImportType;
+use App\Enums\ImportSource;
+use App\Enums\ImportType;
 use App\Models\HadithBook;
 use App\Models\HadithCollection;
-use App\Models\HadithImportLog;
+use App\Models\ImportLog;
 use App\Repository\Hadith\HadithCollectionInterface;
 use App\Services\HadithCollection\CollectionSource;
 use Illuminate\Support\Collection;
@@ -16,7 +17,7 @@ use Throwable;
 /**
  * Imports what is inside books (chapters or hadiths) for one book, one collection, or every collection of a source.
  *
- * It runs in the background (App\Jobs\ImportHadithParts). Each book is saved by itself, so one failure does not undo the others.
+ * It runs in the background (App\Jobs\RunImport). Each book is saved by itself, so one failure does not undo the others.
  */
 abstract class HadithPerBookImportService
 {
@@ -28,11 +29,11 @@ abstract class HadithPerBookImportService
 
     public function __construct(
         protected HadithCollectionImportService $collectionImportService,
-        protected HadithImportLogService $importLogService,
+        protected ImportLogService $importLogService,
         protected HadithCollectionInterface $hadithCollectionRepository,
     ) {}
 
-    abstract protected function type(): HadithImportType;
+    abstract protected function type(): ImportType;
 
     /**
      * @param  Collection<int, HadithBook>  $books
@@ -50,7 +51,7 @@ abstract class HadithPerBookImportService
     }
 
     /** Hand the import to the queue worker. The log shows its progress and result. */
-    public function queue(HadithCollectionType $type, ?int $collectionId, ?int $bookId, int $userId): HadithImportLog
+    public function queue(HadithCollectionType $type, ?int $collectionId, ?int $bookId, int $userId): ImportLog
     {
         $book         = $bookId ? HadithBook::with('collection')->findOrFail($bookId) : null;
         $collectionId = $book?->hadith_collection_id ?? $collectionId;
@@ -62,7 +63,7 @@ abstract class HadithPerBookImportService
             default              => 'All collections',
         };
 
-        return $this->importLogService->queue($this->type(), $type, Str::limit($title, 180), $userId, [
+        return $this->importLogService->queue($this->type(), ImportSource::ofCollections($type), Str::limit($title, 180), $userId, [
             'hadith_collection_id' => $collectionId,
             'hadith_book_id'       => $bookId,
             'total_parts'          => $collections->sum(fn(HadithCollection $collection) => $collection->books->count()),
@@ -74,13 +75,14 @@ abstract class HadithPerBookImportService
      *
      * @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, log_id:int}
      */
-    public function perform(HadithImportLog $log): array
+    public function perform(ImportLog $log): array
     {
-        $collections = $this->collections($log->source, $log->hadith_collection_id, $log->hadith_book_id);
+        $type        = $log->source->collectionType();
+        $collections = $this->collections($type, $log->hadith_collection_id, $log->hadith_book_id);
 
         return $this->importLogService->perform(
             $log,
-            fn() => $this->import($log->source, $collections, (bool) $log->hadith_book_id, (int) $log->created_by, $log)
+            fn() => $this->import($type, $collections, (bool) $log->hadith_book_id, (int) $log->created_by, $log)
         );
     }
 
@@ -97,9 +99,9 @@ abstract class HadithPerBookImportService
     }
 
     /** @param Collection<int, HadithCollection> $collections With the books to import */
-    private function import(HadithCollectionType $type, Collection $collections, bool $oneBook, int $userId, HadithImportLog $log): array
+    private function import(HadithCollectionType $type, Collection $collections, bool $oneBook, int $userId, ImportLog $log): array
     {
-        $what     = strtolower($this->type()->label());
+        $what     = $this->type() === ImportType::CHAPTERS ? 'chapters' : 'hadiths';
         $source   = $this->collectionImportService->source($type);
         $results  = [];
         $warnings = [];

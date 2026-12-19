@@ -1,7 +1,7 @@
 <?php
 namespace App\Services;
 
-use App\Enums\HadithImportType;
+use App\Enums\ImportType;
 use App\Models\HadithBook;
 use App\Models\HadithCollection;
 use App\Models\HadithVerse;
@@ -20,9 +20,9 @@ class HadithVerseImportService extends HadithPerBookImportService
     /** Hadiths per query: a collection has thousands, and some texts are very long. */
     private const ROWS = 100;
 
-    protected function type(): HadithImportType
+    protected function type(): ImportType
     {
-        return HadithImportType::VERSES;
+        return ImportType::VERSES;
     }
 
     protected function hidesEmpty(): bool

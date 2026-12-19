@@ -35,8 +35,8 @@
 @endpush
 
 @section('content')
-    <div class="hadith-page">
-        <x-cms.hadith-head title="Hadith Collections" :stats="$stats">
+    <div class="list-page">
+        <x-cms.list-head title="Hadith Collections" :stats="$stats">
             <x-slot:actions>
                 @can('store hadith-collection')
                     <button onclick="openCollectionModal()" class="btn btn-outline-primary">Add by hand</button>
@@ -45,7 +45,7 @@
                     <button data-bs-toggle="modal" data-bs-target="#importModal" class="btn btn-primary">Import collections</button>
                 @endcan
             </x-slot:actions>
-        </x-cms.hadith-head>
+        </x-cms.list-head>
 
         <x-cms.list :is-empty="$collections->isEmpty()">
             @if ($collections->isNotEmpty())

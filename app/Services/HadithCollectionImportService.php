@@ -2,7 +2,8 @@
 namespace App\Services;
 
 use App\Enums\HadithCollectionType;
-use App\Enums\HadithImportType;
+use App\Enums\ImportSource;
+use App\Enums\ImportType;
 use App\Models\HadithCollection;
 use App\Models\HadithCollectionTranslation;
 use App\Services\HadithCollection\CollectionSource;
@@ -24,7 +25,7 @@ use Throwable;
 class HadithCollectionImportService
 {
     public function __construct(
-        protected HadithImportLogService $importLogService
+        protected ImportLogService $importLogService
     ) {}
 
     /**
@@ -33,8 +34,8 @@ class HadithCollectionImportService
     public function importCollections(HadithCollectionType $type, int $userId): array
     {
         return $this->importLogService->run(
-            HadithImportType::COLLECTIONS,
-            $type,
+            ImportType::COLLECTIONS,
+            ImportSource::ofCollections($type),
             'All collections',
             fn() => $this->import($type, $userId)
         );

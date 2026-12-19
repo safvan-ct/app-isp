@@ -14,14 +14,14 @@
 @endphp
 
 @section('content')
-    <div class="hadith-page">
-        <x-cms.hadith-head title="Hadith Chapters" :stats="$cards">
+    <div class="list-page">
+        <x-cms.list-head title="Hadith Chapters" :stats="$cards">
             <x-slot:actions>
                 @can('update hadith-chapter')
                     <button data-bs-toggle="modal" data-bs-target="#importModal" class="btn btn-primary">Import chapters</button>
                 @endcan
             </x-slot:actions>
-        </x-cms.hadith-head>
+        </x-cms.list-head>
 
         <x-cms.list :is-empty="$chapters->isEmpty()" :pages="$chapters" form="chapterFilters">
             @if ($books->isNotEmpty())

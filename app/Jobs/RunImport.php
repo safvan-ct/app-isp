@@ -1,18 +1,19 @@
 <?php
 namespace App\Jobs;
 
-use App\Enums\HadithImportType;
-use App\Models\HadithImportLog;
+use App\Enums\ImportType;
+use App\Models\ImportLog;
 use App\Services\HadithChapterImportService;
-use App\Services\HadithImportLogService;
+use App\Services\ImportLogService;
 use App\Services\HadithVerseImportService;
+use App\Services\QuranVerseImportService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use LogicException;
 use Throwable;
 
-/** Runs one import of chapters or hadiths. What to import is in its import log. */
-class ImportHadithParts implements ShouldQueue
+/** Runs one import of hadith chapters, hadiths or Quran verses. What to import is in its import log. */
+class RunImport implements ShouldQueue
 {
     use Queueable;
 
@@ -34,12 +35,13 @@ class ImportHadithParts implements ShouldQueue
             ini_set('memory_limit', '512M');
         }
 
-        $log = HadithImportLog::findOrFail($this->logId);
+        $log = ImportLog::findOrFail($this->logId);
 
         $service = match ($log->type) {
-            HadithImportType::CHAPTERS => app(HadithChapterImportService::class),
-            HadithImportType::VERSES   => app(HadithVerseImportService::class),
-            default                    => throw new LogicException("Imports of {$log->type->value} do not run in the background."),
+            ImportType::CHAPTERS     => app(HadithChapterImportService::class),
+            ImportType::VERSES       => app(HadithVerseImportService::class),
+            ImportType::QURAN_VERSES => app(QuranVerseImportService::class),
+            default                  => throw new LogicException("Imports of {$log->type->value} do not run in the background."),
         };
 
         $service->perform($log);
@@ -47,8 +49,8 @@ class ImportHadithParts implements ShouldQueue
 
     public function failed(?Throwable $e): void
     {
-        if ($log = HadithImportLog::find($this->logId)) {
-            app(HadithImportLogService::class)->crashed($log, $e);
+        if ($log = ImportLog::find($this->logId)) {
+            app(ImportLogService::class)->crashed($log, $e);
         }
     }
 }

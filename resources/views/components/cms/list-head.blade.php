@@ -1,5 +1,5 @@
 {{--
-    Top of the Hadith Collections, Books and Chapters screens: title, buttons (slot "actions") and stats.
+    Top of the Quran and Hadith list screens: title, buttons (slot "actions") and stats.
 
     stats: [[label, number, what a click does (optional)]]. A click is ['filter' => [name, value]] for a list that is
     fully on the page (see filterRows() in custom.js), or ['url' => ...]. "visible" marks the number that follows the switches.
@@ -8,12 +8,12 @@
 
 @push('styles')
     <style>
-        .hadith-page {
+        .list-page {
             max-width: 1240px;
             margin: 0 auto;
         }
 
-        .hadith-page h1 {
+        .list-page h1 {
             font-size: 1.5rem;
             font-weight: 700;
             line-height: 1.3;
@@ -21,14 +21,14 @@
             margin: 0;
         }
 
-        .hadith-stats {
+        .list-stats {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 1rem;
             margin: 1.25rem 0;
         }
 
-        .hadith-stats>* {
+        .list-stats>* {
             display: block;
             padding: 1rem 1.25rem;
             background: #fff;
@@ -39,13 +39,13 @@
             font-weight: 500;
         }
 
-        .hadith-stats a:hover,
-        .hadith-stats button:hover {
+        .list-stats a:hover,
+        .list-stats button:hover {
             border-color: var(--bs-primary);
             color: #0f4c96;
         }
 
-        .hadith-stats strong {
+        .list-stats strong {
             display: block;
             font-size: 1.6rem;
             line-height: 1.25;
@@ -55,12 +55,12 @@
         }
 
         @media (max-width: 767.98px) {
-            .hadith-stats {
+            .list-stats {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 0.75rem;
             }
 
-            .hadith-stats>* {
+            .list-stats>* {
                 padding: 0.75rem 1rem;
             }
         }
@@ -72,7 +72,7 @@
     <div class="d-flex flex-wrap gap-2">{{ $actions ?? '' }}</div>
 </div>
 
-<div class="hadith-stats">
+<div class="list-stats">
     @foreach ($stats as $stat)
         @php
             [$label, $number] = $stat;

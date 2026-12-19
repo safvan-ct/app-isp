@@ -1,28 +1,28 @@
 <?php
 namespace App\Http\Controllers\Cms;
 
-use App\Enums\HadithCollectionType;
-use App\Enums\HadithImportStatus;
-use App\Enums\HadithImportType;
+use App\Enums\ImportSource;
+use App\Enums\ImportStatus;
+use App\Enums\ImportType;
 use App\Http\Controllers\Controller;
-use App\Jobs\ImportHadithParts;
-use App\Repository\Hadith\HadithImportLogInterface;
+use App\Jobs\RunImport;
+use App\Repository\ImportLog\ImportLogInterface;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 
-class HadithImportLogController extends Controller implements HasMiddleware
+class ImportLogController extends Controller implements HasMiddleware
 {
     public function __construct(
-        protected HadithImportLogInterface $hadithImportLogRepository
+        protected ImportLogInterface $importLogRepository
     ) {}
 
     public static function middleware(): array
     {
         return [
-            new Middleware(PermissionMiddleware::using('view hadith-import-logs'), only: ['index']),
+            new Middleware(PermissionMiddleware::using('view import-logs'), only: ['index']),
         ];
     }
 
@@ -30,15 +30,15 @@ class HadithImportLogController extends Controller implements HasMiddleware
     {
         $filters = array_filter($request->only('type', 'source', 'status', 'search'), 'is_string');
 
-        return view('cms.hadith.import-log', [
-            'logs'      => $this->hadithImportLogRepository->paginateForCms($filters),
-            'stats'     => $this->hadithImportLogRepository->getStats(),
-            'latestIds' => $this->hadithImportLogRepository->latestIds(),
+        return view('cms.import-log', [
+            'logs'      => $this->importLogRepository->paginateForCms($filters),
+            'stats'     => $this->importLogRepository->getStats(),
+            'latestIds' => $this->importLogRepository->latestIds(),
             'filters'   => $filters,
-            'workerCommand' => $this->hadithImportLogRepository->isWorkerMissing() ? ImportHadithParts::WORKER_COMMAND : null,
-            'types'     => HadithImportType::cases(),
-            'sources'   => HadithCollectionType::cases(),
-            'statuses'  => HadithImportStatus::cases(),
+            'workerCommand' => $this->importLogRepository->isWorkerMissing() ? RunImport::WORKER_COMMAND : null,
+            'types'     => ImportType::cases(),
+            'sources'   => ImportSource::cases(),
+            'statuses'  => ImportStatus::cases(),
         ]);
     }
 }

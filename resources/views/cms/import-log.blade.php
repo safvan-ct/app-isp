@@ -1,8 +1,8 @@
 @extends('layouts.cms')
 
 @php
-    use App\Enums\HadithImportStatus;
-    use App\Enums\HadithImportType;
+    use App\Enums\ImportStatus;
+    use App\Enums\ImportType;
 
     // What staff can do after a run. An import button starts at once, with the choice of the log.
     $importStep = function ($log, string $entity, string $text) {
@@ -21,17 +21,34 @@
         'text' => $text,
         'url' => route("cms.hadith-{$entity}s.index", array_filter(['collection_id' => $log->hadith_collection_id, 'book_id' => $log->hadith_book_id])),
     ];
+    // The same for the Quran, where the choice is one chapter or all.
+    $quranStep = fn($log, string $text) => $log->title !== 'All chapters' && !$log->quran_chapter_id ? null : [
+        'permission' => 'update quran-verse',
+        'text' => $text,
+        'url' => route('cms.quran-verses.import'),
+        'choice' => ['chapter_id' => $log->quran_chapter_id],
+    ];
     $nextStep = fn($log) => match ($log->type) {
-        HadithImportType::COLLECTIONS => $log->isCompleted()
+        ImportType::QURAN_CHAPTERS => $log->isCompleted()
+            ? $quranStep($log, 'Next: import verses')
+            : ['permission' => 'update quran-chapter', 'text' => 'Import chapters again', 'url' => route('cms.quran-chapters.import'), 'choice' => new stdClass()],
+        ImportType::QURAN_VERSES => $log->isCompleted()
+            ? [
+                'permission' => 'view quran-verses',
+                'text' => 'View the verses',
+                'url' => route('cms.quran-verses.index', array_filter(['chapter_id' => $log->quran_chapter_id])),
+            ]
+            : $quranStep($log, 'Import verses again'),
+        ImportType::COLLECTIONS => $log->isCompleted()
             ? $importStep($log, 'book', 'Next: import books')
             : $importStep($log, 'collection', 'Import collections again'),
-        HadithImportType::BOOKS => $log->isCompleted()
+        ImportType::BOOKS => $log->isCompleted()
             ? $importStep($log, 'chapter', 'Next: import chapters')
             : $importStep($log, 'book', 'Import books again'),
-        HadithImportType::CHAPTERS => $log->isCompleted()
+        ImportType::CHAPTERS => $log->isCompleted()
             ? $viewStep($log, 'chapter', 'View the chapters')
             : $importStep($log, 'chapter', 'Import chapters again'),
-        HadithImportType::VERSES => $log->isCompleted()
+        ImportType::VERSES => $log->isCompleted()
             ? $viewStep($log, 'verse', 'View the hadiths')
             : $importStep($log, 'verse', 'Import hadiths again'),
     };
@@ -55,7 +72,7 @@
             ->join(', ');
         $timing = 'Started ' . $log->started_at->format('d M Y, H:i') . ' UTC'
             . ($log->completed_at ? ', took ' . $log->started_at->locale('en')->diffForHumans($log->completed_at, ['syntax' => \Carbon\CarbonInterface::DIFF_ABSOLUTE, 'parts' => 2]) : '') . '.';
-        $step = $isLatest && !in_array($status, [HadithImportStatus::QUEUED, HadithImportStatus::RUNNING]) ? $nextStep($log) : null;
+        $step = $isLatest && !in_array($status, [ImportStatus::QUEUED, ImportStatus::RUNNING]) ? $nextStep($log) : null;
 
         return compact('log', 'status', 'isLatest', 'unit', 'done', 'failed', 'counts', 'timing', 'step');
     });
@@ -87,7 +104,7 @@
 @endpush
 
 @section('content')
-    <x-cms.page-header title="Hadith Import Logs" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Hadith Import Logs']]" />
+    <x-cms.page-header title="Import Logs" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Import Logs']]" />
 
     @if ($workerCommand)
         <div class="alert alert-warning mt-3" role="alert">
@@ -113,7 +130,7 @@
         @endforeach
     </div>
 
-    <form method="GET" action="{{ route('cms.hadith-import-logs.index') }}" class="card border-0 shadow-sm rounded-4 mb-4">
+    <form method="GET" action="{{ route('cms.import-logs.index') }}" class="card border-0 shadow-sm rounded-4 mb-4">
         <div class="card-body p-3 row g-3 align-items-end">
             @foreach (['type' => ['What', $types], 'source' => ['Source', $sources], 'status' => ['Status', $statuses]] as $name => [$label, $options])
                 <div class="col-xl-2 col-md-4">
@@ -130,15 +147,15 @@
             @endforeach
 
             <div class="col-xl-4 col-md-8">
-                <label class="form-label small fw-semibold mb-1" for="filter_search">Collection name</label>
+                <label class="form-label small fw-semibold mb-1" for="filter_search">Name</label>
                 <input type="search" class="form-control rounded-3" id="filter_search" name="search"
-                    value="{{ $filters['search'] ?? '' }}" placeholder="For example: Bukhari">
+                    value="{{ $filters['search'] ?? '' }}" placeholder="Collection, book or chapter">
             </div>
 
             <div class="col-xl-2 col-md-4 d-flex gap-2">
                 <button class="btn btn-primary rounded-3 fw-semibold">Search</button>
                 @if (array_filter($filters))
-                    <a href="{{ route('cms.hadith-import-logs.index') }}"
+                    <a href="{{ route('cms.import-logs.index') }}"
                         class="btn btn-outline-secondary rounded-3">Clear</a>
                 @endif
             </div>
@@ -150,7 +167,7 @@
             <div class="card-body text-center py-5">
                 <h5 class="fw-bold">{{ array_filter($filters) ? 'No import matches these filters' : 'Nothing has been imported yet' }}</h5>
                 <p class="text-muted mb-0">
-                    Every import of hadith collections, books and chapters is listed here.
+                    Every import of the Quran and the hadiths is listed here.
                 </p>
             </div>
         @else
@@ -191,7 +208,7 @@
                                     @if ($unit && $log->total_parts && !$log->isCompleted())
                                         <div class="small text-muted">{{ $done }} of {{ $log->total_parts }}
                                             {{ $unit }} done</div>
-                                    @elseif (!$counts && $status === HadithImportStatus::FAILED)
+                                    @elseif (!$counts && $status === ImportStatus::FAILED)
                                         <div class="small text-danger">{{ Str::limit($log->message, 90) }}</div>
                                     @endif
 
@@ -271,7 +288,7 @@
                         @endif
 
                         @if ($log->results)
-                            <h6 class="fw-bold mt-4 mb-2">Collections</h6>
+                            <h6 class="fw-bold mt-4 mb-2">{{ $log->type->isQuran() ? 'Chapters' : 'Collections' }}</h6>
                             <div class="table-responsive" style="max-height: 320px;">
                                 <table class="table table-sm mb-0">
                                     <thead>
@@ -322,7 +339,7 @@
                             @can($step['permission'])
                                 @if (isset($step['choice']))
                                     <button type="button" class="btn btn-primary rounded-3" data-import="{{ $step['url'] }}"
-                                        data-choice="{{ json_encode($step['choice']) }}" onclick="startImport(this)">{{ $step['text'] }}</button>
+                                        data-choice="{{ json_encode($step['choice']) }}" data-after="{{ route('cms.import-logs.index') }}" onclick="runImport(this)">{{ $step['text'] }}</button>
                                 @else
                                     <a href="{{ $step['url'] }}" class="btn btn-primary rounded-3">{{ $step['text'] }} <i class="ti ti-arrow-right ms-1"></i></a>
                                 @endif
@@ -335,37 +352,7 @@
     @endforeach
 @endsection
 
-@push('scripts')
-    <script>
-        function startImport(button) {
-            const text = button.textContent;
-            // The new run is at the top of the list without filters.
-            const showLogs = () => location.href = "{{ route('cms.hadith-import-logs.index') }}";
-
-            button.disabled = true;
-            button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Starting...';
-
-            $.post(button.dataset.import, {
-                    ...JSON.parse(button.dataset.choice),
-                    _token: "{{ csrf_token() }}"
-                })
-                .done(showLogs)
-                .fail(function(xhr) {
-                    toastr.error(ajaxError(xhr, 'The import could not be started.'));
-
-                    // Collections and books are imported at once: a failed run has a log too.
-                    if (xhr.responseJSON && xhr.responseJSON.log_id) {
-                        setTimeout(showLogs, 3000);
-                        return;
-                    }
-                    button.disabled = false;
-                    button.textContent = text;
-                });
-        }
-    </script>
-@endpush
-
-@if ($logs->contains(fn($log) => in_array($log->displayStatus(), [HadithImportStatus::QUEUED, HadithImportStatus::RUNNING])))
+@if ($logs->contains(fn($log) => in_array($log->displayStatus(), [ImportStatus::QUEUED, ImportStatus::RUNNING])))
     @push('scripts')
         <script>
             // Show the progress, but not while someone reads the details or uses a filter.

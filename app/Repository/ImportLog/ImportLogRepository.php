@@ -1,50 +1,50 @@
 <?php
-namespace App\Repository\Hadith;
+namespace App\Repository\ImportLog;
 
-use App\Enums\HadithCollectionType;
-use App\Enums\HadithImportStatus;
-use App\Enums\HadithImportType;
+use App\Enums\ImportSource;
+use App\Enums\ImportStatus;
+use App\Enums\ImportType;
 use App\Models\HadithCollection;
-use App\Models\HadithImportLog;
+use App\Models\ImportLog;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 
-class HadithImportLogRepository implements HadithImportLogInterface
+class ImportLogRepository implements ImportLogInterface
 {
-    public function store(array $data): HadithImportLog
+    public function store(array $data): ImportLog
     {
-        return HadithImportLog::create($data);
+        return ImportLog::create($data);
     }
 
-    public function update(array $data, HadithImportLog $log): bool
+    public function update(array $data, ImportLog $log): bool
     {
         return $log->update($data);
     }
 
-    public function findBusy(HadithImportType $type, HadithCollectionType $source): ?HadithImportLog
+    public function findBusy(ImportType $type, ImportSource $source): ?ImportLog
     {
-        return HadithImportLog::where('type', $type)
+        return ImportLog::where('type', $type)
             ->where('source', $source)
             ->where(fn($q) => $q
-                ->where(fn($q) => $this->whereStatus($q, HadithImportStatus::RUNNING->value))
+                ->where(fn($q) => $this->whereStatus($q, ImportStatus::RUNNING->value))
                 // After a day the job is gone, for example because the queue was emptied.
-                ->orWhere(fn($q) => $q->where('status', HadithImportStatus::QUEUED)->where('created_at', '>=', now()->subDay())))
+                ->orWhere(fn($q) => $q->where('status', ImportStatus::QUEUED)->where('created_at', '>=', now()->subDay())))
             ->latest('id')
             ->first();
     }
 
     public function isWorkerMissing(): bool
     {
-        return HadithImportLog::where('status', HadithImportStatus::QUEUED)->where('created_at', '<', now()->subMinute())->exists()
-            && $this->whereStatus(HadithImportLog::query(), HadithImportStatus::RUNNING->value)->doesntExist();
+        return ImportLog::where('status', ImportStatus::QUEUED)->where('created_at', '<', now()->subMinute())->exists()
+            && $this->whereStatus(ImportLog::query(), ImportStatus::RUNNING->value)->doesntExist();
     }
 
-    public function finishedCollectionIds(HadithImportType $type): array
+    public function finishedCollectionIds(ImportType $type): array
     {
         return HadithCollection::query()
-            ->whereExists(fn($q) => $q->from('hadith_import_logs as logs')
+            ->whereExists(fn($q) => $q->from('import_logs as logs')
                 ->where('logs.type', $type->value)
-                ->where('logs.status', HadithImportStatus::COMPLETED->value)
+                ->where('logs.status', ImportStatus::COMPLETED->value)
                 ->whereNull('logs.hadith_book_id')
                 ->where(fn($q) => $q
                     ->whereColumn('logs.hadith_collection_id', 'hadith_collections.id')
@@ -53,17 +53,17 @@ class HadithImportLogRepository implements HadithImportLogInterface
                         ->whereColumn('logs.source', 'hadith_collections.type')
                         ->whereColumn('logs.started_at', '>=', 'hadith_collections.created_at')))
                 // Books that were added after the run did not get their chapters or hadiths.
-                ->when($type !== HadithImportType::BOOKS, fn($q) => $q->whereNotExists(fn($q) => $q->from('hadith_books')
+                ->when($type !== ImportType::BOOKS, fn($q) => $q->whereNotExists(fn($q) => $q->from('hadith_books')
                     ->whereColumn('hadith_books.hadith_collection_id', 'hadith_collections.id')
                     ->whereColumn('hadith_books.created_at', '>', 'logs.started_at'))))
             ->pluck('id')
             ->all();
     }
 
-    public function finishedBookIds(HadithImportType $type, int $collectionId): array
+    public function finishedBookIds(ImportType $type, int $collectionId): array
     {
-        return HadithImportLog::where('type', $type)
-            ->where('status', HadithImportStatus::COMPLETED)
+        return ImportLog::where('type', $type)
+            ->where('status', ImportStatus::COMPLETED)
             ->where('hadith_collection_id', $collectionId)
             ->whereNotNull('hadith_book_id')
             ->pluck('hadith_book_id')
@@ -72,7 +72,7 @@ class HadithImportLogRepository implements HadithImportLogInterface
 
     public function paginateForCms(array $filters, int $perPage = 20): LengthAwarePaginator
     {
-        return HadithImportLog::query()
+        return ImportLog::query()
             ->with('createdBy:id,first_name,last_name')
             ->when($filters['type'] ?? null, fn($q, $type) => $q->where('type', $type))
             ->when($filters['source'] ?? null, fn($q, $source) => $q->where('source', $source))
@@ -86,30 +86,30 @@ class HadithImportLogRepository implements HadithImportLogInterface
     public function getStats(): array
     {
         return [
-            'total'     => HadithImportLog::count(),
-            'completed' => HadithImportLog::where('status', HadithImportStatus::COMPLETED)->count(),
-            'attention' => HadithImportLog::whereIn('id', $this->latestIds())
+            'total'     => ImportLog::count(),
+            'completed' => ImportLog::where('status', ImportStatus::COMPLETED)->count(),
+            'attention' => ImportLog::whereIn('id', $this->latestIds())
                 ->where(fn($q) => $q
-                    ->whereIn('status', [HadithImportStatus::PARTIAL, HadithImportStatus::FAILED])
-                    ->orWhere(fn($q) => $this->whereStatus($q, HadithImportStatus::STOPPED->value)))
+                    ->whereIn('status', [ImportStatus::PARTIAL, ImportStatus::FAILED])
+                    ->orWhere(fn($q) => $this->whereStatus($q, ImportStatus::STOPPED->value)))
                 ->count(),
-            'last'      => HadithImportLog::latest('id')->first(),
+            'last'      => ImportLog::latest('id')->first(),
         ];
     }
 
     public function latestIds(): array
     {
-        return HadithImportLog::selectRaw('MAX(id) as id')->groupBy('type', 'source', 'title')->pluck('id')->all();
+        return ImportLog::selectRaw('MAX(id) as id')->groupBy('type', 'source', 'title')->pluck('id')->all();
     }
 
     /** "Stopped" is not stored: it is a running import without recent progress. */
     private function whereStatus(Builder $query, string $status): Builder
     {
-        $limit = now()->subMinutes(HadithImportLog::STALE_AFTER_MINUTES);
+        $limit = now()->subMinutes(ImportLog::STALE_AFTER_MINUTES);
 
         return match ($status) {
-            HadithImportStatus::STOPPED->value => $query->where('status', HadithImportStatus::RUNNING)->where('updated_at', '<', $limit),
-            HadithImportStatus::RUNNING->value => $query->where('status', HadithImportStatus::RUNNING)->where('updated_at', '>=', $limit),
+            ImportStatus::STOPPED->value => $query->where('status', ImportStatus::RUNNING)->where('updated_at', '<', $limit),
+            ImportStatus::RUNNING->value => $query->where('status', ImportStatus::RUNNING)->where('updated_at', '>=', $limit),
             default                            => $query->where('status', $status),
         };
     }

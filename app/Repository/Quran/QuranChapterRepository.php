@@ -2,16 +2,12 @@
 namespace App\Repository\Quran;
 
 use App\Models\QuranChapter;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 class QuranChapterRepository implements QuranChapterInterface
 {
-    public function dataTable(): Builder
-    {
-        return QuranChapter::select('id', 'name', 'revelation', 'no_of_verses', 'is_active');
-    }
-
     public function find(int | string $id): ?QuranChapter
     {
         return QuranChapter::find($id);
@@ -31,11 +27,48 @@ class QuranChapterRepository implements QuranChapterInterface
         return $chapter->update(['is_active' => ! $chapter->is_active]);
     }
 
-    public function getAll(): Collection
+    public function getOptions(): Collection
     {
-        return QuranChapter::select('id', 'name')
-            ->active()
+        return QuranChapter::select('id', 'name', 'no_of_verses')
+            ->with('translations')
+            ->withCount('verses')
+            ->orderBy('id')
             ->get();
+    }
+
+    public function paginateForCms(array $filters, int $perPage): LengthAwarePaginator
+    {
+        return $this->forCms($filters)
+            ->with('translations')
+            ->withCount('verses')
+            ->when($filters['status'] ?? null, fn($q, $status) => $q->where('is_active', $status === 'active'))
+            ->orderBy('id')
+            ->paginate($perPage)
+            ->withQueryString();
+    }
+
+    public function getStats(array $filters = []): array
+    {
+        $chapters = $this->forCms($filters)->withCount('verses')->get();
+
+        return [
+            'total'      => $chapters->count(),
+            'active'     => $chapters->where('is_active', true)->count(),
+            'verses'     => $chapters->sum('verses_count'),
+            'incomplete' => $chapters->filter(fn(QuranChapter $chapter) => $chapter->verses_count < $chapter->no_of_verses)->count(),
+        ];
+    }
+
+    private function forCms(array $filters): Builder
+    {
+        return QuranChapter::query()
+            ->when($filters['revelation'] ?? null, fn($q, $revelation) => $q->where('revelation', $revelation))
+            ->when($filters['search'] ?? null, fn($q, $search) => ctype_digit($search)
+                ? $q->where('id', $search)
+                : $q->where(fn($q) => $q
+                    ->where('name', 'like', "%{$search}%")
+                    ->orWhereHas('translations', fn($q) => $q
+                        ->where(fn($q) => $q->where('name', 'like', "%{$search}%")->orWhere('name_tr', 'like', "%{$search}%")))));
     }
 
     public function getWithTranslations(): Collection

@@ -187,17 +187,18 @@ return new class extends Migration
         });
 
         // 5. Import log: one row for every run of any hadith import
-        Schema::create('hadith_import_logs', function (Blueprint $table) {
+        Schema::create('import_logs', function (Blueprint $table) {
             $table->id();
-            $table->string('type', 20)->comment('collections | books | chapters | verses');
-            $table->string('source', 20)->comment('sunnah | hadith | other');
+            $table->string('type', 20)->comment('ImportType: hadith collections | books | chapters | verses, quran_chapters | quran_verses');
+            $table->string('source', 20)->comment('ImportSource: sunnah | hadith | other | alquran');
             $table->string('title')->comment('Readable name, kept when the collection or book is deleted');
             $table->foreignId('hadith_collection_id')->nullable()->constrained('hadith_collections')->nullOnDelete();
             $table->foreignId('hadith_book_id')->nullable()->constrained('hadith_books')->nullOnDelete();
             $table->foreignId('hadith_chapter_id')->nullable()->constrained('hadith_chapters')->nullOnDelete();
+            $table->foreignId('quran_chapter_id')->nullable()->constrained('quran_chapters')->nullOnDelete();
 
             $table->string('status', 20)->comment('running | completed | partial | failed');
-            $table->unsignedInteger('total_parts')->nullable()->comment('Collections, books or pages, depending on type');
+            $table->unsignedInteger('total_parts')->nullable()->comment('Collections, books or Quran chapters, depending on type');
             $table->json('done_parts')->nullable()->comment('Also used to resume an import');
             $table->json('failed_parts')->nullable();
 
@@ -205,7 +206,7 @@ return new class extends Migration
             $table->unsignedInteger('updated_count')->default(0);
             $table->unsignedInteger('skipped_count')->default(0);
             $table->text('message')->nullable();
-            $table->json('results')->nullable()->comment('[{name, new, updated}], one per collection');
+            $table->json('results')->nullable()->comment('[{name, new, updated}], one per collection or Quran chapter');
             $table->json('issues')->nullable()->comment('[{reason, unit, count, refs}]');
 
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
@@ -223,7 +224,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('hadith_import_logs');
+        Schema::dropIfExists('import_logs');
         Schema::dropIfExists('hadith_verse_translations');
         Schema::dropIfExists('hadith_verses');
         Schema::dropIfExists('hadith_chapter_translations');
