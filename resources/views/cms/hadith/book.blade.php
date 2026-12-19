@@ -182,6 +182,10 @@
 
     @php
         $selected = $collections->firstWhere('id', $selectedCollectionId);
+        // For the import dialog: {source: [{id, name}]}. Built here because @json() breaks on commas.
+        $importOptions = $collections
+            ->groupBy(fn($collection) => $collection->type->value)
+            ->map(fn($group) => $group->map(fn($collection) => $collection->only('id', 'name')));
         $cards = [
             ['Books in this Collection', 'ti-book', 'primary', number_format($stats['total_books'])],
             ['Hadiths', 'ti-notes', 'success', $stats['total_hadiths'] ? number_format($stats['total_hadiths']) : '–'],
@@ -468,7 +472,7 @@
 @push('scripts')
     <script>
         const csrfToken = "{{ csrf_token() }}";
-        const importOptions = @json($collections->groupBy(fn($collection) => $collection->type->value)->map->map->only('id', 'name'));
+        const importOptions = @json($importOptions);
 
         $(document).ready(function() {
             $('#searchInput').on('input', function() {

@@ -48,6 +48,13 @@ function importBooks(string $type, ?int $collectionId = null)
     return test()->postJson(route('cms.hadith-books.import'), ['type' => $type, 'collection_id' => $collectionId]);
 }
 
+it('offers the imported collections of each source in the dialog', function () {
+    $options = $this->get(route('cms.hadith-books.index'))->assertOk()->getContent();
+
+    expect($options)->toContain('const importOptions = {"sunnah":[{"id":' . $this->shamail->id . ',')
+        ->toContain('"hadith":[{"id":' . $this->bukhari->id . ',"name":"Sahih Bukhari"}]');
+});
+
 it('imports the books of every collection of a source', function () {
     fakeSunnahBooks();
     importBooks('sunnah')->assertOk()->assertJson(['status' => true, 'new_count' => 4, 'updated_count' => 0]);
