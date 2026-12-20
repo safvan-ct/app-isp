@@ -10,8 +10,31 @@ class CollectionTexts
     /** @return array<string, array{name:string, writer?:string, description?:string}> By language */
     public static function for(string $slug): array
     {
-        return self::TEXTS[$slug] ?? [];
+        return self::TEXTS[self::SAME_AS[$slug] ?? $slug] ?? [];
     }
+
+    /** Slugs that a source uses for a collection that is in TEXTS under another slug. */
+    private const SAME_AS = [
+        // sunnah.com
+        'bukhari'         => 'sahih-bukhari',
+        'muslim'          => 'sahih-muslim',
+        'nasai'           => 'sunan-nasai',
+        'abudawud'        => 'abu-dawood',
+        'tirmidhi'        => 'al-tirmidhi',
+        'ibnmajah'        => 'ibn-e-majah',
+        'malik'           => 'muwatta-malik',
+        'ahmad'           => 'musnad-ahmad-ibn-hanbal',
+        'darimi'          => 'sunan-al-darimi',
+        'riyadussalihin'  => 'riyad-as-salihin',
+        'adab'            => 'al-adab-al-mufrad',
+        'bulugh'          => 'bulugh-al-maram',
+        'shamail'         => 'shamail-muhammadiyah',
+        'nawawi40'        => 'the-forty-hadith-of-imam-nawawi',
+        'qudsi40'         => 'the-forty-hadith-qudsi',
+        'shahwaliullah40' => 'the-forty-hadith-of-shah-waliullah',
+        // hadithapi.com
+        'musnad-ahmad'    => 'musnad-ahmad-ibn-hanbal',
+    ];
 
     private const TEXTS = [
         // hadithapi.com

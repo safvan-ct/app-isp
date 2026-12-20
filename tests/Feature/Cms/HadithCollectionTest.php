@@ -82,7 +82,11 @@ it('imports every page from sunnah.com', function () {
     $texts = $bukhari->translations->keyBy('lang');
     expect($texts['en']->description)->toBe("About Sahih al-Bukhari.\n\nSecond & last")
         ->and($texts['ar']->name)->toBe('عربي bukhari')
-        ->and($texts['ar']->description)->toBeNull(); // the API only repeats the English text
+        ->and($texts['ar']->description)->toBeNull() // the API only repeats the English text
+        // CollectionTexts knows it as "sahih-bukhari", and fills only what the API does not have.
+        ->and($texts['en']->only('name', 'writer'))->toBe(['name' => 'Sahih al-Bukhari', 'writer' => 'Muhammad ibn Ismail al Bukhari (194-256 AH)'])
+        ->and($texts['ar']->writer)->toBe('محمد بن إسماعيل البخاري (194-256 هـ)')
+        ->and($texts['ml']->name)->toBe('സ്വഹീഹ് അൽ-ബുഖാരി');
 });
 
 it('imports from hadithapi.com and from the JSON files', function () {
@@ -94,7 +98,9 @@ it('imports from hadithapi.com and from the JSON files', function () {
 
     $hadith = HadithCollection::where('type', 'hadith')->orderBy('priority')->get();
     expect($hadith->pluck('is_active', 'slug')->all())->toBe(['sahih-bukhari' => true, 'mishkat' => true, 'musnad-ahmad' => false])
-        ->and($hadith[0]->only('writer', 'total_hadith', 'has_books', 'has_chapters'))->toBe(['writer' => 'Imam Bukhari', 'total_hadith' => 7276, 'has_books' => true, 'has_chapters' => false]);
+        ->and($hadith[0]->only('writer', 'total_hadith', 'has_books', 'has_chapters'))->toBe(['writer' => 'Imam Bukhari', 'total_hadith' => 7276, 'has_books' => true, 'has_chapters' => false])
+        // CollectionTexts knows it as "musnad-ahmad-ibn-hanbal".
+        ->and($hadith[2]->translations->pluck('name', 'lang')->get('ml'))->toBe('മുസ്നാദ് അഹ്മദ് ഇബ്ന് ഹന്ബൽ');
 
     $other = HadithCollection::where('type', 'other')->get()->keyBy('slug');
     expect($other->keys()->sort()->values()->all())->toBe(collect(glob(database_path('hadees/*.json')))->map(fn($f) => basename($f, '.json'))->sort()->values()->all())
