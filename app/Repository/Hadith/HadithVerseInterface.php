@@ -35,4 +35,10 @@ interface HadithVerseInterface
 
     /** Numbers can repeat in a book: gives the first one. */
     public function getByBookAndNumber(string $hadithNumber, HadithBook $book, ?string $lang = null): HadithVerse;
+
+    /**
+     * A visible hadith in the visible books of a collection, with its book (id and slug).
+     * "8" finds "8 a" when there is no plain "8". When several books have the number, $preferredBookSlug comes first.
+     */
+    public function findInCollection(string $type, string $collectionSlug, string $hadithNumber, ?string $preferredBookSlug = null): ?HadithVerse;
 }

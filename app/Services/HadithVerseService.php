@@ -42,6 +42,16 @@ class HadithVerseService
         ];
     }
 
+    /** A hadith of any book of the collection, in the form of getVerse(). */
+    public function getVerseInCollection(string $type, string $collectionSlug, string $hadithNumber, array $filters): array
+    {
+        $verse = $this->hadithVerseRepository->findInCollection($type, $collectionSlug, $hadithNumber, $filters['book'] ?? null);
+
+        abort_if($verse === null, 404, 'Hadith not found.');
+
+        return $this->getVerse($verse->book->slug, $verse->hadith_number, $filters);
+    }
+
     public function getVerse(string $bookSlug, string $hadithNumber, array $filters): array
     {
         $lang = $filters['translation'] ?? null;

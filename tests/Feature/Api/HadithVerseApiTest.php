@@ -4,6 +4,7 @@ use App\Models\HadithBook;
 use App\Models\HadithBookTranslation;
 use App\Models\HadithChapter;
 use App\Models\HadithChapterTranslation;
+use App\Models\HadithCollection;
 use App\Models\HadithVerse;
 use App\Models\HadithVerseTranslation;
 use App\Models\User;
@@ -441,4 +442,71 @@ it('returns 404 for invalid hadith number or inactive verse', function () {
 
     $response = $this->getJson("/api/v1/hadith/books/{$book->slug}/hadiths/999");
     $response->assertStatus(404);
+});
+
+describe('a hadith by its number in a collection', function () {
+    beforeEach(function () {
+        $this->collection = HadithCollection::create(['type' => 'sunnah', 'slug' => 'muslim', 'name' => 'Sahih Muslim', 'is_active' => true]);
+
+        $this->addBook = fn(string $slug, int $priority, array $numbers, ?HadithCollection $collection = null) => tap(
+            createHadithBook(['hadith_collection_id' => ($collection ?? $this->collection)->id, 'name' => $slug, 'slug' => $slug, 'priority' => $priority, 'is_active' => true]),
+            fn(HadithBook $book) => collect($numbers)->each(fn($number, $i) => HadithVerse::create([
+                'hadith_book_id' => $book->id, 'hadith_number' => $number, 'text' => "{$slug} {$number}", 'sort' => $i, 'is_active' => true,
+            ]))
+        );
+
+        $this->find = fn(string $number, string $query = '', string $type = 'sunnah') => $this->getJson("/api/v1/hadith/collections/{$type}/muslim/hadiths/" . rawurlencode($number) . $query);
+    });
+
+    it('is found in any book', function () {
+        ($this->addBook)('first', 1, ['1', '2']);
+        ($this->addBook)('second', 2, ['3', '4']);
+
+        ($this->find)('4')->assertOk()
+            ->assertJsonPath('book.slug', 'second')
+            ->assertJsonPath('chapter', null)
+            ->assertJsonPath('verses.data.0.text', 'second 4');
+        ($this->find)('5')->assertNotFound();
+    });
+
+    it('finds "8 a" for "8", but a plain "8" wins', function () {
+        ($this->addBook)('first', 1, ['8 a', '8 b', '80', '9 a']);
+
+        ($this->find)('8')->assertOk()->assertJsonPath('verses.data.0.hadith_number', '8 a');
+        ($this->find)('8 b')->assertOk()->assertJsonPath('verses.data.0.hadith_number', '8 b');
+
+        ($this->addBook)('second', 2, ['9']);
+        ($this->find)('9')->assertOk()->assertJsonPath('verses.data.0.hadith_number', '9');
+    });
+
+    it('prefers the given book, then the order of the books, for a repeated number', function () {
+        ($this->addBook)('later', 2, ['5']);
+        ($this->addBook)('earlier', 1, ['5']);
+
+        ($this->find)('5')->assertJsonPath('book.slug', 'earlier');
+        ($this->find)('5', '?book=later')->assertJsonPath('book.slug', 'later');
+    });
+
+    it('does not mix collections with the same slug', function () {
+        $other = HadithCollection::create(['type' => 'hadith', 'slug' => 'muslim', 'name' => 'Sahih Muslim', 'is_active' => true]);
+        ($this->addBook)('other-source', 1, ['7'], $other);
+
+        ($this->find)('7')->assertNotFound();
+        ($this->find)('7', type: 'hadith')->assertOk()->assertJsonPath('book.slug', 'other-source');
+    });
+
+    it('is not found when the hadith, its book or its collection is switched off', function () {
+        $book = ($this->addBook)('first', 1, ['1', '2']);
+
+        HadithVerse::where('hadith_number', '1')->update(['is_active' => false]);
+        ($this->find)('1')->assertNotFound();
+        ($this->find)('2')->assertOk();
+
+        $book->update(['is_active' => false]);
+        ($this->find)('2')->assertNotFound();
+
+        $book->update(['is_active' => true]);
+        $this->collection->update(['is_active' => false]);
+        ($this->find)('2')->assertNotFound();
+    });
 });

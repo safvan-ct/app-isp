@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\GetCollectionHadithRequest;
 use App\Http\Requests\Api\GetHadithVerseRequest;
 use App\Http\Requests\Api\GetHadithVersesRequest;
 use App\Services\HadithVerseService;
@@ -43,5 +44,10 @@ class HadithVerseController extends Controller
         $filters = array_intersect_key($validated, array_flip(['translation', 'active']));
 
         return $this->hadithVerseService->getVerse($bookSlug, $hadithNumber, $filters);
+    }
+
+    public function showInCollection(GetCollectionHadithRequest $request, string $type, string $collectionSlug, string $hadithNumber): array
+    {
+        return $this->hadithVerseService->getVerseInCollection($type, $collectionSlug, $hadithNumber, $request->validated());
     }
 }

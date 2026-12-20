@@ -152,6 +152,32 @@ class HadithVerseRepository implements HadithVerseInterface
         return $query->orderBy('sort')->orderBy('id')->cursorPaginate($perPage);
     }
 
+    public function findInCollection(string $type, string $collectionSlug, string $hadithNumber, ?string $preferredBookSlug = null): ?HadithVerse
+    {
+        // Ids first: the index on book and number then finds the hadith without reading the whole table.
+        $bookIds = HadithBook::active()
+            ->whereHas('collection', fn($q) => $q->active()->where('type', $type)->where('slug', $collectionSlug))
+            ->orderBy('priority')
+            ->orderBy('id')
+            ->pluck('id');
+
+        return HadithVerse::select('id', 'hadith_book_id', 'hadith_number')
+            ->with('book:id,slug')
+            ->whereIn('hadith_book_id', $bookIds)
+            ->where(fn($q) => $this->whereNumber($q, $hadithNumber))
+            ->active()
+            ->inVisibleChapter()
+            ->orderBy('sort')
+            ->orderBy('id')
+            ->get()
+            ->sortBy([
+                fn($a, $b) => ($b->hadith_number === $hadithNumber) <=> ($a->hadith_number === $hadithNumber),
+                fn($a, $b) => ($b->book->slug === $preferredBookSlug) <=> ($a->book->slug === $preferredBookSlug),
+                fn($a, $b) => $bookIds->search($a->hadith_book_id) <=> $bookIds->search($b->hadith_book_id),
+            ])
+            ->first();
+    }
+
     public function getByBookAndNumber(string $hadithNumber, HadithBook $book, ?string $lang = null): HadithVerse
     {
         return HadithVerse::where('hadith_book_id', $book->id)

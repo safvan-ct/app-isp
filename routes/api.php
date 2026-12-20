@@ -18,6 +18,7 @@ Route::middleware('throttle:api')->prefix('v1')->group(function () {
 
     // Hadith API Routes
     Route::get('/hadith/collections', [HadithCollectionController::class, 'index']);
+    Route::get('/hadith/collections/{type}/{collection_slug}/hadiths/{hadees_number}', [HadithVerseController::class, 'showInCollection']);
     Route::get('/hadith/books', [HadithBookController::class, 'index']);
     Route::get('/hadith/books/{book_slug}/chapters', [HadithChapterController::class, 'index']);
     Route::get('/hadith/books/{book_slug}/chapters/{chapter_slug}/hadiths', [HadithVerseController::class, 'index']);

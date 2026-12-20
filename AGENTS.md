@@ -207,6 +207,7 @@ Base `/api/v1`. GET only, no login, 60 requests per minute per IP (per user when
 | `/quran/chapters/{slug}/verses` | common | 15 |
 | `/quran/chapters/{slug}/verses/{number}` | `translation` | – |
 | `/hadith/collections` | `type` (`sunnah`, `hadith`, `other`), `translation`, `per_page`, `cursor` | 15 |
+| `/hadith/collections/{type}/{slug}/hadiths/{number}` | `translation`, `book` (slug) | – |
 | `/hadith/books` | `book_name`, `collection` (slug), `type` + common | 10 |
 | `/hadith/books/{slug}/chapters` | `chapter_name`, `all`, `minimal` + common | 15 |
 | `/hadith/books/{slug}/chapters/{slug}/hadiths` | common | 3 |
@@ -232,6 +233,7 @@ Common: `translation` (language code), `active` (default true), `per_page` (1–
 /quran/…/verses                 {chapter, verses: {data: [verse], links, meta}}
 /quran/…/verses/{n}             {chapter, verses: {data: [verse]}}          ← array with one item
 /hadith/collections             {data: [collection], links, meta}
+/hadith/collections/…/hadiths/{n}  {book, chapter, verses: {data: [hadith]}}   ← from any book of the collection
 /hadith/books                   {data: [book], links, meta}
 /hadith/books/{b}/chapters      {chapters: {data: [chapter], links, meta}, book}   ← no "book" when minimal=1
 /hadith/…/chapters/{c}/hadiths  {book, chapter, verses: {data: [hadith], links, meta}}
@@ -246,6 +248,7 @@ Common: `translation` (language code), `active` (default true), `per_page` (1–
 - Quran and Hadith items have `translations` (an array). Course items have `translation` (one object) plus `arabic_title`.
 - `chapter_number` of chapters and hadiths is **text** (`1`, `5B`), as the source writes it, and can repeat inside a book. Use `id` or `slug` to tell chapters apart.
 - `hadith_number` is **text** (`1`, `8 a`, `4513, 4514`), can repeat inside a book and can be null. A lookup by number gives the first match. `hadith_chapter_id` is null for a hadith without chapter. `status` is the grading and `graded_by` who gave it.
+- A lookup in a collection also finds `8 a` for `8` when there is no plain `8`; a lookup in a book does not. When several books have the number, the book in `book` comes first, then the order of the books.
 - Hadiths come in the order of the source (`sort`). Those in a chapter that is switched off are left out.
 - A collection has `type, has_books, has_chapters, total_hadith, available_hadith` (from its source) and `book_count` (active books linked here). The same slug can exist in two types.
 - A hadith book has `number` (text: `1`, `35b`, `introduction`), `hadith_start`, `hadith_end` and `hadith_count` (the number of the source, or what is imported here when the source does not say) and `collection: {id, type, slug, name}`. The writer is on the collection.
