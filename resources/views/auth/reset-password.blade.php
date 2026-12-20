@@ -1,5 +1,7 @@
 @extends('layouts.cms-auth')
 
+@section('title', 'Reset Password')
+
 @section('content')
     <form method="POST" action="{{ route('password.store') }}" class="mt-3">
         @csrf

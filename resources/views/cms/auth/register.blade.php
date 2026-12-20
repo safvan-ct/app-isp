@@ -1,5 +1,7 @@
 @extends('layouts.cms-auth')
 
+@section('title', 'Sign Up')
+
 @section('content')
     <x-cms.auth-header header="Sign up" subheader="Enter your credentials to continue" />
 

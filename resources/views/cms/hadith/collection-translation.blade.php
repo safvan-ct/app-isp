@@ -3,11 +3,11 @@
 @push('styles')
     <style>
         .collection-banner-card {
-            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            background: var(--desert-banner);
             color: #ffffff;
             border-radius: 20px;
             padding: 1.75rem;
-            box-shadow: 0 10px 25px rgba(30, 27, 75, 0.25);
+            box-shadow: var(--desert-banner-shadow);
             position: relative;
             overflow: hidden;
         }
@@ -26,7 +26,7 @@
 
         .form-card {
             border-radius: 20px;
-            border: 1px solid #f0f0f0;
+            border: 1px solid var(--desert-dune);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
             background: #ffffff;
         }

@@ -11,7 +11,7 @@
         <style>
             .translation-item {
                 padding: 1rem;
-                border: 1px solid #dfe4ec;
+                border: 1px solid var(--desert-dune);
                 border-radius: 12px;
                 overflow-wrap: anywhere;
             }
@@ -44,23 +44,23 @@
                 border-radius: 8px;
                 font-weight: 600;
                 font-size: 0.8rem;
-                background: #f3f4f6;
-                color: #374151;
+                background: #F0EBE2;
+                color: #5A5146;
             }
 
             .badge-lang-en {
-                background: #e0e7ff;
-                color: #3730a3;
+                background: #F8ECE6;
+                color: #8C472A;
             }
 
             .badge-lang-ar {
-                background: #fef3c7;
-                color: #92400e;
+                background: #FBF0D9;
+                color: #7A5518;
             }
 
             .badge-lang-ml {
-                background: #dcfce7;
-                color: #166534;
+                background: #E3F0E4;
+                color: #256628;
             }
         </style>
     @endpush

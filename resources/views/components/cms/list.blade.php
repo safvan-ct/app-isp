@@ -13,9 +13,9 @@
     @push('styles')
         <style>
             .cms-list {
-                scroll-margin-top: 95px;
+                scroll-margin-top: calc(var(--cms-header) + 15px);
                 background: #fff;
-                border: 1px solid #dfe4ec;
+                border: 1px solid var(--desert-dune);
                 border-radius: 10px;
                 margin-bottom: 1.5rem;
             }
@@ -57,20 +57,20 @@
                 padding: 0.6rem 0.75rem;
                 font-size: 0.8rem;
                 font-weight: 600;
-                color: #4a5568;
-                background: #f6f8fb;
+                color: var(--desert-muted);
+                background: var(--desert-sand-soft);
                 white-space: nowrap;
             }
 
             .cms-list td {
                 padding: 0.7rem 0.75rem;
-                border-top: 1px solid #e8ecf2;
-                color: #2d3748;
+                border-top: 1px solid var(--desert-line);
+                color: var(--desert-night);
                 vertical-align: middle;
             }
 
             .cms-list tbody tr:hover {
-                background: #fafbfd;
+                background: var(--desert-sand-soft);
             }
 
             .cms-list tr>:first-child {
@@ -104,18 +104,18 @@
             }
 
             .cms-list .row-title {
-                color: #111936;
+                color: var(--desert-night);
                 font-weight: 600;
                 overflow-wrap: anywhere;
             }
 
             .cms-list a.row-title:hover {
-                color: #0f4c96;
+                color: var(--desert-terracotta-dark);
                 text-decoration: underline;
             }
 
             .cms-list .row-meta {
-                color: #5b6678;
+                color: var(--desert-muted);
                 font-size: 0.85rem;
             }
 
@@ -178,7 +178,7 @@
                     align-items: start;
                     gap: 0.5rem 0.75rem;
                     padding: 0.85rem 1rem;
-                    border-top: 1px solid #e8ecf2;
+                    border-top: 1px solid var(--desert-line);
                 }
 
                 .cms-list tbody td {

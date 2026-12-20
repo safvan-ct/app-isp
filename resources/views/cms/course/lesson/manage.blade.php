@@ -10,7 +10,7 @@
             z-index: 1060 !important;
         }
         .lesson-header-card {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            background: var(--desert-banner);
             color: #fff;
             border-radius: 12px;
             padding: 1.5rem;
@@ -19,19 +19,19 @@
         }
         .nav-tabs .nav-link {
             font-weight: 600;
-            color: #475569;
+            color: var(--desert-muted);
             border-radius: 8px 8px 0 0;
             padding: 0.75rem 1.25rem;
             transition: all 0.2s ease;
         }
         .nav-tabs .nav-link.active {
-            color: #2563eb;
+            color: var(--desert-terracotta);
             background-color: #fff;
-            border-color: #cbd5e1 #cbd5e1 #fff;
+            border-color: var(--desert-dune) var(--desert-dune) #fff;
         }
         .repeater-card {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background-color: var(--desert-sand-soft);
+            border: 1px solid var(--desert-dune);
             border-radius: 8px;
             padding: 1rem;
             margin-bottom: 0.75rem;

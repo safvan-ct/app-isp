@@ -1,5 +1,7 @@
 @extends('layouts.cms')
 
+@section('title', 'Dashboard')
+
 @section('content')
     @forelse ($groups as $title => $cards)
         <div class="d-flex justify-content-between align-items-center gap-2 mb-3">

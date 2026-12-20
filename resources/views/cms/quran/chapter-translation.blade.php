@@ -1,5 +1,7 @@
 @extends('layouts.cms')
 
+@section('title', 'Chapter Translations')
+
 @section('content')
     <x-cms.page-header title="Translations" :breadcrumb="[
         ['label' => 'Dashboard', 'link' => route('cms.dashboard')],

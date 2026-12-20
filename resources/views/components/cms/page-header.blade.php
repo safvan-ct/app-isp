@@ -1,5 +1,7 @@
 @props(['title', 'breadcrumb' => []])
 
+@section('title', $title)
+
 <div class="page-header">
     <div class="page-block">
         <div class="row align-items-center">

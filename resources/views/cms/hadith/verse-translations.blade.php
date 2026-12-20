@@ -3,11 +3,11 @@
 @push('styles')
     <style>
         .verse-banner-card {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background: var(--desert-banner);
             color: #ffffff;
             border-radius: 20px;
             padding: 1.75rem;
-            box-shadow: 0 10px 30px rgba(15, 52, 96, 0.35);
+            box-shadow: var(--desert-banner-shadow);
             position: relative;
             overflow: hidden;
         }
@@ -52,7 +52,7 @@
 
         .form-card {
             border-radius: 20px;
-            border: 1px solid #f0f0f0;
+            border: 1px solid var(--desert-dune);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
             background: #ffffff;
         }

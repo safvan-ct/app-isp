@@ -328,6 +328,8 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 - Helpers in `public/cms/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. For `<x-cms.list>`: `filterRows()` filters and pages by itself from `data-filter` fields (lists that are fully on the page; chapters filter on the server) and remembers filters, page and rows per page in `sessionStorage`, `toggleRow(input, url, token)` saves a switch without a reload. Use `ajaxError` in every custom error handler, so users see the field message.
 - `toggleActive(url)` is defined in `layouts/cms.blade.php` and calls `updateStatus`.
 - Hide buttons with `@can('update courses')`, and protect the controller too. `@can` alone protects nothing.
+- Tab title and icons: `layouts/partials/cms-head.blade.php` gives `Page name | Al-Athar CMS`. `<x-cms.page-header>` and `<x-cms.list-head>` set the name from their `title`; a page without them, or that needs another name, sets `@section('title', '...')` above its content (the first one wins).
+- Colours: `public/cms/css/theme.css` holds the desert palette of the website (`--desert-*`, same names and values as `isp-web/src/styles/global.css`) and puts it over the purchased `style.css` and `style-preset.css`, which stay unchanged. It belongs to `<body data-pc-preset="desert">` in both CMS layouts. In views use the variables (`var(--desert-dune)`, `var(--desert-banner)` for a dark banner) or the Bootstrap classes, no own hex colours. No white text on `--desert-gold` (contrast too low): use `--desert-gold-dark` or `--desert-terracotta`. If the palette of the website changes, change this file too.
 - Assets in `public/cms` are plain files with no build step. Vite and Tailwind are installed, but the CMS does not use them.
 - The imports of Quran chapters, hadith collections and books run at once and answer with `status`, `message`, `warnings`. The imports of Quran verses, hadith chapters and hadiths run in the background and answer 202 with `message` and `log_id`; the dialog then opens Import Logs, where staff click Reload to see the progress. `runImport(button)` in `custom.js` starts any import from a button (`data-import`, `data-choice`, `data-after`, `data-confirm`). `importOne(button)` does it for one collection from the details in Import Logs and shows the answer in its place. `resetCounts(button)` is behind "Reset Counts" beside the Hadith title of the dashboard: it posts to `hadith-books/reset-counts`. The Quran has no stored counts, so it has no such button.
 
@@ -439,6 +441,6 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 - `SetLocale` and the sidebar mention roles that are never seeded (`topic staff`, `hadith staff`, `quran staff`).
 
 **Leftovers**
-- Missing files: `public/img/user.png`, `public/assets/css/style-ml.css` (404 on page load).
+- Missing file: `public/assets/css/style-ml.css` (404 on page load).
 - Unused: `database/topics`, `database/topic-json`, parts of `app/Helper.php`, the `razorpay` package.
 - `UserSeeder` creates accounts with a shared default password. Change them on any public server.

@@ -6,6 +6,8 @@
 --}}
 @props(['title', 'stats'])
 
+@section('title', $title)
+
 @push('styles')
     <style>
         .list-page {
@@ -17,7 +19,7 @@
             font-size: 1.5rem;
             font-weight: 700;
             line-height: 1.3;
-            color: #111936;
+            color: var(--desert-night);
             margin: 0;
         }
 
@@ -32,17 +34,17 @@
             display: block;
             padding: 1rem 1.25rem;
             background: #fff;
-            border: 1px solid #dfe4ec;
+            border: 1px solid var(--desert-dune);
             border-radius: 10px;
             text-align: left;
-            color: #4a5568;
+            color: var(--desert-muted);
             font-weight: 500;
         }
 
         .list-stats a:hover,
         .list-stats button:hover {
             border-color: var(--bs-primary);
-            color: #0f4c96;
+            color: var(--desert-terracotta-dark);
         }
 
         .list-stats strong {
@@ -50,7 +52,7 @@
             font-size: 1.6rem;
             line-height: 1.25;
             font-weight: 700;
-            color: #111936;
+            color: var(--desert-night);
             font-variant-numeric: tabular-nums;
         }
 

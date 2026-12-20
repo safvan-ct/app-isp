@@ -1,5 +1,7 @@
 @extends('layouts.cms')
 
+@section('title', 'Account Settings')
+
 @section('content')
     <x-cms.alert type="success" />
     <x-cms.alert type="error" />

@@ -2,13 +2,12 @@
 <html lang="en">
 
 <head>
-    <title>{{ config('app.name') }}</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <link rel="icon" href="{{ asset('img/favicon.ico') }}" type="image/x-icon" />
+    @include('layouts.partials.cms-head')
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Roboto:wght@400;500;700&display=swap"
         id="main-font-link" />
     <link rel="stylesheet" href="{{ asset('cms/fonts/phosphor/duotone/style.css') }}" />
@@ -24,6 +23,7 @@
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+    <link rel="stylesheet" href="{{ asset('cms/css/theme.css') }}?v={{ filemtime(public_path('cms/css/theme.css')) }}" />
 
     <style>
         .choices__list--dropdown,
@@ -35,7 +35,7 @@
     @stack('styles')
 </head>
 
-<body>
+<body data-pc-preset="desert">
     @php
         $route = Route::currentRouteName();
     @endphp
@@ -250,86 +250,60 @@
         </div>
     </nav>
 
+    @php
+        $userName = Auth::user()->name;
+        $userRole = Auth::user()->getRoleNames()->first();
+    @endphp
+
     <header class="pc-header">
         <div class="header-wrapper">
-            <div class="me-auto pc-mob-drp">
-                <ul class="list-unstyled">
-                    <li class="pc-h-item header-mobile-collapse">
-                        <a href="#" class="pc-head-link head-link-secondary ms-0" id="sidebar-hide">
-                            <i class="ti ti-menu-2"></i>
-                        </a>
-                    </li>
-                    <li class="pc-h-item pc-sidebar-popup">
-                        <a href="#" class="pc-head-link head-link-secondary ms-0" id="mobile-collapse">
-                            <i class="ti ti-menu-2"></i>
-                        </a>
-                    </li>
-                    <li class="dropdown pc-h-item d-inline-flex d-md-none">
-                        <a class="pc-head-link head-link-secondary dropdown-toggle arrow-none m-0"
-                            data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false"
-                            aria-expanded="false">
-                            <i class="ti ti-search"></i>
-                        </a>
-                        <div class="dropdown-menu pc-h-dropdown drp-search">
-                            <form class="px-3">
-                                <div class="mb-0 d-flex align-items-center">
-                                    <i data-feather="search"></i>
-                                    <input type="search" class="form-control border-0 shadow-none"
-                                        placeholder="Search here. . ." />
-                                </div>
-                            </form>
+            <ul class="list-unstyled me-auto">
+                <li class="pc-h-item header-mobile-collapse">
+                    <button type="button" class="pc-head-link" id="sidebar-hide" aria-label="Show or hide the menu">
+                        <i class="ti ti-menu-2"></i>
+                    </button>
+                </li>
+                <li class="pc-h-item pc-sidebar-popup">
+                    <button type="button" class="pc-head-link" id="mobile-collapse" aria-label="Open the menu">
+                        <i class="ti ti-menu-2"></i>
+                    </button>
+                </li>
+            </ul>
+
+            <ul class="list-unstyled">
+                <li class="dropdown pc-h-item">
+                    <button type="button" class="profile-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+                        aria-label="Account menu of {{ $userName }}">
+                        <span class="profile-avatar" aria-hidden="true">{{ Str::upper(Str::substr($userName, 0, 1)) }}</span>
+                        <span class="profile-text d-none d-md-block">
+                            <span class="profile-name" dir="auto">{{ $userName }}</span>
+                            <span class="profile-role">{{ $userRole }}</span>
+                        </span>
+                        <i class="ti ti-chevron-down d-none d-md-block"></i>
+                    </button>
+
+                    <div class="dropdown-menu dropdown-menu-end pc-h-dropdown profile-menu">
+                        <div class="profile-text d-md-none">
+                            <span class="profile-name" dir="auto">{{ $userName }}</span>
+                            <span class="profile-role">{{ $userRole }}</span>
                         </div>
-                    </li>
-                    <li class="pc-h-item d-none d-md-inline-flex">
-                        <form class="header-search">
-                            <i data-feather="search" class="icon-search"></i>
-                            <input type="search" class="form-control" placeholder="Search here. . ." />
-                            <button class="btn btn-light-secondary btn-search">
-                                <i class="ti ti-adjustments-horizontal"></i>
+
+                        <a href="{{ route('cms.profile.edit') }}" class="dropdown-item">
+                            <i class="ti ti-settings"></i>
+                            <span>Account Settings</span>
+                        </a>
+
+                        <form method="POST" action="{{ route('cms.logout') }}">
+                            @csrf
+
+                            <button type="submit" class="dropdown-item">
+                                <i class="ti ti-logout"></i>
+                                <span>Logout</span>
                             </button>
                         </form>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="ms-auto">
-                <ul class="list-unstyled">
-                    <li class="dropdown pc-h-item header-user-profile">
-                        <a class="pc-head-link head-link-primary dropdown-toggle arrow-none me-0"
-                            data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false"
-                            aria-expanded="false">
-                            <img src="{{ asset('img/user.png') }}" alt="user-image" class="user-avtar" />
-                            <span><i class="ti ti-settings"></i></span>
-                        </a>
-
-                        <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
-                            <div class="dropdown-header">
-                                <h4>Hi, <span class="small text-muted">{{ Auth::user()->name }}</span></h4>
-                                <p class="text-muted text-capitalize">{{ Auth::user()->getRoleNames()->first() }}</p>
-                                <hr />
-
-                                <div class="profile-notification-scroll position-relative"
-                                    style="max-height: calc(100vh - 280px)">
-                                    <a href="{{ route('cms.profile.edit') }}" class="dropdown-item">
-                                        <i class="ti ti-settings"></i>
-                                        <span>Account Settings</span>
-                                    </a>
-
-                                    <form method="POST" action="{{ route('cms.logout') }}">
-                                        @csrf
-
-                                        <a href="javascript:void(0);" class="dropdown-item"
-                                            onclick="event.preventDefault(); this.closest('form').submit();">
-                                            <i class="ti ti-logout"></i>
-                                            <span>Logout</span>
-                                        </a>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+                    </div>
+                </li>
+            </ul>
         </div>
     </header>
 
@@ -368,8 +342,6 @@
             dark: "{{ asset('img/logo.png') }}",
             light: "{{ asset('img/logo.png') }}"
         };
-
-        preset_change('preset-1');
     </script>
 
     @stack('scripts')

@@ -19,7 +19,7 @@
     <style>
         .source-option {
             cursor: pointer;
-            border: 1px solid #d5dae3;
+            border: 1px solid var(--desert-dune);
         }
 
         .btn-check:checked+.source-option {

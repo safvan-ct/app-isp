@@ -29,12 +29,12 @@
                 flex-shrink: 0;
                 gap: 0.35rem;
                 background: #fff;
-                color: #111936;
+                color: var(--desert-night);
             }
 
             .banner-back:hover {
-                background: #dfe4ec;
-                color: #111936;
+                background: var(--desert-dune);
+                color: var(--desert-night);
             }
 
             .banner-back:focus-visible {
