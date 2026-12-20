@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{{ asset('cms/css/style.css') }}" id="main-style-link" />
     <link rel="stylesheet" href="{{ asset('cms/css/style-preset.css') }}" />
     <link rel="stylesheet" href="{{ asset('cms/css/theme.css') }}?v={{ filemtime(public_path('cms/css/theme.css')) }}" />
+    <link rel="stylesheet" href="{{ asset('cms/css/mobile.css') }}?v={{ filemtime(public_path('cms/css/mobile.css')) }}" />
 </head>
 
 <body data-pc-preset="desert">

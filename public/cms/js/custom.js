@@ -13,6 +13,30 @@ toastr.options = {
     timeOut: 5000, // 5 seconds
 };
 
+// On phones mobile.css shows each row of a table as a block: give the cells the name of their column
+function labelCells(table) {
+    const names = [...table.querySelectorAll("thead tr:last-child th")].map((th) =>
+        th.querySelector(".visually-hidden") ? "" : th.textContent.trim(),
+    );
+
+    table.classList.add("as-blocks");
+    table.querySelectorAll("tbody tr").forEach((row) => {
+        [...row.cells].forEach((cell, i) => {
+            if (cell.colSpan === 1 && names[i]) cell.dataset.label = names[i];
+        });
+    });
+}
+
+$(document).on("draw.dt", (event) => labelCells(event.target));
+
+$(function () {
+    document.querySelectorAll(".log-table").forEach(labelCells);
+
+    // The button of the open page, when it is outside the screen
+    const page = document.querySelector(".app-pages .active");
+    if (page) page.parentElement.scrollLeft = page.offsetLeft - 60;
+});
+
 // Best message for a failed request: field errors first, so a 422 says what to fix
 function ajaxError(xhr, fallback = "Server error. Please try again.") {
     const res = xhr.responseJSON || {};

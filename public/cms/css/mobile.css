@@ -1,0 +1,338 @@
+/* =======================================================
+   THE CMS AS AN APP: phones and tablets, up to 1024px
+   (from there style.css shows the sidebar). Loaded after theme.css.
+   Same design as .app-tab-bar and .app-sheet of isp-web.
+   Layers: tabs 1024 < top bar 1025 < sheet 1045 < dialog 1055
+   ======================================================= */
+@media (min-width: 1025px) {
+  .app-title,
+  .app-pages,
+  .app-tabs,
+  .app-sheet {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --cms-header: calc(56px + env(safe-area-inset-top, 0px));
+    --cms-tabs: calc(60px + env(safe-area-inset-bottom, 0px));
+    --cms-side: max(15px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The tabs and "More" take the place of the sidebar */
+  .pc-sidebar {
+    display: none;
+  }
+
+  /* Top bar */
+  [data-pc-preset=desert] .pc-header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  [data-pc-preset=desert] .pc-header .header-wrapper {
+    min-width: 0;
+    padding: 0 var(--cms-side);
+  }
+  .app-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .app-title span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--desert-night);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .app-back {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -12px;
+    border-radius: 50%;
+    color: var(--desert-night);
+    font-size: 1.5rem;
+  }
+  .app-back:active {
+    background: var(--desert-dune);
+  }
+
+  /* The page: its title and path are in the top bar */
+  [data-pc-preset=desert] .pc-container {
+    padding-bottom: calc(var(--cms-tabs) + var(--cms-header));
+  }
+  [data-pc-preset=desert] .pc-container .pc-content {
+    padding: 15px var(--cms-side);
+  }
+  .pc-container .page-header,
+  .list-page h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  [data-pc-preset=desert] .pc-container .page-header + .row {
+    padding-top: 0;
+  }
+
+  /* Pages of the open part */
+  .app-pages {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 calc(-1 * var(--cms-side)) 1rem;
+    padding: 0 var(--cms-side);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .app-pages::-webkit-scrollbar {
+    display: none;
+  }
+  .app-pages a {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 1rem;
+    border: 1px solid var(--desert-dune);
+    border-radius: 20px;
+    background: var(--desert-sand-card);
+    color: var(--desert-muted);
+    font-weight: 600;
+  }
+  .app-pages a.active {
+    border-color: var(--desert-terracotta);
+    background: var(--desert-terracotta);
+    color: #fff;
+  }
+
+  /* Tabs */
+  .app-tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1024;
+    display: flex;
+    justify-content: center;
+    height: var(--cms-tabs);
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    border-top: 1px solid var(--desert-dune);
+    background: var(--desert-sand-card);
+  }
+  .app-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--desert-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .app-tab i {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 28px;
+    border-radius: 14px;
+    font-size: 1.35rem;
+  }
+  .app-tab.active {
+    color: var(--desert-terracotta);
+  }
+  .app-tab.active i,
+  .app-tab:active i {
+    background: var(--desert-dune);
+  }
+
+  /* "More" */
+  .app-sheet.offcanvas.offcanvas-bottom {
+    height: auto;
+    max-height: 85vh;
+    border-top: 0;
+    border-radius: 18px 18px 0 0;
+  }
+  .app-sheet .offcanvas-header {
+    padding: 1rem 1.25rem 0.5rem;
+  }
+  .app-sheet .offcanvas-body {
+    padding: 0 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  .app-sheet-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--desert-night);
+    font-weight: 500;
+    text-align: left;
+  }
+  .app-sheet-link i {
+    color: var(--desert-muted);
+    font-size: 1.35rem;
+  }
+  .app-sheet-link.active,
+  .app-sheet-link.active i {
+    color: var(--desert-terracotta);
+  }
+  .app-sheet-link.active,
+  .app-sheet-link:active {
+    background: var(--desert-sand);
+  }
+
+  /* Below 16px an iPhone zooms in on a field */
+  [data-pc-preset=desert] :is(input, select, textarea, .form-control, .form-select, .choices__input) {
+    font-size: 16px;
+  }
+
+  #toast-container {
+    top: calc(var(--cms-header) + 8px);
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Rows of a table as blocks. custom.js gives the class and the column names */
+  .table-responsive:has(> .as-blocks),
+  .table-responsive:has(.as-blocks) {
+    overflow-x: visible;
+  }
+  .as-blocks,
+  .as-blocks tbody,
+  .as-blocks tr,
+  .as-blocks td {
+    display: block;
+    width: 100% !important;
+  }
+  .as-blocks thead {
+    display: none;
+  }
+  .as-blocks tbody tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--desert-dune);
+  }
+  .as-blocks tbody tr:last-child {
+    border-bottom: 0;
+  }
+  [data-pc-preset=desert] table.as-blocks > tbody > tr > td {
+    position: relative;
+    min-height: 2.1rem;
+    padding: 0.35rem 1rem;
+    border: 0;
+    box-shadow: none;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  [data-pc-preset=desert] table.as-blocks > tbody > tr > td[data-label] {
+    padding-left: calc(35% + 0.5rem);
+  }
+  .as-blocks td[data-label]::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 1rem;
+    width: calc(35% - 1rem);
+    color: var(--desert-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    overflow-wrap: break-word;
+  }
+
+  /* Search, filter and buttons above a DataTable */
+  .dataTables_wrapper .dataTables_length,
+  .dataTables_wrapper .dataTables_info {
+    margin-bottom: 0.5rem;
+    text-align: left !important;
+  }
+  .dataTables_wrapper > .row > div {
+    flex-wrap: wrap;
+  }
+  .dataTables_wrapper .dataTables_filter,
+  .dataTables_wrapper .dataTables_filter label,
+  .dataTables_wrapper .selectFilter {
+    width: 100% !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+  .dataTables_wrapper .dataTables_filter input {
+    display: block !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  .dataTables_wrapper .pagination {
+    flex-wrap: wrap;
+    justify-content: center !important;
+  }
+
+  /* Tabs inside a page (Lesson Studio): swipe instead of four rows */
+  .pc-content .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pc-content .nav-tabs .nav-link {
+    white-space: nowrap;
+  }
+
+  /* Dialogs come up from the bottom */
+  .modal .modal-dialog {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 100%;
+    margin: 0;
+  }
+  .modal.fade .modal-dialog {
+    transform: translateY(100%);
+  }
+  .modal.show .modal-dialog {
+    transform: none;
+  }
+  .modal .modal-content {
+    width: 100%;
+    max-height: calc(100vh - env(safe-area-inset-top, 0px) - 24px);
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 24px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 18px 18px 0 0 !important;
+  }
+  .modal .modal-header,
+  .modal .modal-footer {
+    position: sticky;
+    z-index: 3;
+    background: var(--desert-sand-card);
+  }
+  .modal .modal-header {
+    top: 0;
+  }
+  .modal .modal-footer {
+    bottom: 0;
+  }
+}

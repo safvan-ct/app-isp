@@ -1,0 +1,16 @@
+{
+  "id": "/cms",
+  "name": "Al-Athar CMS",
+  "short_name": "Athar CMS",
+  "description": "Manage the Quran, hadiths and courses of Al-Athar",
+  "start_url": "dashboard",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#F7F3EB",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "../img/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../img/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

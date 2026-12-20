@@ -2,6 +2,14 @@
 
 @section('title', $title)
 
+@php
+    // The back arrow on phones: one step up, but not from a main page to the dashboard
+    $back = collect($breadcrumb)->pluck('link')->filter()->last();
+@endphp
+@if ($back && $back !== route('cms.dashboard'))
+    @section('back', $back)
+@endif
+
 <div class="page-header">
     <div class="page-block">
         <div class="row align-items-center">
