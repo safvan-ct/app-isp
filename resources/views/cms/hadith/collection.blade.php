@@ -139,7 +139,7 @@
                         @endif
                     </td>
                     <td class="menu">
-                        @canany(['view hadith-collection-translations', 'update hadith-collection'])
+                        @canany(['view hadith-collection-translations', 'update hadith-collection', 'delete hadith-collection'])
                             <x-cms.row-menu :label="$collection->name">
                                 @can('view hadith-collection-translations')
                                     <li><a class="dropdown-item"
@@ -148,6 +148,12 @@
                                 @can('update hadith-collection')
                                     <li><button type="button" class="dropdown-item"
                                             onclick="openCollectionModal({{ json_encode($collection->only('id', 'name', 'slug', 'writer', 'priority')) }})">Edit</button></li>
+                                @endcan
+                                @can('delete hadith-collection')
+                                    <li><button type="button" class="dropdown-item text-danger" data-url="{{ route('cms.hadith-collections.destroy', $collection->id) }}"
+                                            data-name="{{ $collection->name }} ({{ $collection->type->label() }})"
+                                            data-content="{{ number_format($collection->books_count) }} books, {{ number_format($collection->chapter_count) }} chapters and {{ number_format($collection->imported_hadith_count) }} hadiths"
+                                            onclick="openDeleteModal(this)">Delete</button></li>
                                 @endcan
                             </x-cms.row-menu>
                         @endcanany
@@ -243,6 +249,26 @@
             </form>
         </div>
     </div>
+
+    @can('delete hadith-collection')
+        <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header border-0 pb-0 pt-4 px-4">
+                        <h4 class="modal-title fw-bold text-dark" id="deleteModalTitle"></h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <p class="mb-0">This deletes <strong id="deleteModalContent"></strong>, with their translations. It cannot be undone.</p>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 pb-4 px-4 d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" id="deleteSubmitBtn" class="btn btn-danger rounded-3 px-4" onclick="deleteCollection(this)">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endcan
 @endsection
 
 @push('scripts')
@@ -304,6 +330,36 @@
                 },
                 error: function(xhr) {
                     toastr.error(ajaxError(xhr, 'Failed to save the collection.'));
+                }
+            });
+        }
+
+        function openDeleteModal(button) {
+            $('#deleteModalTitle').text(`Delete ${button.dataset.name}?`);
+            $('#deleteModalContent').text(button.dataset.content);
+            $('#deleteSubmitBtn').data('url', button.dataset.url);
+            $('#deleteModal').modal('show');
+        }
+
+        function deleteCollection(button) {
+            button.disabled = true;
+            button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Deleting...';
+
+            $.ajax({
+                url: $(button).data('url'),
+                type: 'DELETE',
+                data: {
+                    _token: csrfToken
+                },
+                success: function(response) {
+                    $('#deleteModal').modal('hide');
+                    toastr.success(response.message);
+                    reloadSoon();
+                },
+                error: function(xhr) {
+                    button.disabled = false;
+                    button.textContent = 'Delete';
+                    toastr.error(ajaxError(xhr, 'Failed to delete the collection.'));
                 }
             });
         }

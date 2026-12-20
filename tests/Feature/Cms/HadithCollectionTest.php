@@ -6,6 +6,9 @@ use App\Models\HadithBook;
 use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use App\Models\HadithCollectionTranslation;
+use App\Models\HadithVerse;
+use App\Models\ImportLog;
+use App\Models\LessonReferenceHadith;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Support\Facades\Http;
@@ -291,4 +294,36 @@ it('lets Hadith Admin manage collections', function () {
 
     $this->get(route('cms.hadith-collections.index'))->assertOk()->assertSee('Import Collections');
     importCollections('other')->assertOk();
+});
+
+it('deletes a collection with its books and hadiths, unless an import or a lesson needs it', function () {
+    actingAsDeveloper();
+    [$book, $other] = array_map(function (string $type) {
+        $collection = HadithCollection::create(['type' => $type, 'slug' => 'a', 'name' => 'A']);
+        $book       = createHadithBook(['hadith_collection_id' => $collection->id, 'name' => 'B', 'slug' => "{$type}-b"]);
+        HadithVerse::create(['hadith_book_id' => $book->id, 'hadith_number' => '1', 'text' => 't']);
+
+        return $book;
+    }, ['other', 'sunnah']);
+    $url = route('cms.hadith-collections.destroy', $book->hadith_collection_id);
+
+    $log = ImportLog::create(['type' => 'verses', 'source' => 'other', 'title' => 'All collections', 'status' => 'running', 'started_at' => now()]);
+    $this->deleteJson($url)->assertUnprocessable()->assertSee('waiting or running');
+    $log->update(['status' => 'completed']);
+
+    $course    = App\Models\Course::create(['slug' => 'c', 'type' => 'beginner']);
+    $lesson    = $course->chapters()->create(['slug' => 'c'])->lessons()->create(['slug' => 'l']);
+    $reference = LessonReferenceHadith::create(['lesson_reference_id' => App\Models\LessonReference::create(['lesson_id' => $lesson->id, 'title' => 'T'])->id, 'hadith_verse_id' => $book->verses()->value('id'), 'verse_no' => 1]);
+    $this->deleteJson($url)->assertUnprocessable()->assertSee('1 reference(s)');
+    $reference->delete();
+
+    $this->deleteJson($url)->assertOk();
+    expect(HadithCollection::pluck('id')->all())->toBe([$other->hadith_collection_id])
+        ->and(HadithBook::pluck('id')->all())->toBe([$other->id])
+        ->and(HadithVerse::pluck('hadith_book_id')->all())->toBe([$other->id]);
+
+    $admin = User::factory()->create(['role' => 'Hadith Admin']);
+    $admin->assignRole('Hadith Admin');
+    $this->actingAs($admin)->deleteJson(route('cms.hadith-collections.destroy', $other->hadith_collection_id))->assertForbidden();
+    $this->get(route('cms.hadith-collections.index'))->assertOk()->assertDontSee('openDeleteModal(this)', false);
 });

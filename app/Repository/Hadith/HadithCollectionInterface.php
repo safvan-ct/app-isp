@@ -13,6 +13,12 @@ interface HadithCollectionInterface
     public function update(array $data, HadithCollection $collection): bool;
     public function status(HadithCollection | string $collection): bool;
 
+    /** Deletes its books, chapters, hadiths and their translations too. Check countLessonReferences() first. */
+    public function destroy(HadithCollection $collection): bool;
+
+    /** How many lesson references point to hadiths of this collection. They would be deleted with it. */
+    public function countLessonReferences(HadithCollection $collection): int;
+
     /**
      * Count what is really imported and store it: book_count, chapter_count and imported_hadith_count of the collection,
      * and chapter_count, imported_hadith_count and the hadith_count of the chapters for the given books.

@@ -146,23 +146,23 @@ it('imports from hadithapi.com, where book 0 gives the whole collection and an e
 });
 
 it('imports from a JSON file', function () {
-    $collection = HadithCollection::create(['type' => 'other', 'slug' => 'the-forty-hadith-qudsi', 'name' => 'Qudsi', 'has_books' => true]);
-    $book       = createHadithBook(['hadith_collection_id' => $collection->id, 'number' => '0', 'name' => 'Forty', 'slug' => 'qudsi-0']);
+    $collection = HadithCollection::create(['type' => 'other', 'slug' => 'sunan-al-darimi', 'name' => 'Darimi', 'has_books' => true]);
+    $book       = createHadithBook(['hadith_collection_id' => $collection->id, 'number' => '1', 'name' => 'Purification', 'slug' => 'darimi-1']);
 
     importHadiths('other')->assertAccepted();
-    expect(hadithLog()->new_count)->toBe(40)
+    expect(hadithLog()->new_count)->toBe(510)
         ->and($book->verses()->orderBy('sort')->first()->hadith_number)->toBe('1');
 
     // Without chapters the API lists the hadiths of the book.
-    $this->getJson('/api/v1/hadith/books/qudsi-0/hadiths?per_page=2&translation=en')->assertOk()
+    $this->getJson('/api/v1/hadith/books/darimi-1/hadiths?per_page=2&translation=en')->assertOk()
         ->assertJsonCount(2, 'verses.data')
-        ->assertJsonPath('book.slug', 'qudsi-0')
+        ->assertJsonPath('book.slug', 'darimi-1')
         ->assertJsonPath('verses.data.1.hadith_number', '2')
         ->assertJsonPath('verses.data.1.hadith_chapter_id', null)
         ->assertJsonPath('verses.data.1.graded_by', null);
-    $this->getJson('/api/v1/hadith/books/qudsi-0/hadiths/3')->assertOk()->assertJsonPath('chapter', null);
+    $this->getJson('/api/v1/hadith/books/darimi-1/hadiths/3')->assertOk()->assertJsonPath('chapter', null);
     $this->getJson('/api/v1/hadith/books/nothing/hadiths')->assertNotFound();
-    $this->getJson('/api/v1/hadith/books/qudsi-0/hadiths?per_page=0')->assertUnprocessable();
+    $this->getJson('/api/v1/hadith/books/darimi-1/hadiths?per_page=0')->assertUnprocessable();
 });
 
 it('hides the hadiths of a chapter that is switched off', function () {

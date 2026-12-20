@@ -22,7 +22,7 @@ it('lists and filters the logs, and shows a cut-off import as stopped', function
     expect($log->displayStatus())->toBe(ImportStatus::STOPPED);
 
     $url = fn(array $filters = []) => route('cms.import-logs.index', $filters);
-    $this->get($url())->assertOk()->assertSeeInOrder(['Cut off', 'All collections'])->assertSee('10 new');
+    $this->get($url())->assertOk()->assertSeeInOrder(['Cut off', 'All collections'])->assertSee(count(glob(database_path('hadees/*.json'))) . ' new');
     $this->get($url(['status' => 'stopped']))->assertSee('Cut off')->assertDontSee('All collections');
     $this->get($url(['status' => 'running']))->assertDontSee('Cut off');
     $this->get($url(['type' => 'collections', 'search' => 'all']))->assertSee('All collections')->assertDontSee('Cut off');

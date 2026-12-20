@@ -94,7 +94,8 @@
             }
 
             .cms-list .switch {
-                width: 80px;
+                width: 110px;
+                white-space: nowrap;
             }
 
             .cms-list .menu {
@@ -138,6 +139,7 @@
             }
 
             .cms-list .form-switch {
+                display: flex; /* the switch floats, so a text below it would slide under it */
                 margin: 0;
                 min-height: 0;
             }
@@ -145,8 +147,13 @@
             .cms-list .form-switch .form-check-input {
                 width: 2.5em;
                 height: 1.3em;
+                flex-shrink: 0;
                 margin-top: 0;
                 cursor: pointer;
+            }
+
+            .cms-list .switch .row-meta {
+                margin-top: 0.25rem;
             }
 
             @media (max-width: 767.98px) {

@@ -271,7 +271,7 @@ Parent → child links below cascade on delete unless noted: **deleting a course
 quran_chapters ─┬─ quran_chapter_translations
                 └─ quran_verses ── quran_verse_translations
 hadith_collections ─┬─ hadith_collection_translations
-                    └─ hadith_books                (a collection with books cannot be deleted)
+                    └─ hadith_books                (restrict: HadithCollectionRepository::destroy() deletes the books first)
 hadith_books ─┬─ hadith_book_translations
               ├─ hadith_chapters ─┬─ hadith_chapter_translations
               │                   └─ hadith_verses ── hadith_verse_translations
@@ -312,6 +312,7 @@ Permission names are `{action} {entity}`, with actions `view store update active
 | Courses, chapters, lessons | plural: `view courses` | plural: `update courses` |
 | Their translations | `view lessons-translations` | `update lessons-translation` |
 | Import log (Quran and hadith) | `view import-logs` | none |
+| Deleting a hadith collection | – | `delete hadith-collection`, given to no role: Developer and Owner pass anyway |
 | Settings | `view settings` | `update settings` |
 
 The seeder runs only on an empty database. A new permission goes into the seeder only, not into a migration. For a database that is not going to be reset, give the user the SQL, followed by `php artisan permission:cache-reset`.
@@ -321,7 +322,7 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 - Extend `layouts.cms`; push scripts to the `scripts` stack.
 - Components: `<x-cms.page-header>`, `<x-cms.table :headers="[]">`, `<x-cms.modal>`, `<x-cms.button>`, `<x-cms.alert>`, `<x-cms.input>`, `<x-cms.stat-card>` (number cards of the dashboard and Import Logs; the dashboard shows a card only with the `view` permission of its screen), `<x-cms.back-button>` (the only Back button: first in the pill row of a banner, beside `.banner-pill` labels). The four hadith translation screens and the Quran verse one show `<x-cms.translation-list>` at the left (4 columns) and the form at the right (8).
 - The Quran Chapters and Verses and the Hadith Collections, Books, Chapters and Verses screens share one design: `<x-cms.list-head>` (title, buttons, stats) and `<x-cms.list>` (filters, table, 10/25/50/100 rows per page; a block per row on a phone) with `<x-cms.row-menu>` (the `…` menu) per row. `App\Enums\HadithSetupState` decides what a collection or book still needs ("Next step"); a finished import in the log counts as done, also when the source had nothing. Reference: `resources/views/cms/hadith/collection.blade.php`. The name of a row opens the next level. Chapters and hadiths also share `<x-cms.hadith-book-filter>` (collection and book) and `<x-cms.hadith-import>` (import dialog).
-- Helpers in `public/cms/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. For `<x-cms.list>`: `filterRows()` filters and pages by itself from `data-filter` fields (lists that are fully on the page; chapters filter on the server), `toggleRow(input, url, token)` saves a switch without a reload. Use `ajaxError` in every custom error handler, so users see the field message.
+- Helpers in `public/cms/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. For `<x-cms.list>`: `filterRows()` filters and pages by itself from `data-filter` fields (lists that are fully on the page; chapters filter on the server) and remembers filters, page and rows per page in `sessionStorage`, `toggleRow(input, url, token)` saves a switch without a reload. Use `ajaxError` in every custom error handler, so users see the field message.
 - `toggleActive(url)` is defined in `layouts/cms.blade.php` and calls `updateStatus`.
 - Hide buttons with `@can('update courses')`, and protect the controller too. `@can` alone protects nothing.
 - Assets in `public/cms` are plain files with no build step. Vite and Tailwind are installed, but the CMS does not use them.
@@ -357,6 +358,7 @@ Hadith: staff fill it in the CMS: **Import Collections → Import Books → Impo
 - A hadith is recognised by book + `source_key`. Its chapter is found by the `source_key` of the chapter: without that chapter it is saved with a warning, and importing again links it. Importing again refreshes texts and gradings; the active switch, and fields that the source never fills, belong to staff.
 - hadithapi.com allows 60 requests per minute. `ApiService` waits after a 429 and repeats only the refused requests, for every source.
 - hadithapi.com: at most 200 hadiths per page (more silently gives 25), `chapter=0` is ignored and gives the whole collection, and 404 means that a book has no hadiths.
+- An import never removes anything. A collection is deleted with Delete in its `…` menu, with everything below it. That is refused (422) while an import of its source is busy or while lessons refer to its hadiths. If the source still lists the collection, Import Collections brings it back.
 - `CollectionTexts` holds Arabic and Malayalam names, writers and descriptions. They only fill empty fields.
 
 **Import log:** every Quran and hadith import runs inside `ImportLogService::run()` (at once) or `queue()` and `perform()` (background), the only place that writes `import_logs`. The screen is `/cms/import-logs` (its own menu item). A new import adds a case to `ImportType` (and `ImportSource` for a new source) and returns `status`, `message`, `warnings`, `new_count`, `updated_count`, `skipped_count`, `results` (per collection or Quran chapter). Start a warning with `Hadith #12: `, `Page 3: `, `Collection "Name": `, `Chapter "2": ` (Quran) or `Book "bukhari 65": ` and the log groups equal reasons. Imports with parts call `addProgress()` (background) or `partDone()` / `partFailed()` (at once).

@@ -2,8 +2,9 @@
 namespace App\Http\Controllers\Cms;
 
 use App\Enums\HadithCollectionType;
-use App\Enums\ImportType;
 use App\Enums\HadithSetupState;
+use App\Enums\ImportSource;
+use App\Enums\ImportType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\HadithCollection\ImportRequest;
 use App\Http\Requests\HadithCollection\StoreRequest;
@@ -34,6 +35,7 @@ class HadithCollectionController extends Controller implements HasMiddleware
             new Middleware(PermissionMiddleware::using('store hadith-collection'), only: ['store']),
             new Middleware(PermissionMiddleware::using('update hadith-collection'), only: ['update', 'import']),
             new Middleware(PermissionMiddleware::using('active hadith-collection'), only: ['status']),
+            new Middleware(PermissionMiddleware::using('delete hadith-collection'), only: ['destroy']),
         ];
     }
 
@@ -77,6 +79,25 @@ class HadithCollectionController extends Controller implements HasMiddleware
         try {
             $this->hadithCollectionRepository->status($hadithCollection);
             return response()->json(['message' => 'Hadith collection status updated successfully']);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], 500);
+        }
+    }
+
+    /** With all its books, chapters and hadiths. */
+    public function destroy(HadithCollection $hadithCollection): JsonResponse
+    {
+        try {
+            if ($this->importLogRepository->isSourceBusy(ImportSource::ofCollections($hadithCollection->type))) {
+                return response()->json(['message' => "An import from {$hadithCollection->type->label()} is waiting or running. Delete the collection when it is finished."], 422);
+            }
+
+            if ($used = $this->hadithCollectionRepository->countLessonReferences($hadithCollection)) {
+                return response()->json(['message' => "Lessons use hadiths of this collection in {$used} reference(s). Remove those first."], 422);
+            }
+
+            $this->hadithCollectionRepository->destroy($hadithCollection);
+            return response()->json(['message' => 'Hadith collection deleted successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }

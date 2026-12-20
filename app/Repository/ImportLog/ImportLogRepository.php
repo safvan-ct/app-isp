@@ -23,14 +23,21 @@ class ImportLogRepository implements ImportLogInterface
 
     public function findBusy(ImportType $type, ImportSource $source): ?ImportLog
     {
-        return ImportLog::where('type', $type)
-            ->where('source', $source)
+        return $this->busy($source)->where('type', $type)->latest('id')->first();
+    }
+
+    public function isSourceBusy(ImportSource $source): bool
+    {
+        return $this->busy($source)->exists();
+    }
+
+    private function busy(ImportSource $source): Builder
+    {
+        return ImportLog::where('source', $source)
             ->where(fn($q) => $q
                 ->where(fn($q) => $this->whereStatus($q, ImportStatus::RUNNING->value))
                 // After a day the job is gone, for example because the queue was emptied.
-                ->orWhere(fn($q) => $q->where('status', ImportStatus::QUEUED)->where('created_at', '>=', now()->subDay())))
-            ->latest('id')
-            ->first();
+                ->orWhere(fn($q) => $q->where('status', ImportStatus::QUEUED)->where('created_at', '>=', now()->subDay())));
     }
 
     public function isWorkerMissing(): bool

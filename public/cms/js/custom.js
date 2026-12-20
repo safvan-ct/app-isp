@@ -167,6 +167,7 @@ function sortData(url, token) {
  * <select data-filter="source"> compares with data-source, and so on for any other name.
  * <button data-set-filter="import" data-value="done"> sets such a filter.
  * The rows per page come from <select data-per-page>; the pages are drawn in [data-pager].
+ * The choice is remembered until the browser tab is closed, see rememberFilters().
  */
 function filterRows(page = 1) {
     const filters = $("[data-filter]")
@@ -183,12 +184,47 @@ function filterRows(page = 1) {
     });
 
     const perPage = Number($("[data-per-page]").val()) || 10;
+    const pages = Math.ceil(matches.length / perPage);
+    page = Math.max(1, Math.min(page, pages)); // a remembered page can be gone
     const first = (page - 1) * perPage;
     rows.addClass("d-none");
     matches.slice(first, first + perPage).removeClass("d-none");
 
     $("[data-no-match]").toggleClass("d-none", matches.length > 0);
-    drawPager(page, Math.ceil(matches.length / perPage), first, perPage, matches.length);
+    drawPager(page, pages, first, perPage, matches.length);
+    rememberFilters(page);
+}
+
+// Each list has its own memory, and so has each collection on the books screen.
+function filterMemoryKey() {
+    return `filters:${location.pathname}:${new URLSearchParams(location.search).get("collection_id") || ""}`;
+}
+
+function rememberFilters(page) {
+    const values = {};
+    $("[data-filter]").each((_, el) => (values[el.dataset.filter] = el.value));
+
+    try {
+        sessionStorage.setItem(filterMemoryKey(), JSON.stringify({ page, perPage: $("[data-per-page]").val(), values }));
+    } catch (e) {} // storage is switched off: the list works without memory
+}
+
+// Puts the remembered choice back into the fields, and returns the page to show.
+function restoreFilters() {
+    let saved = null;
+    try {
+        saved = JSON.parse(sessionStorage.getItem(filterMemoryKey()));
+    } catch (e) {}
+    if (!saved) return 1;
+
+    // An option that does not exist any more must not leave the field empty.
+    const set = (el, value) => {
+        if (el.tagName !== "SELECT" || [...el.options].some((option) => option.value === value)) el.value = value;
+    };
+    $("[data-filter]").each((_, el) => set(el, saved.values[el.dataset.filter] || ""));
+    $("[data-per-page]").each((_, el) => set(el, saved.perPage));
+
+    return saved.page;
 }
 
 function drawPager(page, pages, first, perPage, total) {
@@ -223,7 +259,7 @@ function clearRowFilters() {
     filterRows();
 }
 
-$(() => $("tr[data-row]").length && filterRows());
+$(() => $("tr[data-row]").length && filterRows(restoreFilters()));
 $(document).on("input change", "[data-filter], [data-per-page]", () => filterRows());
 $(document).on("click", "[data-set-filter]", function () {
     $("[data-filter]").val("");

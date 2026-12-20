@@ -5,6 +5,7 @@ use App\Enums\HadithCollectionType;
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
 use App\Models\HadithCollection;
+use App\Models\LessonReferenceHadith;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -39,6 +40,21 @@ class HadithCollectionRepository implements HadithCollectionInterface
 
         // Hidden by an import: from now on staff decide, and imports leave it alone.
         return $collection->update(['is_active' => ! $collection->is_active] + ($collection->auto_hidden ? ['auto_hidden' => false] : []));
+    }
+
+    public function destroy(HadithCollection $collection): bool
+    {
+        return DB::transaction(function () use ($collection) {
+            // The database deletes what belongs to the books, but it refuses a collection that still has books.
+            $collection->books()->delete();
+
+            return (bool) $collection->delete();
+        });
+    }
+
+    public function countLessonReferences(HadithCollection $collection): int
+    {
+        return LessonReferenceHadith::whereHas('hadithVerse.book', fn($q) => $q->where('hadith_collection_id', $collection->id))->count();
     }
 
     public function refreshStats(int $collectionId, array $bookIds = []): void

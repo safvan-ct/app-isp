@@ -66,7 +66,7 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     // Hadith
     Route::post('hadith-collections/import', [HadithCollectionController::class, 'import'])->name('hadith-collections.import');
     Route::patch('hadith-collections/status/{hadith_collection}', [HadithCollectionController::class, 'status'])->name('hadith-collections.status');
-    Route::resource('hadith-collections', HadithCollectionController::class)->only('index', 'store', 'update');
+    Route::resource('hadith-collections', HadithCollectionController::class)->only('index', 'store', 'update', 'destroy');
 
     Route::get('hadith-collection-translations/{collection}/{translation?}', [HadithCollectionTranslationController::class, 'index'])->name('hadith-collection-translations.index');
     Route::patch('hadith-collection-translations/status/{hadith_collection_translation}', [HadithCollectionTranslationController::class, 'status'])->name('hadith-collection-translations.status');

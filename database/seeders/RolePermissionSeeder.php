@@ -30,6 +30,9 @@ class RolePermissionSeeder extends Seeder
             'view quran-verse-translations', 'store quran-verse-translation', 'update quran-verse-translation', 'active quran-verse-translation',
         ];
 
+        // For Developer and Owner. Not part of Hadith Admin: it deletes thousands of hadiths at once.
+        $generalPermissions[] = 'delete hadith-collection';
+
         $hadithPermission = [
             // Hadith
             'view hadith-collections', 'store hadith-collection', 'update hadith-collection', 'active hadith-collection',

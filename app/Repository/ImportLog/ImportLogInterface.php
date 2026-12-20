@@ -14,6 +14,9 @@ interface ImportLogInterface
     /** The import of this kind and source that is waiting or running now. */
     public function findBusy(ImportType $type, ImportSource $source): ?ImportLog;
 
+    /** Is any import of this source waiting or running now? */
+    public function isSourceBusy(ImportSource $source): bool;
+
     /** An import has waited for more than a minute and nothing is running: the queue worker is probably off. */
     public function isWorkerMissing(): bool;
 
