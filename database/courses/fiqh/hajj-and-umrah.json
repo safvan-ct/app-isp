@@ -1,0 +1,1796 @@
+{
+    "lessons": {
+        "introduction-to-hajj": {
+            "en": {
+                "desc": "What Hajj is, its reward, its three forms, and what happens on each of its days.",
+                "notes": [
+                    "<h3>The fifth pillar</h3>",
+                    "<p><strong>Hajj</strong> is the journey to the House of Allah in Makkah, at a fixed time and with fixed acts of worship. It is the fifth pillar of Islam. All Muslims agree that it is a duty once in a lifetime for everyone who is able. What you do beyond that is voluntary.</p>",
+                    "<h3>The call of Ibrahim</h3>",
+                    "<p>The Ka'bah is the first House that was set up for mankind. Allah commanded the Prophet Ibrahim (peace be upon him) to call people to Hajj, and they have come from every distant place ever since. Many acts of Hajj remind us of him and his family.</p>",
+                    "<h3>The reward</h3>",
+                    "<p>Whoever performs Hajj for Allah and keeps away from indecency and sin comes home like on the day of their birth. For an accepted Hajj (<em>hajj mabrur</em>) there is no reward but Paradise.</p>",
+                    "<h3>Three forms</h3>",
+                    "<ul><li><strong>Ifrad:</strong> Hajj alone.</li><li><strong>Tamattu':</strong> first an Umrah in the months of Hajj, then you leave ihram, and later you enter it again for Hajj in the same year.</li><li><strong>Qiran:</strong> Umrah and Hajj together in one ihram.</li></ul>",
+                    "<p>All three are valid. Whoever comes from outside Makkah and chooses tamattu' or qiran offers a sacrifice (<em>hady</em>). The schools differ on which form is best: Hanafi: qiran; Maliki and Shafi'i: ifrad; Hanbali: tamattu'.</p>",
+                    "<h3>The days of Hajj</h3>",
+                    "<ol><li><strong>8 Dhul-Hijjah:</strong> in ihram to Mina, where you pray and spend the night.</li><li><strong>9 Dhul-Hijjah:</strong> standing at Arafah, after sunset to Muzdalifah.</li><li><strong>10 Dhul-Hijjah:</strong> stoning in Mina, sacrifice, shaving or shortening the hair, then tawaf and sa'i in Makkah.</li><li><strong>11 to 13 Dhul-Hijjah:</strong> stoning on each day and nights in Mina. You may leave on the 12th.</li><li><strong>Before the journey home:</strong> the farewell tawaf.</li></ol>",
+                    "<h3>The pillars</h3>",
+                    "<p>A pillar cannot be replaced by anything. A duty (<em>wajib</em>) that is missed can be made up for with a sacrifice.</p>",
+                    "<ul><li><strong>Hanafi:</strong> two pillars: standing at Arafah and most of the tawaf al-ifadah. Ihram is a condition, sa'i a duty.</li><li><strong>Maliki:</strong> four: ihram, Arafah, tawaf al-ifadah and sa'i.</li><li><strong>Shafi'i:</strong> six: these four, removing some hair, and the order of most of them.</li><li><strong>Hanbali:</strong> the same four as in the Maliki school.</li></ul>"
+                ],
+                "key_notes": [
+                    "Hajj is the fifth pillar and a duty once in a lifetime.",
+                    "For an accepted Hajj there is no reward but Paradise.",
+                    "It has three forms: ifrad, tamattu' and qiran.",
+                    "The main days are 8 to 13 Dhul-Hijjah.",
+                    "A missed pillar cannot be replaced, a missed duty is made up for with a sacrifice."
+                ]
+            },
+            "ml": {
+                "desc": "എന്താണ് ഹജ്ജ്, അതിന്റെ പ്രതിഫലം, മൂന്ന് രൂപങ്ങൾ, ഓരോ ദിവസവും എന്തു ചെയ്യുന്നു.",
+                "notes": [
+                    "<h3>അഞ്ചാമത്തെ സ്തംഭം</h3>",
+                    "<p>നിശ്ചിത സമയത്ത് നിശ്ചിത കർമങ്ങളോടെ മക്കയിലെ അല്ലാഹുവിന്റെ ഭവനത്തിലേക്കുള്ള യാത്രയാണ് <strong>ഹജ്ജ്</strong>. അഞ്ച് ഇസ്‌ലാം കാര്യങ്ങളിൽ അഞ്ചാമത്തേതാണ് അത്. കഴിവുള്ള എല്ലാവർക്കും ജീവിതത്തിൽ ഒരിക്കൽ അത് നിർബന്ധമാണെന്നതിൽ മുസ്‌ലിംകൾ ഏകാഭിപ്രായക്കാരാണ്. അതിൽ കൂടുതൽ ചെയ്യുന്നത് ഐച്ഛികമാണ്.</p>",
+                    "<h3>ഇബ്‌റാഹീം നബിയുടെ വിളി</h3>",
+                    "<p>മനുഷ്യർക്കായി സ്ഥാപിക്കപ്പെട്ട ആദ്യത്തെ ഭവനമാണ് കഅ്ബ. ജനങ്ങളെ ഹജ്ജിന് വിളിക്കാൻ അല്ലാഹു ഇബ്‌റാഹീം നബി(അ)യോട് കൽപിച്ചു. അന്നു മുതൽ വിദൂര ദിക്കുകളിൽ നിന്നെല്ലാം ആളുകൾ എത്തുന്നു. ഹജ്ജിലെ പല കർമങ്ങളും അദ്ദേഹത്തെയും കുടുംബത്തെയും ഓർമിപ്പിക്കുന്നു.</p>",
+                    "<h3>പ്രതിഫലം</h3>",
+                    "<p>അശ്ലീലവും പാപവും ഒഴിവാക്കി അല്ലാഹുവിനു വേണ്ടി ഹജ്ജ് ചെയ്യുന്നയാൾ ജനിച്ച ദിവസത്തെപ്പോലെ മടങ്ങിവരുന്നു. സ്വീകരിക്കപ്പെട്ട ഹജ്ജിന് (<em>ഹജ്ജ് മബ്റൂർ</em>) സ്വർഗമല്ലാതെ പ്രതിഫലമില്ല.</p>",
+                    "<h3>മൂന്ന് രൂപങ്ങൾ</h3>",
+                    "<ul><li><strong>ഇഫ്റാദ്:</strong> ഹജ്ജ് മാത്രം.</li><li><strong>തമത്തുഅ്:</strong> ഹജ്ജിന്റെ മാസങ്ങളിൽ ആദ്യം ഉംറ ചെയ്ത് ഇഹ്‌റാമിൽ നിന്ന് ഒഴിവാകുന്നു; പിന്നീട് അതേ വർഷം ഹജ്ജിന് വീണ്ടും ഇഹ്‌റാം ചെയ്യുന്നു.</li><li><strong>ഖിറാൻ:</strong> ഉംറയും ഹജ്ജും ഒരു ഇഹ്‌റാമിൽ ഒരുമിച്ച്.</li></ul>",
+                    "<p>മൂന്നും സാധുവാണ്. മക്കയ്ക്ക് പുറത്തു നിന്ന് വന്ന് തമത്തുഅ് അല്ലെങ്കിൽ ഖിറാൻ തിരഞ്ഞെടുക്കുന്നയാൾ ബലിയറുക്കണം (<em>ഹദ്‌യ്</em>). ഏതാണ് ഏറ്റവും ഉത്തമം എന്നതിൽ മദ്ഹബുകൾക്ക് ഭിന്നാഭിപ്രായമുണ്ട്: ഹനഫീ: ഖിറാൻ; മാലികീ, ശാഫിഈ: ഇഫ്റാദ്; ഹൻബലീ: തമത്തുഅ്.</p>",
+                    "<h3>ഹജ്ജിന്റെ ദിവസങ്ങൾ</h3>",
+                    "<ol><li><strong>ദുൽഹിജ്ജ 8:</strong> ഇഹ്‌റാമിൽ മിനയിലേക്ക്; അവിടെ നമസ്കരിച്ച് രാത്രി കഴിച്ചുകൂട്ടുന്നു.</li><li><strong>ദുൽഹിജ്ജ 9:</strong> അറഫയിൽ നിൽക്കൽ; സൂര്യാസ്തമയത്തിനു ശേഷം മുസ്ദലിഫയിലേക്ക്.</li><li><strong>ദുൽഹിജ്ജ 10:</strong> മിനയിൽ കല്ലേറ്, ബലി, മുടി കളയുകയോ വെട്ടുകയോ ചെയ്യൽ, പിന്നെ മക്കയിൽ ത്വവാഫും സഅ്‌യും.</li><li><strong>ദുൽഹിജ്ജ 11 മുതൽ 13 വരെ:</strong> ഓരോ ദിവസവും കല്ലേറ്, രാത്രികൾ മിനയിൽ. 12-ന് മടങ്ങാം.</li><li><strong>നാട്ടിലേക്ക് മടങ്ങുന്നതിനു മുമ്പ്:</strong> വിടവാങ്ങൽ ത്വവാഫ്.</li></ol>",
+                    "<h3>റുക്‌നുകൾ</h3>",
+                    "<p>റുക്‌നിന് പകരം മറ്റൊന്നില്ല. വിട്ടുപോയ <em>വാജിബ്</em> ബലി കൊണ്ട് പരിഹരിക്കാം.</p>",
+                    "<ul><li><strong>ഹനഫീ:</strong> രണ്ട് റുക്‌നുകൾ: അറഫയിൽ നിൽക്കലും ത്വവാഫുൽ ഇഫാദയുടെ ഭൂരിഭാഗവും. ഇഹ്‌റാം ശർത്തും സഅ്‌യ് വാജിബുമാണ്.</li><li><strong>മാലികീ:</strong> നാല്: ഇഹ്‌റാം, അറഫ, ത്വവാഫുൽ ഇഫാദ, സഅ്‌യ്.</li><li><strong>ശാഫിഈ:</strong> ആറ്: ഈ നാലും, കുറച്ച് മുടി നീക്കലും, മിക്കതിലും ക്രമം പാലിക്കലും.</li><li><strong>ഹൻബലീ:</strong> മാലികീ മദ്ഹബിലെ അതേ നാലെണ്ണം.</li></ul>"
+                ],
+                "key_notes": [
+                    "ഹജ്ജ് അഞ്ചാമത്തെ സ്തംഭമാണ്; ജീവിതത്തിൽ ഒരിക്കൽ നിർബന്ധം.",
+                    "സ്വീകരിക്കപ്പെട്ട ഹജ്ജിന് സ്വർഗമല്ലാതെ പ്രതിഫലമില്ല.",
+                    "മൂന്ന് രൂപങ്ങൾ: ഇഫ്റാദ്, തമത്തുഅ്, ഖിറാൻ.",
+                    "ദുൽഹിജ്ജ 8 മുതൽ 13 വരെയാണ് പ്രധാന ദിവസങ്ങൾ.",
+                    "വിട്ടുപോയ റുക്‌നിന് പകരമില്ല; വിട്ടുപോയ വാജിബ് ബലി കൊണ്ട് പരിഹരിക്കാം."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "A duty owed to Allah", "ml": "അല്ലാഹുവിനോടുള്ള കടമ" },
+                    "text": {
+                        "en": "The first House, and the verse that makes Hajj a duty.",
+                        "ml": "ആദ്യത്തെ ഭവനവും ഹജ്ജ് നിർബന്ധമാക്കുന്ന ആയത്തും."
+                    },
+                    "quran": [
+                        { "at": "3:96", "words": "the first Temple ever set up for mankind" },
+                        { "at": "3:97", "words": "pilgrimage unto the Temple is a duty" }
+                    ]
+                },
+                {
+                    "title": { "en": "The call to Hajj", "ml": "ഹജ്ജിനുള്ള വിളി" },
+                    "text": {
+                        "en": "What Allah commanded Ibrahim (peace be upon him).",
+                        "ml": "ഇബ്‌റാഹീം നബി(അ)യോട് അല്ലാഹു കൽപിച്ചത്."
+                    },
+                    "quran": [{ "at": "22:27", "words": "coming from every far-away point" }]
+                },
+                {
+                    "title": { "en": "Once in a lifetime", "ml": "ജീവിതത്തിൽ ഒരിക്കൽ" },
+                    "text": {
+                        "en": "Somebody asked whether it is a duty every year.",
+                        "ml": "എല്ലാ വർഷവും നിർബന്ധമാണോ എന്ന് ഒരാൾ ചോദിച്ചു."
+                    },
+                    "hadith": [{ "at": "sunnah/muslim/15/333390", "words": "Allah has made Hajj obligatory for you" }]
+                },
+                {
+                    "title": { "en": "Like newly born", "ml": "പുതുതായി ജനിച്ചതു പോലെ" },
+                    "text": {
+                        "en": "The reward of a Hajj without sin.",
+                        "ml": "പാപമില്ലാത്ത ഹജ്ജിന്റെ പ്രതിഫലം."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/114240", "words": "as if he were born anew" }]
+                },
+                {
+                    "title": { "en": "No reward but Paradise", "ml": "സ്വർഗമല്ലാതെ പ്രതിഫലമില്ല" },
+                    "text": {
+                        "en": "On Umrah and on the accepted Hajj.",
+                        "ml": "ഉംറയെയും സ്വീകരിക്കപ്പെട്ട ഹജ്ജിനെയും കുറിച്ച്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/26/116780", "words": "is nothing except Paradise" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "How often in a lifetime is Hajj a duty for those who are able?",
+                        "options": ["Every year", "Every five years", "Once"],
+                        "explanation": "Every further Hajj is voluntary."
+                    },
+                    "ml": {
+                        "question": "കഴിവുള്ളവർക്ക് ജീവിതത്തിൽ എത്ര തവണയാണ് ഹജ്ജ് നിർബന്ധം?",
+                        "options": ["എല്ലാ വർഷവും", "അഞ്ച് വർഷത്തിലൊരിക്കൽ", "ഒരിക്കൽ"],
+                        "explanation": "പിന്നീടുള്ള ഓരോ ഹജ്ജും ഐച്ഛികമാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Somebody performs Umrah, leaves ihram, and enters it again for Hajj in the same year. What is this called?",
+                        "options": ["Tamattu'", "Qiran", "Ifrad"],
+                        "explanation": "In qiran both are done in one ihram, in ifrad only Hajj is intended."
+                    },
+                    "ml": {
+                        "question": "ഒരാൾ ഉംറ ചെയ്ത് ഇഹ്‌റാമിൽ നിന്ന് ഒഴിവായി, അതേ വർഷം ഹജ്ജിന് വീണ്ടും ഇഹ്‌റാം ചെയ്യുന്നു. ഇതിന്റെ പേരെന്ത്?",
+                        "options": ["തമത്തുഅ്", "ഖിറാൻ", "ഇഫ്റാദ്"],
+                        "explanation": "ഖിറാനിൽ രണ്ടും ഒരു ഇഹ്‌റാമിലാണ്; ഇഫ്റാദിൽ ഹജ്ജ് മാത്രമാണ് ഉദ്ദേശിക്കുന്നത്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "On which day do the pilgrims stand at Arafah?",
+                        "options": ["8 Dhul-Hijjah", "9 Dhul-Hijjah", "10 Dhul-Hijjah"],
+                        "explanation": "The 8th is spent in Mina, the 10th is the day of stoning and sacrifice."
+                    },
+                    "ml": {
+                        "question": "ഹാജിമാർ അറഫയിൽ നിൽക്കുന്നത് ഏത് ദിവസം?",
+                        "options": ["ദുൽഹിജ്ജ 8", "ദുൽഹിജ്ജ 9", "ദുൽഹിജ്ജ 10"],
+                        "explanation": "8-ന് മിനയിലാണ്; 10 കല്ലേറിന്റെയും ബലിയുടെയും ദിവസമാണ്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What is the difference between a pillar and a duty (wajib) of Hajj?",
+                        "options": ["There is none", "A missed duty can be made up for with a sacrifice, a pillar cannot", "A pillar is voluntary"],
+                        "explanation": "Without a pillar the Hajj is not complete."
+                    },
+                    "ml": {
+                        "question": "ഹജ്ജിന്റെ റുക്‌നും വാജിബും തമ്മിലുള്ള വ്യത്യാസം എന്ത്?",
+                        "options": ["വ്യത്യാസമില്ല", "വിട്ടുപോയ വാജിബ് ബലി കൊണ്ട് പരിഹരിക്കാം, റുക്‌ന് പറ്റില്ല", "റുക്‌ന് ഐച്ഛികമാണ്"],
+                        "explanation": "റുക്‌ന് ഇല്ലാതെ ഹജ്ജ് പൂർത്തിയാകില്ല."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which two pillars do all four schools count?",
+                        "options": ["Arafah and tawaf al-ifadah", "Stoning and sacrifice", "Mina and Muzdalifah"],
+                        "explanation": "On ihram and sa'i the Hanafi school sees it differently."
+                    },
+                    "ml": {
+                        "question": "നാല് മദ്ഹബുകളും റുക്‌നായി എണ്ണുന്ന രണ്ടെണ്ണം ഏതെല്ലാം?",
+                        "options": ["അറഫയും ത്വവാഫുൽ ഇഫാദയും", "കല്ലേറും ബലിയും", "മിനയും മുസ്ദലിഫയും"],
+                        "explanation": "ഇഹ്‌റാമിന്റെയും സഅ്‌യിന്റെയും കാര്യത്തിൽ ഹനഫീ മദ്ഹബിന് വേറെ അഭിപ്രായമാണ്."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "Duty: https://shamela.ws/book/9849/569. Pillars: https://shamela.ws/book/9849/575 and https://shamela.ws/book/11430/10080. Three forms: https://shamela.ws/book/9849/617 to https://shamela.ws/book/9849/622. A general text on the schools is the Kuwaiti encyclopedia of fiqh, volume 17 (book 11430 on shamela.ws).",
+                "In the Hanbali school al-Jaziri gives the order tamattu', ifrad, qiran; in the Hanafi school qiran, tamattu', ifrad, unless somebody fears to break the rules of ihram in the long time.",
+                "A sacrifice for a missed duty: not for someone with a valid excuse, such as the weak at Muzdalifah. The lessons on the places name these cases.",
+                "The order of the days follows the long hadith of Jabir (Muslim 1218 a), in which the companions went to Mina on the 8th."
+            ]
+        },
+        "conditions-of-hajj": {
+            "en": {
+                "desc": "Who must perform Hajj, what \"being able\" means, and what applies to women, children and the sick.",
+                "notes": [
+                    "<h3>When it becomes a duty</h3>",
+                    "<p>The Quran makes Hajj a duty for those who are able to make the journey. Hajj is a duty for a person who is:</p>",
+                    "<ul><li>Muslim</li><li>adult</li><li>of sound mind</li><li>free, in the time when there was slavery</li><li>able</li></ul>",
+                    "<h3>What \"able\" means</h3>",
+                    "<p>You have enough for the journey and for your stay, beyond your debts, your basic needs, and what your family needs until you return. The road must be safe. Nobody has to take a loan or leave the family without support.</p>",
+                    "<ul><li><strong>Hanafi:</strong> provisions and transport; also a healthy body and a safe road.</li><li><strong>Maliki:</strong> you can reach Makkah without great hardship, by any means, even on foot.</li><li><strong>Shafi'i:</strong> provisions, transport and a safe road. Being able through another person counts too.</li><li><strong>Hanbali:</strong> provisions and transport that suit you.</li></ul>",
+                    "<h3>At once or later?</h3>",
+                    "<p>Hanafi, Maliki and Hanbali: whoever is able should go in the first year, and delay without a reason is a sin. Shafi'i: it may be delayed if you firmly intend to go and do not have to fear missing it. The Prophet (peace and blessings be upon him) advised to hurry, because sickness or need may come.</p>",
+                    "<h3>Women</h3>",
+                    "<ul><li><strong>Hanafi</strong> (for a journey of three days or more) and <strong>Hanbali:</strong> she travels with her husband or a <em>mahram</em>, a close relative whom she can never marry.</li><li><strong>Maliki:</strong> for the obligatory Hajj trustworthy company is also enough.</li><li><strong>Shafi'i:</strong> for the obligatory Hajj a group of trustworthy women is also enough.</li></ul>",
+                    "<h3>Children</h3>",
+                    "<p>The Hajj of a child is valid and the parents are rewarded too. But it does not replace the obligatory Hajj, which remains a duty after growing up.</p>",
+                    "<h3>Hajj for someone else</h3>",
+                    "<p>A woman asked whether she may perform Hajj for her old father who could not sit on a mount, and the Prophet allowed it.</p>",
+                    "<ul><li><strong>Hanafi, Shafi'i, Hanbali:</strong> somebody who can never go again because of age or an illness without hope of cure can have the Hajj done by another person.</li><li><strong>Maliki:</strong> nobody can do the obligatory Hajj for a living person. Whoever cannot go themselves is free of the duty.</li></ul>",
+                    "<p>In the Shafi'i and Hanbali schools the one who goes must have performed their own Hajj first. In the Hanafi school it is valid without that.</p>",
+                    "<h3>Before you leave</h3>",
+                    "<p>Repent, pay your debts, return what belongs to others, ask people for forgiveness, use only lawful money, and learn how Hajj is done.</p>"
+                ],
+                "key_notes": [
+                    "Hajj is a duty for every adult Muslim of sound mind who is able.",
+                    "Able means: enough for the journey and for the family at home, and a safe road.",
+                    "Three schools say: go in the first year in which you can.",
+                    "The Hajj of a child is valid but does not replace the later duty.",
+                    "Three schools allow Hajj for someone who can never go again."
+                ]
+            },
+            "ml": {
+                "desc": "ആർക്കാണ് ഹജ്ജ് നിർബന്ധം, \"കഴിവ്\" എന്നാൽ എന്ത്, സ്ത്രീകൾക്കും കുട്ടികൾക്കും രോഗികൾക്കും ബാധകമായത്.",
+                "notes": [
+                    "<h3>എപ്പോഴാണ് നിർബന്ധമാകുന്നത്?</h3>",
+                    "<p>യാത്രയ്ക്ക് കഴിവുള്ളവർക്ക് ഖുർആൻ ഹജ്ജ് നിർബന്ധമാക്കുന്നു. ഇങ്ങനെയുള്ള ഒരാൾക്കാണ് ഹജ്ജ് നിർബന്ധം:</p>",
+                    "<ul><li>മുസ്‌ലിം</li><li>പ്രായപൂർത്തിയായയാൾ</li><li>സ്വബോധമുള്ളയാൾ</li><li>സ്വതന്ത്രൻ, അടിമത്തം ഉണ്ടായിരുന്ന കാലത്ത്</li><li>കഴിവുള്ളയാൾ</li></ul>",
+                    "<h3>\"കഴിവ്\" എന്നാൽ എന്ത്?</h3>",
+                    "<p>കടങ്ങളും അടിസ്ഥാന ആവശ്യങ്ങളും മടങ്ങിവരുന്നതു വരെ കുടുംബത്തിനു വേണ്ടതും കഴിച്ച്, യാത്രയ്ക്കും താമസത്തിനും വേണ്ട പണം ഉണ്ടാകണം. വഴി സുരക്ഷിതമാകണം. ആരും കടം വാങ്ങുകയോ കുടുംബത്തെ ചെലവിനില്ലാതെ വിട്ടുപോകുകയോ വേണ്ടതില്ല.</p>",
+                    "<ul><li><strong>ഹനഫീ:</strong> യാത്രാച്ചെലവും വാഹനവും; ആരോഗ്യമുള്ള ശരീരവും സുരക്ഷിതമായ വഴിയും വേണം.</li><li><strong>മാലികീ:</strong> വലിയ പ്രയാസമില്ലാതെ ഏതു മാർഗത്തിലും, നടന്നാണെങ്കിലും, മക്കയിലെത്താൻ കഴിയണം.</li><li><strong>ശാഫിഈ:</strong> യാത്രാച്ചെലവ്, വാഹനം, സുരക്ഷിതമായ വഴി. മറ്റൊരാളിലൂടെയുള്ള കഴിവും കണക്കാക്കും.</li><li><strong>ഹൻബലീ:</strong> ഒരാൾക്ക് യോജിച്ച യാത്രാച്ചെലവും വാഹനവും.</li></ul>",
+                    "<h3>ഉടനെയോ പിന്നീടോ?</h3>",
+                    "<p>ഹനഫീ, മാലികീ, ഹൻബലീ: കഴിവുള്ളയാൾ ആദ്യ വർഷം തന്നെ പോകണം; കാരണമില്ലാതെ വൈകിക്കുന്നത് പാപമാണ്. ശാഫിഈ: പോകണമെന്ന് ഉറച്ച തീരുമാനമുണ്ടെങ്കിൽ, നഷ്ടപ്പെടുമെന്ന് ഭയമില്ലെങ്കിൽ, വൈകിക്കാം. രോഗമോ ആവശ്യങ്ങളോ വന്നേക്കാമെന്നതിനാൽ വേഗം ചെയ്യാൻ നബി(സ) ഉപദേശിച്ചു.</p>",
+                    "<h3>സ്ത്രീകൾ</h3>",
+                    "<ul><li><strong>ഹനഫീ</strong> (മൂന്ന് ദിവസമോ കൂടുതലോ ഉള്ള യാത്രയിൽ), <strong>ഹൻബലീ:</strong> ഭർത്താവിന്റെയോ <em>മഹ്റമിന്റെയോ</em> കൂടെയാണ് യാത്ര ചെയ്യേണ്ടത്; ഒരിക്കലും വിവാഹം പാടില്ലാത്ത അടുത്ത ബന്ധുവാണ് മഹ്റം.</li><li><strong>മാലികീ:</strong> നിർബന്ധ ഹജ്ജിന് വിശ്വസ്തരായ സഹയാത്രികരും മതി.</li><li><strong>ശാഫിഈ:</strong> നിർബന്ധ ഹജ്ജിന് വിശ്വസ്തരായ ഒരു കൂട്ടം സ്ത്രീകളും മതി.</li></ul>",
+                    "<h3>കുട്ടികൾ</h3>",
+                    "<p>കുട്ടിയുടെ ഹജ്ജ് സാധുവാണ്; മാതാപിതാക്കൾക്കും പ്രതിഫലമുണ്ട്. എന്നാൽ അത് നിർബന്ധ ഹജ്ജിന് പകരമാകില്ല; വളർന്ന ശേഷം അത് ബാധ്യതയായി നിലനിൽക്കും.</p>",
+                    "<h3>മറ്റൊരാൾക്കു വേണ്ടിയുള്ള ഹജ്ജ്</h3>",
+                    "<p>വാഹനത്തിൽ ഇരിക്കാൻ കഴിയാത്ത വൃദ്ധനായ പിതാവിനു വേണ്ടി ഹജ്ജ് ചെയ്യാമോ എന്ന് ഒരു സ്ത്രീ ചോദിച്ചു; നബി(സ) അത് അനുവദിച്ചു.</p>",
+                    "<ul><li><strong>ഹനഫീ, ശാഫിഈ, ഹൻബലീ:</strong> വാർധക്യം കൊണ്ടോ സുഖപ്പെടുമെന്ന് പ്രതീക്ഷയില്ലാത്ത രോഗം കൊണ്ടോ ഇനി ഒരിക്കലും പോകാൻ കഴിയാത്തയാൾക്ക് മറ്റൊരാളെക്കൊണ്ട് ഹജ്ജ് ചെയ്യിക്കാം.</li><li><strong>മാലികീ:</strong> ജീവിച്ചിരിക്കുന്ന ഒരാൾക്കു വേണ്ടി മറ്റൊരാൾക്ക് നിർബന്ധ ഹജ്ജ് ചെയ്യാനാകില്ല. സ്വയം പോകാൻ കഴിയാത്തയാൾക്ക് ബാധ്യതയില്ല.</li></ul>",
+                    "<p>ശാഫിഈ, ഹൻബലീ മദ്ഹബുകളിൽ, പോകുന്നയാൾ ആദ്യം സ്വന്തം ഹജ്ജ് ചെയ്തിരിക്കണം. ഹനഫീ മദ്ഹബിൽ അതില്ലാതെയും സാധുവാണ്.</p>",
+                    "<h3>പുറപ്പെടുന്നതിനു മുമ്പ്</h3>",
+                    "<p>തൗബ ചെയ്യുക, കടങ്ങൾ വീട്ടുക, മറ്റുള്ളവരുടേത് തിരിച്ചുനൽകുക, ആളുകളോട് മാപ്പ് ചോദിക്കുക, അനുവദനീയമായ പണം മാത്രം ഉപയോഗിക്കുക, ഹജ്ജ് ചെയ്യുന്ന വിധം പഠിക്കുക.</p>"
+                ],
+                "key_notes": [
+                    "പ്രായപൂർത്തിയും സ്വബോധവും കഴിവുമുള്ള എല്ലാ മുസ്‌ലിമിനും ഹജ്ജ് നിർബന്ധമാണ്.",
+                    "കഴിവ് എന്നാൽ: യാത്രയ്ക്കും വീട്ടിലുള്ള കുടുംബത്തിനും വേണ്ടത്, ഒപ്പം സുരക്ഷിതമായ വഴി.",
+                    "കഴിയുന്ന ആദ്യ വർഷം തന്നെ പോകണമെന്ന് മൂന്ന് മദ്ഹബുകൾ പറയുന്നു.",
+                    "കുട്ടിയുടെ ഹജ്ജ് സാധുവാണ്; പിന്നീടുള്ള ബാധ്യതയ്ക്ക് പകരമാകില്ല.",
+                    "ഇനി ഒരിക്കലും പോകാൻ കഴിയാത്തയാൾക്കു വേണ്ടി ഹജ്ജ് ചെയ്യാൻ മൂന്ന് മദ്ഹബുകൾ അനുവദിക്കുന്നു."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Those who are able", "ml": "കഴിവുള്ളവർ" },
+                    "text": {
+                        "en": "The verse that ties the duty to being able.",
+                        "ml": "കടമയെ കഴിവുമായി ബന്ധിപ്പിക്കുന്ന ആയത്ത്."
+                    },
+                    "quran": [{ "at": "3:97", "words": "who are able to undertake it" }]
+                },
+                {
+                    "title": { "en": "Do not put it off", "ml": "നീട്ടിവെക്കരുത്" },
+                    "text": {
+                        "en": "Sickness or need may come in between.",
+                        "ml": "ഇടയിൽ രോഗമോ ആവശ്യങ്ങളോ വന്നേക്കാം."
+                    },
+                    "hadith": [{ "at": "sunnah/ibnmajah/25/1329950", "words": "let him hasten to do so" }]
+                },
+                {
+                    "title": { "en": "With a mahram", "ml": "മഹ്റമിനോടൊപ്പം" },
+                    "text": {
+                        "en": "A man was told to leave the army and go to Hajj with his wife.",
+                        "ml": "സൈന്യത്തിൽ നിന്ന് മാറി ഭാര്യയോടൊപ്പം ഹജ്ജിന് പോകാൻ ഒരാളോട് പറഞ്ഞു."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/28/117710", "words": "A woman should not travel except with a Dhu-Mahram" }]
+                },
+                {
+                    "title": { "en": "The Hajj of a child", "ml": "കുട്ടിയുടെ ഹജ്ജ്" },
+                    "text": {
+                        "en": "A mother held up her child and asked.",
+                        "ml": "ഒരു മാതാവ് കുട്ടിയെ ഉയർത്തിക്കാട്ടി ചോദിച്ചു."
+                    },
+                    "hadith": [{ "at": "sunnah/muslim/15/333340", "words": "and you will have a reward" }]
+                },
+                {
+                    "title": { "en": "For someone else", "ml": "മറ്റൊരാൾക്കു വേണ്ടി" },
+                    "text": {
+                        "en": "For an old father, and first for yourself.",
+                        "ml": "വൃദ്ധനായ പിതാവിനു വേണ്ടി; ആദ്യം സ്വന്തത്തിനു വേണ്ടി."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/25/114160", "words": "may I perform Hajj on his behalf" },
+                        { "at": "sunnah/abudawud/11/918140", "words": "perform hajj on your own behalf" }
+                    ]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Somebody could only go to Hajj if the family had nothing to live on meanwhile. Is Hajj a duty for them now?",
+                        "options": ["Yes", "No", "Yes, with a loan"],
+                        "explanation": "The needs of the family until the return belong to being able."
+                    },
+                    "ml": {
+                        "question": "കുടുംബത്തിന് അതുവരെ ജീവിക്കാൻ ഒന്നുമില്ലാതാക്കിയാൽ മാത്രമേ ഒരാൾക്ക് ഹജ്ജിന് പോകാനാകൂ. ഇപ്പോൾ അയാൾക്ക് ഹജ്ജ് നിർബന്ധമാണോ?",
+                        "options": ["അതെ", "അല്ല", "അതെ, കടം വാങ്ങി"],
+                        "explanation": "മടങ്ങിവരുന്നതു വരെയുള്ള കുടുംബത്തിന്റെ ആവശ്യങ്ങൾ കഴിവിൽ പെട്ടതാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "A ten-year-old performed Hajj with the parents. What about the obligatory Hajj?",
+                        "options": ["It remains a duty after growing up", "It is done", "The parents do it later for the child"],
+                        "explanation": "The Hajj of a child is valid, but voluntary."
+                    },
+                    "ml": {
+                        "question": "പത്തു വയസ്സുള്ള കുട്ടി മാതാപിതാക്കളോടൊപ്പം ഹജ്ജ് ചെയ്തു. നിർബന്ധ ഹജ്ജിന്റെ കാര്യമോ?",
+                        "options": ["വളർന്ന ശേഷം അത് ബാധ്യതയായി നിൽക്കും", "അത് കഴിഞ്ഞു", "പിന്നീട് മാതാപിതാക്കൾ കുട്ടിക്കു വേണ്ടി ചെയ്യും"],
+                        "explanation": "കുട്ടിയുടെ ഹജ്ജ് സാധുവാണ്, പക്ഷേ ഐച്ഛികമാണ്."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Which school allows delaying Hajj if you firmly intend to go?",
+                        "options": ["Hanafi", "Hanbali", "Shafi'i"],
+                        "explanation": "In the other three it is done in the first year in which you can."
+                    },
+                    "ml": {
+                        "question": "പോകണമെന്ന് ഉറച്ച തീരുമാനമുണ്ടെങ്കിൽ ഹജ്ജ് വൈകിക്കാൻ അനുവദിക്കുന്ന മദ്ഹബ് ഏത്?",
+                        "options": ["ഹനഫീ", "ഹൻബലീ", "ശാഫിഈ"],
+                        "explanation": "മറ്റു മൂന്നിലും കഴിയുന്ന ആദ്യ വർഷം തന്നെ ചെയ്യണം."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Which school does not know a substitute for the obligatory Hajj of a living person?",
+                        "options": ["Shafi'i", "Hanbali", "Maliki"],
+                        "explanation": "There, whoever cannot go is free of the duty."
+                    },
+                    "ml": {
+                        "question": "ജീവിച്ചിരിക്കുന്നയാളുടെ നിർബന്ധ ഹജ്ജിന് പകരക്കാരനെ അംഗീകരിക്കാത്ത മദ്ഹബ് ഏത്?",
+                        "options": ["ശാഫിഈ", "ഹൻബലീ", "മാലികീ"],
+                        "explanation": "അവിടെ, പോകാൻ കഴിയാത്തയാൾക്ക് ബാധ്യതയില്ല."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What belongs to the preparation for Hajj?",
+                        "options": ["Taking a loan for gifts", "Repenting and paying debts", "Telling everyone about it"],
+                        "explanation": "Also lawful money, and learning how Hajj is done."
+                    },
+                    "ml": {
+                        "question": "ഹജ്ജിനുള്ള ഒരുക്കത്തിൽ പെട്ടത് ഏത്?",
+                        "options": ["സമ്മാനങ്ങൾക്ക് കടം വാങ്ങൽ", "തൗബയും കടം വീട്ടലും", "എല്ലാവരോടും പറയൽ"],
+                        "explanation": "അനുവദനീയമായ പണവും ഹജ്ജ് ചെയ്യുന്ന വിധം പഠിക്കലും അതിൽ പെടും."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "Conditions and ability: https://shamela.ws/book/9849/570 to https://shamela.ws/book/9849/573. At once or later: https://shamela.ws/book/9849/569. Hajj for others: https://shamela.ws/book/9849/632 to https://shamela.ws/book/9849/635. Preparation: https://shamela.ws/book/9849/601 and https://shamela.ws/book/9849/602.",
+                "Women: the Shafi'i school even allows her to go alone for the obligatory Hajj if she is safe (page 572). The lesson leaves this out. The entry rules of the country are another matter.",
+                "In the Hanafi school a woman in her waiting period after divorce or death does not travel to Hajj (page 571). Left out.",
+                "Someone who was able, did not go and died: the schools differ (pages 633 to 635). Left out, because it needs a scholar.",
+                "Ibn Majah 2896 (\"provision and a mount\") explains the word \"able\", but it is graded Da'if, so it was not used."
+            ]
+        },
+        "ihram": {
+            "en": {
+                "desc": "How you enter ihram, what you wear, the talbiyah, and what is forbidden until the end.",
+                "notes": [
+                    "<h3>What ihram is</h3>",
+                    "<p><strong>Ihram</strong> is not the white cloth. It is the intention to begin Hajj or Umrah, and the state in which you are from then on. For this time some things are forbidden that are normally allowed.</p>",
+                    "<ul><li><strong>Maliki, Shafi'i, Hanbali:</strong> it begins with the intention.</li><li><strong>Hanafi:</strong> it begins with the intention together with the talbiyah or a similar remembrance.</li></ul>",
+                    "<h3>Before ihram</h3>",
+                    "<ol><li>Cut your nails and remove the hair that is normally removed.</li><li>Take a bath. Women do this too during menstruation or after childbirth.</li><li>Put perfume on the body, not on the clothes. It may still be noticed afterwards. The Maliki school does not recommend it.</li><li>Men put on two clean, white cloths, one around the hips and one over the shoulders, and sandals. Women wear their usual modest clothes.</li><li>Pray two rak'ahs, or enter ihram after an obligatory prayer.</li><li>Make the intention for Umrah, for Hajj, or for both, and begin the talbiyah.</li></ol>",
+                    "<h3>The talbiyah</h3>",
+                    "<p><em>Labbayk Allahumma labbayk, labbayka la sharika laka labbayk, innal-hamda wan-ni'mata laka wal-mulk, la sharika lak.</em></p>",
+                    "<p>Men say it aloud, women quietly. In Hajj the Prophet (peace and blessings be upon him) said it until the stoning on the 10th. In the Maliki school it ends at noon on the day of Arafah.</p>",
+                    "<h3>Forbidden for everyone</h3>",
+                    "<ul><li>marital relations and what leads to them</li><li>sin, quarrels and indecent speech</li><li>perfume on body and clothes</li><li>cutting hair or nails</li><li>hunting land animals (animals of the sea are allowed)</li><li>a marriage contract; the Hanafi school allows it</li></ul>",
+                    "<h3>Forbidden for men</h3>",
+                    "<ul><li>clothes that are sewn to fit the body, such as shirt and trousers</li><li>covering the head, for example with a cap or turban</li><li>shoes or socks that cover the ankles</li></ul>",
+                    "<h3>Women</h3>",
+                    "<p>A woman wears neither a face veil (<em>niqab</em>) nor gloves. If she wants to cover her face from strangers, she lets a cloth hang down in front of it. In the Hanafi and Shafi'i schools it should not touch the face; the Hanbali school does not mind it; the Maliki school asks for a cloth that is neither pinned nor tied.</p>",
+                    "<h3>Allowed</h3>",
+                    "<p>Washing, changing the ihram cloth, shade from a tent or an umbrella. Scented soap is better avoided: not all schools allow it.</p>",
+                    "<h3>If something went wrong</h3>",
+                    "<p>Whoever must shave the head because of illness, for example, gives a <em>fidyah</em>: three days of fasting, or food for six poor people, or a sheep. Other mistakes have their own rules. Ask a scholar then, and go on with your Hajj.</p>"
+                ],
+                "key_notes": [
+                    "Ihram is the intention and the state, not the cloth.",
+                    "Bath, two cloths for men, intention, talbiyah.",
+                    "No perfume, no cutting of hair and nails, no marital relations, no hunting.",
+                    "Men wear nothing sewn to fit the body and leave the head bare.",
+                    "Women wear no niqab and no gloves.",
+                    "For a mistake there is a fidyah: fasting, feeding or a sheep."
+                ]
+            },
+            "ml": {
+                "desc": "ഇഹ്‌റാമിൽ എങ്ങനെ പ്രവേശിക്കാം, എന്ത് ധരിക്കണം, തൽബിയത്ത്, അവസാനം വരെ നിഷിദ്ധമായത്.",
+                "notes": [
+                    "<h3>എന്താണ് ഇഹ്‌റാം?</h3>",
+                    "<p><strong>ഇഹ്‌റാം</strong> വെള്ള വസ്ത്രമല്ല. ഹജ്ജോ ഉംറയോ തുടങ്ങാനുള്ള നിയ്യത്തും അതിനു ശേഷമുള്ള അവസ്ഥയുമാണ് അത്. സാധാരണ അനുവദനീയമായ ചില കാര്യങ്ങൾ ഈ സമയത്ത് നിഷിദ്ധമാകുന്നു.</p>",
+                    "<ul><li><strong>മാലികീ, ശാഫിഈ, ഹൻബലീ:</strong> നിയ്യത്തോടെ അത് തുടങ്ങുന്നു.</li><li><strong>ഹനഫീ:</strong> നിയ്യത്തിനോടൊപ്പം തൽബിയത്തോ സമാനമായ ദിക്റോ ചൊല്ലുമ്പോൾ തുടങ്ങുന്നു.</li></ul>",
+                    "<h3>ഇഹ്‌റാമിനു മുമ്പ്</h3>",
+                    "<ol><li>നഖം മുറിക്കുക, സാധാരണ നീക്കാറുള്ള രോമങ്ങൾ നീക്കുക.</li><li>കുളിക്കുക. ആർത്തവമോ പ്രസവരക്തമോ ഉള്ള സ്ത്രീകളും കുളിക്കുന്നു.</li><li>ശരീരത്തിൽ സുഗന്ധം പൂശുക, വസ്ത്രത്തിലല്ല. പിന്നീട് അതിന്റെ മണം ബാക്കിയായാലും കുഴപ്പമില്ല. മാലികീ മദ്ഹബ് ഇത് നിർദേശിക്കുന്നില്ല.</li><li>പുരുഷന്മാർ വൃത്തിയുള്ള രണ്ട് വെള്ള തുണികൾ ധരിക്കുന്നു: ഒന്ന് അരയിലും ഒന്ന് തോളിലും; ചെരിപ്പും. സ്ത്രീകൾ സാധാരണ മാന്യമായ വസ്ത്രം ധരിക്കുന്നു.</li><li>രണ്ട് റക്അത്ത് നമസ്കരിക്കുക, അല്ലെങ്കിൽ ഫർള് നമസ്കാരത്തിനു ശേഷം ഇഹ്‌റാം ചെയ്യുക.</li><li>ഉംറയ്ക്കോ ഹജ്ജിനോ രണ്ടിനുമോ നിയ്യത്ത് ചെയ്ത് തൽബിയത്ത് തുടങ്ങുക.</li></ol>",
+                    "<h3>തൽബിയത്ത്</h3>",
+                    "<p><em>ലബ്ബൈക്കല്ലാഹുമ്മ ലബ്ബൈക്, ലബ്ബൈക ലാ ശരീക ലക ലബ്ബൈക്, ഇന്നൽ ഹംദ വന്നിഅ്മത ലക വൽ മുൽക്, ലാ ശരീക ലക്.</em></p>",
+                    "<p>പുരുഷന്മാർ ഉറക്കെയും സ്ത്രീകൾ പതുക്കെയും ചൊല്ലുന്നു. ഹജ്ജിൽ ദുൽഹിജ്ജ 10-ലെ കല്ലേറ് വരെ നബി(സ) അത് ചൊല്ലി. മാലികീ മദ്ഹബിൽ അറഫാ ദിനം ഉച്ചയോടെ അത് അവസാനിക്കും.</p>",
+                    "<h3>എല്ലാവർക്കും നിഷിദ്ധമായത്</h3>",
+                    "<ul><li>ദാമ്പത്യബന്ധവും അതിലേക്ക് നയിക്കുന്നതും</li><li>പാപം, തർക്കം, അശ്ലീല സംസാരം</li><li>ശരീരത്തിലും വസ്ത്രത്തിലും സുഗന്ധം</li><li>മുടിയോ നഖമോ മുറിക്കൽ</li><li>കരയിലെ ജീവികളെ വേട്ടയാടൽ (കടലിലേത് അനുവദനീയം)</li><li>വിവാഹക്കരാർ; ഹനഫീ മദ്ഹബ് അത് അനുവദിക്കുന്നു</li></ul>",
+                    "<h3>പുരുഷന്മാർക്ക് നിഷിദ്ധമായത്</h3>",
+                    "<ul><li>ശരീരത്തിന്റെ അളവിൽ തുന്നിയ വസ്ത്രങ്ങൾ: ഷർട്ട്, പാന്റ്സ് തുടങ്ങിയവ</li><li>തൊപ്പിയോ തലപ്പാവോ കൊണ്ട് തല മറയ്ക്കൽ</li><li>കണങ്കാൽ മൂടുന്ന ഷൂസോ സോക്സോ</li></ul>",
+                    "<h3>സ്ത്രീകൾ</h3>",
+                    "<p>സ്ത്രീ മുഖാവരണമോ (<em>നിഖാബ്</em>) കൈയുറയോ ധരിക്കില്ല. അന്യരിൽ നിന്ന് മുഖം മറയ്ക്കാൻ ആഗ്രഹിക്കുന്നുവെങ്കിൽ, മുഖത്തിനു മുന്നിലേക്ക് ഒരു തുണി താഴ്ത്തിയിടാം. ഹനഫീ, ശാഫിഈ മദ്ഹബുകളിൽ അത് മുഖത്ത് തട്ടരുത്; ഹൻബലീ മദ്ഹബിൽ തട്ടിയാലും കുഴപ്പമില്ല; മാലികീ മദ്ഹബിൽ കുത്തുകയോ കെട്ടുകയോ ചെയ്യാത്ത തുണിയാകണം.</p>",
+                    "<h3>അനുവദനീയമായത്</h3>",
+                    "<p>കുളിക്കൽ, ഇഹ്‌റാം തുണി മാറ്റൽ, കൂടാരത്തിന്റെയോ കുടയുടെയോ തണൽ. മണമുള്ള സോപ്പ് ഒഴിവാക്കുന്നതാണ് നല്ലത്: എല്ലാ മദ്ഹബുകളും അത് അനുവദിക്കുന്നില്ല.</p>",
+                    "<h3>തെറ്റ് പറ്റിയാൽ</h3>",
+                    "<p>ഉദാഹരണത്തിന്, രോഗം കാരണം തല മുണ്ഡനം ചെയ്യേണ്ടി വരുന്നയാൾ <em>ഫിദ്‌യ</em> നൽകണം: മൂന്ന് ദിവസത്തെ നോമ്പ്, അല്ലെങ്കിൽ ആറ് അഗതികൾക്ക് ഭക്ഷണം, അല്ലെങ്കിൽ ഒരു ആട്. മറ്റു തെറ്റുകൾക്ക് അവയുടേതായ നിയമങ്ങളുണ്ട്. അപ്പോൾ ഒരു പണ്ഡിതനോട് ചോദിക്കുക, ഹജ്ജ് തുടരുക.</p>"
+                ],
+                "key_notes": [
+                    "ഇഹ്‌റാം നിയ്യത്തും അവസ്ഥയുമാണ്, തുണിയല്ല.",
+                    "കുളി, പുരുഷന്മാർക്ക് രണ്ട് തുണി, നിയ്യത്ത്, തൽബിയത്ത്.",
+                    "സുഗന്ധം, മുടിയും നഖവും മുറിക്കൽ, ദാമ്പത്യബന്ധം, വേട്ട എന്നിവ പാടില്ല.",
+                    "പുരുഷന്മാർ ശരീരത്തിന്റെ അളവിൽ തുന്നിയത് ധരിക്കില്ല, തല മറയ്ക്കില്ല.",
+                    "സ്ത്രീകൾ നിഖാബും കൈയുറയും ധരിക്കില്ല.",
+                    "തെറ്റിന് ഫിദ്‌യയുണ്ട്: നോമ്പ്, ഭക്ഷണം, അല്ലെങ്കിൽ ആട്."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "No indecency, no quarrel", "ml": "അശ്ലീലവും തർക്കവും പാടില്ല" },
+                    "text": {
+                        "en": "What the Quran forbids during Hajj.",
+                        "ml": "ഹജ്ജിൽ ഖുർആൻ വിലക്കുന്നത്."
+                    },
+                    "quran": [{ "at": "2:197", "words": "abstain from lewd speech" }]
+                },
+                {
+                    "title": { "en": "Sea and land", "ml": "കടലും കരയും" },
+                    "text": {
+                        "en": "Hunting is forbidden only on land.",
+                        "ml": "കരയിലെ വേട്ട മാത്രമാണ് നിഷിദ്ധം."
+                    },
+                    "quran": [{ "at": "5:96", "words": "forbidden to hunt on land" }]
+                },
+                {
+                    "title": { "en": "What is not worn", "ml": "ധരിക്കരുതാത്തത്" },
+                    "text": {
+                        "en": "Clothes of men, and face veil and gloves of women.",
+                        "ml": "പുരുഷന്മാരുടെ വസ്ത്രങ്ങൾ; സ്ത്രീകളുടെ മുഖാവരണവും കൈയുറയും."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/28/117470", "words": "Do not wear a shirt or trousers" }]
+                },
+                {
+                    "title": { "en": "The talbiyah", "ml": "തൽബിയത്ത്" },
+                    "text": {
+                        "en": "Its words, and how long the Prophet (peace and blessings be upon him) said it.",
+                        "ml": "അതിന്റെ വാക്കുകൾ, നബി(സ) എത്ര സമയം അത് ചൊല്ലി."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/25/114510", "words": "I respond to Your call" },
+                        { "at": "sunnah/bukhari/25/115890", "words": "kept on reciting Talbiya" }
+                    ]
+                },
+                {
+                    "title": { "en": "The fidyah", "ml": "ഫിദ്‌യ" },
+                    "text": {
+                        "en": "For someone who had to shave the head in ihram.",
+                        "ml": "ഇഹ്‌റാമിൽ തല മുണ്ഡനം ചെയ്യേണ്ടി വന്നയാൾക്ക്."
+                    },
+                    "quran": [{ "at": "2:196", "words": "shall redeem himself by fasting" }],
+                    "hadith": [{ "at": "sunnah/bukhari/27/117230", "words": "either fast three days or feed six poor persons" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What is ihram?",
+                        "options": ["The intention to begin Hajj or Umrah and the state after it", "The white cloth", "The journey to Makkah"],
+                        "explanation": "You can wear the cloth without being in ihram."
+                    },
+                    "ml": {
+                        "question": "എന്താണ് ഇഹ്‌റാം?",
+                        "options": ["ഹജ്ജോ ഉംറയോ തുടങ്ങാനുള്ള നിയ്യത്തും അതിനു ശേഷമുള്ള അവസ്ഥയും", "വെള്ള തുണി", "മക്കയിലേക്കുള്ള യാത്ര"],
+                        "explanation": "ഇഹ്‌റാമിലല്ലാതെയും ആ തുണി ധരിക്കാം."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "A woman has her period at the miqat. Can she enter ihram?",
+                        "options": ["No, she waits until it ends", "Yes, she takes a bath and enters ihram", "Only for Umrah"],
+                        "explanation": "She does everything except the tawaf, which she does later."
+                    },
+                    "ml": {
+                        "question": "മീഖാത്തിൽ വെച്ച് ഒരു സ്ത്രീക്ക് ആർത്തവമുണ്ട്. അവൾക്ക് ഇഹ്‌റാം ചെയ്യാമോ?",
+                        "options": ["ഇല്ല, തീരുന്നതു വരെ കാത്തിരിക്കണം", "അതെ, കുളിച്ച് ഇഹ്‌റാം ചെയ്യാം", "ഉംറയ്ക്കു മാത്രം"],
+                        "explanation": "ത്വവാഫ് ഒഴികെ എല്ലാം അവൾ ചെയ്യും; ത്വവാഫ് പിന്നീട് ചെയ്യും."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Which of these may a man in ihram use?",
+                        "options": ["A cap", "Perfume", "An umbrella"],
+                        "explanation": "Shade is allowed, but nothing that he wears on his head."
+                    },
+                    "ml": {
+                        "question": "ഇഹ്‌റാമിലുള്ള പുരുഷന് ഇവയിൽ ഏത് ഉപയോഗിക്കാം?",
+                        "options": ["തൊപ്പി", "സുഗന്ധം", "കുട"],
+                        "explanation": "തണൽ അനുവദനീയമാണ്; തലയിൽ ധരിക്കുന്നത് പാടില്ല."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What does a woman not wear in ihram?",
+                        "options": ["Niqab and gloves", "A headscarf", "Sewn clothes"],
+                        "explanation": "She wears her usual modest clothes, and her head stays covered."
+                    },
+                    "ml": {
+                        "question": "ഇഹ്‌റാമിൽ സ്ത്രീ ധരിക്കാത്തത് എന്ത്?",
+                        "options": ["നിഖാബും കൈയുറയും", "ശിരോവസ്ത്രം", "തുന്നിയ വസ്ത്രം"],
+                        "explanation": "സാധാരണ മാന്യമായ വസ്ത്രം അവൾ ധരിക്കുന്നു; തല മറച്ചിരിക്കും."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Somebody has to shave the head in ihram because of an illness. What follows?",
+                        "options": ["The Hajj is over", "Fasting three days, feeding six poor people, or a sheep", "Nothing at all"],
+                        "explanation": "They may choose one of the three."
+                    },
+                    "ml": {
+                        "question": "രോഗം കാരണം ഒരാൾക്ക് ഇഹ്‌റാമിൽ തല മുണ്ഡനം ചെയ്യേണ്ടി വന്നു. എന്തു വേണം?",
+                        "options": ["ഹജ്ജ് അവസാനിച്ചു", "മൂന്ന് ദിവസം നോമ്പ്, ആറ് അഗതികൾക്ക് ഭക്ഷണം, അല്ലെങ്കിൽ ഒരു ആട്", "ഒന്നും വേണ്ട"],
+                        "explanation": "മൂന്നിൽ ഒന്ന് തിരഞ്ഞെടുക്കാം."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "What ihram is: https://shamela.ws/book/9849/576. Before it: https://shamela.ws/book/9849/577 to https://shamela.ws/book/9849/579. Forbidden: https://shamela.ws/book/9849/580 to https://shamela.ws/book/9849/583. Allowed: https://shamela.ws/book/9849/585 and https://shamela.ws/book/9849/586. Fidyah: https://shamela.ws/book/9849/606 to https://shamela.ws/book/9849/609. Talbiyah: https://shamela.ws/book/11430/10101.",
+                "Perfume before ihram in the Maliki school: it is only missing from the list of recommended acts there (page 578). Please check the sentence.",
+                "Perfume before ihram: the Hanafi school also allows it on the clothes if nothing visible remains (page 578). The Hanbali school dislikes it on the clothes (page 579).",
+                "Face of a man: the Hanafi and Maliki schools forbid covering it, the others allow it (page 580). Left out; it matters for face masks, so decide whether to add it.",
+                "Umbrella: allowed if it does not touch the head (page 586). The Hanbali school, as given there, forbids a shade that goes along with the person, such as a covered litter. Please check how this applies to umbrellas and buses.",
+                "Washing: the Maliki school does not allow washing off dirt except on the hands (page 586). Scented soap is allowed in the Shafi'i and Hanbali schools only.",
+                "The old text says that men must not wear stitched shoes. The hadith speaks of what covers the ankles, so the lesson says that.",
+                "What spoils Hajj completely (marital relations before the standing or the first release) is on pages 603 to 605. The lesson only names it as forbidden.",
+                "Abu Dawud 1833 (women let a cloth hang down) is graded Da'if in our database, so it was not used as a reference."
+            ]
+        },
+        "miqat": {
+            "en": {
+                "desc": "The places and the time at which ihram begins, and what to do in an aeroplane.",
+                "notes": [
+                    "<h3>Two kinds</h3>",
+                    "<p><strong>Miqat</strong> means a fixed time or place. Hajj has a miqat of time, the months in which you can begin it, and a miqat of place, the line that you do not cross without ihram.</p>",
+                    "<h3>The time</h3>",
+                    "<p>The months of Hajj are Shawwal, Dhul-Qa'dah and the first ten days of Dhul-Hijjah; in the Maliki school the whole of Dhul-Hijjah. Who enters ihram for Hajj before Shawwal:</p>",
+                    "<ul><li><strong>Hanafi, Maliki, Hanbali:</strong> it is valid but disliked.</li><li><strong>Shafi'i:</strong> it becomes an Umrah.</li></ul>",
+                    "<p>For Umrah the whole year is open.</p>",
+                    "<h3>The five places</h3>",
+                    "<ul><li><strong>Dhul-Hulayfah:</strong> for those who come from Madinah. It is the farthest from Makkah.</li><li><strong>Al-Juhfah:</strong> for those who come from Syria, Egypt and North Africa. Today ihram is entered at nearby Rabigh.</li><li><strong>Qarn al-Manazil:</strong> for those who come from Najd.</li><li><strong>Yalamlam:</strong> for those who come from Yemen; the books also name India.</li><li><strong>Dhat Irq:</strong> for those who come from Iraq and the East.</li></ul>",
+                    "<h3>Your road counts, not your country</h3>",
+                    "<p>These places are for everyone who passes them. An Indian who comes from Madinah enters ihram at Dhul-Hulayfah. Whoever passes none of them enters ihram when level with one, also at sea. In an aeroplane this is before you fly over the line. Put on the cloth at home or on board, make the intention when the miqat is announced, or a little earlier.</p>",
+                    "<h3>Who lives closer</h3>",
+                    "<ul><li>Between the miqat and Makkah: they enter ihram from where they live.</li><li>In Makkah, for Hajj: from Makkah itself.</li><li>In Makkah, for Umrah: they go out of the sacred area, for example to at-Tan'im. The Prophet (peace and blessings be upon him) had Aisha do this.</li></ul>",
+                    "<h3>If you passed without ihram</h3>",
+                    "<p>Whoever wants to perform Hajj or Umrah must not cross the line without ihram. If it happened, go back and enter ihram there. If you do not go back, a sacrifice is due. The Hanafi and Maliki schools make an exception when another miqat still lies ahead; in the Maliki school it must be that of your own region.</p>"
+                ],
+                "key_notes": [
+                    "There is a miqat of time and a miqat of place.",
+                    "Hajj has its months, Umrah is possible all year.",
+                    "What counts is the road you take, not the country you come from.",
+                    "In an aeroplane you enter ihram before crossing the line.",
+                    "If you crossed it without ihram: go back, or a sacrifice is due."
+                ]
+            },
+            "ml": {
+                "desc": "ഇഹ്‌റാം തുടങ്ങുന്ന സ്ഥലങ്ങളും സമയവും, വിമാനത്തിൽ എന്തു ചെയ്യണം.",
+                "notes": [
+                    "<h3>രണ്ട് തരം</h3>",
+                    "<p>നിശ്ചിത സമയം അല്ലെങ്കിൽ സ്ഥലം എന്നാണ് <strong>മീഖാത്ത്</strong> എന്നതിന്റെ അർത്ഥം. ഹജ്ജിന് സമയത്തിന്റെ മീഖാത്തുണ്ട്: അത് തുടങ്ങാവുന്ന മാസങ്ങൾ. സ്ഥലത്തിന്റെ മീഖാത്തുമുണ്ട്: ഇഹ്‌റാമില്ലാതെ കടക്കാൻ പാടില്ലാത്ത അതിർത്തി.</p>",
+                    "<h3>സമയം</h3>",
+                    "<p>ശവ്വാൽ, ദുൽഖഅ്ദ, ദുൽഹിജ്ജയിലെ ആദ്യ പത്ത് ദിവസങ്ങൾ എന്നിവയാണ് ഹജ്ജിന്റെ മാസങ്ങൾ; മാലികീ മദ്ഹബിൽ ദുൽഹിജ്ജ മുഴുവനും. ശവ്വാലിനു മുമ്പ് ഹജ്ജിന് ഇഹ്‌റാം ചെയ്താൽ:</p>",
+                    "<ul><li><strong>ഹനഫീ, മാലികീ, ഹൻബലീ:</strong> സാധുവാണ്, പക്ഷേ അനഭികാമ്യം.</li><li><strong>ശാഫിഈ:</strong> അത് ഉംറയായി മാറും.</li></ul>",
+                    "<p>ഉംറയ്ക്ക് വർഷം മുഴുവനും സമയമുണ്ട്.</p>",
+                    "<h3>അഞ്ച് സ്ഥലങ്ങൾ</h3>",
+                    "<ul><li><strong>ദുൽഹുലൈഫ:</strong> മദീനയിൽ നിന്ന് വരുന്നവർക്ക്. മക്കയിൽ നിന്ന് ഏറ്റവും അകലെയുള്ളത് ഇതാണ്.</li><li><strong>ജുഹ്ഫ:</strong> സിറിയ, ഈജിപ്ത്, വടക്കേ ആഫ്രിക്ക എന്നിവിടങ്ങളിൽ നിന്ന് വരുന്നവർക്ക്. ഇന്ന് അടുത്തുള്ള റാബിഗിൽ നിന്നാണ് ഇഹ്‌റാം ചെയ്യുന്നത്.</li><li><strong>ഖർനുൽ മനാസിൽ:</strong> നജ്ദിൽ നിന്ന് വരുന്നവർക്ക്.</li><li><strong>യലംലം:</strong> യമനിൽ നിന്ന് വരുന്നവർക്ക്; ഗ്രന്ഥങ്ങൾ ഇന്ത്യയെയും പറയുന്നു.</li><li><strong>ദാതു ഇർഖ്:</strong> ഇറാഖിൽ നിന്നും കിഴക്കു നിന്നും വരുന്നവർക്ക്.</li></ul>",
+                    "<h3>രാജ്യമല്ല, വഴിയാണ് കണക്ക്</h3>",
+                    "<p>ഈ സ്ഥലങ്ങളിലൂടെ കടന്നുപോകുന്ന എല്ലാവർക്കുമുള്ളതാണ് അവ. മദീനയിൽ നിന്ന് വരുന്ന ഇന്ത്യക്കാരൻ ദുൽഹുലൈഫയിൽ നിന്ന് ഇഹ്‌റാം ചെയ്യുന്നു. ഒന്നിലൂടെയും കടന്നുപോകാത്തയാൾ അവയിലൊന്നിന് നേരെ എത്തുമ്പോൾ ഇഹ്‌റാം ചെയ്യുന്നു; കടലിലും അങ്ങനെത്തന്നെ. വിമാനത്തിൽ, ആ അതിർത്തിക്കു മുകളിലൂടെ പറക്കുന്നതിനു മുമ്പാണ് അത്. വീട്ടിൽ നിന്നോ വിമാനത്തിൽ വെച്ചോ തുണി ധരിക്കുക; മീഖാത്ത് അറിയിക്കുമ്പോഴോ അൽപം മുമ്പോ നിയ്യത്ത് ചെയ്യുക.</p>",
+                    "<h3>അടുത്ത് താമസിക്കുന്നവർ</h3>",
+                    "<ul><li>മീഖാത്തിനും മക്കയ്ക്കും ഇടയിൽ: താമസിക്കുന്ന സ്ഥലത്തു നിന്ന് ഇഹ്‌റാം ചെയ്യുന്നു.</li><li>മക്കയിൽ, ഹജ്ജിന്: മക്കയിൽ നിന്നു തന്നെ.</li><li>മക്കയിൽ, ഉംറയ്ക്ക്: ഹറമിന്റെ അതിർത്തിക്കു പുറത്തേക്ക് പോകണം, ഉദാഹരണത്തിന് തൻഈമിലേക്ക്. ആഇശ(റ)യോട് നബി(സ) അങ്ങനെ ചെയ്യാൻ പറഞ്ഞു.</li></ul>",
+                    "<h3>ഇഹ്‌റാമില്ലാതെ കടന്നുപോയാൽ</h3>",
+                    "<p>ഹജ്ജോ ഉംറയോ ഉദ്ദേശിക്കുന്നയാൾ ഇഹ്‌റാമില്ലാതെ അതിർത്തി കടക്കരുത്. അങ്ങനെ സംഭവിച്ചാൽ തിരിച്ചുപോയി അവിടെ നിന്ന് ഇഹ്‌റാം ചെയ്യുക. തിരിച്ചുപോകുന്നില്ലെങ്കിൽ ബലി നൽകണം. മുന്നിൽ മറ്റൊരു മീഖാത്ത് ഉണ്ടെങ്കിൽ ഹനഫീ, മാലികീ മദ്ഹബുകൾ ഇളവ് നൽകുന്നു; മാലികീ മദ്ഹബിൽ അത് സ്വന്തം നാട്ടിന്റെ മീഖാത്താകണം.</p>"
+                ],
+                "key_notes": [
+                    "സമയത്തിന്റെ മീഖാത്തും സ്ഥലത്തിന്റെ മീഖാത്തുമുണ്ട്.",
+                    "ഹജ്ജിന് അതിന്റെ മാസങ്ങളുണ്ട്; ഉംറ വർഷം മുഴുവനും ചെയ്യാം.",
+                    "നിങ്ങളുടെ രാജ്യമല്ല, പോകുന്ന വഴിയാണ് കണക്ക്.",
+                    "വിമാനത്തിൽ അതിർത്തി കടക്കുന്നതിനു മുമ്പ് ഇഹ്‌റാം ചെയ്യണം.",
+                    "ഇഹ്‌റാമില്ലാതെ കടന്നാൽ: തിരിച്ചുപോകുക, അല്ലെങ്കിൽ ബലി നൽകണം."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "The known months", "ml": "അറിയപ്പെട്ട മാസങ്ങൾ" },
+                    "text": {
+                        "en": "Hajj has its months.",
+                        "ml": "ഹജ്ജിന് അതിന്റെ മാസങ്ങളുണ്ട്."
+                    },
+                    "quran": [{ "at": "2:197", "words": "in the months appointed for it" }]
+                },
+                {
+                    "title": { "en": "Four places", "ml": "നാല് സ്ഥലങ്ങൾ" },
+                    "text": {
+                        "en": "For the people of those places and for all who pass them.",
+                        "ml": "ആ നാട്ടുകാർക്കും അതിലൂടെ കടന്നുപോകുന്ന എല്ലാവർക്കും."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/114290", "words": "those who come through those places" }]
+                },
+                {
+                    "title": { "en": "Dhat Irq", "ml": "ദാതു ഇർഖ്" },
+                    "text": {
+                        "en": "The fifth place, for the people of Iraq.",
+                        "ml": "ഇറാഖുകാർക്കുള്ള അഞ്ചാമത്തെ സ്ഥലം."
+                    },
+                    "hadith": [{ "at": "sunnah/abudawud/11/917420", "words": "Dhat Irq" }]
+                },
+                {
+                    "title": { "en": "Level with the miqat", "ml": "മീഖാത്തിന് നേരെ" },
+                    "text": {
+                        "en": "Umar (may Allah be pleased with him) to people whose road did not pass it.",
+                        "ml": "വഴി അതിലൂടെയല്ലാത്തവരോട് ഉമർ(റ) പറഞ്ഞത്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/114340", "words": "a place situated opposite to Qarn" }]
+                },
+                {
+                    "title": { "en": "Umrah from at-Tan'im", "ml": "തൻഈമിൽ നിന്നുള്ള ഉംറ" },
+                    "text": {
+                        "en": "How Aisha (may Allah be pleased with her) began an Umrah from Makkah.",
+                        "ml": "മക്കയിൽ നിന്ന് ആഇശ(റ) ഉംറ തുടങ്ങിയത് എങ്ങനെ."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/26/116900", "words": "ride behind him" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Somebody from Kerala first visits Madinah and then goes to Makkah for Umrah. Where do they enter ihram?",
+                        "options": ["At Yalamlam", "At Dhul-Hulayfah", "In Makkah"],
+                        "explanation": "The road counts, and it passes Dhul-Hulayfah."
+                    },
+                    "ml": {
+                        "question": "കേരളത്തിൽ നിന്നുള്ള ഒരാൾ ആദ്യം മദീന സന്ദർശിച്ച് പിന്നെ ഉംറയ്ക്ക് മക്കയിലേക്ക് പോകുന്നു. എവിടെ നിന്ന് ഇഹ്‌റാം ചെയ്യണം?",
+                        "options": ["യലംലമിൽ നിന്ന്", "ദുൽഹുലൈഫയിൽ നിന്ന്", "മക്കയിൽ നിന്ന്"],
+                        "explanation": "വഴിയാണ് കണക്ക്; അത് ദുൽഹുലൈഫയിലൂടെയാണ്."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "When do you enter ihram in an aeroplane?",
+                        "options": ["After landing", "In the hotel", "Before flying over the line of the miqat"],
+                        "explanation": "Being level with it counts like passing it."
+                    },
+                    "ml": {
+                        "question": "വിമാനത്തിൽ എപ്പോഴാണ് ഇഹ്‌റാം ചെയ്യേണ്ടത്?",
+                        "options": ["ഇറങ്ങിയ ശേഷം", "ഹോട്ടലിൽ വെച്ച്", "മീഖാത്തിന്റെ അതിർത്തിക്കു മുകളിലൂടെ പറക്കുന്നതിനു മുമ്പ്"],
+                        "explanation": "അതിന് നേരെ എത്തുന്നത് അതിലൂടെ കടന്നുപോകുന്നതു പോലെയാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "In which month can you perform Umrah?",
+                        "options": ["In every month", "Only in Ramadan", "Only in the months of Hajj"],
+                        "explanation": "Only Hajj is bound to certain months."
+                    },
+                    "ml": {
+                        "question": "ഏത് മാസത്തിലാണ് ഉംറ ചെയ്യാവുന്നത്?",
+                        "options": ["എല്ലാ മാസത്തിലും", "റമദാനിൽ മാത്രം", "ഹജ്ജിന്റെ മാസങ്ങളിൽ മാത്രം"],
+                        "explanation": "ഹജ്ജ് മാത്രമാണ് നിശ്ചിത മാസങ്ങളുമായി ബന്ധപ്പെട്ടത്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "You are in Makkah and want to perform another Umrah. What do you do first?",
+                        "options": ["Go out of the sacred area, for example to at-Tan'im", "Enter ihram in the hotel", "Travel to Madinah"],
+                        "explanation": "For Hajj, however, people in Makkah enter ihram in Makkah."
+                    },
+                    "ml": {
+                        "question": "നിങ്ങൾ മക്കയിലാണ്, മറ്റൊരു ഉംറ ചെയ്യണം. ആദ്യം എന്തു ചെയ്യും?",
+                        "options": ["ഹറമിന്റെ അതിർത്തിക്കു പുറത്തേക്ക്, ഉദാഹരണത്തിന് തൻഈമിലേക്ക്, പോകും", "ഹോട്ടലിൽ നിന്ന് ഇഹ്‌റാം ചെയ്യും", "മദീനയിലേക്ക് പോകും"],
+                        "explanation": "എന്നാൽ ഹജ്ജിന്, മക്കയിലുള്ളവർ മക്കയിൽ നിന്നു തന്നെ ഇഹ്‌റാം ചെയ്യുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Somebody crossed the miqat without ihram and has not begun anything yet. What is the best way?",
+                        "options": ["Say nothing and go on", "Give up the journey", "Go back and enter ihram there"],
+                        "explanation": "If they do not go back, a sacrifice is due."
+                    },
+                    "ml": {
+                        "question": "ഒരാൾ ഇഹ്‌റാമില്ലാതെ മീഖാത്ത് കടന്നു; ഇതുവരെ ഒന്നും തുടങ്ങിയിട്ടില്ല. ഏറ്റവും നല്ലത് എന്ത്?",
+                        "options": ["ഒന്നും പറയാതെ തുടരുക", "യാത്ര ഉപേക്ഷിക്കുക", "തിരിച്ചുപോയി അവിടെ നിന്ന് ഇഹ്‌റാം ചെയ്യുക"],
+                        "explanation": "തിരിച്ചുപോകുന്നില്ലെങ്കിൽ ബലി നൽകണം."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "Time: https://shamela.ws/book/9849/574 and https://shamela.ws/book/9849/575. Places and passing them: https://shamela.ws/book/9849/576 and https://shamela.ws/book/9849/577. Umrah from Makkah: https://shamela.ws/book/9849/616.",
+                "On page 577 the text on Yalamlam and Qarn al-Manazil is mixed up by a misprint. The hadith (al-Bukhari 1526) is clear, and the lesson follows it.",
+                "Aeroplane: the book speaks of the sea and of being level with a miqat. Applying this to the air is the usual view of scholars today, but no page of an institution was read. Please check. Some scholars let air passengers enter ihram in Jeddah; the lesson does not mention this.",
+                "In the Hanafi school someone with another miqat ahead may wait for it, although the first is better (page 577).",
+                "Days on which Umrah is disliked in the Hanafi school are named in the lesson on Umrah."
+            ]
+        },
+        "tawaf": {
+            "en": {
+                "desc": "The kinds of tawaf, how to do it step by step, and what makes it valid in each school.",
+                "notes": [
+                    "<h3>What tawaf is</h3>",
+                    "<p><strong>Tawaf</strong> means walking around the Ka'bah seven times for Allah. It is like prayer, but speaking is allowed. Speak only what is good.</p>",
+                    "<h3>Its kinds</h3>",
+                    "<ul><li><strong>Tawaf al-qudum:</strong> the greeting on arrival for those who come for Hajj.</li><li><strong>Tawaf al-ifadah:</strong> the pillar of Hajj, after Arafah.</li><li><strong>Tawaf al-wada':</strong> the farewell before the journey home.</li><li><strong>The tawaf of Umrah</strong>, which is its pillar.</li><li><strong>Voluntary tawaf</strong>, at any time.</li></ul>",
+                    "<h3>Step by step</h3>",
+                    "<ol><li>Be in a state of wudu and dressed as for prayer. Men uncover the right shoulder (<em>idtiba'</em>) when a sa'i follows.</li><li>Begin at the corner of the Black Stone and intend the tawaf.</li><li>Touch or kiss the stone if you can do so without pushing. Otherwise point at it and say <em>Allahu akbar</em>. Do this in each round.</li><li>Walk with the Ka'bah on your left, and around the low wall (<em>hijr</em>), not through it.</li><li>In the first three rounds men walk with quick, short steps (<em>ramal</em>), when a sa'i follows. Women walk normally.</li><li>Make dua and dhikr in your own words. Between the Yemeni corner and the Black Stone the Prophet (peace and blessings be upon him) asked for good in this world and in the next.</li><li>After seven rounds pray two rak'ahs behind the Station of Ibrahim, or anywhere else in the mosque if it is crowded.</li><li>Drink Zamzam water.</li></ol>",
+                    "<h3>What makes it valid</h3>",
+                    "<ul><li><strong>Maliki, Shafi'i, Hanbali:</strong> wudu and clean clothes, covered as in prayer, seven full rounds, beginning at the Black Stone, the Ka'bah on the left, inside the mosque. If you lose count, go by the lower number.</li><li><strong>Hanafi:</strong> four rounds are the pillar and three are a duty. Wudu and covering are duties: without them the tawaf counts, but it must be repeated or a sacrifice is due.</li></ul>",
+                    "<p>If your wudu breaks: in the Maliki and Hanbali schools you start again, in the Shafi'i school you make wudu and continue.</p>",
+                    "<p>The two rak'ahs are a duty in the Hanafi and Maliki schools and a sunnah in the Shafi'i and Hanbali schools.</p>",
+                    "<h3>The time of tawaf al-ifadah</h3>",
+                    "<ul><li><strong>Hanafi and Maliki:</strong> from dawn on the 10th of Dhul-Hijjah.</li><li><strong>Shafi'i and Hanbali:</strong> from the middle of the night before it.</li></ul>",
+                    "<p>The best time is the 10th. It never lapses: whoever has not done it must still do it. Delay beyond the days of sacrifice (Hanafi) or beyond Dhul-Hijjah (Maliki) calls for a sacrifice.</p>",
+                    "<h3>Women during menstruation</h3>",
+                    "<p>She does everything that other pilgrims do, but she waits with the tawaf until she is clean. She is free from the farewell tawaf. If she cannot wait for the tawaf al-ifadah because of her flight, she asks a scholar.</p>",
+                    "<h3>A stone is a stone</h3>",
+                    "<p>Umar (may Allah be pleased with him) said to the Black Stone that it can neither harm nor help, and that he kissed it only because the Prophet did. Hurting others in order to reach it is wrong.</p>"
+                ],
+                "key_notes": [
+                    "Seven rounds, beginning at the Black Stone, with the Ka'bah on your left.",
+                    "Tawaf al-ifadah after Arafah is a pillar of Hajj.",
+                    "Three schools require wudu for a valid tawaf; in the Hanafi school it is a duty.",
+                    "After it you pray two rak'ahs.",
+                    "Pointing at the Black Stone is enough; do not push.",
+                    "A menstruating woman waits with the tawaf."
+                ]
+            },
+            "ml": {
+                "desc": "ത്വവാഫിന്റെ ഇനങ്ങൾ, ഘട്ടം ഘട്ടമായി അത് ചെയ്യുന്ന വിധം, ഓരോ മദ്ഹബിലും അത് സാധുവാകാൻ വേണ്ടത്.",
+                "notes": [
+                    "<h3>എന്താണ് ത്വവാഫ്?</h3>",
+                    "<p>അല്ലാഹുവിനു വേണ്ടി കഅ്ബയെ ഏഴു തവണ ചുറ്റുന്നതാണ് <strong>ത്വവാഫ്</strong>. അത് നമസ്കാരം പോലെയാണ്, പക്ഷേ സംസാരിക്കാം. നല്ലതു മാത്രം സംസാരിക്കുക.</p>",
+                    "<h3>ഇനങ്ങൾ</h3>",
+                    "<ul><li><strong>ത്വവാഫുൽ ഖുദൂം:</strong> ഹജ്ജിന് വരുന്നവർ എത്തുമ്പോഴുള്ള അഭിവാദ്യം.</li><li><strong>ത്വവാഫുൽ ഇഫാദ:</strong> അറഫയ്ക്കു ശേഷമുള്ള, ഹജ്ജിന്റെ റുക്‌ന്.</li><li><strong>ത്വവാഫുൽ വദാഅ്:</strong> നാട്ടിലേക്ക് മടങ്ങുന്നതിനു മുമ്പുള്ള വിടവാങ്ങൽ.</li><li><strong>ഉംറയുടെ ത്വവാഫ്</strong>, അത് ഉംറയുടെ റുക്‌നാണ്.</li><li><strong>ഐച്ഛിക ത്വവാഫ്</strong>, ഏതു സമയത്തും.</li></ul>",
+                    "<h3>ഘട്ടം ഘട്ടമായി</h3>",
+                    "<ol><li>വുളൂഓടെയും നമസ്കാരത്തിനുള്ള വസ്ത്രധാരണത്തോടെയും ആയിരിക്കുക. ശേഷം സഅ്‌യ് ഉണ്ടെങ്കിൽ പുരുഷന്മാർ വലതു തോൾ പുറത്തു കാണിക്കുന്നു (<em>ഇള്തിബാഅ്</em>).</li><li>ഹജറുൽ അസ്‌വദിന്റെ മൂലയിൽ നിന്ന് തുടങ്ങി ത്വവാഫിന്റെ നിയ്യത്ത് ചെയ്യുക.</li><li>തിക്കും തിരക്കും ഉണ്ടാക്കാതെ കഴിയുമെങ്കിൽ കല്ല് തൊടുകയോ ചുംബിക്കുകയോ ചെയ്യുക. ഇല്ലെങ്കിൽ അതിനു നേരെ ആംഗ്യം കാണിച്ച് <em>അല്ലാഹു അക്ബർ</em> എന്ന് പറയുക. ഓരോ ചുറ്റിലും ഇത് ചെയ്യുക.</li><li>കഅ്ബയെ ഇടതു വശത്താക്കി നടക്കുക; താഴ്ന്ന മതിലിനുള്ളിലൂടെയല്ല (<em>ഹിജ്ർ</em>), അതിനു പുറത്തുകൂടി ചുറ്റുക.</li><li>ശേഷം സഅ്‌യ് ഉണ്ടെങ്കിൽ ആദ്യത്തെ മൂന്ന് ചുറ്റുകളിൽ പുരുഷന്മാർ വേഗത്തിൽ ചെറിയ ചുവടുകൾ വെച്ച് നടക്കുന്നു (<em>റമൽ</em>). സ്ത്രീകൾ സാധാരണ നടക്കുന്നു.</li><li>സ്വന്തം വാക്കുകളിൽ ദുആയും ദിക്റും ചെയ്യുക. റുക്‌നുൽ യമാനിക്കും ഹജറുൽ അസ്‌വദിനും ഇടയിൽ നബി(സ) ഇഹത്തിലെയും പരത്തിലെയും നന്മ ചോദിച്ചു.</li><li>ഏഴ് ചുറ്റിനു ശേഷം മഖാമു ഇബ്‌റാഹീമിനു പിന്നിൽ രണ്ട് റക്അത്ത് നമസ്കരിക്കുക; തിരക്കുണ്ടെങ്കിൽ പള്ളിയിൽ എവിടെയും.</li><li>സംസം വെള്ളം കുടിക്കുക.</li></ol>",
+                    "<h3>സാധുവാകാൻ വേണ്ടത്</h3>",
+                    "<ul><li><strong>മാലികീ, ശാഫിഈ, ഹൻബലീ:</strong> വുളൂഉം വൃത്തിയുള്ള വസ്ത്രവും, നമസ്കാരത്തിലെ പോലെ ശരീരം മറയ്ക്കൽ, പൂർണമായ ഏഴ് ചുറ്റ്, ഹജറുൽ അസ്‌വദിൽ നിന്ന് തുടങ്ങൽ, കഅ്ബ ഇടതു വശത്ത്, പള്ളിക്കുള്ളിൽ. എണ്ണം മറന്നാൽ കുറഞ്ഞ എണ്ണം കണക്കാക്കുക.</li><li><strong>ഹനഫീ:</strong> നാല് ചുറ്റ് റുക്‌നും മൂന്ന് വാജിബുമാണ്. വുളൂഉം ശരീരം മറയ്ക്കലും വാജിബാണ്: അവയില്ലാതെയും ത്വവാഫ് കണക്കാക്കും, പക്ഷേ ആവർത്തിക്കണം, അല്ലെങ്കിൽ ബലി നൽകണം.</li></ul>",
+                    "<p>വുളൂഅ് മുറിഞ്ഞാൽ: മാലികീ, ഹൻബലീ മദ്ഹബുകളിൽ ആദ്യം മുതൽ തുടങ്ങണം; ശാഫിഈ മദ്ഹബിൽ വുളൂഅ് ചെയ്ത് തുടരാം.</p>",
+                    "<p>രണ്ട് റക്അത്ത് ഹനഫീ, മാലികീ മദ്ഹബുകളിൽ വാജിബും ശാഫിഈ, ഹൻബലീ മദ്ഹബുകളിൽ സുന്നത്തുമാണ്.</p>",
+                    "<h3>ത്വവാഫുൽ ഇഫാദയുടെ സമയം</h3>",
+                    "<ul><li><strong>ഹനഫീ, മാലികീ:</strong> ദുൽഹിജ്ജ 10-ന്റെ പ്രഭാതം മുതൽ.</li><li><strong>ശാഫിഈ, ഹൻബലീ:</strong> അതിനു മുമ്പുള്ള രാത്രിയുടെ പകുതി മുതൽ.</li></ul>",
+                    "<p>ഏറ്റവും നല്ല സമയം 10-ാം തീയതിയാണ്. അത് ഒരിക്കലും ഒഴിവാകില്ല: ചെയ്യാത്തയാൾ പിന്നെയും ചെയ്യണം. ബലിദിനങ്ങൾക്കപ്പുറം (ഹനഫീ) അല്ലെങ്കിൽ ദുൽഹിജ്ജയ്ക്കപ്പുറം (മാലികീ) വൈകിയാൽ ബലി നൽകണം.</p>",
+                    "<h3>ആർത്തവമുള്ള സ്ത്രീകൾ</h3>",
+                    "<p>മറ്റു ഹാജിമാർ ചെയ്യുന്നതെല്ലാം അവൾ ചെയ്യുന്നു; എന്നാൽ ശുദ്ധിയാകുന്നതു വരെ ത്വവാഫിന് കാത്തിരിക്കുന്നു. വിടവാങ്ങൽ ത്വവാഫ് അവൾക്ക് ആവശ്യമില്ല. വിമാനസമയം കാരണം ത്വവാഫുൽ ഇഫാദയ്ക്ക് കാത്തിരിക്കാൻ കഴിയില്ലെങ്കിൽ ഒരു പണ്ഡിതനോട് ചോദിക്കുക.</p>",
+                    "<h3>കല്ല് കല്ലു തന്നെ</h3>",
+                    "<p>ഹജറുൽ അസ്‌വദിന് ഉപദ്രവമോ ഉപകാരമോ ചെയ്യാനാകില്ലെന്നും നബി(സ) ചുംബിച്ചതു കൊണ്ടു മാത്രമാണ് താൻ ചുംബിക്കുന്നതെന്നും ഉമർ(റ) പറഞ്ഞു. അതിനടുത്തെത്താൻ മറ്റുള്ളവരെ ഉപദ്രവിക്കുന്നത് തെറ്റാണ്.</p>"
+                ],
+                "key_notes": [
+                    "ഏഴ് ചുറ്റ്, ഹജറുൽ അസ്‌വദിൽ നിന്ന് തുടങ്ങി, കഅ്ബ ഇടതു വശത്ത്.",
+                    "അറഫയ്ക്കു ശേഷമുള്ള ത്വവാഫുൽ ഇഫാദ ഹജ്ജിന്റെ റുക്‌നാണ്.",
+                    "ത്വവാഫ് സാധുവാകാൻ മൂന്ന് മദ്ഹബുകളിൽ വുളൂഅ് വേണം; ഹനഫീ മദ്ഹബിൽ അത് വാജിബാണ്.",
+                    "അതിനു ശേഷം രണ്ട് റക്അത്ത് നമസ്കരിക്കുന്നു.",
+                    "ഹജറുൽ അസ്‌വദിനു നേരെ ആംഗ്യം മതി; തിക്കിത്തിരക്കരുത്.",
+                    "ആർത്തവമുള്ള സ്ത്രീ ത്വവാഫിന് കാത്തിരിക്കുന്നു."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Around the ancient House", "ml": "പുരാതന ഭവനത്തിനു ചുറ്റും" },
+                    "text": {
+                        "en": "The verse that commands the tawaf after the sacrifice.",
+                        "ml": "ബലിക്കു ശേഷം ത്വവാഫ് കൽപിക്കുന്ന ആയത്ത്."
+                    },
+                    "quran": [{ "at": "22:29", "words": "around the Most Ancient Temple" }]
+                },
+                {
+                    "title": { "en": "The first three rounds", "ml": "ആദ്യത്തെ മൂന്ന് ചുറ്റുകൾ" },
+                    "text": {
+                        "en": "How the Prophet (peace and blessings be upon him) began his tawaf.",
+                        "ml": "നബി(സ) ത്വവാഫ് തുടങ്ങിയത് എങ്ങനെ."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/115060", "words": "did ramal in the first three rounds" }]
+                },
+                {
+                    "title": { "en": "The Station of Ibrahim", "ml": "മഖാമു ഇബ്‌റാഹീം" },
+                    "text": {
+                        "en": "The verse, and how the Prophet acted on it.",
+                        "ml": "ആയത്തും നബി(സ) അത് പ്രാവർത്തികമാക്കിയതും."
+                    },
+                    "quran": [{ "at": "2:125", "words": "the place whereon Abraham once stood" }],
+                    "hadith": [{ "at": "sunnah/tirmidhi/9/708710", "words": "Then he prayed behind the Maqam" }]
+                },
+                {
+                    "title": { "en": "Umar and the Black Stone", "ml": "ഉമറും(റ) ഹജറുൽ അസ്‌വദും" },
+                    "text": {
+                        "en": "He kissed it only to follow the Prophet. The Prophet also pointed at it from his camel.",
+                        "ml": "നബി(സ)യെ പിന്തുടരാൻ മാത്രമാണ് അദ്ദേഹം ചുംബിച്ചത്. ഒട്ടകപ്പുറത്തിരുന്ന് നബി(സ) അതിനു നേരെ ആംഗ്യവും കാണിച്ചു."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/25/115000", "words": "can neither benefit anyone nor harm anyone" },
+                        { "at": "sunnah/bukhari/25/115170", "words": "he pointed towards it" }
+                    ]
+                },
+                {
+                    "title": { "en": "During menstruation", "ml": "ആർത്തവ സമയത്ത്" },
+                    "text": {
+                        "en": "What the Prophet told Aisha (may Allah be pleased with her).",
+                        "ml": "ആഇശ(റ)യോട് നബി(സ) പറഞ്ഞത്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/115540", "words": "Perform all the ceremonies of Hajj" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Where does each round begin and end?",
+                        "options": ["At the door of the Ka'bah", "At the Station of Ibrahim", "At the Black Stone"],
+                        "explanation": "A round that began elsewhere counts only from there."
+                    },
+                    "ml": {
+                        "question": "ഓരോ ചുറ്റും എവിടെ തുടങ്ങി എവിടെ അവസാനിക്കുന്നു?",
+                        "options": ["കഅ്ബയുടെ വാതിലിൽ", "മഖാമു ഇബ്‌റാഹീമിൽ", "ഹജറുൽ അസ്‌വദിൽ"],
+                        "explanation": "മറ്റൊരിടത്തു നിന്ന് തുടങ്ങിയ ചുറ്റ് അവിടെ നിന്നേ കണക്കാക്കൂ."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "It is very crowded at the Black Stone. What do you do?",
+                        "options": ["Push forward", "Point at it and say Allahu akbar", "Break off the tawaf"],
+                        "explanation": "The Prophet also pointed at it with something in his hand."
+                    },
+                    "ml": {
+                        "question": "ഹജറുൽ അസ്‌വദിനടുത്ത് വലിയ തിരക്കാണ്. എന്തു ചെയ്യും?",
+                        "options": ["തള്ളിക്കയറും", "അതിനു നേരെ ആംഗ്യം കാണിച്ച് അല്ലാഹു അക്ബർ പറയും", "ത്വവാഫ് നിർത്തും"],
+                        "explanation": "നബി(സ)യും കൈയിലുള്ള ഒന്നു കൊണ്ട് അതിനു നേരെ ആംഗ്യം കാണിച്ചു."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which tawaf is a pillar of Hajj?",
+                        "options": ["Tawaf al-ifadah", "Tawaf al-qudum", "Tawaf al-wada'"],
+                        "explanation": "It is done after the standing at Arafah."
+                    },
+                    "ml": {
+                        "question": "ഹജ്ജിന്റെ റുക്‌നായ ത്വവാഫ് ഏത്?",
+                        "options": ["ത്വവാഫുൽ ഇഫാദ", "ത്വവാഫുൽ ഖുദൂം", "ത്വവാഫുൽ വദാഅ്"],
+                        "explanation": "അറഫയിൽ നിന്നതിനു ശേഷമാണ് അത്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "You do not know whether you have done five or six rounds. What do you do?",
+                        "options": ["Count six", "Count five", "Start again from the beginning"],
+                        "explanation": "You go by the lower number, because it is certain."
+                    },
+                    "ml": {
+                        "question": "അഞ്ച് ചുറ്റാണോ ആറ് ചുറ്റാണോ ചെയ്തതെന്ന് അറിയില്ല. എന്തു ചെയ്യും?",
+                        "options": ["ആറായി കണക്കാക്കും", "അഞ്ചായി കണക്കാക്കും", "ആദ്യം മുതൽ തുടങ്ങും"],
+                        "explanation": "ഉറപ്പുള്ളതായതിനാൽ കുറഞ്ഞ എണ്ണം കണക്കാക്കണം."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Is a woman allowed to do the other acts of Hajj during menstruation?",
+                        "options": ["No, nothing", "Only the stoning", "Yes, everything except the tawaf"],
+                        "explanation": "She does the tawaf when she is clean."
+                    },
+                    "ml": {
+                        "question": "ആർത്തവ സമയത്ത് സ്ത്രീക്ക് ഹജ്ജിന്റെ മറ്റു കർമങ്ങൾ ചെയ്യാമോ?",
+                        "options": ["ഇല്ല, ഒന്നും പാടില്ല", "കല്ലേറ് മാത്രം", "അതെ, ത്വവാഫ് ഒഴികെ എല്ലാം"],
+                        "explanation": "ശുദ്ധിയാകുമ്പോൾ അവൾ ത്വവാഫ് ചെയ്യും."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "Kinds and time: https://shamela.ws/book/9849/587 and https://shamela.ws/book/9849/588. Conditions: https://shamela.ws/book/9849/588 to https://shamela.ws/book/9849/590. Sunnahs and duties: https://shamela.ws/book/9849/590 to https://shamela.ws/book/9849/592. Delay, and duties of the Hanafi school: https://shamela.ws/book/11430/10087 and https://shamela.ws/book/11430/10102. Farewell tawaf: https://shamela.ws/book/11430/10097 to https://shamela.ws/book/11430/10099.",
+                "Wudu in the Hanafi school: al-Jaziri does not list it clearly; the encyclopedia names it as a duty. Clean clothes are a sunnah there (al-Jaziri, page 591).",
+                "The Hanbali school does quick steps and the bare shoulder only in the tawaf on arrival (page 591). The encyclopedia says generally: when a sa'i follows.",
+                "The bare shoulder is not in the list of the Maliki school (page 591). The lesson names it without this exception.",
+                "The Maliki school names touching the stone and the Yemeni corner as a sunnah in the first round (page 591).",
+                "The Maliki school does not accept a tawaf on the roof (page 589). The Shafi'i and Hanbali schools do. Today's upper floors were not looked up. Please decide whether a sentence is needed.",
+                "Tirmidhi 960 (tawaf is like prayer) is graded Hasan in our database, but scholars differ on whether it is a saying of the Prophet or of Ibn Abbas. The lesson uses the thought without a reference.",
+                "A woman who must leave before the tawaf al-ifadah: the scholars have different solutions. The lesson sends her to a scholar."
+            ]
+        },
+        "sai": {
+            "en": {
+                "desc": "The seven walks between Safa and Marwah: how they are done and what the schools say.",
+                "notes": [
+                    "<h3>What sa'i is</h3>",
+                    "<p><strong>Sa'i</strong> means walking seven times between the hills of Safa and Marwah next to the Ka'bah. It belongs to every Hajj and every Umrah and always follows a tawaf.</p>",
+                    "<h3>Where it comes from</h3>",
+                    "<p>Hajar, the mother of Isma'il (peace be upon him), ran between these hills to find water for her child. Then the water of Zamzam came. The Quran calls Safa and Marwah symbols of Allah.</p>",
+                    "<h3>Step by step</h3>",
+                    "<ol><li>After the tawaf and its two rak'ahs go to Safa.</li><li>Climb up a little, face the Ka'bah, praise Allah and make dua. The Prophet (peace and blessings be upon him) did this three times.</li><li>Walk to Marwah. Between the two green lights men run lightly; women walk.</li><li>At Marwah do the same as at Safa. This was the first walk.</li><li>Walk back to Safa. This is the second.</li><li>Go on like this. The seventh walk ends at Marwah.</li></ol>",
+                    "<p>There is no fixed text for the walk. Remember Allah, read Quran, or ask in your own language.</p>",
+                    "<h3>Its ruling</h3>",
+                    "<ul><li><strong>Maliki, Shafi'i, Hanbali:</strong> a pillar. Without it Hajj and Umrah are not complete.</li><li><strong>Hanafi:</strong> a duty. If it is missed, a sacrifice is due.</li></ul>",
+                    "<h3>What makes it valid</h3>",
+                    "<ul><li>It comes after a tawaf.</li><li>It has seven walks. If you lose count, go by the lower number.</li><li>It begins at Safa. A walk that begins at Marwah does not count.</li><li>You cover the whole distance each time.</li></ul>",
+                    "<p>The Maliki and Hanbali schools also ask for no long break in between. Whoever can walk should walk; a wheelchair is there for those who need it.</p>",
+                    "<h3>Wudu</h3>",
+                    "<p>Wudu is recommended but not needed. A woman whose period begins after the tawaf can do the sa'i.</p>",
+                    "<h3>When in Hajj?</h3>",
+                    "<ul><li><strong>Tamattu':</strong> one sa'i for the Umrah and one for the Hajj, after the tawaf al-ifadah.</li><li><strong>Ifrad:</strong> one sa'i, after the tawaf on arrival or after the tawaf al-ifadah.</li><li><strong>Qiran:</strong> in the Maliki, Shafi'i and Hanbali schools one sa'i is enough for both. In the Hanafi school there are two, with two tawafs.</li></ul>"
+                ],
+                "key_notes": [
+                    "Sa'i means seven walks, from Safa to Marwah and back.",
+                    "It begins at Safa and ends at Marwah.",
+                    "It always comes after a tawaf.",
+                    "It is a pillar in three schools and a duty in the Hanafi school.",
+                    "Wudu is recommended, not required."
+                ]
+            },
+            "ml": {
+                "desc": "സ്വഫയ്ക്കും മർവയ്ക്കും ഇടയിലുള്ള ഏഴ് നടത്തം: ചെയ്യുന്ന വിധവും മദ്ഹബുകൾ പറയുന്നതും.",
+                "notes": [
+                    "<h3>എന്താണ് സഅ്‌യ്?</h3>",
+                    "<p>കഅ്ബയുടെ അടുത്തുള്ള സ്വഫാ, മർവ കുന്നുകൾക്കിടയിൽ ഏഴു തവണ നടക്കുന്നതാണ് <strong>സഅ്‌യ്</strong>. എല്ലാ ഹജ്ജിലും ഉംറയിലും അതുണ്ട്; എപ്പോഴും ഒരു ത്വവാഫിനു ശേഷമാണ് അത്.</p>",
+                    "<h3>അതിന്റെ ഉത്ഭവം</h3>",
+                    "<p>ഇസ്മാഈൽ നബി(അ)യുടെ മാതാവ് ഹാജർ കുഞ്ഞിന് വെള്ളം തേടി ഈ കുന്നുകൾക്കിടയിൽ ഓടി. അപ്പോൾ സംസം വെള്ളം വന്നു. സ്വഫയെയും മർവയെയും അല്ലാഹുവിന്റെ ചിഹ്നങ്ങൾ എന്നാണ് ഖുർആൻ വിളിക്കുന്നത്.</p>",
+                    "<h3>ഘട്ടം ഘട്ടമായി</h3>",
+                    "<ol><li>ത്വവാഫിനും അതിന്റെ രണ്ട് റക്അത്തിനും ശേഷം സ്വഫയിലേക്ക് പോകുക.</li><li>അൽപം കയറി കഅ്ബയ്ക്ക് നേരെ തിരിഞ്ഞ് അല്ലാഹുവിനെ സ്തുതിച്ച് ദുആ ചെയ്യുക. നബി(സ) ഇത് മൂന്ന് തവണ ചെയ്തു.</li><li>മർവയിലേക്ക് നടക്കുക. രണ്ട് പച്ച വിളക്കുകൾക്കിടയിൽ പുരുഷന്മാർ പതുക്കെ ഓടുന്നു; സ്ത്രീകൾ നടക്കുന്നു.</li><li>സ്വഫയിൽ ചെയ്തതു പോലെ മർവയിലും ചെയ്യുക. ഇതാണ് ഒന്നാമത്തെ നടത്തം.</li><li>സ്വഫയിലേക്ക് തിരിച്ചു നടക്കുക. ഇത് രണ്ടാമത്തേത്.</li><li>ഇങ്ങനെ തുടരുക. ഏഴാമത്തെ നടത്തം മർവയിൽ അവസാനിക്കുന്നു.</li></ol>",
+                    "<p>നടക്കുമ്പോൾ ചൊല്ലാൻ നിശ്ചിത വാക്കുകളില്ല. അല്ലാഹുവിനെ സ്മരിക്കുക, ഖുർആൻ ഓതുക, അല്ലെങ്കിൽ സ്വന്തം ഭാഷയിൽ ചോദിക്കുക.</p>",
+                    "<h3>വിധി</h3>",
+                    "<ul><li><strong>മാലികീ, ശാഫിഈ, ഹൻബലീ:</strong> റുക്‌ന്. അതില്ലാതെ ഹജ്ജും ഉംറയും പൂർത്തിയാകില്ല.</li><li><strong>ഹനഫീ:</strong> വാജിബ്. വിട്ടുപോയാൽ ബലി നൽകണം.</li></ul>",
+                    "<h3>സാധുവാകാൻ വേണ്ടത്</h3>",
+                    "<ul><li>ഒരു ത്വവാഫിനു ശേഷമാകണം.</li><li>ഏഴ് നടത്തം വേണം. എണ്ണം മറന്നാൽ കുറഞ്ഞ എണ്ണം കണക്കാക്കുക.</li><li>സ്വഫയിൽ നിന്ന് തുടങ്ങണം. മർവയിൽ നിന്ന് തുടങ്ങുന്ന നടത്തം കണക്കാക്കില്ല.</li><li>ഓരോ തവണയും മുഴുവൻ ദൂരവും നടക്കണം.</li></ul>",
+                    "<p>ഇടയിൽ ദീർഘമായ ഇടവേള പാടില്ലെന്ന് മാലികീ, ഹൻബലീ മദ്ഹബുകൾ പറയുന്നു. നടക്കാൻ കഴിയുന്നവർ നടക്കണം; ആവശ്യമുള്ളവർക്ക് ചക്രക്കസേരയുണ്ട്.</p>",
+                    "<h3>വുളൂഅ്</h3>",
+                    "<p>വുളൂഅ് അഭികാമ്യമാണ്, പക്ഷേ നിർബന്ധമില്ല. ത്വവാഫിനു ശേഷം ആർത്തവം തുടങ്ങിയ സ്ത്രീക്ക് സഅ്‌യ് ചെയ്യാം.</p>",
+                    "<h3>ഹജ്ജിൽ എപ്പോൾ?</h3>",
+                    "<ul><li><strong>തമത്തുഅ്:</strong> ഉംറയ്ക്ക് ഒരു സഅ്‌യ്, ഹജ്ജിന് ത്വവാഫുൽ ഇഫാദയ്ക്കു ശേഷം മറ്റൊന്ന്.</li><li><strong>ഇഫ്റാദ്:</strong> ഒരു സഅ്‌യ്; ത്വവാഫുൽ ഖുദൂമിനു ശേഷമോ ത്വവാഫുൽ ഇഫാദയ്ക്കു ശേഷമോ.</li><li><strong>ഖിറാൻ:</strong> മാലികീ, ശാഫിഈ, ഹൻബലീ മദ്ഹബുകളിൽ രണ്ടിനും കൂടി ഒരു സഅ്‌യ് മതി. ഹനഫീ മദ്ഹബിൽ രണ്ട് ത്വവാഫും രണ്ട് സഅ്‌യുമുണ്ട്.</li></ul>"
+                ],
+                "key_notes": [
+                    "സ്വഫയിൽ നിന്ന് മർവയിലേക്കും തിരിച്ചുമുള്ള ഏഴ് നടത്തമാണ് സഅ്‌യ്.",
+                    "സ്വഫയിൽ തുടങ്ങി മർവയിൽ അവസാനിക്കുന്നു.",
+                    "എപ്പോഴും ഒരു ത്വവാഫിനു ശേഷമാണ് അത്.",
+                    "മൂന്ന് മദ്ഹബുകളിൽ റുക്‌നും ഹനഫീ മദ്ഹബിൽ വാജിബുമാണ്.",
+                    "വുളൂഅ് അഭികാമ്യമാണ്, നിർബന്ധമല്ല."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Symbols of Allah", "ml": "അല്ലാഹുവിന്റെ ചിഹ്നങ്ങൾ" },
+                    "text": {
+                        "en": "The verse on Safa and Marwah.",
+                        "ml": "സ്വഫയെയും മർവയെയും കുറിച്ചുള്ള ആയത്ത്."
+                    },
+                    "quran": [{ "at": "2:158", "words": "among the symbols set up by God" }]
+                },
+                {
+                    "title": { "en": "Aisha explains the verse", "ml": "ആഇശ(റ) ആയത്ത് വിശദീകരിക്കുന്നു" },
+                    "text": {
+                        "en": "Why the Quran says \"no wrong\", and that nobody may leave the sa'i out.",
+                        "ml": "ഖുർആൻ \"കുറ്റമില്ല\" എന്ന് പറഞ്ഞത് എന്തുകൊണ്ട്; സഅ്‌യ് ആരും ഒഴിവാക്കരുത് എന്നതും."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/115460", "words": "nobody is allowed to omit the Tawaf between them" }]
+                },
+                {
+                    "title": { "en": "How the Prophet did it", "ml": "നബി(സ) ചെയ്ത വിധം" },
+                    "text": {
+                        "en": "Jabir (may Allah be pleased with him) describes the whole Hajj of the Prophet.",
+                        "ml": "നബി(സ)യുടെ ഹജ്ജ് മുഴുവൻ ജാബിർ(റ) വിവരിക്കുന്നു."
+                    },
+                    "hadith": [{ "at": "sunnah/muslim/15/330110", "words": "He first mounted al-Safa" }]
+                },
+                {
+                    "title": { "en": "First Safa", "ml": "ആദ്യം സ്വഫ" },
+                    "text": {
+                        "en": "We begin with what Allah began with.",
+                        "ml": "അല്ലാഹു തുടങ്ങിയതു കൊണ്ട് നാം തുടങ്ങുന്നു."
+                    },
+                    "hadith": [{ "at": "sunnah/tirmidhi/9/708710", "words": "We begin with what Allah began with" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "You have walked from Safa to Marwah and back to Safa. How many walks are that?",
+                        "options": ["Two", "One", "Four"],
+                        "explanation": "Each way counts as one. So the seventh ends at Marwah."
+                    },
+                    "ml": {
+                        "question": "സ്വഫയിൽ നിന്ന് മർവയിലേക്കും തിരിച്ച് സ്വഫയിലേക്കും നടന്നു. ഇത് എത്ര നടത്തമാണ്?",
+                        "options": ["രണ്ട്", "ഒന്ന്", "നാല്"],
+                        "explanation": "ഓരോ ദിശയും ഒന്നായി കണക്കാക്കുന്നു. അതിനാൽ ഏഴാമത്തേത് മർവയിൽ അവസാനിക്കുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Can you do the sa'i before the tawaf of Umrah?",
+                        "options": ["Yes, if it is crowded", "Yes, always", "No, it comes after a tawaf"],
+                        "explanation": "All four schools ask for a tawaf before it."
+                    },
+                    "ml": {
+                        "question": "ഉംറയുടെ ത്വവാഫിനു മുമ്പ് സഅ്‌യ് ചെയ്യാമോ?",
+                        "options": ["അതെ, തിരക്കുണ്ടെങ്കിൽ", "അതെ, എപ്പോഴും", "ഇല്ല, അത് ത്വവാഫിനു ശേഷമാണ്"],
+                        "explanation": "അതിനു മുമ്പ് ത്വവാഫ് വേണമെന്ന് നാല് മദ്ഹബുകളും പറയുന്നു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Whom does the sa'i remind us of?",
+                        "options": ["Maryam", "Hajar", "Asiyah"],
+                        "explanation": "She looked for water for her child Isma'il."
+                    },
+                    "ml": {
+                        "question": "സഅ്‌യ് ആരെയാണ് ഓർമിപ്പിക്കുന്നത്?",
+                        "options": ["മർയം", "ഹാജർ", "ആസിയ"],
+                        "explanation": "തന്റെ കുഞ്ഞ് ഇസ്മാഈലിനു വേണ്ടി അവർ വെള്ളം തേടി."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "In which school is the sa'i a duty and not a pillar?",
+                        "options": ["Maliki", "Hanafi", "Shafi'i"],
+                        "explanation": "There a sacrifice makes up for it if it is missed."
+                    },
+                    "ml": {
+                        "question": "സഅ്‌യ് റുക്‌നല്ല, വാജിബാണെന്ന് പറയുന്ന മദ്ഹബ് ഏത്?",
+                        "options": ["മാലികീ", "ഹനഫീ", "ശാഫിഈ"],
+                        "explanation": "അവിടെ, വിട്ടുപോയാൽ ബലി കൊണ്ട് പരിഹരിക്കാം."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Your wudu breaks during the sa'i. What now?",
+                        "options": ["You may go on", "You start again", "You repeat the tawaf"],
+                        "explanation": "Wudu is recommended for the sa'i, but it is valid without it."
+                    },
+                    "ml": {
+                        "question": "സഅ്‌യിനിടയിൽ വുളൂഅ് മുറിഞ്ഞു. ഇനി എന്ത്?",
+                        "options": ["തുടരാം", "ആദ്യം മുതൽ തുടങ്ങണം", "ത്വവാഫ് ആവർത്തിക്കണം"],
+                        "explanation": "സഅ്‌യിന് വുളൂഅ് അഭികാമ്യമാണ്, പക്ഷേ അതില്ലാതെയും സാധുവാണ്."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "Ruling: https://shamela.ws/book/9849/592. Conditions and manner: https://shamela.ws/book/9849/593 to https://shamela.ws/book/9849/595. Hanafi ruling and rounds: https://shamela.ws/book/11430/10088 and https://shamela.ws/book/11430/10089. One sa'i for qiran: https://shamela.ws/book/9849/618 to https://shamela.ws/book/9849/621; two in the Hanafi school: https://shamela.ws/book/9849/622.",
+                "The story of Hajar is in al-Bukhari 3364 (Book of Prophets). It was not added as a reference because it is very long. Please add it if it is useful.",
+                "Walking: a duty in the Hanafi and Maliki schools, a condition in the Hanbali school as al-Jaziri gives it, recommended in the Shafi'i school. The encyclopedia names it a sunnah for the Hanbali school. The lesson says only: whoever can walk should walk.",
+                "The Maliki school: men run only on the way to Marwah (page 594), and the sa'i should follow a tawaf that is a pillar or a duty.",
+                "In the Hanafi school most of the seven walks (four) must be done, the rest can be made up for (encyclopedia, page 53).",
+                "After the tawaf on arrival and then Arafah, the Shafi'i school delays the sa'i until after the tawaf al-ifadah (page 594). The lesson puts it simply."
+            ]
+        },
+        "arafah": {
+            "en": {
+                "desc": "The greatest day of Hajj: when you must be at Arafah, how long, and how to use the hours.",
+                "notes": [
+                    "<h3>Hajj is Arafah</h3>",
+                    "<p>Arafah is a wide plain outside the sacred area, about 20 kilometres from Makkah. On the 9th of Dhul-Hijjah all pilgrims gather there. The Prophet (peace and blessings be upon him) said that Hajj is Arafah. All scholars agree: whoever misses it has missed the Hajj of that year.</p>",
+                    "<h3>The day itself</h3>",
+                    "<p>On no day does Allah free more people from the Fire than on the day of Arafah. He draws near and praises His servants before the angels.</p>",
+                    "<h3>What you do</h3>",
+                    "<ol><li>In the morning, after sunrise, go from Mina to Arafah.</li><li>At noon listen to the sermon and pray Zuhr and Asr together at the time of Zuhr.</li><li>After that stand, sit or lie within the borders of Arafah. Make dua, ask for forgiveness, say the talbiyah and read Quran until sunset.</li><li>After sunset go calmly to Muzdalifah. Maghrib is not prayed at Arafah.</li></ol>",
+                    "<p>\"Standing\" means being there. You do not have to stand on your feet, and nobody has to climb the Mount of Mercy. Signs show the borders; make sure that you are inside them.</p>",
+                    "<h3>When it counts</h3>",
+                    "<ul><li><strong>Hanafi and Shafi'i:</strong> from noon on the 9th until dawn on the 10th, even for a moment.</li><li><strong>Hanbali:</strong> from dawn on the 9th until dawn on the 10th, even for a moment.</li><li><strong>Maliki:</strong> the pillar is a moment in the night, between sunset and dawn. Being there in the afternoon is a duty.</li></ul>",
+                    "<h3>Staying until sunset</h3>",
+                    "<ul><li><strong>Hanafi and Hanbali:</strong> a duty for those who come by day. Whoever leaves earlier and does not return offers a sacrifice.</li><li><strong>Maliki:</strong> without a part of the night the Hajj is not valid.</li><li><strong>Shafi'i:</strong> a sunnah.</li></ul>",
+                    "<p>The Prophet stayed until the sun had set. Whoever arrives late can still reach it at night, before dawn.</p>",
+                    "<h3>Who can stand there</h3>",
+                    "<p>Wudu is not a condition. Women stand there during menstruation as well. You can come asleep or in an ambulance. If somebody is unconscious, the schools differ.</p>",
+                    "<h3>Fasting on this day</h3>",
+                    "<p>Pilgrims do not fast, so that they have strength for dua. The Prophet drank milk in front of everyone. For those at home, fasting on this day is a great sunnah.</p>"
+                ],
+                "key_notes": [
+                    "Without Arafah there is no Hajj.",
+                    "The day is the 9th of Dhul-Hijjah; its time ends at dawn on the 10th.",
+                    "Being within the borders is what counts, not standing on your feet.",
+                    "Stay until sunset and fill the time with dua.",
+                    "Pilgrims do not fast on this day."
+                ]
+            },
+            "ml": {
+                "desc": "ഹജ്ജിന്റെ ഏറ്റവും മഹത്തായ ദിവസം: എപ്പോൾ, എത്ര സമയം അറഫയിൽ ഉണ്ടാകണം, ആ സമയം എങ്ങനെ ഉപയോഗിക്കണം.",
+                "notes": [
+                    "<h3>ഹജ്ജ് എന്നാൽ അറഫയാണ്</h3>",
+                    "<p>മക്കയിൽ നിന്ന് ഏകദേശം 20 കിലോമീറ്റർ അകലെ, ഹറമിന്റെ അതിർത്തിക്കു പുറത്തുള്ള വിശാലമായ മൈതാനമാണ് അറഫ. ദുൽഹിജ്ജ 9-ന് എല്ലാ ഹാജിമാരും അവിടെ ഒരുമിച്ചുകൂടുന്നു. ഹജ്ജ് എന്നാൽ അറഫയാണെന്ന് നബി(സ) പറഞ്ഞു. അത് നഷ്ടപ്പെട്ടയാൾക്ക് ആ വർഷത്തെ ഹജ്ജ് നഷ്ടപ്പെട്ടു എന്നതിൽ എല്ലാ പണ്ഡിതരും യോജിക്കുന്നു.</p>",
+                    "<h3>ആ ദിവസം</h3>",
+                    "<p>അറഫാ ദിനത്തേക്കാൾ കൂടുതൽ ആളുകളെ അല്ലാഹു നരകത്തിൽ നിന്ന് മോചിപ്പിക്കുന്ന മറ്റൊരു ദിവസമില്ല. അവൻ അടുത്തുവരുകയും മലക്കുകളുടെ മുന്നിൽ തന്റെ അടിമകളെ പ്രശംസിക്കുകയും ചെയ്യുന്നു.</p>",
+                    "<h3>ചെയ്യേണ്ടത്</h3>",
+                    "<ol><li>രാവിലെ, സൂര്യോദയത്തിനു ശേഷം, മിനയിൽ നിന്ന് അറഫയിലേക്ക് പോകുക.</li><li>ഉച്ചയ്ക്ക് ഖുത്വുബ കേട്ട് ളുഹ്റും അസ്വ്‌റും ളുഹ്റിന്റെ സമയത്ത് ഒരുമിച്ച് നമസ്കരിക്കുക.</li><li>അതിനു ശേഷം അറഫയുടെ അതിർത്തിക്കുള്ളിൽ നിൽക്കുകയോ ഇരിക്കുകയോ കിടക്കുകയോ ചെയ്യുക. സൂര്യാസ്തമയം വരെ ദുആ ചെയ്യുക, പാപമോചനം തേടുക, തൽബിയത്ത് ചൊല്ലുക, ഖുർആൻ ഓതുക.</li><li>സൂര്യാസ്തമയത്തിനു ശേഷം ശാന്തമായി മുസ്ദലിഫയിലേക്ക് പോകുക. മഗ്‌രിബ് അറഫയിൽ നമസ്കരിക്കുന്നില്ല.</li></ol>",
+                    "<p>\"നിൽക്കൽ\" എന്നാൽ അവിടെ ഉണ്ടായിരിക്കൽ എന്നാണ്. കാലിൽ നിൽക്കണമെന്നില്ല; ജബലുർറഹ്മയിൽ കയറേണ്ടതുമില്ല. അതിർത്തികൾ കാണിക്കുന്ന ബോർഡുകളുണ്ട്; അതിനുള്ളിലാണെന്ന് ഉറപ്പാക്കുക.</p>",
+                    "<h3>എപ്പോഴാണ് അത് കണക്കാക്കുന്നത്?</h3>",
+                    "<ul><li><strong>ഹനഫീ, ശാഫിഈ:</strong> 9-ന് ഉച്ച മുതൽ 10-ന് പ്രഭാതം വരെ; ഒരു നിമിഷമായാലും മതി.</li><li><strong>ഹൻബലീ:</strong> 9-ന് പ്രഭാതം മുതൽ 10-ന് പ്രഭാതം വരെ; ഒരു നിമിഷമായാലും മതി.</li><li><strong>മാലികീ:</strong> സൂര്യാസ്തമയത്തിനും പ്രഭാതത്തിനും ഇടയിൽ രാത്രിയിലെ ഒരു നിമിഷമാണ് റുക്‌ന്. ഉച്ചതിരിഞ്ഞ് അവിടെ ഉണ്ടായിരിക്കൽ വാജിബാണ്.</li></ul>",
+                    "<h3>സൂര്യാസ്തമയം വരെ നിൽക്കൽ</h3>",
+                    "<ul><li><strong>ഹനഫീ, ഹൻബലീ:</strong> പകൽ വരുന്നവർക്ക് വാജിബ്. നേരത്തെ പോയി മടങ്ങിവരാത്തയാൾ ബലി നൽകണം.</li><li><strong>മാലികീ:</strong> രാത്രിയുടെ ഒരു ഭാഗമില്ലാതെ ഹജ്ജ് സാധുവാകില്ല.</li><li><strong>ശാഫിഈ:</strong> സുന്നത്ത്.</li></ul>",
+                    "<p>സൂര്യൻ അസ്തമിക്കുന്നതു വരെ നബി(സ) അവിടെ നിന്നു. വൈകിയെത്തുന്നയാൾക്ക് രാത്രിയിലും, പ്രഭാതത്തിനു മുമ്പ്, അത് ലഭിക്കും.</p>",
+                    "<h3>ആർക്ക് നിൽക്കാം?</h3>",
+                    "<p>വുളൂഅ് ശർത്തല്ല. ആർത്തവമുള്ള സ്ത്രീകളും അവിടെ നിൽക്കുന്നു. ഉറങ്ങിക്കൊണ്ടോ ആംബുലൻസിലോ ആയാലും മതി. ബോധമില്ലാത്തയാളുടെ കാര്യത്തിൽ മദ്ഹബുകൾക്ക് ഭിന്നാഭിപ്രായമുണ്ട്.</p>",
+                    "<h3>ഈ ദിവസത്തെ നോമ്പ്</h3>",
+                    "<p>ദുആയ്ക്ക് ശക്തിയുണ്ടാകാൻ ഹാജിമാർ നോമ്പെടുക്കുന്നില്ല. എല്ലാവരുടെയും മുന്നിൽ വെച്ച് നബി(സ) പാൽ കുടിച്ചു. നാട്ടിലുള്ളവർക്ക് ഈ ദിവസത്തെ നോമ്പ് മഹത്തായ സുന്നത്താണ്.</p>"
+                ],
+                "key_notes": [
+                    "അറഫയില്ലാതെ ഹജ്ജില്ല.",
+                    "ദുൽഹിജ്ജ 9 ആണ് ആ ദിവസം; 10-ന് പ്രഭാതത്തോടെ സമയം അവസാനിക്കും.",
+                    "അതിർത്തിക്കുള്ളിൽ ഉണ്ടാകലാണ് പ്രധാനം, കാലിൽ നിൽക്കലല്ല.",
+                    "സൂര്യാസ്തമയം വരെ നിൽക്കുക, ആ സമയം ദുആ കൊണ്ട് നിറയ്ക്കുക.",
+                    "ഹാജിമാർ ഈ ദിവസം നോമ്പെടുക്കുന്നില്ല."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Hajj is Arafah", "ml": "ഹജ്ജ് എന്നാൽ അറഫയാണ്" },
+                    "text": {
+                        "en": "What the Prophet (peace and blessings be upon him) had called out to the people.",
+                        "ml": "ജനങ്ങളോട് വിളിച്ചുപറയാൻ നബി(സ) കൽപിച്ചത്."
+                    },
+                    "hadith": [{ "at": "sunnah/tirmidhi/9/708970", "words": "The Hajj is Arafah" }]
+                },
+                {
+                    "title": { "en": "Like everybody else", "ml": "മറ്റെല്ലാവരെയും പോലെ" },
+                    "text": {
+                        "en": "The Quraysh used to stay behind at Muzdalifah. The verse sent them to Arafah.",
+                        "ml": "ഖുറൈശികൾ മുസ്ദലിഫയിൽ തങ്ങാറായിരുന്നു. ആയത്ത് അവരെ അറഫയിലേക്ക് അയച്ചു."
+                    },
+                    "quran": [{ "at": "2:199", "words": "surge onward together with the multitude" }],
+                    "hadith": [{ "at": "sunnah/bukhari/25/115690", "words": "so they were sent to" }]
+                },
+                {
+                    "title": { "en": "Freed from the Fire", "ml": "നരകത്തിൽ നിന്നുള്ള മോചനം" },
+                    "text": {
+                        "en": "The greatness of the day.",
+                        "ml": "ആ ദിവസത്തിന്റെ മഹത്വം."
+                    },
+                    "hadith": [{ "at": "sunnah/muslim/15/333770", "words": "when God sets free more servants from Hell" }]
+                },
+                {
+                    "title": { "en": "Until the sun had set", "ml": "സൂര്യൻ അസ്തമിക്കുന്നതു വരെ" },
+                    "text": {
+                        "en": "Jabir (may Allah be pleased with him) describes the standing of the Prophet.",
+                        "ml": "നബി(സ)യുടെ നിൽപ്പ് ജാബിർ(റ) വിവരിക്കുന്നു."
+                    },
+                    "hadith": [{ "at": "sunnah/muslim/15/330110", "words": "He kept standing there till the sun set" }]
+                },
+                {
+                    "title": { "en": "A bowl of milk", "ml": "ഒരു പാത്രം പാൽ" },
+                    "text": {
+                        "en": "People were not sure whether the Prophet was fasting.",
+                        "ml": "നബി(സ)ക്ക് നോമ്പുണ്ടോ എന്ന് ആളുകൾക്ക് ഉറപ്പില്ലായിരുന്നു."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/115650", "words": "a bowl full of milk" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Somebody is delayed and reaches Arafah two hours before dawn on the 10th. Is it still in time?",
+                        "options": ["No, sunset was the end", "Yes", "Only in the Shafi'i school"],
+                        "explanation": "All schools agree that the time ends at dawn on the 10th."
+                    },
+                    "ml": {
+                        "question": "ഒരാൾ വൈകി, 10-ന് പ്രഭാതത്തിന് രണ്ട് മണിക്കൂർ മുമ്പ് അറഫയിലെത്തി. ഇപ്പോഴും സമയമുണ്ടോ?",
+                        "options": ["ഇല്ല, സൂര്യാസ്തമയത്തോടെ കഴിഞ്ഞു", "അതെ", "ശാഫിഈ മദ്ഹബിൽ മാത്രം"],
+                        "explanation": "10-ന് പ്രഭാതത്തോടെ സമയം അവസാനിക്കുമെന്നതിൽ എല്ലാ മദ്ഹബുകളും യോജിക്കുന്നു."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Does one have to climb the Mount of Mercy?",
+                        "options": ["No, any place within the borders is enough", "Yes, otherwise it does not count", "Yes, but only men"],
+                        "explanation": "Being within the borders of Arafah is what counts."
+                    },
+                    "ml": {
+                        "question": "ജബലുർറഹ്മയിൽ കയറേണ്ടതുണ്ടോ?",
+                        "options": ["ഇല്ല, അതിർത്തിക്കുള്ളിൽ എവിടെയായാലും മതി", "അതെ, ഇല്ലെങ്കിൽ കണക്കാക്കില്ല", "അതെ, പുരുഷന്മാർ മാത്രം"],
+                        "explanation": "അറഫയുടെ അതിർത്തിക്കുള്ളിൽ ഉണ്ടാകലാണ് പ്രധാനം."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "In which school is a moment of the night the pillar itself?",
+                        "options": ["Hanafi", "Hanbali", "Maliki"],
+                        "explanation": "There the afternoon is a duty and the night is the pillar."
+                    },
+                    "ml": {
+                        "question": "രാത്രിയിലെ ഒരു നിമിഷം തന്നെ റുക്‌നാകുന്ന മദ്ഹബ് ഏത്?",
+                        "options": ["ഹനഫീ", "ഹൻബലീ", "മാലികീ"],
+                        "explanation": "അവിടെ ഉച്ചതിരിഞ്ഞുള്ള സമയം വാജിബും രാത്രി റുക്‌നുമാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Why did the Prophet drink milk at Arafah in front of the people?",
+                        "options": ["To show that he was not fasting", "Because the day had ended", "Because milk is required there"],
+                        "explanation": "Pilgrims keep their strength for dua."
+                    },
+                    "ml": {
+                        "question": "അറഫയിൽ ആളുകളുടെ മുന്നിൽ വെച്ച് നബി(സ) പാൽ കുടിച്ചത് എന്തുകൊണ്ട്?",
+                        "options": ["നോമ്പില്ലെന്ന് കാണിക്കാൻ", "ദിവസം കഴിഞ്ഞതിനാൽ", "അവിടെ പാൽ നിർബന്ധമായതിനാൽ"],
+                        "explanation": "ഹാജിമാർ ദുആയ്ക്കു വേണ്ടി ശക്തി സൂക്ഷിക്കുന്നു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Where do the pilgrims pray Maghrib on this evening?",
+                        "options": ["At Arafah", "At Muzdalifah", "In Makkah"],
+                        "explanation": "They pray it there together with Isha."
+                    },
+                    "ml": {
+                        "question": "അന്ന് വൈകുന്നേരം ഹാജിമാർ മഗ്‌രിബ് എവിടെ നമസ്കരിക്കുന്നു?",
+                        "options": ["അറഫയിൽ", "മുസ്ദലിഫയിൽ", "മക്കയിൽ"],
+                        "explanation": "അവിടെ ഇശാഇനോടൊപ്പം അത് നമസ്കരിക്കുന്നു."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "Standing, time and manner: https://shamela.ws/book/9849/595 to https://shamela.ws/book/9849/597. Agreement, time and staying until sunset: https://shamela.ws/book/11430/10081 to https://shamela.ws/book/11430/10083.",
+                "Staying until sunset in the Shafi'i school: recommended, and a sacrifice for leaving early is recommended too (encyclopedia, page 50). Al-Jaziri also lists it under the sunnahs.",
+                "Unconscious person: valid in the Hanafi school and, for someone who stays there, in the Maliki school; not valid in the Hanbali school; in the Shafi'i school it depends on waking up (pages 595 to 597).",
+                "Somebody who only passes through: the Maliki school asks that they know it is Arafah and intend it (pages 596 and 597). Left out.",
+                "Joining Zuhr and Asr: the Shafi'i school allows it because of travel, not because of Hajj (page 617). The Hanafi school has conditions, such as the imam. Left out.",
+                "Tirmidhi 3585 (the best dua is that of Arafah) and 885 (all of Arafah is a place of standing) are graded Da'if in our database, so they were not used.",
+                "\"About 20 kilometres\" comes from general knowledge and not from a page that was read.",
+                "Fasting for pilgrims: the schools differ in the details; see the check note of the lesson on voluntary fasting."
+            ]
+        },
+        "muzdalifah": {
+            "en": {
+                "desc": "The night between Arafah and Mina: two prayers, rest, and dua at dawn.",
+                "notes": [
+                    "<h3>The place</h3>",
+                    "<p><strong>Muzdalifah</strong> lies between Arafah and Mina. Hadiths also call it Jam', \"gathering\", because people gather there. The Quran calls on the pilgrims to remember Allah at the holy place (<em>al-Mash'ar al-Haram</em>) after Arafah.</p>",
+                    "<h3>Step by step</h3>",
+                    "<ol><li>Leave Arafah after sunset, calmly and without pushing. The Prophet (peace and blessings be upon him) told the people that hurrying is no sign of piety.</li><li>Pray Maghrib and Isha together at Muzdalifah at the time of Isha. Maghrib has three rak'ahs and Isha two for those who shorten.</li><li>Rest. The Prophet lay down until dawn.</li><li>Pray Fajr early. Then face the qiblah and make dua until it is bright.</li><li>Leave for Mina shortly before sunrise.</li></ol>",
+                    "<p>You can pick up the pebbles for the stoning here or in Mina. They are small, like a chickpea.</p>",
+                    "<h3>How long must you stay?</h3>",
+                    "<p>All four schools agree: being at Muzdalifah is a duty and not a pillar. They differ on when and how long:</p>",
+                    "<ul><li><strong>Hanafi:</strong> a moment between dawn and sunrise on the 10th. The night itself is a sunnah.</li><li><strong>Maliki:</strong> a stop in the night, as long as it takes to unload. Staying the night is recommended.</li><li><strong>Shafi'i and Hanbali:</strong> a moment in the second half of the night.</li></ul>",
+                    "<p>Whoever misses this duty without an excuse offers a sacrifice. The Hajj remains valid.</p>",
+                    "<h3>Who may leave early</h3>",
+                    "<p>The Prophet let the weak of his family and Sawdah (may Allah be pleased with her) go to Mina in the night, before the crowd. So old people, the sick, women and children, and those who look after them, may leave in the second half of the night. In the Hanafi school too nothing is due if somebody misses the time because of weakness or crowding.</p>",
+                    "<h3>If you are stuck in traffic</h3>",
+                    "<p>If midnight is near, pray Maghrib and Isha on the way before their time ends. Whoever cannot reach Muzdalifah at all through no fault of their own asks a scholar.</p>"
+                ],
+                "key_notes": [
+                    "After Arafah the pilgrims spend the night at Muzdalifah.",
+                    "Maghrib and Isha are prayed there together.",
+                    "Being there is a duty, not a pillar.",
+                    "After Fajr comes dua until it is bright, then the way to Mina before sunrise.",
+                    "The weak and those who care for them may leave in the night."
+                ]
+            },
+            "ml": {
+                "desc": "അറഫയ്ക്കും മിനയ്ക്കും ഇടയിലുള്ള രാത്രി: രണ്ട് നമസ്കാരം, വിശ്രമം, പ്രഭാതത്തിലെ ദുആ.",
+                "notes": [
+                    "<h3>സ്ഥലം</h3>",
+                    "<p>അറഫയ്ക്കും മിനയ്ക്കും ഇടയിലാണ് <strong>മുസ്ദലിഫ</strong>. ആളുകൾ ഒരുമിച്ചുകൂടുന്നതിനാൽ ഹദീസുകൾ അതിനെ ജംഅ്, \"ഒരുമിച്ചുകൂടൽ\", എന്നും വിളിക്കുന്നു. അറഫയ്ക്കു ശേഷം പവിത്രമായ സ്ഥലത്ത് (<em>അൽ മശ്അറുൽ ഹറാം</em>) അല്ലാഹുവിനെ സ്മരിക്കാൻ ഖുർആൻ ഹാജിമാരോട് പറയുന്നു.</p>",
+                    "<h3>ഘട്ടം ഘട്ടമായി</h3>",
+                    "<ol><li>സൂര്യാസ്തമയത്തിനു ശേഷം ശാന്തമായി, തിരക്കുകൂട്ടാതെ അറഫയിൽ നിന്ന് പുറപ്പെടുക. ധൃതി ഭക്തിയുടെ അടയാളമല്ലെന്ന് നബി(സ) ആളുകളോട് പറഞ്ഞു.</li><li>മുസ്ദലിഫയിൽ വെച്ച് മഗ്‌രിബും ഇശാഉം ഇശാഇന്റെ സമയത്ത് ഒരുമിച്ച് നമസ്കരിക്കുക. മഗ്‌രിബ് മൂന്ന് റക്അത്തും, ചുരുക്കുന്നവർക്ക് ഇശാഅ് രണ്ട് റക്അത്തുമാണ്.</li><li>വിശ്രമിക്കുക. നബി(സ) പ്രഭാതം വരെ കിടന്നു.</li><li>സുബ്ഹ് നേരത്തെ നമസ്കരിക്കുക. പിന്നെ ഖിബ്‌ലയ്ക്ക് നേരെ തിരിഞ്ഞ് വെളിച്ചം പരക്കുന്നതു വരെ ദുആ ചെയ്യുക.</li><li>സൂര്യോദയത്തിനു തൊട്ടുമുമ്പ് മിനയിലേക്ക് പുറപ്പെടുക.</li></ol>",
+                    "<p>കല്ലേറിനുള്ള കല്ലുകൾ ഇവിടെ നിന്നോ മിനയിൽ നിന്നോ പെറുക്കാം. കടലയുടെ വലുപ്പമുള്ള ചെറിയ കല്ലുകളാണ് വേണ്ടത്.</p>",
+                    "<h3>എത്ര സമയം നിൽക്കണം?</h3>",
+                    "<p>മുസ്ദലിഫയിൽ ഉണ്ടായിരിക്കൽ വാജിബാണ്, റുക്‌നല്ല എന്നതിൽ നാല് മദ്ഹബുകളും യോജിക്കുന്നു. എപ്പോൾ, എത്ര സമയം എന്നതിലാണ് ഭിന്നാഭിപ്രായം:</p>",
+                    "<ul><li><strong>ഹനഫീ:</strong> 10-ന് പ്രഭാതത്തിനും സൂര്യോദയത്തിനും ഇടയിൽ ഒരു നിമിഷം. രാത്രി തങ്ങൽ സുന്നത്താണ്.</li><li><strong>മാലികീ:</strong> രാത്രിയിൽ സാധനങ്ങൾ ഇറക്കിവെക്കാൻ വേണ്ട സമയം അവിടെ ഇറങ്ങണം. രാത്രി കഴിച്ചുകൂട്ടൽ അഭികാമ്യമാണ്.</li><li><strong>ശാഫിഈ, ഹൻബലീ:</strong> രാത്രിയുടെ രണ്ടാം പകുതിയിൽ ഒരു നിമിഷം.</li></ul>",
+                    "<p>ഒഴികഴിവില്ലാതെ ഈ വാജിബ് വിട്ടുകളഞ്ഞയാൾ ബലി നൽകണം. ഹജ്ജ് സാധുവായിത്തന്നെ നിൽക്കും.</p>",
+                    "<h3>ആർക്ക് നേരത്തെ പോകാം?</h3>",
+                    "<p>തിരക്കിനു മുമ്പ് രാത്രിയിൽത്തന്നെ മിനയിലേക്ക് പോകാൻ കുടുംബത്തിലെ ദുർബലരെയും സൗദ(റ)യെയും നബി(സ) അനുവദിച്ചു. അതിനാൽ വൃദ്ധർ, രോഗികൾ, സ്ത്രീകൾ, കുട്ടികൾ, അവരെ പരിചരിക്കുന്നവർ എന്നിവർക്ക് രാത്രിയുടെ രണ്ടാം പകുതിയിൽ പോകാം. ദുർബലതയോ തിരക്കോ കാരണം സമയം നഷ്ടപ്പെട്ടാൽ ഹനഫീ മദ്ഹബിലും ഒന്നും നൽകേണ്ടതില്ല.</p>",
+                    "<h3>ഗതാഗതക്കുരുക്കിൽ പെട്ടാൽ</h3>",
+                    "<p>അർധരാത്രി അടുത്താൽ സമയം തീരുന്നതിനു മുമ്പ് വഴിയിൽ വെച്ച് മഗ്‌രിബും ഇശാഉം നമസ്കരിക്കുക. സ്വന്തം കുറ്റം കൊണ്ടല്ലാതെ മുസ്ദലിഫയിൽ എത്താൻ തീരെ കഴിയാത്തയാൾ ഒരു പണ്ഡിതനോട് ചോദിക്കുക.</p>"
+                ],
+                "key_notes": [
+                    "അറഫയ്ക്കു ശേഷം ഹാജിമാർ രാത്രി മുസ്ദലിഫയിൽ കഴിച്ചുകൂട്ടുന്നു.",
+                    "മഗ്‌രിബും ഇശാഉം അവിടെ ഒരുമിച്ച് നമസ്കരിക്കുന്നു.",
+                    "അവിടെ ഉണ്ടാകൽ വാജിബാണ്, റുക്‌നല്ല.",
+                    "സുബ്ഹിനു ശേഷം വെളിച്ചം പരക്കുന്നതു വരെ ദുആ; പിന്നെ സൂര്യോദയത്തിനു മുമ്പ് മിനയിലേക്ക്.",
+                    "ദുർബലർക്കും അവരെ പരിചരിക്കുന്നവർക്കും രാത്രിയിൽ പോകാം."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "At the holy place", "ml": "പവിത്രമായ സ്ഥലത്ത്" },
+                    "text": {
+                        "en": "The verse on the way back from Arafah.",
+                        "ml": "അറഫയിൽ നിന്നുള്ള മടക്കത്തെക്കുറിച്ചുള്ള ആയത്ത്."
+                    },
+                    "quran": [{ "at": "2:198", "words": "remember God at the holy place" }]
+                },
+                {
+                    "title": { "en": "The prayer is ahead of you", "ml": "നമസ്കാരം നിങ്ങളുടെ മുന്നിലാണ്" },
+                    "text": {
+                        "en": "Usamah (may Allah be pleased with him) asked on the way about Maghrib.",
+                        "ml": "വഴിയിൽ വെച്ച് ഉസാമ(റ) മഗ്‌രിബിനെക്കുറിച്ച് ചോദിച്ചു."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/115760", "words": "The prayer is ahead of you" }]
+                },
+                {
+                    "title": { "en": "Before sunrise", "ml": "സൂര്യോദയത്തിനു മുമ്പ്" },
+                    "text": {
+                        "en": "Umar (may Allah be pleased with him) explains why the Prophet left early.",
+                        "ml": "നബി(സ) നേരത്തെ പുറപ്പെട്ടത് എന്തുകൊണ്ടെന്ന് ഉമർ(റ) വിശദീകരിക്കുന്നു."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/115880", "words": "before sunrise" }]
+                },
+                {
+                    "title": { "en": "The weak go first", "ml": "ദുർബലർ ആദ്യം" },
+                    "text": {
+                        "en": "Ibn Abbas was among them, and Sawdah asked for permission.",
+                        "ml": "ഇബ്‌നു അബ്ബാസ്(റ) അവരിൽ ഉണ്ടായിരുന്നു; സൗദ(റ) അനുവാദം ചോദിച്ചു."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/25/115820", "words": "being among the weak members of his family" },
+                        { "at": "sunnah/bukhari/25/115840", "words": "asked the permission of the Prophet" }
+                    ]
+                },
+                {
+                    "title": { "en": "The prayer at dawn", "ml": "പ്രഭാതത്തിലെ നമസ്കാരം" },
+                    "text": {
+                        "en": "A man came from far away and asked whether his Hajj counts.",
+                        "ml": "ദൂരെ നിന്ന് വന്ന ഒരാൾ തന്റെ ഹജ്ജ് കണക്കാക്കുമോ എന്ന് ചോദിച്ചു."
+                    },
+                    "hadith": [{ "at": "sunnah/tirmidhi/9/708990", "words": "then he has completed his Hajj" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which prayers are joined at Muzdalifah?",
+                        "options": ["Maghrib and Isha", "Zuhr and Asr", "Isha and Fajr"],
+                        "explanation": "Zuhr and Asr were already prayed together at Arafah."
+                    },
+                    "ml": {
+                        "question": "മുസ്ദലിഫയിൽ ഒരുമിച്ച് നമസ്കരിക്കുന്നത് ഏതെല്ലാം?",
+                        "options": ["മഗ്‌രിബും ഇശാഉം", "ളുഹ്റും അസ്വ്‌റും", "ഇശാഉം സുബ്ഹും"],
+                        "explanation": "ളുഹ്റും അസ്വ്‌റും അറഫയിൽ വെച്ച് ഒരുമിച്ച് നമസ്കരിച്ചുകഴിഞ്ഞു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Somebody missed Muzdalifah without an excuse. What follows?",
+                        "options": ["The Hajj is not valid", "Nothing", "A sacrifice is due, but the Hajj is valid"],
+                        "explanation": "It is a duty and not a pillar."
+                    },
+                    "ml": {
+                        "question": "ഒഴികഴിവില്ലാതെ ഒരാൾ മുസ്ദലിഫ വിട്ടുകളഞ്ഞു. എന്തു വേണം?",
+                        "options": ["ഹജ്ജ് സാധുവല്ല", "ഒന്നും വേണ്ട", "ബലി നൽകണം; ഹജ്ജ് സാധുവാണ്"],
+                        "explanation": "അത് വാജിബാണ്, റുക്‌നല്ല."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "A daughter looks after her sick mother. May both leave for Mina in the second half of the night?",
+                        "options": ["Only the mother", "Yes, both", "No, neither"],
+                        "explanation": "The permission covers the weak and those who care for them."
+                    },
+                    "ml": {
+                        "question": "ഒരു മകൾ രോഗിയായ മാതാവിനെ പരിചരിക്കുന്നു. രാത്രിയുടെ രണ്ടാം പകുതിയിൽ രണ്ടു പേർക്കും മിനയിലേക്ക് പോകാമോ?",
+                        "options": ["മാതാവിനു മാത്രം", "അതെ, രണ്ടു പേർക്കും", "ഇല്ല, രണ്ടു പേർക്കും പറ്റില്ല"],
+                        "explanation": "ദുർബലർക്കും അവരെ പരിചരിക്കുന്നവർക്കും അനുവാദമുണ്ട്."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "In which school is the time for this duty between dawn and sunrise?",
+                        "options": ["Maliki", "Shafi'i", "Hanafi"],
+                        "explanation": "In the other schools it lies in the night."
+                    },
+                    "ml": {
+                        "question": "ഈ വാജിബിന്റെ സമയം പ്രഭാതത്തിനും സൂര്യോദയത്തിനും ഇടയിലാണെന്ന് പറയുന്ന മദ്ഹബ് ഏത്?",
+                        "options": ["മാലികീ", "ശാഫിഈ", "ഹനഫീ"],
+                        "explanation": "മറ്റു മദ്ഹബുകളിൽ അത് രാത്രിയിലാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "When did the Prophet leave Muzdalifah?",
+                        "options": ["Shortly before sunrise", "At noon", "Right after Isha"],
+                        "explanation": "Before that he had prayed Fajr and made dua until it was bright."
+                    },
+                    "ml": {
+                        "question": "നബി(സ) മുസ്ദലിഫയിൽ നിന്ന് പുറപ്പെട്ടത് എപ്പോൾ?",
+                        "options": ["സൂര്യോദയത്തിനു തൊട്ടുമുമ്പ്", "ഉച്ചയ്ക്ക്", "ഇശാഇനു തൊട്ടുപിന്നാലെ"],
+                        "explanation": "അതിനു മുമ്പ് സുബ്ഹ് നമസ്കരിച്ച് വെളിച്ചം പരക്കുന്നതു വരെ അദ്ദേഹം ദുആ ചെയ്തു."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "The duty in each school: https://shamela.ws/book/11430/10090 and https://shamela.ws/book/11430/10091; also https://shamela.ws/book/9849/597 to https://shamela.ws/book/9849/600. Sunnahs: https://shamela.ws/book/9849/601 to https://shamela.ws/book/9849/603. Joining the prayers: https://shamela.ws/book/9849/602 and https://shamela.ws/book/11430/10102.",
+                "Hanafi time: al-Jaziri writes \"even an hour before Fajr\" (page 598), the encyclopedia says between dawn and sunrise. The lesson follows the encyclopedia, which is the known view of the school.",
+                "The Hanbali school: al-Jaziri says a moment in the second half of the night; other books ask those who arrive early to stay past midnight. Please check the wording.",
+                "Those who care for the weak: from the practice in al-Bukhari 1676 and 1679. The books that were read do not name them one by one.",
+                "Praying on the way before the time ends: general advice, not read on a page for this case. The Hanafi school sees joining at Muzdalifah as a duty. Please check the last section.",
+                "Pebbles \"like a chickpea\": the sources compare them with date stones, fingertips, and what is flicked with two fingers (Nasai 3057, Ibn Majah 3029)."
+            ]
+        },
+        "mina": {
+            "en": {
+                "desc": "The days of stoning: what happens on the 10th, how the jamarat are stoned, and how Hajj ends.",
+                "notes": [
+                    "<h3>The place and its days</h3>",
+                    "<p><strong>Mina</strong> is a valley between Makkah and Muzdalifah. The pilgrims are here on the 8th of Dhul-Hijjah and from the 10th to the 12th or 13th. These are days of remembering Allah.</p>",
+                    "<h3>The 10th of Dhul-Hijjah</h3>",
+                    "<ol><li><strong>Stoning:</strong> seven pebbles at the largest pillar, <em>Jamrat al-Aqabah</em>. Say <em>Allahu akbar</em> with each. The talbiyah ends here.</li><li><strong>Sacrifice:</strong> for tamattu' and qiran.</li><li><strong>Hair:</strong> men shave the head or shorten the hair; shaving is better. Women only shorten it by about a fingertip.</li><li><strong>Tawaf al-ifadah</strong> in Makkah, with sa'i if it has not been done yet.</li></ol>",
+                    "<p>After stoning and cutting the hair you may wear normal clothes again, and almost everything is allowed. Only marital relations remain forbidden until after the tawaf al-ifadah and the sa'i.</p>",
+                    "<h3>Does the order matter?</h3>",
+                    "<p>The Prophet (peace and blessings be upon him) kept this order. But when people told him that they had mixed it up, he said: do it, there is no harm.</p>",
+                    "<ul><li><strong>Hanafi:</strong> the order of stoning, sacrifice and hair is a duty.</li><li><strong>Maliki:</strong> stoning must come before cutting the hair and before the tawaf.</li><li><strong>Shafi'i:</strong> the order is a sunnah.</li><li><strong>Hanbali:</strong> both views are reported. Whoever mixes it up by mistake owes nothing.</li></ul>",
+                    "<h3>The 11th, 12th and 13th</h3>",
+                    "<p>After noon you throw seven pebbles at each of the three pillars: first the smallest, near the Khayf mosque, then the middle one, then the largest. After the first and the second step aside, face the qiblah and make dua. This makes 21 pebbles a day.</p>",
+                    "<p>Whoever wants to leave on the 12th may do so after stoning. In the Maliki, Shafi'i and Hanbali schools you leave before sunset, otherwise you stay for the 13th. In the Hanafi school you can leave until dawn.</p>",
+                    "<h3>Stoning properly</h3>",
+                    "<ul><li>Use small pebbles. The Prophet warned against going too far.</li><li>Throw one after the other. Laying them down or throwing all at once does not count as seven.</li><li>They must land in the basin.</li><li>Whoever is too ill or too weak has somebody else throw for them.</li><li>Do not push. Choose a time when it is less crowded.</li></ul>",
+                    "<p>You are not stoning the devil himself. It is an act of obedience and remembrance, as Ibrahim (peace be upon him) obeyed.</p>",
+                    "<h3>The nights in Mina</h3>",
+                    "<ul><li><strong>Maliki, Shafi'i, Hanbali:</strong> spending most of the night there is a duty. People with a need, such as those who serve the pilgrims, are excused.</li><li><strong>Hanafi:</strong> it is a sunnah.</li></ul>",
+                    "<h3>The farewell</h3>",
+                    "<p>Before the journey home comes the farewell tawaf, as the last thing in Makkah. It is a duty in the Hanafi, Shafi'i and Hanbali schools and recommended in the Maliki school. Menstruating women are excused.</p>"
+                ],
+                "key_notes": [
+                    "On the 10th: stoning, sacrifice, hair, tawaf.",
+                    "From the 11th all three pillars are stoned after noon, with seven pebbles each.",
+                    "You may leave on the 12th.",
+                    "Three schools see the nights in Mina as a duty, the Hanafi school as a sunnah.",
+                    "Women shorten their hair and do not shave it.",
+                    "The farewell tawaf is the last thing before the journey home."
+                ]
+            },
+            "ml": {
+                "desc": "കല്ലേറിന്റെ ദിവസങ്ങൾ: 10-ന് എന്തു ചെയ്യുന്നു, ജംറകളിൽ എങ്ങനെ കല്ലെറിയണം, ഹജ്ജ് എങ്ങനെ അവസാനിക്കുന്നു.",
+                "notes": [
+                    "<h3>സ്ഥലവും ദിവസങ്ങളും</h3>",
+                    "<p>മക്കയ്ക്കും മുസ്ദലിഫയ്ക്കും ഇടയിലുള്ള താഴ്‌വരയാണ് <strong>മിന</strong>. ദുൽഹിജ്ജ 8-നും 10 മുതൽ 12 അല്ലെങ്കിൽ 13 വരെയും ഹാജിമാർ ഇവിടെയാണ്. അല്ലാഹുവിനെ സ്മരിക്കാനുള്ള ദിവസങ്ങളാണ് ഇവ.</p>",
+                    "<h3>ദുൽഹിജ്ജ 10</h3>",
+                    "<ol><li><strong>കല്ലേറ്:</strong> ഏറ്റവും വലിയ തൂണായ <em>ജംറത്തുൽ അഖബ</em>യിൽ ഏഴ് കല്ല്. ഓരോന്നിനും <em>അല്ലാഹു അക്ബർ</em> പറയുക. തൽബിയത്ത് ഇവിടെ അവസാനിക്കുന്നു.</li><li><strong>ബലി:</strong> തമത്തുഇനും ഖിറാനും.</li><li><strong>മുടി:</strong> പുരുഷന്മാർ തല മുണ്ഡനം ചെയ്യുകയോ മുടി വെട്ടുകയോ ചെയ്യുന്നു; മുണ്ഡനമാണ് കൂടുതൽ ഉത്തമം. സ്ത്രീകൾ ഒരു വിരൽത്തുമ്പോളം വെട്ടുക മാത്രം ചെയ്യുന്നു.</li><li>മക്കയിൽ <strong>ത്വവാഫുൽ ഇഫാദ</strong>; ചെയ്തിട്ടില്ലെങ്കിൽ സഅ്‌യും.</li></ol>",
+                    "<p>കല്ലേറിനും മുടി കളഞ്ഞതിനും ശേഷം സാധാരണ വസ്ത്രം ധരിക്കാം; മിക്കവാറും എല്ലാം അനുവദനീയമാകും. ത്വവാഫുൽ ഇഫാദയ്ക്കും സഅ്‌യിനും ശേഷം വരെ ദാമ്പത്യബന്ധം മാത്രം നിഷിദ്ധമായി തുടരും.</p>",
+                    "<h3>ക്രമം പ്രധാനമാണോ?</h3>",
+                    "<p>നബി(സ) ഈ ക്രമം പാലിച്ചു. എന്നാൽ ക്രമം തെറ്റിയെന്ന് ആളുകൾ പറഞ്ഞപ്പോൾ, ചെയ്യുക, കുഴപ്പമില്ല എന്ന് അദ്ദേഹം പറഞ്ഞു.</p>",
+                    "<ul><li><strong>ഹനഫീ:</strong> കല്ലേറ്, ബലി, മുടി എന്നിവയുടെ ക്രമം വാജിബാണ്.</li><li><strong>മാലികീ:</strong> മുടി കളയുന്നതിനും ത്വവാഫിനും മുമ്പ് കല്ലേറ് വേണം.</li><li><strong>ശാഫിഈ:</strong> ക്രമം സുന്നത്താണ്.</li><li><strong>ഹൻബലീ:</strong> രണ്ട് അഭിപ്രായവും റിപ്പോർട്ട് ചെയ്യപ്പെട്ടിട്ടുണ്ട്. അബദ്ധത്തിൽ ക്രമം തെറ്റിയയാൾ ഒന്നും നൽകേണ്ട.</li></ul>",
+                    "<h3>11, 12, 13</h3>",
+                    "<p>ഉച്ചയ്ക്കു ശേഷം മൂന്ന് തൂണുകളിലും ഏഴ് കല്ല് വീതം എറിയുന്നു: ആദ്യം ഖൈഫ് പള്ളിയുടെ അടുത്തുള്ള ചെറുത്, പിന്നെ നടുവിലേത്, പിന്നെ ഏറ്റവും വലുത്. ഒന്നാമത്തേതിനും രണ്ടാമത്തേതിനും ശേഷം അൽപം മാറി ഖിബ്‌ലയ്ക്ക് നേരെ തിരിഞ്ഞ് ദുആ ചെയ്യുക. ഒരു ദിവസം ആകെ 21 കല്ലുകൾ.</p>",
+                    "<p>12-ന് മടങ്ങാൻ ആഗ്രഹിക്കുന്നയാൾക്ക് കല്ലേറിനു ശേഷം പോകാം. മാലികീ, ശാഫിഈ, ഹൻബലീ മദ്ഹബുകളിൽ സൂര്യാസ്തമയത്തിനു മുമ്പ് പോകണം; ഇല്ലെങ്കിൽ 13-നും നിൽക്കണം. ഹനഫീ മദ്ഹബിൽ പ്രഭാതം വരെ പോകാം.</p>",
+                    "<h3>ശരിയായ കല്ലേറ്</h3>",
+                    "<ul><li>ചെറിയ കല്ലുകൾ ഉപയോഗിക്കുക. അതിരു കവിയുന്നതിനെതിരെ നബി(സ) താക്കീത് നൽകി.</li><li>ഒന്നിനു പിറകെ ഒന്നായി എറിയുക. വെക്കുന്നതോ എല്ലാം ഒരുമിച്ച് എറിയുന്നതോ ഏഴായി കണക്കാക്കില്ല.</li><li>അവ തടത്തിൽ വീഴണം.</li><li>രോഗമോ ദുർബലതയോ കാരണം കഴിയാത്തയാൾ മറ്റൊരാളെക്കൊണ്ട് എറിയിക്കുക.</li><li>തിക്കിത്തിരക്കരുത്. തിരക്ക് കുറഞ്ഞ സമയം തിരഞ്ഞെടുക്കുക.</li></ul>",
+                    "<p>പിശാചിനെത്തന്നെയല്ല നിങ്ങൾ എറിയുന്നത്. ഇബ്‌റാഹീം നബി(അ) അനുസരിച്ചതു പോലെ, അനുസരണത്തിന്റെയും ദൈവസ്മരണയുടെയും കർമമാണ് അത്.</p>",
+                    "<h3>മിനയിലെ രാത്രികൾ</h3>",
+                    "<ul><li><strong>മാലികീ, ശാഫിഈ, ഹൻബലീ:</strong> രാത്രിയുടെ ഭൂരിഭാഗവും അവിടെ കഴിയൽ വാജിബാണ്. ഹാജിമാരെ സേവിക്കുന്നവരെപ്പോലെ ആവശ്യമുള്ളവർക്ക് ഇളവുണ്ട്.</li><li><strong>ഹനഫീ:</strong> അത് സുന്നത്താണ്.</li></ul>",
+                    "<h3>വിടവാങ്ങൽ</h3>",
+                    "<p>നാട്ടിലേക്ക് മടങ്ങുന്നതിനു മുമ്പ്, മക്കയിലെ അവസാന കർമമായി, വിടവാങ്ങൽ ത്വവാഫ് ചെയ്യുന്നു. ഹനഫീ, ശാഫിഈ, ഹൻബലീ മദ്ഹബുകളിൽ അത് വാജിബും മാലികീ മദ്ഹബിൽ അഭികാമ്യവുമാണ്. ആർത്തവമുള്ള സ്ത്രീകൾക്ക് ഇളവുണ്ട്.</p>"
+                ],
+                "key_notes": [
+                    "10-ന്: കല്ലേറ്, ബലി, മുടി, ത്വവാഫ്.",
+                    "11 മുതൽ ഉച്ചയ്ക്കു ശേഷം മൂന്ന് തൂണുകളിലും ഏഴ് കല്ല് വീതം.",
+                    "12-ന് മടങ്ങാം.",
+                    "മിനയിലെ രാത്രികൾ മൂന്ന് മദ്ഹബുകളിൽ വാജിബും ഹനഫീ മദ്ഹബിൽ സുന്നത്തുമാണ്.",
+                    "സ്ത്രീകൾ മുടി വെട്ടുന്നു, മുണ്ഡനം ചെയ്യുന്നില്ല.",
+                    "നാട്ടിലേക്ക് മടങ്ങുന്നതിനു മുമ്പുള്ള അവസാന കർമമാണ് വിടവാങ്ങൽ ത്വവാഫ്."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Two days or three", "ml": "രണ്ട് ദിവസമോ മൂന്നോ" },
+                    "text": {
+                        "en": "Whoever leaves early has no sin, and whoever stays has none.",
+                        "ml": "നേരത്തെ പോകുന്നവനും നിൽക്കുന്നവനും കുറ്റമില്ല."
+                    },
+                    "quran": [{ "at": "2:203", "words": "he who hurries away within two days shall incur no sin" }]
+                },
+                {
+                    "title": { "en": "Seven pebbles", "ml": "ഏഴ് കല്ലുകൾ" },
+                    "text": {
+                        "en": "On the 10th in the morning, after that when the sun has passed noon. Small pebbles, no exaggeration.",
+                        "ml": "10-ന് രാവിലെ; പിന്നീട് ഉച്ച തിരിഞ്ഞ്. ചെറിയ കല്ലുകൾ, അതിരു കവിയരുത്."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/25/116560", "words": "used to recite Takbir on throwing every pebble" },
+                        { "at": "sunnah/muslim/15/332030", "words": "when the sun had declined" },
+                        { "at": "sunnah/ibnmajah/25/1331450", "words": "beware of exaggeration in religious matters" }
+                    ]
+                },
+                {
+                    "title": { "en": "There is no harm", "ml": "കുഴപ്പമില്ല" },
+                    "text": {
+                        "en": "People told the Prophet (peace and blessings be upon him) that they had mixed up the order.",
+                        "ml": "ക്രമം തെറ്റിയെന്ന് ആളുകൾ നബി(സ)യോട് പറഞ്ഞു."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/116410", "words": "there is no harm in it" }]
+                },
+                {
+                    "title": { "en": "Shaving and shortening", "ml": "മുണ്ഡനവും വെട്ടലും" },
+                    "text": {
+                        "en": "The dua of the Prophet for both, and what applies to women.",
+                        "ml": "രണ്ടു കൂട്ടർക്കും വേണ്ടിയുള്ള നബി(സ)യുടെ ദുആ; സ്ത്രീകൾക്ക് ബാധകമായത്."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/25/116320", "words": "Be merciful to those who have their head shaved" },
+                        { "at": "sunnah/abudawud/11/919880", "words": "Shaving is not a duty laid on women" }
+                    ]
+                },
+                {
+                    "title": { "en": "The nights and the farewell", "ml": "രാത്രികളും വിടവാങ്ങലും" },
+                    "text": {
+                        "en": "Abbas was allowed to be in Makkah at night. And the last thing in Makkah is the tawaf.",
+                        "ml": "അബ്ബാസി(റ)ന് രാത്രി മക്കയിൽ കഴിയാൻ അനുവാദം ലഭിച്ചു. മക്കയിലെ അവസാന കർമം ത്വവാഫാണ്."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/25/115370", "words": "during the nights of Mina" },
+                        { "at": "sunnah/bukhari/25/116600", "words": "except the menstruating women who were excused" }
+                    ]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "How many pebbles do you throw on the 11th of Dhul-Hijjah?",
+                        "options": ["7", "21", "49"],
+                        "explanation": "Seven at each of the three pillars."
+                    },
+                    "ml": {
+                        "question": "ദുൽഹിജ്ജ 11-ന് എത്ര കല്ലുകൾ എറിയും?",
+                        "options": ["7", "21", "49"],
+                        "explanation": "മൂന്ന് തൂണുകളിലും ഏഴ് വീതം."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which pillar is stoned on the 10th?",
+                        "options": ["Only Jamrat al-Aqabah", "All three", "Only the smallest"],
+                        "explanation": "The other two follow from the 11th on."
+                    },
+                    "ml": {
+                        "question": "10-ന് ഏത് തൂണിലാണ് കല്ലെറിയുന്നത്?",
+                        "options": ["ജംറത്തുൽ അഖബയിൽ മാത്രം", "മൂന്നിലും", "ഏറ്റവും ചെറുതിൽ മാത്രം"],
+                        "explanation": "മറ്റു രണ്ടും 11 മുതലാണ്."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "An old man cannot get through the crowd to the pillars. What is the solution?",
+                        "options": ["His Hajj is over", "He throws from the hotel", "Somebody else throws for him"],
+                        "explanation": "The one who helps throws his own pebbles first."
+                    },
+                    "ml": {
+                        "question": "ഒരു വൃദ്ധന് തിരക്കിലൂടെ തൂണുകളുടെ അടുത്തെത്താൻ കഴിയില്ല. എന്താണ് പരിഹാരം?",
+                        "options": ["ഹജ്ജ് അവസാനിച്ചു", "ഹോട്ടലിൽ നിന്ന് എറിയുക", "മറ്റൊരാൾ അദ്ദേഹത്തിനു വേണ്ടി എറിയുക"],
+                        "explanation": "സഹായിക്കുന്നയാൾ ആദ്യം സ്വന്തം കല്ലുകൾ എറിയണം."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What do women do with their hair at the end of ihram?",
+                        "options": ["They shave it", "They shorten it by about a fingertip", "Nothing"],
+                        "explanation": "Shaving is for men only."
+                    },
+                    "ml": {
+                        "question": "ഇഹ്‌റാമിന്റെ അവസാനം സ്ത്രീകൾ മുടി എന്തു ചെയ്യുന്നു?",
+                        "options": ["മുണ്ഡനം ചെയ്യുന്നു", "ഒരു വിരൽത്തുമ്പോളം വെട്ടുന്നു", "ഒന്നും ചെയ്യുന്നില്ല"],
+                        "explanation": "മുണ്ഡനം പുരുഷന്മാർക്കു മാത്രമാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What does a pilgrim do last in Makkah before going home?",
+                        "options": ["The farewell tawaf", "Stoning", "Another sa'i"],
+                        "explanation": "Menstruating women are excused from it."
+                    },
+                    "ml": {
+                        "question": "നാട്ടിലേക്ക് പോകുന്നതിനു മുമ്പ് ഹാജി മക്കയിൽ അവസാനമായി ചെയ്യുന്നത് എന്ത്?",
+                        "options": ["വിടവാങ്ങൽ ത്വവാഫ്", "കല്ലേറ്", "മറ്റൊരു സഅ്‌യ്"],
+                        "explanation": "ആർത്തവമുള്ള സ്ത്രീകൾക്ക് ഇളവുണ്ട്."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "Duties of Hajj: https://shamela.ws/book/9849/597 to https://shamela.ws/book/9849/600. Stoning: https://shamela.ws/book/11430/10091 to https://shamela.ws/book/11430/10095. Hair: https://shamela.ws/book/11430/10096. Nights in Mina and farewell tawaf: https://shamela.ws/book/11430/10096 to https://shamela.ws/book/11430/10099. Order of the 10th: https://shamela.ws/book/11430/10104 to https://shamela.ws/book/11430/10106.",
+                "First release: in the Hanbali school two of three acts (stoning, hair, tawaf) bring it (al-Jaziri, page 606). In the Maliki school hunting stays forbidden and perfume is disliked until the tawaf (page 632). The lesson says \"almost everything\".",
+                "How much hair: the whole head in the Maliki and Hanbali schools, a quarter in the Hanafi school, three hairs in the Shafi'i school (encyclopedia, page 57). Left out; decide whether to add it.",
+                "Time of stoning: in the Hanafi and Maliki schools each day has its own time, and a delay to the next day calls for a sacrifice; in the Shafi'i and Hanbali schools it can be made up until the 13th. Abu Hanifah allows stoning before noon on the 13th. On the 10th it begins at dawn (Hanafi, Maliki) or at midnight (Shafi'i, Hanbali).",
+                "Having somebody else throw: in the Maliki school a sacrifice is still due (encyclopedia, page 56). Please decide whether the lesson should say this.",
+                "Today many authorities allow stoning at other hours because of the crowds. No page was read on this, so the lesson does not mention it.",
+                "The old text says that the stoning remembers how Ibrahim drove away the devil. No graded hadith on this was looked up, so the lesson stays general."
+            ]
+        },
+        "umrah": {
+            "en": {
+                "desc": "The small pilgrimage in four steps, its ruling, its time, and the special reward in Ramadan.",
+                "notes": [
+                    "<h3>What Umrah is</h3>",
+                    "<p><strong>Umrah</strong> is a visit to the Ka'bah with ihram, tawaf, sa'i and cutting the hair. It takes a few hours and is possible on almost any day of the year. There is no Arafah, no Muzdalifah and no stoning.</p>",
+                    "<h3>Its reward</h3>",
+                    "<ul><li>One Umrah wipes out the sins up to the next.</li><li>An Umrah in Ramadan has a reward like a Hajj. It does not replace the obligatory Hajj.</li></ul>",
+                    "<h3>Is it a duty?</h3>",
+                    "<ul><li><strong>Shafi'i and Hanbali:</strong> a duty once in a lifetime for those who are able.</li><li><strong>Hanafi and Maliki:</strong> a strongly recommended sunnah once in a lifetime.</li></ul>",
+                    "<h3>Step by step</h3>",
+                    "<ol><li><strong>Ihram:</strong> before the miqat take a bath, put on the ihram clothes, intend Umrah and say the talbiyah.</li><li><strong>Tawaf:</strong> seven rounds around the Ka'bah, beginning at the Black Stone. Then two rak'ahs, and drink Zamzam.</li><li><strong>Sa'i:</strong> seven walks, beginning at Safa and ending at Marwah.</li><li><strong>Hair:</strong> men shave the head or shorten the hair, women shorten it by about a fingertip.</li></ol>",
+                    "<p>With this the Umrah is complete and everything is allowed again. The lessons on ihram, tawaf and sa'i describe each step.</p>",
+                    "<h3>The pillars</h3>",
+                    "<ul><li><strong>Maliki and Hanbali:</strong> ihram, tawaf and sa'i.</li><li><strong>Shafi'i:</strong> also removing some hair, and the order.</li><li><strong>Hanafi:</strong> most of the tawaf. Ihram is a condition; sa'i and cutting the hair are duties.</li></ul>",
+                    "<h3>When?</h3>",
+                    "<p>The whole year. The Hanafi school strongly dislikes beginning an Umrah on the day of Arafah, on the day of Eid and on the three days after it. Whoever is in ihram for Hajj finishes the Hajj first.</p>",
+                    "<h3>How often?</h3>",
+                    "<p>Three schools recommend performing Umrah often. The Maliki school dislikes more than one in a year. From inside Makkah you first go out to the edge of the sacred area, for example to at-Tan'im.</p>",
+                    "<h3>What Umrah does not need</h3>",
+                    "<p>No fixed dua for each round is prescribed. You do not need a book for it. Ask Allah in your own words.</p>"
+                ],
+                "key_notes": [
+                    "Umrah: ihram, tawaf, sa'i, hair.",
+                    "It is possible all year, and in Ramadan it has a special reward.",
+                    "It is a duty in two schools and a strong sunnah in two.",
+                    "It does not replace the obligatory Hajj.",
+                    "From inside Makkah you first leave the sacred area."
+                ]
+            },
+            "ml": {
+                "desc": "നാല് ഘട്ടങ്ങളിലുള്ള ചെറിയ തീർത്ഥാടനം, അതിന്റെ വിധി, സമയം, റമദാനിലെ പ്രത്യേക പ്രതിഫലം.",
+                "notes": [
+                    "<h3>എന്താണ് ഉംറ?</h3>",
+                    "<p>ഇഹ്‌റാം, ത്വവാഫ്, സഅ്‌യ്, മുടി കളയൽ എന്നിവയോടെയുള്ള കഅ്ബാ സന്ദർശനമാണ് <strong>ഉംറ</strong>. ഏതാനും മണിക്കൂറുകൾ മതി; വർഷത്തിൽ ഏതാണ്ട് എല്ലാ ദിവസവും ചെയ്യാം. അറഫയും മുസ്ദലിഫയും കല്ലേറും അതിലില്ല.</p>",
+                    "<h3>പ്രതിഫലം</h3>",
+                    "<ul><li>ഒരു ഉംറ അടുത്തതു വരെയുള്ള പാപങ്ങൾ മായ്ക്കുന്നു.</li><li>റമദാനിലെ ഉംറയ്ക്ക് ഹജ്ജിന്റെ പോലെ പ്രതിഫലമുണ്ട്. അത് നിർബന്ധ ഹജ്ജിന് പകരമാകില്ല.</li></ul>",
+                    "<h3>അത് നിർബന്ധമാണോ?</h3>",
+                    "<ul><li><strong>ശാഫിഈ, ഹൻബലീ:</strong> കഴിവുള്ളവർക്ക് ജീവിതത്തിൽ ഒരിക്കൽ നിർബന്ധം.</li><li><strong>ഹനഫീ, മാലികീ:</strong> ജീവിതത്തിൽ ഒരിക്കൽ ശക്തമായ സുന്നത്ത്.</li></ul>",
+                    "<h3>ഘട്ടം ഘട്ടമായി</h3>",
+                    "<ol><li><strong>ഇഹ്‌റാം:</strong> മീഖാത്തിനു മുമ്പ് കുളിച്ച് ഇഹ്‌റാം വസ്ത്രം ധരിച്ച് ഉംറയുടെ നിയ്യത്ത് ചെയ്ത് തൽബിയത്ത് ചൊല്ലുക.</li><li><strong>ത്വവാഫ്:</strong> ഹജറുൽ അസ്‌വദിൽ നിന്ന് തുടങ്ങി കഅ്ബയെ ഏഴ് ചുറ്റ്. പിന്നെ രണ്ട് റക്അത്ത്; സംസം കുടിക്കുക.</li><li><strong>സഅ്‌യ്:</strong> സ്വഫയിൽ തുടങ്ങി മർവയിൽ അവസാനിക്കുന്ന ഏഴ് നടത്തം.</li><li><strong>മുടി:</strong> പുരുഷന്മാർ തല മുണ്ഡനം ചെയ്യുകയോ മുടി വെട്ടുകയോ ചെയ്യുന്നു; സ്ത്രീകൾ ഒരു വിരൽത്തുമ്പോളം വെട്ടുന്നു.</li></ol>",
+                    "<p>ഇതോടെ ഉംറ പൂർത്തിയായി; എല്ലാം വീണ്ടും അനുവദനീയമാകുന്നു. ഇഹ്‌റാം, ത്വവാഫ്, സഅ്‌യ് എന്നീ പാഠങ്ങളിൽ ഓരോ ഘട്ടവും വിവരിക്കുന്നു.</p>",
+                    "<h3>റുക്‌നുകൾ</h3>",
+                    "<ul><li><strong>മാലികീ, ഹൻബലീ:</strong> ഇഹ്‌റാം, ത്വവാഫ്, സഅ്‌യ്.</li><li><strong>ശാഫിഈ:</strong> കുറച്ച് മുടി നീക്കലും ക്രമവും കൂടി.</li><li><strong>ഹനഫീ:</strong> ത്വവാഫിന്റെ ഭൂരിഭാഗം. ഇഹ്‌റാം ശർത്തും സഅ്‌യും മുടി കളയലും വാജിബുമാണ്.</li></ul>",
+                    "<h3>എപ്പോൾ?</h3>",
+                    "<p>വർഷം മുഴുവനും. അറഫാ ദിനത്തിലും പെരുന്നാൾ ദിനത്തിലും തുടർന്നുള്ള മൂന്ന് ദിവസങ്ങളിലും ഉംറ തുടങ്ങുന്നത് ഹനഫീ മദ്ഹബിൽ കടുത്ത അനഭികാമ്യമാണ്. ഹജ്ജിന്റെ ഇഹ്‌റാമിലുള്ളയാൾ ആദ്യം ഹജ്ജ് പൂർത്തിയാക്കണം.</p>",
+                    "<h3>എത്ര തവണ?</h3>",
+                    "<p>ഇടയ്ക്കിടെ ഉംറ ചെയ്യാൻ മൂന്ന് മദ്ഹബുകൾ നിർദേശിക്കുന്നു. ഒരു വർഷത്തിൽ ഒന്നിൽ കൂടുതൽ ചെയ്യുന്നത് മാലികീ മദ്ഹബിൽ അനഭികാമ്യമാണ്. മക്കയ്ക്കുള്ളിൽ നിന്നാണെങ്കിൽ ആദ്യം ഹറമിന്റെ അതിർത്തിയിലേക്ക്, ഉദാഹരണത്തിന് തൻഈമിലേക്ക്, പോകണം.</p>",
+                    "<h3>ഉംറയ്ക്ക് ആവശ്യമില്ലാത്തത്</h3>",
+                    "<p>ഓരോ ചുറ്റിനും നിശ്ചിത ദുആ നിർദേശിക്കപ്പെട്ടിട്ടില്ല. അതിന് പുസ്തകം ആവശ്യമില്ല. സ്വന്തം വാക്കുകളിൽ അല്ലാഹുവിനോട് ചോദിക്കുക.</p>"
+                ],
+                "key_notes": [
+                    "ഉംറ: ഇഹ്‌റാം, ത്വവാഫ്, സഅ്‌യ്, മുടി.",
+                    "വർഷം മുഴുവനും ചെയ്യാം; റമദാനിൽ പ്രത്യേക പ്രതിഫലമുണ്ട്.",
+                    "രണ്ട് മദ്ഹബുകളിൽ നിർബന്ധവും രണ്ടിൽ ശക്തമായ സുന്നത്തുമാണ്.",
+                    "അത് നിർബന്ധ ഹജ്ജിന് പകരമാകില്ല.",
+                    "മക്കയ്ക്കുള്ളിൽ നിന്നാണെങ്കിൽ ആദ്യം ഹറമിന്റെ അതിർത്തിക്കു പുറത്ത് പോകണം."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Complete them for Allah", "ml": "അല്ലാഹുവിനു വേണ്ടി പൂർത്തിയാക്കുക" },
+                    "text": {
+                        "en": "The verse on Hajj and Umrah. The schools understand it in different ways.",
+                        "ml": "ഹജ്ജിനെയും ഉംറയെയും കുറിച്ചുള്ള ആയത്ത്. മദ്ഹബുകൾ അത് വ്യത്യസ്ത രീതിയിൽ മനസ്സിലാക്കുന്നു."
+                    },
+                    "quran": [{ "at": "2:196", "words": "the pilgrimage and the pious visit" }]
+                },
+                {
+                    "title": { "en": "From one Umrah to the next", "ml": "ഒരു ഉംറ മുതൽ അടുത്തതു വരെ" },
+                    "text": {
+                        "en": "It wipes out the sins in between.",
+                        "ml": "ഇടയിലുള്ള പാപങ്ങൾ അത് മായ്ക്കുന്നു."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/26/116780", "words": "is an expiation for the sins committed" }]
+                },
+                {
+                    "title": { "en": "Umrah in Ramadan", "ml": "റമദാനിലെ ഉംറ" },
+                    "text": {
+                        "en": "To a woman who could not go to Hajj.",
+                        "ml": "ഹജ്ജിന് പോകാൻ കഴിയാതിരുന്ന ഒരു സ്ത്രീയോട്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/26/116880", "words": "in Ramadan is equal to Hajj" }]
+                },
+                {
+                    "title": { "en": "A jihad without fighting", "ml": "യുദ്ധമില്ലാത്ത ജിഹാദ്" },
+                    "text": {
+                        "en": "The hadith on which those rely who see Umrah as a duty.",
+                        "ml": "ഉംറ നിർബന്ധമാണെന്ന് പറയുന്നവർ അവലംബിക്കുന്ന ഹദീസ്."
+                    },
+                    "hadith": [{ "at": "sunnah/ibnmajah/25/1330140", "words": "Upon them is a Jihad in which there is no fighting" }]
+                },
+                {
+                    "title": { "en": "Heads shaved or hair cut short", "ml": "മുണ്ഡനം ചെയ്തോ മുടി വെട്ടിയോ" },
+                    "text": {
+                        "en": "The promise to the believers that they would enter the Sacred Mosque.",
+                        "ml": "മസ്ജിദുൽ ഹറാമിൽ പ്രവേശിക്കുമെന്ന് വിശ്വാസികൾക്ക് നൽകിയ വാഗ്ദാനം."
+                    },
+                    "quran": [{ "at": "48:27", "words": "with your heads shaved or your hair cut short" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What is the right order of Umrah?",
+                        "options": ["Sa'i, ihram, tawaf, hair", "Tawaf, hair, ihram, sa'i", "Ihram, tawaf, sa'i, hair"],
+                        "explanation": "After cutting the hair everything is allowed again."
+                    },
+                    "ml": {
+                        "question": "ഉംറയുടെ ശരിയായ ക്രമം ഏത്?",
+                        "options": ["സഅ്‌യ്, ഇഹ്‌റാം, ത്വവാഫ്, മുടി", "ത്വവാഫ്, മുടി, ഇഹ്‌റാം, സഅ്‌യ്", "ഇഹ്‌റാം, ത്വവാഫ്, സഅ്‌യ്, മുടി"],
+                        "explanation": "മുടി കളഞ്ഞതിനു ശേഷം എല്ലാം വീണ്ടും അനുവദനീയമാകുന്നു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Which of these belongs to Hajj but not to Umrah?",
+                        "options": ["Tawaf", "Standing at Arafah", "Sa'i"],
+                        "explanation": "Muzdalifah, Mina and the stoning belong only to Hajj too."
+                    },
+                    "ml": {
+                        "question": "ഹജ്ജിലുള്ളതും ഉംറയിലില്ലാത്തതും ഏത്?",
+                        "options": ["ത്വവാഫ്", "അറഫയിൽ നിൽക്കൽ", "സഅ്‌യ്"],
+                        "explanation": "മുസ്ദലിഫയും മിനയും കല്ലേറും ഹജ്ജിൽ മാത്രമുള്ളതാണ്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Somebody performed Umrah in Ramadan. Are they now free from the obligatory Hajj?",
+                        "options": ["Yes, because it is like a Hajj", "No, only the reward is like that of a Hajj", "Yes, if it was in the last ten nights"],
+                        "explanation": "The duty of Hajj remains."
+                    },
+                    "ml": {
+                        "question": "ഒരാൾ റമദാനിൽ ഉംറ ചെയ്തു. ഇനി നിർബന്ധ ഹജ്ജ് വേണ്ടേ?",
+                        "options": ["വേണ്ട, അത് ഹജ്ജ് പോലെയാണ്", "വേണം, പ്രതിഫലം മാത്രമാണ് ഹജ്ജ് പോലെയുള്ളത്", "വേണ്ട, അവസാന പത്ത് രാത്രികളിലാണെങ്കിൽ"],
+                        "explanation": "ഹജ്ജിന്റെ ബാധ്യത നിലനിൽക്കും."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "In which schools is Umrah a duty once in a lifetime?",
+                        "options": ["Shafi'i and Hanbali", "Hanafi and Maliki", "In none"],
+                        "explanation": "In the other two it is a strongly recommended sunnah."
+                    },
+                    "ml": {
+                        "question": "ജീവിതത്തിൽ ഒരിക്കൽ ഉംറ നിർബന്ധമാണെന്ന് പറയുന്ന മദ്ഹബുകൾ ഏതെല്ലാം?",
+                        "options": ["ശാഫിഈ, ഹൻബലീ", "ഹനഫീ, മാലികീ", "ഒന്നുമില്ല"],
+                        "explanation": "മറ്റു രണ്ടിലും അത് ശക്തമായ സുന്നത്താണ്."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Which dua must be said in the third round of the tawaf?",
+                        "options": ["A special dua for the third round", "The talbiyah", "None is prescribed, you ask in your own words"],
+                        "explanation": "The booklets with a dua for each round are only a help."
+                    },
+                    "ml": {
+                        "question": "ത്വവാഫിന്റെ മൂന്നാമത്തെ ചുറ്റിൽ ഏത് ദുആയാണ് നിർബന്ധം?",
+                        "options": ["മൂന്നാമത്തെ ചുറ്റിനുള്ള പ്രത്യേക ദുആ", "തൽബിയത്ത്", "നിശ്ചിത ദുആയില്ല, സ്വന്തം വാക്കുകളിൽ ചോദിക്കാം"],
+                        "explanation": "ഓരോ ചുറ്റിനും ദുആയുള്ള ചെറുപുസ്തകങ്ങൾ ഒരു സഹായം മാത്രമാണ്."
+                    }
+                }
+            ],
+            "check": [
+                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
+                "Ruling: https://shamela.ws/book/9849/613 and https://shamela.ws/book/9849/614. Pillars and time: https://shamela.ws/book/9849/614 and https://shamela.ws/book/9849/615. Place, number and sunnahs: https://shamela.ws/book/9849/616 and https://shamela.ws/book/9849/617.",
+                "In the Hanafi school an Umrah begun on one of the five disliked days must be broken off and made up, with a sacrifice (page 615). Left out.",
+                "The Maliki school does not see a special place for Umrah in Ramadan (page 616). The lesson follows the hadith in al-Bukhari 1782.",
+                "Ibn Majah 2989 (\"Umrah is voluntary\"), on which the Hanafi and Maliki schools rely in al-Jaziri, is graded Da'if in our database, so it was not used as a reference.",
+                "Farewell tawaf after an Umrah: the schools differ (encyclopedia, page 58). The lesson does not mention it.",
+                "The old text had the visit to the Prophet's mosque and to graves in the Hajj folder. It belongs to the lesson on visiting graves in the chapter on death and funerals."
+            ]
+        }
+    }
+}

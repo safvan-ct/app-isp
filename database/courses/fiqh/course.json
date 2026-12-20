@@ -100,7 +100,8 @@
                 { "slug": "zakah-on-wealth", "title": { "en": "Zakah on Wealth", "ml": "സമ്പത്തിന്റെ സകാത്ത്", "hi": "माल की ज़कात" } },
                 { "slug": "zakah-on-gold-and-silver", "title": { "en": "Zakah on Gold and Silver", "ml": "സ്വർണത്തിന്റെയും വെള്ളിയുടെയും സകാത്ത്", "hi": "सोने और चाँदी की ज़कात" } },
                 { "slug": "eligible-recipients", "title": { "en": "Eligible Recipients", "ml": "സകാത്തിന്റെ അവകാശികൾ", "hi": "ज़कात के हक़दार" } },
-                { "slug": "zakah-al-fitr", "title": { "en": "Zakah al-Fitr", "ml": "ഫിത്വ്‌ർ സകാത്ത്", "hi": "ज़कातुल फ़ित्र" } }
+                { "slug": "zakah-al-fitr", "title": { "en": "Zakah al-Fitr", "ml": "ഫിത്വ്‌ർ സകാത്ത്", "hi": "ज़कातुल फ़ित्र" } },
+                { "slug": "voluntary-charity", "title": { "en": "Voluntary Charity", "ml": "ഐച്ഛിക ദാനം (സദഖ)", "hi": "नफ़्ली सदक़ा" } }
             ]
         },
         {
@@ -121,6 +122,52 @@
                 { "slug": "muzdalifah", "title": { "en": "Muzdalifah", "ml": "മുസ്ദലിഫ", "hi": "मुज़दलिफ़ा" } },
                 { "slug": "mina", "title": { "en": "Mina", "ml": "മിന", "hi": "मिना" } },
                 { "slug": "umrah", "title": { "en": "Umrah", "ml": "ഉംറ", "hi": "उमरा" } }
+            ]
+        },
+        {
+            "slug": "more-prayers",
+            "title": {
+                "en": "More Prayers",
+                "ml": "മറ്റു നമസ്കാരങ്ങൾ",
+                "hi": "अन्य नमाज़ें"
+            },
+            "lessons": [
+                { "slug": "congregational-prayer", "title": { "en": "Congregational Prayer", "ml": "ജമാഅത്ത് നമസ്കാരം", "hi": "जमाअत की नमाज़" } },
+                { "slug": "friday-prayer", "title": { "en": "Friday Prayer", "ml": "ജുമുഅ നമസ്കാരം", "hi": "जुमा की नमाज़" } },
+                { "slug": "eid-prayers", "title": { "en": "Eid Prayers", "ml": "പെരുന്നാൾ നമസ്കാരം", "hi": "ईद की नमाज़" } },
+                { "slug": "tarawih-and-witr", "title": { "en": "Tarawih and Witr", "ml": "തറാവീഹും വിത്‌റും", "hi": "तरावीह और वित्र" } },
+                { "slug": "tahajjud-and-duha", "title": { "en": "Tahajjud and Duha", "ml": "തഹജ്ജുദും ളുഹായും", "hi": "तहज्जुद और चाश्त" } },
+                { "slug": "tahiyyat-al-masjid-and-rawatib", "title": { "en": "Tahiyyat al-Masjid and Rawatib", "ml": "തഹിയ്യത്തും റവാതിബും", "hi": "तहिय्यतुल मस्जिद और सुन्नत नमाज़ें" } },
+                { "slug": "istikhara-and-tawbah", "title": { "en": "Istikhara and the Prayer of Tawbah", "ml": "ഇസ്തിഖാറയും തൗബയുടെ നമസ്കാരവും", "hi": "इस्तिख़ारा और तौबा की नमाज़" } }
+            ]
+        },
+        {
+            "slug": "death-and-funeral",
+            "title": {
+                "en": "Death and Funeral",
+                "ml": "മരണവും മരണാനന്തര കർമങ്ങളും",
+                "hi": "मृत्यु और जनाज़ा"
+            },
+            "lessons": [
+                { "slug": "dying-and-kinds-of-death", "title": { "en": "Dying and Kinds of Death", "ml": "മരണവും മരണത്തിന്റെ ഇനങ്ങളും", "hi": "मृत्यु और उसके प्रकार" } },
+                { "slug": "washing-and-shroud", "title": { "en": "Washing and Shroud", "ml": "മയ്യിത്ത് കുളിപ്പിക്കലും കഫനും", "hi": "ग़ुस्ल और कफ़न" } },
+                { "slug": "funeral-prayer", "title": { "en": "The Funeral Prayer", "ml": "മയ്യിത്ത് നമസ്കാരം", "hi": "जनाज़े की नमाज़" } },
+                { "slug": "burial", "title": { "en": "Burial", "ml": "മറമാടൽ", "hi": "दफ़न" } },
+                { "slug": "visiting-graves", "title": { "en": "Visiting Graves", "ml": "ഖബർ സിയാറത്ത്", "hi": "क़ब्रों की ज़ियारत" } },
+                { "slug": "mourning-and-debts", "title": { "en": "Mourning and Debts", "ml": "ദുഃഖാചരണവും കടങ്ങളും", "hi": "शोक और क़र्ज़" } }
+            ]
+        },
+        {
+            "slug": "everyday-worship",
+            "title": {
+                "en": "Everyday Worship",
+                "ml": "ദൈനംദിന ആരാധനകൾ",
+                "hi": "रोज़मर्रा की इबादत"
+            },
+            "lessons": [
+                { "slug": "daily-duas", "title": { "en": "Daily Duas", "ml": "ദൈനംദിന ദുആകൾ", "hi": "रोज़मर्रा की दुआएँ" } },
+                { "slug": "duas-from-the-quran", "title": { "en": "Duas from the Quran", "ml": "ഖുർആനിലെ ദുആകൾ", "hi": "क़ुरआन की दुआएँ" } },
+                { "slug": "customs-for-a-newborn", "title": { "en": "Customs for a Newborn", "ml": "കുഞ്ഞ് ജനിച്ചാൽ ചെയ്യേണ്ടത്", "hi": "नवजात के लिए सुन्नतें" } }
             ]
         }
     ]

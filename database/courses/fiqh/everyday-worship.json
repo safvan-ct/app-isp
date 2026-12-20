@@ -1,0 +1,610 @@
+{
+    "lessons": {
+        "daily-duas": {
+            "en": {
+                "desc": "Short duas of the Prophet for the moments of your day, from waking up to going to sleep.",
+                "notes": [
+                    "<h3>Remembering Allah at every moment</h3>",
+                    "<p>The Prophet (peace and blessings be upon him) remembered Allah at all times. For many small moments of the day he taught a short sentence. These words are a sunnah, not a duty. They turn everyday things into worship.</p>",
+                    "<p>Learn one or two at a time, with their meaning. You find the full texts in the references.</p>",
+                    "<h3>Morning and night</h3>",
+                    "<ul><li><strong>Going to sleep:</strong> <em>Bismika Allahumma amutu wa ahya.</em> With Your name, O Allah, I die and I live.</li><li><strong>Before sleeping</strong> he also recited Al-Ikhlas, Al-Falaq and An-Nas into his hands and wiped over his body, three times. Ayat al-Kursi is a protection for the night.</li><li><strong>Waking up:</strong> <em>Alhamdu lillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushur.</em> Praise be to Allah, who gave us life after He let us die, and to Him is the resurrection.</li></ul>",
+                    "<h3>Food</h3>",
+                    "<ul><li><strong>Before eating:</strong> <em>Bismillah.</em> If you forgot it: <em>Bismillahi awwalahu wa akhirahu.</em> In the name of Allah at its beginning and its end.</li><li><strong>After eating and drinking:</strong> <em>Alhamdu lillah.</em></li></ul>",
+                    "<h3>House, mosque and toilet</h3>",
+                    "<ul><li><strong>Leaving the house:</strong> <em>Bismillahi tawakkaltu alallah, wa la hawla wa la quwwata illa billah.</em> In the name of Allah, I trust in Allah, there is no power and no strength except with Allah.</li><li><strong>Coming home:</strong> say <em>Bismillah</em> and greet those who are there.</li><li><strong>Entering the mosque:</strong> ask Allah to open the doors of His mercy. <strong>Leaving it:</strong> ask Him for His bounty.</li><li><strong>Before the toilet:</strong> <em>Allahumma inni a'udhu bika minal-khubuthi wal-khaba'ith.</em> O Allah, I seek refuge with You from evil and evil beings. <strong>Afterwards:</strong> <em>Ghufranak.</em> I ask for Your forgiveness.</li><li><strong>After wudu:</strong> the shahadah.</li></ul>",
+                    "<h3>On the way and in the weather</h3>",
+                    "<ul><li><strong>In a vehicle:</strong> praise of Him who made it serve us, in the words of Surah Az-Zukhruf 43:13-14.</li><li><strong>At the start of a journey</strong> he also asked for goodness, taqwa and an easy way.</li><li><strong>When it rains:</strong> <em>Allahumma sayyiban nafi'a.</em> O Allah, let it be a useful rain.</li><li><strong>New clothes:</strong> he thanked Allah for them and asked for their good.</li></ul>",
+                    "<h3>With other people and in hard times</h3>",
+                    "<ul><li><strong>Sneezing:</strong> you say <em>Alhamdu lillah.</em> Whoever hears it says <em>Yarhamukallah</em> (may Allah have mercy on you). You answer <em>Yahdikumullahu wa yuslihu balakum</em> (may Allah guide you and improve your condition).</li><li><strong>Anger:</strong> <em>A'udhu billahi minash-shaytanir-rajim.</em> I seek refuge with Allah from Satan, the outcast.</li><li><strong>Visiting the sick:</strong> <em>La ba'sa, tahurun in sha Allah.</em> Do not worry, it purifies, if Allah wills.</li><li><strong>Debts:</strong> ask Allah to make what is lawful enough for you and to make you need no one but Him.</li></ul>",
+                    "<h3>If you cannot say it in Arabic</h3>",
+                    "<p>Apart from the prayer you may make dua in your own language. Say the meaning until you have learned the Arabic words.</p>"
+                ],
+                "key_notes": [
+                    "The duas of the day are a sunnah, not a duty.",
+                    "Bismillah before eating, alhamdu lillah afterwards.",
+                    "Leaving the house you put your trust in Allah.",
+                    "Whoever hears a sneezing person say alhamdu lillah answers yarhamukallah.",
+                    "Learn the meaning together with the words."
+                ]
+            },
+            "ml": {
+                "desc": "ഉണരുന്നതു മുതൽ ഉറങ്ങുന്നതു വരെ, ദിവസത്തിലെ ഓരോ സന്ദർഭത്തിനും നബി(സ) പഠിപ്പിച്ച ചെറിയ ദുആകൾ.",
+                "notes": [
+                    "<h3>ഓരോ നിമിഷവും അല്ലാഹുവിനെ ഓർക്കൽ</h3>",
+                    "<p>നബി(സ) എല്ലാ സമയത്തും അല്ലാഹുവിനെ ഓർത്തിരുന്നു. ദിവസത്തിലെ പല ചെറിയ സന്ദർഭങ്ങൾക്കും ചെറിയ വാക്യങ്ങൾ പഠിപ്പിച്ചു. ഇവ സുന്നത്താണ്, നിർബന്ധമല്ല. സാധാരണ കാര്യങ്ങളെ അവ ആരാധനയാക്കി മാറ്റുന്നു.</p>",
+                    "<p>ഒന്നോ രണ്ടോ വീതം അർത്ഥസഹിതം പഠിക്കുക. പൂർണരൂപം അവലംബങ്ങളിൽ കാണാം.</p>",
+                    "<h3>പ്രഭാതവും രാത്രിയും</h3>",
+                    "<ul><li><strong>ഉറങ്ങാൻ കിടക്കുമ്പോൾ:</strong> <em>ബിസ്മിക അല്ലാഹുമ്മ അമൂതു വഅഹ്‌യാ.</em> അല്ലാഹുവേ, നിന്റെ നാമത്തിൽ ഞാൻ മരിക്കുന്നു, ജീവിക്കുന്നു.</li><li><strong>ഉറങ്ങുന്നതിനു മുമ്പ്</strong> ഇഖ്‌ലാസ്, ഫലഖ്, നാസ് എന്നീ സൂറത്തുകൾ കൈകളിൽ ഓതി ശരീരത്തിൽ തടവുമായിരുന്നു, മൂന്നു തവണ. ആയത്തുൽ കുർസി രാത്രിയിലെ സംരക്ഷണമാണ്.</li><li><strong>ഉണരുമ്പോൾ:</strong> <em>അൽഹംദു ലില്ലാഹില്ലദീ അഹ്‌യാനാ ബഅ്ദ മാ അമാതനാ വഇലൈഹിന്നുശൂർ.</em> നമ്മെ മരിപ്പിച്ച ശേഷം ജീവിപ്പിച്ച അല്ലാഹുവിന് സ്തുതി; അവനിലേക്കാണ് ഉയിർത്തെഴുന്നേൽപ്.</li></ul>",
+                    "<h3>ഭക്ഷണം</h3>",
+                    "<ul><li><strong>കഴിക്കുന്നതിനു മുമ്പ്:</strong> <em>ബിസ്മില്ലാഹ്.</em> മറന്നുപോയാൽ: <em>ബിസ്മില്ലാഹി അവ്വലഹു വആഖിറഹു.</em> ആദ്യത്തിലും അവസാനത്തിലും അല്ലാഹുവിന്റെ നാമത്തിൽ.</li><li><strong>കഴിച്ചു കഴിഞ്ഞാലും കുടിച്ചു കഴിഞ്ഞാലും:</strong> <em>അൽഹംദു ലില്ലാഹ്.</em></li></ul>",
+                    "<h3>വീട്, പള്ളി, ശുചിമുറി</h3>",
+                    "<ul><li><strong>വീട്ടിൽ നിന്ന് ഇറങ്ങുമ്പോൾ:</strong> <em>ബിസ്മില്ലാഹി തവക്കൽതു അലല്ലാഹ്, വലാ ഹൗല വലാ ഖുവ്വത ഇല്ലാ ബില്ലാഹ്.</em> അല്ലാഹുവിന്റെ നാമത്തിൽ, ഞാൻ അല്ലാഹുവിൽ ഭരമേൽപിക്കുന്നു; അല്ലാഹുവിനെക്കൊണ്ടല്ലാതെ ഒരു കഴിവും ശക്തിയുമില്ല.</li><li><strong>വീട്ടിലേക്ക് കയറുമ്പോൾ:</strong> <em>ബിസ്മില്ലാഹ്</em> ചൊല്ലി വീട്ടിലുള്ളവർക്ക് സലാം പറയുക.</li><li><strong>പള്ളിയിൽ പ്രവേശിക്കുമ്പോൾ:</strong> കാരുണ്യത്തിന്റെ വാതിലുകൾ തുറന്നുതരാൻ ചോദിക്കുക. <strong>ഇറങ്ങുമ്പോൾ:</strong> അല്ലാഹുവിന്റെ ഔദാര്യം ചോദിക്കുക.</li><li><strong>ശുചിമുറിയിൽ കയറുന്നതിനു മുമ്പ്:</strong> <em>അല്ലാഹുമ്മ ഇന്നീ അഊദു ബിക മിനൽ ഖുബുഥി വൽ ഖബാഇഥ്.</em> അല്ലാഹുവേ, തിന്മയിൽ നിന്നും ദുഷ്ടശക്തികളിൽ നിന്നും ഞാൻ നിന്നോട് ശരണം തേടുന്നു. <strong>ഇറങ്ങിയ ശേഷം:</strong> <em>ഗുഫ്റാനക്.</em> നിന്റെ മാപ്പ് ഞാൻ ചോദിക്കുന്നു.</li><li><strong>വുളൂഇനു ശേഷം:</strong> ശഹാദത്ത്.</li></ul>",
+                    "<h3>യാത്രയിലും മഴയിലും</h3>",
+                    "<ul><li><strong>വാഹനത്തിൽ:</strong> അതിനെ നമുക്ക് കീഴ്പ്പെടുത്തിത്തന്നവനെ സ്തുതിക്കൽ, സൂറത്തു സ്സുഖ്റുഫ് 43:13-14-ലെ വാക്കുകളിൽ.</li><li><strong>യാത്ര തുടങ്ങുമ്പോൾ</strong> പുണ്യവും തഖ്‌വയും എളുപ്പവും നബി(സ) ചോദിച്ചിരുന്നു.</li><li><strong>മഴ പെയ്യുമ്പോൾ:</strong> <em>അല്ലാഹുമ്മ സ്വയ്യിബൻ നാഫിആ.</em> അല്ലാഹുവേ, ഉപകാരമുള്ള മഴയാക്കേണമേ.</li><li><strong>പുതിയ വസ്ത്രം:</strong> നബി(സ) അതിന് അല്ലാഹുവിനെ സ്തുതിക്കുകയും അതിന്റെ നന്മ ചോദിക്കുകയും ചെയ്തിരുന്നു.</li></ul>",
+                    "<h3>മറ്റുള്ളവരോടൊപ്പവും പ്രയാസങ്ങളിലും</h3>",
+                    "<ul><li><strong>തുമ്മുമ്പോൾ:</strong> <em>അൽഹംദു ലില്ലാഹ്</em> എന്നു പറയുക. കേൾക്കുന്നയാൾ <em>യർഹമുകല്ലാഹ്</em> (അല്ലാഹു നിന്നോട് കരുണ കാണിക്കട്ടെ) എന്നു പറയും. അപ്പോൾ <em>യഹ്ദീകുമുല്ലാഹു വയുസ്വ്‌ലിഹു ബാലകും</em> (അല്ലാഹു നിങ്ങളെ നേർവഴിയിലാക്കുകയും നിങ്ങളുടെ അവസ്ഥ നന്നാക്കുകയും ചെയ്യട്ടെ) എന്നു മറുപടി പറയുക.</li><li><strong>ദേഷ്യം വരുമ്പോൾ:</strong> <em>അഊദു ബില്ലാഹി മിനശ്ശൈത്വാനിർറജീം.</em> ശപിക്കപ്പെട്ട പിശാചിൽ നിന്ന് ഞാൻ അല്ലാഹുവിനോട് ശരണം തേടുന്നു.</li><li><strong>രോഗിയെ സന്ദർശിക്കുമ്പോൾ:</strong> <em>ലാ ബഅ്സ, ത്വഹൂറുൻ ഇൻ ശാഅല്ലാഹ്.</em> വിഷമിക്കേണ്ട, അല്ലാഹു ഉദ്ദേശിച്ചാൽ ഇത് ശുദ്ധീകരണമാണ്.</li><li><strong>കടം:</strong> ഹലാലായത് മതിയാക്കിത്തരാനും അല്ലാഹുവിനെയല്ലാതെ മറ്റാരെയും ആശ്രയിക്കേണ്ടി വരാതിരിക്കാനും ചോദിക്കുക.</li></ul>",
+                    "<h3>അറബിയിൽ ചൊല്ലാൻ കഴിയില്ലെങ്കിൽ</h3>",
+                    "<p>നമസ്കാരത്തിനു പുറത്ത് സ്വന്തം ഭാഷയിൽ ദുആ ചെയ്യാം. അറബി വാക്കുകൾ പഠിക്കുന്നതു വരെ അർത്ഥം പറയുക.</p>"
+                ],
+                "key_notes": [
+                    "ദിവസത്തിലെ ദുആകൾ സുന്നത്താണ്, നിർബന്ധമല്ല.",
+                    "ഭക്ഷണത്തിനു മുമ്പ് ബിസ്മില്ലാഹ്, ശേഷം അൽഹംദു ലില്ലാഹ്.",
+                    "വീട്ടിൽ നിന്ന് ഇറങ്ങുമ്പോൾ അല്ലാഹുവിൽ ഭരമേൽപിക്കുന്നു.",
+                    "തുമ്മിയയാൾ അൽഹംദു ലില്ലാഹ് എന്നു പറയുന്നത് കേട്ടാൽ യർഹമുകല്ലാഹ് എന്നു മറുപടി പറയുക.",
+                    "വാക്കുകളോടൊപ്പം അർത്ഥവും പഠിക്കുക."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Morning and night", "ml": "പ്രഭാതവും രാത്രിയും" },
+                    "text": {
+                        "en": "The words for sleeping and waking, the three surahs and Ayat al-Kursi.",
+                        "ml": "ഉറങ്ങുമ്പോഴും ഉണരുമ്പോഴും ചൊല്ലേണ്ടത്, മൂന്ന് സൂറത്തുകൾ, ആയത്തുൽ കുർസി."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/80/154290", "words": "I die and I live" },
+                        { "at": "sunnah/bukhari/66/142150", "words": "cup his hands together" },
+                        { "at": "sunnah/bukhari/66/142070", "words": "recite Ayat-al-Kursi" }
+                    ]
+                },
+                {
+                    "title": { "en": "Food and house", "ml": "ഭക്ഷണവും വീടും" },
+                    "text": {
+                        "en": "The name of Allah before eating, when leaving the house and when coming home.",
+                        "ml": "ഭക്ഷണത്തിനു മുമ്പും വീട്ടിൽ നിന്ന് ഇറങ്ങുമ്പോഴും കയറുമ്പോഴും അല്ലാഹുവിന്റെ നാമം."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/abudawud/28/937700", "words": "at the beginning and at the end of it" },
+                        { "at": "sunnah/muslim/48/371460", "words": "while taking a morsel of food" },
+                        { "at": "sunnah/abudawud/43/950980", "words": "I trust in Allah" },
+                        { "at": "sunnah/muslim/36/354160", "words": "When a person enters his house" }
+                    ]
+                },
+                {
+                    "title": { "en": "Mosque, toilet and wudu", "ml": "പള്ളി, ശുചിമുറി, വുളൂഅ്" },
+                    "text": {
+                        "en": "Four short duas around purity and prayer.",
+                        "ml": "ശുദ്ധിയോടും നമസ്കാരത്തോടും ബന്ധപ്പെട്ട നാല് ചെറിയ ദുആകൾ."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/muslim/6/316860", "words": "open for me the doors of Thy mercy" },
+                        { "at": "sunnah/bukhari/4/101420", "words": "I seek Refuge with You" },
+                        { "at": "sunnah/abudawud/1/900300", "words": "Grant me Thy forgiveness" },
+                        { "at": "sunnah/muslim/2/305770", "words": "He who performed ablution and said" }
+                    ]
+                },
+                {
+                    "title": { "en": "Journey, rain and clothes", "ml": "യാത്ര, മഴ, വസ്ത്രം" },
+                    "text": {
+                        "en": "Thanks for the means of travel, and the dua for a useful rain.",
+                        "ml": "യാത്രാസൗകര്യത്തിനുള്ള നന്ദി, ഉപകാരമുള്ള മഴയ്ക്കുള്ള ദുആ."
+                    },
+                    "quran": [{ "at": "43:13", "words": "remember your Sustainer" }],
+                    "hadith": [
+                        { "at": "sunnah/muslim/15/333590", "words": "we seek virtue and piety from Thee" },
+                        { "at": "sunnah/bukhari/15/109180", "words": "strong fruitful rain" },
+                        { "at": "sunnah/abudawud/34/940230", "words": "When the Messenger of Allah" }
+                    ]
+                },
+                {
+                    "title": { "en": "With others and in hard times", "ml": "മറ്റുള്ളവരോടൊപ്പവും പ്രയാസങ്ങളിലും" },
+                    "text": {
+                        "en": "Sneezing, anger, sickness and debt.",
+                        "ml": "തുമ്മൽ, ദേഷ്യം, രോഗം, കടം."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/78/175430", "words": "If anyone of you sneezes" },
+                        { "at": "sunnah/bukhari/78/174300", "words": "I seek refuge with Allah from Satan" },
+                        { "at": "sunnah/bukhari/61/132460", "words": "No harm will befall you" },
+                        { "at": "sunnah/tirmidhi/48/734130", "words": "suffice me with Your lawful" }
+                    ]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What do you say when you forgot Bismillah at the beginning of a meal?",
+                        "options": ["Nothing, it is too late", "Bismillahi awwalahu wa akhirahu", "Ghufranak"],
+                        "explanation": "It means: in the name of Allah at its beginning and its end."
+                    },
+                    "ml": {
+                        "question": "ഭക്ഷണത്തിന്റെ തുടക്കത്തിൽ ബിസ്മി മറന്നാൽ എന്തു ചൊല്ലണം?",
+                        "options": ["ഒന്നും വേണ്ട, സമയം കഴിഞ്ഞു", "ബിസ്മില്ലാഹി അവ്വലഹു വആഖിറഹു", "ഗുഫ്റാനക്"],
+                        "explanation": "ആദ്യത്തിലും അവസാനത്തിലും അല്ലാഹുവിന്റെ നാമത്തിൽ എന്നാണ് അർത്ഥം."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What do you answer when someone sneezes and says alhamdu lillah?",
+                        "options": ["Yarhamukallah", "Bismillah", "Subhanallah"],
+                        "explanation": "It means: may Allah have mercy on you."
+                    },
+                    "ml": {
+                        "question": "തുമ്മിയ ഒരാൾ അൽഹംദു ലില്ലാഹ് എന്നു പറഞ്ഞാൽ എന്തു മറുപടി പറയണം?",
+                        "options": ["യർഹമുകല്ലാഹ്", "ബിസ്മില്ലാഹ്", "സുബ്ഹാനല്ലാഹ്"],
+                        "explanation": "അല്ലാഹു നിന്നോട് കരുണ കാണിക്കട്ടെ എന്നാണ് അർത്ഥം."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What do you ask for when you enter the mosque?",
+                        "options": ["A safe journey", "A useful rain", "That Allah opens the doors of His mercy"],
+                        "explanation": "When you leave you ask for His bounty."
+                    },
+                    "ml": {
+                        "question": "പള്ളിയിൽ പ്രവേശിക്കുമ്പോൾ എന്താണ് ചോദിക്കുന്നത്?",
+                        "options": ["സുരക്ഷിതമായ യാത്ര", "ഉപകാരമുള്ള മഴ", "കാരുണ്യത്തിന്റെ വാതിലുകൾ തുറന്നുതരാൻ"],
+                        "explanation": "ഇറങ്ങുമ്പോൾ അല്ലാഹുവിന്റെ ഔദാര്യം ചോദിക്കുന്നു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What helps against anger?",
+                        "options": ["Speaking louder", "Seeking refuge with Allah from Satan", "Saying yarhamukallah"],
+                        "explanation": "The Prophet (peace and blessings be upon him) taught this when two men were quarrelling."
+                    },
+                    "ml": {
+                        "question": "ദേഷ്യത്തിനെതിരെ സഹായിക്കുന്നത് എന്ത്?",
+                        "options": ["ഉച്ചത്തിൽ സംസാരിക്കൽ", "പിശാചിൽ നിന്ന് അല്ലാഹുവിനോട് ശരണം തേടൽ", "യർഹമുകല്ലാഹ് എന്നു പറയൽ"],
+                        "explanation": "രണ്ടുപേർ വഴക്കിട്ടപ്പോൾ നബി(സ) ഇത് പഠിപ്പിച്ചു."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Are these duas a duty?",
+                        "options": ["No, they are a sunnah", "Yes, the day is invalid without them", "Only for scholars"],
+                        "explanation": "They turn everyday things into worship."
+                    },
+                    "ml": {
+                        "question": "ഈ ദുആകൾ നിർബന്ധമാണോ?",
+                        "options": ["അല്ല, സുന്നത്താണ്", "അതെ, അവയില്ലാതെ ദിവസം സാധുവല്ല", "പണ്ഡിതന്മാർക്കു മാത്രം"],
+                        "explanation": "സാധാരണ കാര്യങ്ങളെ അവ ആരാധനയാക്കുന്നു."
+                    }
+                }
+            ],
+            "check": [
+                "This lesson has no school differences to compare: it lists duas from the hadith. Al-Jaziri was not used.",
+                "Please compare the transliterations with the Arabic text. Adding the Arabic words of the duas to the notes or as a picture would help the students.",
+                "Replaced: for coming home the old text uses Abu Dawud 5096, which is graded Da'if in our database. The lesson uses Muslim 2018 instead.",
+                "Replaced: the addition after wudu \"make me one of those who repent\" is in at-Tirmidhi 55, graded Da'if in our database. The lesson only has the shahadah from Muslim 234.",
+                "Leaving the house: Abu Dawud 5095 is graded Sahih in our database, at-Tirmidhi 3426 with nearly the same words Da'if. The reference uses Abu Dawud.",
+                "Our English text of al-Bukhari 3616 translates the words for the sick as \"may Allah cure you\". The notes give the literal meaning \"it purifies\".",
+                "Dua in your own language outside the prayer is a general statement. No page of the four schools was read for it in this step."
+            ]
+        },
+        "duas-from-the-quran": {
+            "en": {
+                "desc": "How to make dua, the duas of the prophets in the Quran, and the verses people recite for protection.",
+                "notes": [
+                    "<h3>Allah is near</h3>",
+                    "<p>Allah says in the Quran that He is near and answers the call of those who call Him. Dua needs no one in between and no special place. The Prophet (peace and blessings be upon him) said that dua is worship.</p>",
+                    "<h3>How to make dua</h3>",
+                    "<ul><li>Ask Allah alone, humbly and quietly.</li><li>Begin with praise of Allah and blessings on the Prophet.</li><li>Raise your hands if you like.</li><li>Do not be impatient and do not say: I asked and nothing came.</li><li>Do not ask for something sinful, and keep away from unlawful food and earnings.</li><li>You are close to Allah in sujud, so make much dua there.</li></ul>",
+                    "<h3>The dua the Prophet said most</h3>",
+                    "<p>Surah Al-Baqarah 2:201 asks in one sentence for good in this world, good in the Hereafter and protection from the Fire. It is short and contains everything.</p>",
+                    "<h3>Duas of the prophets</h3>",
+                    "<ul><li><strong>Adam and Hawwa, 7:23:</strong> they admit their mistake and ask for forgiveness and mercy.</li><li><strong>Yunus, 21:87:</strong> in the darkness of the fish he praises Allah and admits his wrong. Allah saved him. A Muslim can call on Allah with it in every distress.</li><li><strong>Musa, 20:25-26:</strong> before a hard task he asks for an open heart and that it be made easy.</li><li><strong>Ibrahim, 14:40-41:</strong> he asks that he and his children keep up the prayer, and asks forgiveness for himself, his parents and the believers.</li></ul>",
+                    "<h3>For family and faith</h3>",
+                    "<ul><li><strong>For parents, 17:24:</strong> that Allah have mercy on them, as they raised you when you were small.</li><li><strong>For husband, wife and children, 25:74:</strong> that they be a joy to the eyes.</li><li><strong>For guidance, 3:8:</strong> that our hearts do not turn away after Allah has guided us.</li><li><strong>For knowledge, 20:114:</strong> that Allah increase you in knowledge.</li></ul>",
+                    "<h3>Verses for protection</h3>",
+                    "<ul><li><strong>Ayat al-Kursi, 2:255:</strong> the greatest verse of the Quran. Recite it before you sleep.</li><li><strong>The last two verses of Al-Baqarah, 2:285-286:</strong> whoever recites them at night, they are enough for that person.</li><li><strong>Al-Ikhlas, Al-Falaq and An-Nas:</strong> three times in the morning and in the evening.</li><li><strong>Surah Al-Mulk:</strong> thirty verses that intercede for the one who recites them.</li><li><strong>9:129:</strong> words of trust for every worry: Allah is enough for me.</li></ul>",
+                    "<p>It is Allah who protects, not paper or sound. Recite the verses with understanding and take the practical steps as well: see a doctor, settle your debts, ask people for advice.</p>"
+                ],
+                "key_notes": [
+                    "Allah is near. Ask Him directly and ask Him alone.",
+                    "The Prophet most often said the dua in 2:201.",
+                    "The dua of Yunus in 21:87 is for times of distress.",
+                    "Pray for your parents with the words of 17:24.",
+                    "Ayat al-Kursi, the end of Al-Baqarah and the last three surahs are recited for protection."
+                ]
+            },
+            "ml": {
+                "desc": "എങ്ങനെ ദുആ ചെയ്യാം, ഖുർആനിലെ പ്രവാചകന്മാരുടെ ദുആകൾ, സംരക്ഷണത്തിനായി ഓതുന്ന ആയത്തുകൾ.",
+                "notes": [
+                    "<h3>അല്ലാഹു സമീപസ്ഥനാണ്</h3>",
+                    "<p>താൻ സമീപസ്ഥനാണെന്നും വിളിക്കുന്നവരുടെ വിളിക്ക് ഉത്തരം നൽകുന്നുവെന്നും അല്ലാഹു ഖുർആനിൽ പറയുന്നു. ദുആയ്ക്ക് ഇടയാളനോ പ്രത്യേക സ്ഥലമോ ആവശ്യമില്ല. ദുആ ആരാധനയാണെന്ന് നബി(സ) പറഞ്ഞു.</p>",
+                    "<h3>എങ്ങനെ ദുആ ചെയ്യാം</h3>",
+                    "<ul><li>അല്ലാഹുവിനോട് മാത്രം, വിനയത്തോടെയും പതുക്കെയും ചോദിക്കുക.</li><li>അല്ലാഹുവിനെ സ്തുതിച്ചും നബിയുടെ മേൽ സ്വലാത്ത് ചൊല്ലിയും തുടങ്ങുക.</li><li>കൈകൾ ഉയർത്താം.</li><li>അക്ഷമ കാണിക്കരുത്; ഞാൻ ചോദിച്ചു, ഒന്നും കിട്ടിയില്ല എന്ന് പറയരുത്.</li><li>പാപമായത് ചോദിക്കരുത്; ഹറാമായ ഭക്ഷണവും സമ്പാദ്യവും ഒഴിവാക്കുക.</li><li>സുജൂദിൽ അല്ലാഹുവിനോട് ഏറ്റവും അടുത്താണ്; അതിനാൽ അവിടെ ധാരാളം ദുആ ചെയ്യുക.</li></ul>",
+                    "<h3>നബി(സ) ഏറ്റവും കൂടുതൽ ചൊല്ലിയ ദുആ</h3>",
+                    "<p>സൂറത്തുൽ ബഖറ 2:201 ഒറ്റ വാക്യത്തിൽ ഇഹലോകത്തെ നന്മയും പരലോകത്തെ നന്മയും നരകത്തിൽ നിന്നുള്ള സംരക്ഷണവും ചോദിക്കുന്നു. ചെറുതാണ്, എന്നാൽ എല്ലാം ഉൾക്കൊള്ളുന്നു.</p>",
+                    "<h3>പ്രവാചകന്മാരുടെ ദുആകൾ</h3>",
+                    "<ul><li><strong>ആദമും ഹവ്വായും, 7:23:</strong> തെറ്റ് സമ്മതിച്ച് പാപമോചനവും കാരുണ്യവും ചോദിക്കുന്നു.</li><li><strong>യൂനുസ് നബി(അ), 21:87:</strong> മത്സ്യത്തിന്റെ ഇരുട്ടിൽ അല്ലാഹുവിനെ വാഴ്ത്തുകയും തെറ്റ് സമ്മതിക്കുകയും ചെയ്യുന്നു. അല്ലാഹു അദ്ദേഹത്തെ രക്ഷിച്ചു. ഏതു വിഷമത്തിലും മുസ്‌ലിമിന് ഇതുകൊണ്ട് അല്ലാഹുവിനെ വിളിക്കാം.</li><li><strong>മൂസാ നബി(അ), 20:25-26:</strong> പ്രയാസമുള്ള ദൗത്യത്തിനു മുമ്പ് ഹൃദയവിശാലതയും എളുപ്പവും ചോദിക്കുന്നു.</li><li><strong>ഇബ്‌റാഹീം നബി(അ), 14:40-41:</strong> താനും മക്കളും നമസ്കാരം നിലനിർത്തുന്നവരാകാനും, തനിക്കും മാതാപിതാക്കൾക്കും വിശ്വാസികൾക്കും പാപമോചനം ലഭിക്കാനും ചോദിക്കുന്നു.</li></ul>",
+                    "<h3>കുടുംബത്തിനും വിശ്വാസത്തിനും</h3>",
+                    "<ul><li><strong>മാതാപിതാക്കൾക്ക്, 17:24:</strong> ചെറുപ്പത്തിൽ അവർ വളർത്തിയതുപോലെ അവരോട് കരുണ കാണിക്കാൻ.</li><li><strong>ഇണയ്ക്കും മക്കൾക്കും, 25:74:</strong> അവർ കൺകുളിർമയാകാൻ.</li><li><strong>സന്മാർഗത്തിന്, 3:8:</strong> നേർവഴിയിലാക്കിയ ശേഷം ഹൃദയങ്ങൾ തെറ്റിപ്പോകാതിരിക്കാൻ.</li><li><strong>അറിവിന്, 20:114:</strong> അല്ലാഹു അറിവ് വർധിപ്പിച്ചുതരാൻ.</li></ul>",
+                    "<h3>സംരക്ഷണത്തിനുള്ള ആയത്തുകൾ</h3>",
+                    "<ul><li><strong>ആയത്തുൽ കുർസി, 2:255:</strong> ഖുർആനിലെ ഏറ്റവും മഹത്തായ ആയത്ത്. ഉറങ്ങുന്നതിനു മുമ്പ് ഓതുക.</li><li><strong>സൂറത്തുൽ ബഖറയിലെ അവസാനത്തെ രണ്ട് ആയത്തുകൾ, 2:285-286:</strong> രാത്രി ഓതുന്നയാൾക്ക് അവ മതിയാകും.</li><li><strong>ഇഖ്‌ലാസ്, ഫലഖ്, നാസ്:</strong> രാവിലെയും വൈകുന്നേരവും മൂന്നു തവണ.</li><li><strong>സൂറത്തുൽ മുൽക്:</strong> ഓതുന്നയാൾക്കു വേണ്ടി ശുപാർശ ചെയ്യുന്ന മുപ്പത് ആയത്തുകൾ.</li><li><strong>9:129:</strong> ഏതു ആശങ്കയിലും ഭരമേൽപിക്കുന്ന വാക്കുകൾ: എനിക്ക് അല്ലാഹു മതി.</li></ul>",
+                    "<p>സംരക്ഷിക്കുന്നത് അല്ലാഹുവാണ്; കടലാസോ ശബ്ദമോ അല്ല. അർത്ഥം മനസ്സിലാക്കി ഓതുകയും പ്രായോഗികമായി ചെയ്യേണ്ടതും ചെയ്യുക: ഡോക്ടറെ കാണുക, കടം വീട്ടുക, ഉപദേശം തേടുക.</p>"
+                ],
+                "key_notes": [
+                    "അല്ലാഹു സമീപസ്ഥനാണ്. അവനോട് നേരിട്ട്, അവനോട് മാത്രം ചോദിക്കുക.",
+                    "നബി(സ) ഏറ്റവും കൂടുതൽ ചൊല്ലിയത് 2:201-ലെ ദുആയാണ്.",
+                    "21:87-ലെ യൂനുസ് നബിയുടെ ദുആ വിഷമഘട്ടങ്ങൾക്കുള്ളതാണ്.",
+                    "17:24-ലെ വാക്കുകൾ കൊണ്ട് മാതാപിതാക്കൾക്കു വേണ്ടി ദുആ ചെയ്യുക.",
+                    "ആയത്തുൽ കുർസി, ബഖറയുടെ അവസാനം, അവസാനത്തെ മൂന്ന് സൂറത്തുകൾ എന്നിവ സംരക്ഷണത്തിനായി ഓതുന്നു."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Allah answers", "ml": "അല്ലാഹു ഉത്തരം നൽകുന്നു" },
+                    "text": {
+                        "en": "Allah is near, dua is worship, and you should not be impatient.",
+                        "ml": "അല്ലാഹു സമീപസ്ഥനാണ്; ദുആ ആരാധനയാണ്; അക്ഷമ പാടില്ല."
+                    },
+                    "quran": [
+                        { "at": "2:186", "words": "I am near" },
+                        { "at": "40:60", "words": "I shall respond to you" }
+                    ],
+                    "hadith": [
+                        { "at": "sunnah/tirmidhi/48/732010", "words": "Call upon me, I will respond to you" },
+                        { "at": "sunnah/bukhari/80/154460", "words": "if he does not show impatience" },
+                        { "at": "sunnah/muslim/4/311120", "words": "when he is prostrating himself" }
+                    ]
+                },
+                {
+                    "title": { "en": "The most frequent dua", "ml": "ഏറ്റവും കൂടുതൽ ചൊല്ലിയ ദുആ" },
+                    "text": {
+                        "en": "Good in this world and in the Hereafter.",
+                        "ml": "ഇഹലോകത്തും പരലോകത്തും നന്മ."
+                    },
+                    "quran": [{ "at": "2:201", "words": "Grant us good in this world" }],
+                    "hadith": [{ "at": "sunnah/bukhari/80/154940", "words": "The most frequent invocation" }]
+                },
+                {
+                    "title": { "en": "Duas of the prophets", "ml": "പ്രവാചകന്മാരുടെ ദുആകൾ" },
+                    "text": {
+                        "en": "Adam, Yunus, Musa and Ibrahim (peace be upon them).",
+                        "ml": "ആദം, യൂനുസ്, മൂസാ, ഇബ്‌റാഹീം (അ)."
+                    },
+                    "quran": [
+                        { "at": "7:23", "words": "We have sinned against ourselves" },
+                        { "at": "21:87", "words": "There is no deity save Thee" },
+                        { "at": "20:25", "words": "Open up my heart" },
+                        { "at": "20:26", "words": "make my task easy for me" },
+                        { "at": "14:40", "words": "remain constant in prayer" },
+                        { "at": "14:41", "words": "all the believers" }
+                    ],
+                    "hadith": [{ "at": "sunnah/tirmidhi/48/733470", "words": "The supplication of Dhun-Nun" }]
+                },
+                {
+                    "title": { "en": "For family, guidance and knowledge", "ml": "കുടുംബം, സന്മാർഗം, അറിവ്" },
+                    "text": {
+                        "en": "Four duas to learn by heart.",
+                        "ml": "മനഃപാഠമാക്കാൻ നാല് ദുആകൾ."
+                    },
+                    "quran": [
+                        { "at": "17:24", "words": "cherished and reared me" },
+                        { "at": "25:74", "words": "be a joy to our eyes" },
+                        { "at": "3:8", "words": "Let not our hearts swerve from the truth" },
+                        { "at": "20:114", "words": "cause me to grow in knowledge" }
+                    ],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "Verses for protection", "ml": "സംരക്ഷണത്തിനുള്ള ആയത്തുകൾ" },
+                    "text": {
+                        "en": "Ayat al-Kursi, the end of Al-Baqarah, trust in Allah, and the hadiths about them.",
+                        "ml": "ആയത്തുൽ കുർസി, ബഖറയുടെ അവസാനം, അല്ലാഹുവിൽ ഭരമേൽപിക്കൽ, അവയെക്കുറിച്ചുള്ള ഹദീസുകൾ."
+                    },
+                    "quran": [
+                        { "at": "2:255", "words": "the Ever-Living" },
+                        { "at": "2:285", "words": "We have heard, and we pay heed" },
+                        { "at": "2:286", "words": "with more than he is well able to bear" },
+                        { "at": "9:129", "words": "In Him have I placed my trust" }
+                    ],
+                    "hadith": [
+                        { "at": "sunnah/muslim/6/319220", "words": "is the greatest" },
+                        { "at": "sunnah/bukhari/66/142060", "words": "the last two Verses of Surat Al-Baqara" },
+                        { "at": "sunnah/abudawud/43/950850", "words": "three times in the morning and evening" },
+                        { "at": "sunnah/tirmidhi/45/731280", "words": "intercedes for a man until he is forgiven" }
+                    ]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What did the Prophet (peace and blessings be upon him) say about dua?",
+                        "options": ["It is only for scholars", "It needs a special place", "It is worship"],
+                        "explanation": "Anyone can ask Allah, everywhere and directly."
+                    },
+                    "ml": {
+                        "question": "ദുആയെക്കുറിച്ച് നബി(സ) എന്താണ് പറഞ്ഞത്?",
+                        "options": ["പണ്ഡിതന്മാർക്കു മാത്രമുള്ളതാണ്", "പ്രത്യേക സ്ഥലം വേണം", "അത് ആരാധനയാണ്"],
+                        "explanation": "ആർക്കും എവിടെ നിന്നും അല്ലാഹുവിനോട് നേരിട്ട് ചോദിക്കാം."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which prophet made the dua in 21:87?",
+                        "options": ["Yunus", "Musa", "Adam"],
+                        "explanation": "He said it in the darkness of the fish."
+                    },
+                    "ml": {
+                        "question": "21:87-ലെ ദുആ ചെയ്ത പ്രവാചകൻ ആര്?",
+                        "options": ["യൂനുസ് നബി", "മൂസാ നബി", "ആദം നബി"],
+                        "explanation": "മത്സ്യത്തിന്റെ ഇരുട്ടിൽ വെച്ചാണ് അദ്ദേഹം അത് പറഞ്ഞത്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "For whom is the dua in 17:24?",
+                        "options": ["For travellers", "For our parents", "For the sick"],
+                        "explanation": "It asks for mercy on them, as they raised us when we were small."
+                    },
+                    "ml": {
+                        "question": "17:24-ലെ ദുആ ആർക്കു വേണ്ടിയാണ്?",
+                        "options": ["യാത്രക്കാർക്കു വേണ്ടി", "മാതാപിതാക്കൾക്കു വേണ്ടി", "രോഗികൾക്കു വേണ്ടി"],
+                        "explanation": "ചെറുപ്പത്തിൽ അവർ വളർത്തിയതുപോലെ അവരോട് കരുണ കാണിക്കാൻ ചോദിക്കുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Which is the greatest verse of the Quran according to the hadith?",
+                        "options": ["2:201", "9:129", "Ayat al-Kursi, 2:255"],
+                        "explanation": "It is also recited before sleeping."
+                    },
+                    "ml": {
+                        "question": "ഹദീസ് അനുസരിച്ച് ഖുർആനിലെ ഏറ്റവും മഹത്തായ ആയത്ത് ഏത്?",
+                        "options": ["2:201", "9:129", "ആയത്തുൽ കുർസി, 2:255"],
+                        "explanation": "ഉറങ്ങുന്നതിനു മുമ്പും അത് ഓതുന്നു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What should you not do when you wait for an answer?",
+                        "options": ["Ask again", "Be impatient and give up", "Make dua in sujud"],
+                        "explanation": "Dua is answered as long as you are not impatient."
+                    },
+                    "ml": {
+                        "question": "ഉത്തരത്തിനായി കാത്തിരിക്കുമ്പോൾ എന്തു ചെയ്യരുത്?",
+                        "options": ["വീണ്ടും ചോദിക്കൽ", "അക്ഷമ കാണിച്ച് നിർത്തിക്കളയൽ", "സുജൂദിൽ ദുആ ചെയ്യൽ"],
+                        "explanation": "അക്ഷമ കാണിക്കാത്തിടത്തോളം ദുആയ്ക്ക് ഉത്തരം ലഭിക്കും."
+                    }
+                }
+            ],
+            "check": [
+                "This lesson has no school differences to compare. The notes give only the content and the address of each verse. The page shows the Arabic text.",
+                "Praise and blessings at the beginning and raising the hands: Abu Dawud 1488 (Sahih) speaks of raised hands. For the beginning of the dua no hadith is linked yet.",
+                "The old text says that Surah Al-Mulk prevents the punishment of the grave. At-Tirmidhi 2891 (Hasan) only speaks of intercession and forgiveness, so the lesson says only that.",
+                "Added to the old text: 7:23, 14:40-41, 20:114 and the manners of dua.",
+                "Reciting the Quran in the state of major impurity is treated in the lesson on ghusl. Verses said only as a dua were not looked up for this lesson.",
+                "The sentence \"not paper or sound\" touches amulets without naming them. A scholar may want to say more or less here."
+            ]
+        },
+        "customs-for-a-newborn": {
+            "en": {
+                "desc": "Welcoming a child: thanks, adhan, tahnik, a good name, aqiqah, shaving the head and circumcision.",
+                "notes": [
+                    "<h3>A gift from Allah</h3>",
+                    "<p>Every child is a gift, girl or boy. The Quran says that Allah gives daughters and sons to whom He wills, and it blames people who are sad about the birth of a girl. Parents thank Allah and ask Him to bless the child.</p>",
+                    "<h3>Adhan in the ear</h3>",
+                    "<p>The adhan is called softly in the right ear of the child. This is a sunnah in the Shafi'i school and is also mentioned by the Hanbalis. Hanafi scholars saw nothing against it. Imam Malik disliked it, but some later Malikis allow it.</p>",
+                    "<h3>Tahnik</h3>",
+                    "<p>People brought their newborn children to the Prophet (peace and blessings be upon him). He softened a date, rubbed the palate of the child with it and made dua. This is recommended. A man or a woman can do it, also with something else that is sweet.</p>",
+                    "<p>Today doctors warn against honey for children under one year, because it can make them seriously ill. Use only a tiny bit of date with clean hands, and ask the doctor or midwife first, above all with a child that is weak or was born early.</p>",
+                    "<h3>A good name</h3>",
+                    "<ul><li>The name can be given on the day of birth or on the seventh day. Both are in the hadith.</li><li>The names dearest to Allah are Abdullah and Abdurrahman. Names of prophets and good people are beautiful too.</li><li>Names that belong to Allah alone, and names that call someone a servant of anything other than Allah, are forbidden.</li><li>The Prophet changed names with a bad meaning.</li></ul>",
+                    "<h3>Aqiqah</h3>",
+                    "<p>The aqiqah is an animal that is slaughtered to thank Allah for the child, best on the seventh day.</p>",
+                    "<ul><li><strong>Hanafi:</strong> allowed, and according to another view a voluntary good deed. One sheep for a boy or a girl.</li><li><strong>Maliki:</strong> recommended. One sheep for a boy or a girl. The time ends with the seventh day.</li><li><strong>Shafi'i:</strong> a strong sunnah. Two sheep for a boy, one for a girl. It can be done until the child is grown up, and an adult may do it for themselves.</li><li><strong>Hanbali:</strong> a strong sunnah. Two sheep for a boy, one for a girl. If the seventh day is missed, on the 14th or the 21st.</li></ul>",
+                    "<p>The animal must meet the same conditions as for the Eid sacrifice. The family eats from the meat and gives to others. It is good to cook it. In the Hanafi school raw meat may also be given. No one should fall into hardship because of it.</p>",
+                    "<h3>Shaving the head</h3>",
+                    "<p>On the seventh day the hair is shaved and its weight in silver is given to the poor. In the Maliki and Shafi'i schools this is recommended for boys and girls, in the Hanbali school for boys. In the Hanafi school it is allowed, but not a sunnah. It is disliked to shave only a part of the head.</p>",
+                    "<h3>Circumcision of boys</h3>",
+                    "<p>Circumcision is one of the practices of the natural way (<em>fitrah</em>). For boys it is a duty in the Shafi'i and Hanbali schools and a sunnah in the Hanafi and Maliki schools. The schools differ on the best age. If the child is weak, it must wait. Have it done by a trained doctor.</p>",
+                    "<h3>Jewellery</h3>",
+                    "<p>The Prophet said that gold and silk are forbidden for the men of his community and allowed for the women. So do not put gold on a boy.</p>"
+                ],
+                "key_notes": [
+                    "A daughter and a son are equally a gift from Allah.",
+                    "Tahnik, a good name and dua belong to the first days.",
+                    "The aqiqah is a sunnah or recommended in three schools, best on the seventh day.",
+                    "The weight of the hair in silver is given to the poor.",
+                    "Health comes first: ask a doctor about tahnik and circumcision."
+                ]
+            },
+            "ml": {
+                "desc": "കുഞ്ഞിനെ വരവേൽക്കൽ: നന്ദി, ബാങ്ക്, തഹ്‌നീക്, നല്ല പേര്, അഖീഖത്ത്, മുടി കളയൽ, ചേലാകർമം.",
+                "notes": [
+                    "<h3>അല്ലാഹുവിന്റെ സമ്മാനം</h3>",
+                    "<p>പെണ്ണായാലും ആണായാലും ഓരോ കുഞ്ഞും സമ്മാനമാണ്. താൻ ഉദ്ദേശിക്കുന്നവർക്ക് അല്ലാഹു പെൺമക്കളെയും ആൺമക്കളെയും നൽകുന്നുവെന്ന് ഖുർആൻ പറയുന്നു; പെൺകുഞ്ഞ് ജനിച്ചതിൽ ദുഃഖിക്കുന്നവരെ അത് ആക്ഷേപിക്കുന്നു. മാതാപിതാക്കൾ അല്ലാഹുവിന് നന്ദി പറയുകയും കുഞ്ഞിന് അനുഗ്രഹം ചോദിക്കുകയും ചെയ്യുന്നു.</p>",
+                    "<h3>ചെവിയിൽ ബാങ്ക്</h3>",
+                    "<p>കുഞ്ഞിന്റെ വലതു ചെവിയിൽ പതുക്കെ ബാങ്ക് വിളിക്കുന്നു. ശാഫിഈ മദ്ഹബിൽ ഇത് സുന്നത്താണ്; ഹൻബലീ പണ്ഡിതന്മാരും ഇത് പറഞ്ഞിട്ടുണ്ട്. ഹനഫീ പണ്ഡിതന്മാർ ഇതിൽ എതിർപ്പ് കണ്ടില്ല. ഇമാം മാലിക് ഇത് ഇഷ്ടപ്പെട്ടില്ല; എന്നാൽ പിൽക്കാല മാലികീ പണ്ഡിതന്മാരിൽ ചിലർ അനുവദിക്കുന്നു.</p>",
+                    "<h3>തഹ്‌നീക്</h3>",
+                    "<p>ആളുകൾ നവജാത ശിശുക്കളെ നബി(സ)യുടെ അടുത്ത് കൊണ്ടുവരുമായിരുന്നു. നബി(സ) ഈത്തപ്പഴം മയപ്പെടുത്തി കുഞ്ഞിന്റെ അണ്ണാക്കിൽ പുരട്ടി ദുആ ചെയ്തു. ഇത് അഭികാമ്യമാണ്. പുരുഷനോ സ്ത്രീക്കോ ചെയ്യാം; മധുരമുള്ള മറ്റൊന്നു കൊണ്ടും ആകാം.</p>",
+                    "<p>ഒരു വയസ്സിനു താഴെയുള്ള കുഞ്ഞുങ്ങൾക്ക് തേൻ നൽകരുതെന്ന് ഇന്ന് ഡോക്ടർമാർ മുന്നറിയിപ്പ് നൽകുന്നു; അത് ഗുരുതര രോഗമുണ്ടാക്കാം. വൃത്തിയുള്ള കൈകൊണ്ട് ഈത്തപ്പഴത്തിന്റെ വളരെ ചെറിയ അംശം മാത്രം ഉപയോഗിക്കുക; ആദ്യം ഡോക്ടറോടോ നഴ്സിനോടോ ചോദിക്കുക, പ്രത്യേകിച്ച് കുഞ്ഞ് ദുർബലമോ മാസം തികയാത്തതോ ആണെങ്കിൽ.</p>",
+                    "<h3>നല്ല പേര്</h3>",
+                    "<ul><li>ജനിച്ച ദിവസമോ ഏഴാം ദിവസമോ പേരിടാം. രണ്ടും ഹദീസിലുണ്ട്.</li><li>അല്ലാഹുവിന് ഏറ്റവും പ്രിയപ്പെട്ട പേരുകൾ അബ്ദുല്ല, അബ്ദുർറഹ്മാൻ എന്നിവയാണ്. പ്രവാചകന്മാരുടെയും സജ്ജനങ്ങളുടെയും പേരുകളും മനോഹരമാണ്.</li><li>അല്ലാഹുവിനു മാത്രം പ്രത്യേകമായ പേരുകളും, അല്ലാഹുവല്ലാത്ത ഒന്നിന്റെ അടിമ എന്ന് അർത്ഥമുള്ള പേരുകളും നിഷിദ്ധമാണ്.</li><li>മോശമായ അർത്ഥമുള്ള പേരുകൾ നബി(സ) മാറ്റിയിരുന്നു.</li></ul>",
+                    "<h3>അഖീഖത്ത്</h3>",
+                    "<p>കുഞ്ഞിനെ നൽകിയതിന് അല്ലാഹുവിനോടുള്ള നന്ദിയായി മൃഗത്തെ അറുക്കുന്നതാണ് അഖീഖത്ത്. ഏഴാം ദിവസമാണ് ഉത്തമം.</p>",
+                    "<ul><li><strong>ഹനഫീ:</strong> അനുവദനീയം; മറ്റൊരു അഭിപ്രായത്തിൽ ഐച്ഛികമായ പുണ്യകർമം. ആണിനും പെണ്ണിനും ഒരു ആട്.</li><li><strong>മാലികീ:</strong> അഭികാമ്യം. ആണിനും പെണ്ണിനും ഒരു ആട്. ഏഴാം ദിവസത്തോടെ സമയം കഴിയുന്നു.</li><li><strong>ശാഫിഈ:</strong> ശക്തമായ സുന്നത്ത്. ആണിന് രണ്ട് ആട്, പെണ്ണിന് ഒന്ന്. പ്രായപൂർത്തിയാകുന്നതു വരെ ചെയ്യാം; മുതിർന്നയാൾക്ക് സ്വയം ചെയ്യാം.</li><li><strong>ഹൻബലീ:</strong> ശക്തമായ സുന്നത്ത്. ആണിന് രണ്ട് ആട്, പെണ്ണിന് ഒന്ന്. ഏഴാം ദിവസം നഷ്ടപ്പെട്ടാൽ 14-നോ 21-നോ.</li></ul>",
+                    "<p>ബലിപെരുന്നാളിലെ മൃഗത്തിന്റെ അതേ നിബന്ധനകൾ ഇതിനുമുണ്ട്. കുടുംബം മാംസം കഴിക്കുകയും മറ്റുള്ളവർക്ക് നൽകുകയും ചെയ്യുന്നു. പാകം ചെയ്ത് നൽകുന്നത് നല്ലതാണ്. ഹനഫീ മദ്ഹബിൽ പച്ചമാംസവും നൽകാം. ഇതിനു വേണ്ടി ആരും പ്രയാസത്തിലാകരുത്.</p>",
+                    "<h3>മുടി കളയൽ</h3>",
+                    "<p>ഏഴാം ദിവസം മുടി കളഞ്ഞ് അതിന്റെ തൂക്കം വെള്ളി പാവങ്ങൾക്ക് നൽകുന്നു. മാലികീ, ശാഫിഈ മദ്ഹബുകളിൽ ആണിനും പെണ്ണിനും ഇത് അഭികാമ്യമാണ്; ഹൻബലീ മദ്ഹബിൽ ആണിന്. ഹനഫീ മദ്ഹബിൽ അനുവദനീയമാണ്, സുന്നത്തല്ല. തലയുടെ ഒരു ഭാഗം മാത്രം വടിക്കുന്നത് അനഭികാമ്യമാണ്.</p>",
+                    "<h3>ആൺകുട്ടികളുടെ ചേലാകർമം</h3>",
+                    "<p>പ്രകൃതിപരമായ ചര്യകളിൽ (<em>ഫിത്വ്‌റത്ത്</em>) ഒന്നാണ് ചേലാകർമം. ആൺകുട്ടികൾക്ക് ശാഫിഈ, ഹൻബലീ മദ്ഹബുകളിൽ നിർബന്ധവും ഹനഫീ, മാലികീ മദ്ഹബുകളിൽ സുന്നത്തുമാണ്. ഏറ്റവും നല്ല പ്രായത്തിൽ മദ്ഹബുകൾക്ക് ഭിന്നാഭിപ്രായമുണ്ട്. കുഞ്ഞ് ദുർബലമാണെങ്കിൽ കാത്തിരിക്കണം. പരിശീലനം നേടിയ ഡോക്ടറെക്കൊണ്ട് ചെയ്യിക്കുക.</p>",
+                    "<h3>ആഭരണങ്ങൾ</h3>",
+                    "<p>സ്വർണവും പട്ടും തന്റെ സമുദായത്തിലെ പുരുഷന്മാർക്ക് നിഷിദ്ധവും സ്ത്രീകൾക്ക് അനുവദനീയവുമാണെന്ന് നബി(സ) പറഞ്ഞു. അതിനാൽ ആൺകുട്ടിയെ സ്വർണം ധരിപ്പിക്കാതിരിക്കുക.</p>"
+                ],
+                "key_notes": [
+                    "മകളും മകനും ഒരുപോലെ അല്ലാഹുവിന്റെ സമ്മാനമാണ്.",
+                    "തഹ്‌നീക്, നല്ല പേര്, ദുആ എന്നിവ ആദ്യ ദിവസങ്ങളിലേതാണ്.",
+                    "അഖീഖത്ത് മൂന്ന് മദ്ഹബുകളിൽ സുന്നത്തോ അഭികാമ്യമോ ആണ്; ഏഴാം ദിവസം ഉത്തമം.",
+                    "മുടിയുടെ തൂക്കം വെള്ളി പാവങ്ങൾക്ക് നൽകുന്നു.",
+                    "ആരോഗ്യത്തിനാണ് മുൻഗണന: തഹ്‌നീകിനെയും ചേലാകർമത്തെയും കുറിച്ച് ഡോക്ടറോട് ചോദിക്കുക."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Daughters and sons", "ml": "പെൺമക്കളും ആൺമക്കളും" },
+                    "text": {
+                        "en": "Allah gives both. To be sad about a girl is blamed.",
+                        "ml": "രണ്ടും അല്ലാഹു നൽകുന്നു. പെൺകുഞ്ഞിൽ ദുഃഖിക്കുന്നത് ആക്ഷേപാർഹമാണ്."
+                    },
+                    "quran": [
+                        { "at": "42:49", "words": "the gift of female offspring" },
+                        { "at": "16:58", "words": "his face darkens" }
+                    ],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "Tahnik and name", "ml": "തഹ്‌നീകും പേരും" },
+                    "text": {
+                        "en": "The Prophet gave children their name, made tahnik and prayed for them.",
+                        "ml": "നബി(സ) കുഞ്ഞുങ്ങൾക്ക് പേരിട്ടു, തഹ്‌നീക് ചെയ്തു, ദുആ ചെയ്തു."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/71/146700", "words": "invoked Allah to bless him" },
+                        { "at": "sunnah/muslim/38/357800", "words": "rubbed their palates with dates" },
+                        { "at": "sunnah/muslim/38/357460", "words": "The names dearest to Allah" },
+                        { "at": "sunnah/muslim/38/357640", "words": "changed the name" }
+                    ]
+                },
+                {
+                    "title": { "en": "Aqiqah and shaving", "ml": "അഖീഖത്തും മുടി കളയലും" },
+                    "text": {
+                        "en": "The seventh day, the number of sheep, and silver for the poor.",
+                        "ml": "ഏഴാം ദിവസം, ആടുകളുടെ എണ്ണം, പാവങ്ങൾക്ക് വെള്ളി."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/tirmidhi/19/716000", "words": "slaughtering should be done for him on the seventh day" },
+                        { "at": "sunnah/abudawud/16/928370", "words": "Two resembling sheep" },
+                        { "at": "sunnah/nasai/40/1142340", "words": "two rams for each" },
+                        { "at": "sunnah/tirmidhi/19/715970", "words": "the weight of his hair in silver" }
+                    ]
+                },
+                {
+                    "title": { "en": "Adhan in the ear", "ml": "ചെവിയിൽ ബാങ്ക്" },
+                    "text": {
+                        "en": "Abu Rafi' saw the Prophet do it for his grandson al-Hasan.",
+                        "ml": "പേരക്കുട്ടി ഹസന്റെ ചെവിയിൽ നബി(സ) ബാങ്ക് വിളിക്കുന്നത് അബൂറാഫിഅ്(റ) കണ്ടു."
+                    },
+                    "hadith": [{ "at": "sunnah/abudawud/43/951080", "words": "in the ear of al-Hasan ibn Ali" }]
+                },
+                {
+                    "title": { "en": "Circumcision and gold", "ml": "ചേലാകർമവും സ്വർണവും" },
+                    "text": {
+                        "en": "Five practices of the fitrah, and what is not for men.",
+                        "ml": "ഫിത്വ്‌റത്തിലെ അഞ്ച് കാര്യങ്ങളും പുരുഷന്മാർക്ക് പാടില്ലാത്തതും."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/bukhari/77/150990", "words": "Five practices are characteristics of the Fitra" },
+                        { "at": "sunnah/abudawud/34/940600", "words": "prohibited to the males of my community" }
+                    ]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What is the aqiqah?",
+                        "options": ["An animal slaughtered to thank Allah for a child", "The first bath of the child", "A dua for travellers"],
+                        "explanation": "The best time is the seventh day."
+                    },
+                    "ml": {
+                        "question": "എന്താണ് അഖീഖത്ത്?",
+                        "options": ["കുഞ്ഞിനെ നൽകിയതിന് നന്ദിയായി മൃഗത്തെ അറുക്കൽ", "കുഞ്ഞിന്റെ ആദ്യത്തെ കുളി", "യാത്രക്കാരുടെ ദുആ"],
+                        "explanation": "ഏഴാം ദിവസമാണ് ഏറ്റവും ഉത്തമം."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "How many sheep are offered for a boy in the Shafi'i and Hanbali schools?",
+                        "options": ["One", "Three", "Two"],
+                        "explanation": "In the Hanafi and Maliki schools it is one for a boy and one for a girl."
+                    },
+                    "ml": {
+                        "question": "ശാഫിഈ, ഹൻബലീ മദ്ഹബുകളിൽ ആൺകുട്ടിക്ക് എത്ര ആടുകൾ?",
+                        "options": ["ഒന്ന്", "മൂന്ന്", "രണ്ട്"],
+                        "explanation": "ഹനഫീ, മാലികീ മദ്ഹബുകളിൽ ആണിനും പെണ്ണിനും ഓരോന്ന്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Which names are dearest to Allah?",
+                        "options": ["Names of kings", "Abdullah and Abdurrahman", "Names no one has heard before"],
+                        "explanation": "The hadith is in Sahih Muslim."
+                    },
+                    "ml": {
+                        "question": "അല്ലാഹുവിന് ഏറ്റവും പ്രിയപ്പെട്ട പേരുകൾ ഏതെല്ലാം?",
+                        "options": ["രാജാക്കന്മാരുടെ പേരുകൾ", "അബ്ദുല്ല, അബ്ദുർറഹ്മാൻ", "ആരും കേട്ടിട്ടില്ലാത്ത പേരുകൾ"],
+                        "explanation": "ഹദീസ് സ്വഹീഹ് മുസ്‌ലിമിലാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What is given to the poor after the child's head is shaved?",
+                        "options": ["The weight of the hair in silver", "The hair itself", "A gold ring"],
+                        "explanation": "Fatimah was told to do this for al-Hasan."
+                    },
+                    "ml": {
+                        "question": "കുഞ്ഞിന്റെ മുടി കളഞ്ഞ ശേഷം പാവങ്ങൾക്ക് നൽകുന്നത് എന്ത്?",
+                        "options": ["മുടിയുടെ തൂക്കം വെള്ളി", "മുടി തന്നെ", "സ്വർണമോതിരം"],
+                        "explanation": "ഹസനു വേണ്ടി ഇത് ചെയ്യാൻ ഫാത്വിമ(റ)യോട് പറഞ്ഞു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "How does the Quran speak about people who are sad about the birth of a girl?",
+                        "options": ["It praises them", "It says nothing about it", "It blames them"],
+                        "explanation": "Allah gives daughters and sons to whom He wills."
+                    },
+                    "ml": {
+                        "question": "പെൺകുഞ്ഞിന്റെ ജനനത്തിൽ ദുഃഖിക്കുന്നവരെക്കുറിച്ച് ഖുർആൻ എന്തു പറയുന്നു?",
+                        "options": ["അവരെ പ്രശംസിക്കുന്നു", "ഒന്നും പറയുന്നില്ല", "അവരെ ആക്ഷേപിക്കുന്നു"],
+                        "explanation": "താൻ ഉദ്ദേശിക്കുന്നവർക്ക് അല്ലാഹു പെൺമക്കളെയും ആൺമക്കളെയും നൽകുന്നു."
+                    }
+                }
+            ],
+            "check": [
+                "Views of the schools: Kuwaiti encyclopedia of fiqh (Wizarat al-Awqaf, Kuwait) on shamela.ws. The pages are linked below.",
+                "Aqiqah: volume 30, pages 276 to 280: https://shamela.ws/book/11430/19289, https://shamela.ws/book/11430/19291, https://shamela.ws/book/11430/19292, https://shamela.ws/book/11430/19293, https://shamela.ws/book/11430/19294, https://shamela.ws/book/11430/19295 and https://shamela.ws/book/11430/19296.",
+                "Adhan in the ear: volume 2, page 373: https://shamela.ws/book/11430/1300 and https://shamela.ws/book/11430/1301. Abu Dawud 5105 is graded Hasan in our database, the same report in at-Tirmidhi 1514 Da'if. The scholars differ on its grading. The right ear comes from a report that the encyclopedia quotes and that is not in our database.",
+                "Tahnik: volume 10, pages 276 and 277: https://shamela.ws/book/11430/6219 and https://shamela.ws/book/11430/6220. Names: volume 11, pages 329 to 336: https://shamela.ws/book/11430/6932, https://shamela.ws/book/11430/6933, https://shamela.ws/book/11430/6938, https://shamela.ws/book/11430/6944 and https://shamela.ws/book/11430/6946. The encyclopedia says that names such as Abd an-Nabi are forbidden; some scholars are less strict.",
+                "Shaving: volume 18, pages 95 to 97: https://shamela.ws/book/11430/10821, https://shamela.ws/book/11430/10823 and https://shamela.ws/book/11430/10824. Circumcision: volume 19, pages 27 to 29: https://shamela.ws/book/11430/11352, https://shamela.ws/book/11430/11353, https://shamela.ws/book/11430/11356 and https://shamela.ws/book/11430/11357.",
+                "The encyclopedia also names honey for tahnik. The warning about honey is general medical advice and not from a religious source. Please have a doctor look at that paragraph.",
+                "Circumcision of girls is not mentioned in the notes. The classical schools discuss it, Abu Dawud himself calls the hadith about it (5271) not strong, and it is a question of health and law that a scholar and a doctor must decide. The encyclopedia says that Shafi'is and Hanbalis count circumcision as a duty for men and women; the lesson speaks only of boys.",
+                "Gold on a boy: the hadith speaks of males in general (Abu Dawud 4057). The schools differ on small children. No page was read for that.",
+                "Muwatta Malik 1076 from the old text is not in our database."
+            ]
+        }
+    }
+}
