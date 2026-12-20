@@ -28,7 +28,7 @@
                     <form method="GET" action="{{ route('cms.hadith-verses.index') }}" class="list-filters" id="verseFilters">
                         <x-cms.hadith-book-filter :books="$books" :collection="$selectedCollection" :book="$selectedBook" />
                         @if ($chapters->isNotEmpty())
-                            <select class="form-select" name="chapter_id" id="filter_chapter" aria-label="Chapter" style="max-width: 240px"
+                            <select class="form-select" name="chapter_id" id="filter_chapter" data-label="Chapter" style="max-width: 300px"
                                 onchange="this.form.submit()">
                                 <option value="">All chapters</option>
                                 @foreach ($chapters as $chapter)
@@ -37,10 +37,10 @@
                                 @endforeach
                             </select>
                         @endif
-                        <select class="form-select" name="status" aria-label="Visibility" onchange="this.form.submit()">
-                            <option value="">Visible and hidden</option>
-                            <option value="active" @selected($filters['status'] === 'active')>Only visible</option>
-                            <option value="inactive" @selected($filters['status'] === 'inactive')>Only hidden</option>
+                        <select class="form-select" name="status" data-label="Status" onchange="this.form.submit()">
+                            <option value="">All</option>
+                            <option value="active" @selected($filters['status'] === 'active')>Visible</option>
+                            <option value="inactive" @selected($filters['status'] === 'inactive')>Hidden</option>
                         </select>
                         <input type="search" class="form-control" name="search" value="{{ $filters['search'] }}"
                             placeholder="Search number or text" aria-label="Search number or text">

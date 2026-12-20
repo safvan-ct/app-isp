@@ -46,10 +46,10 @@
         <x-cms.list :is-empty="$books->isEmpty()">
             @if ($collections->isNotEmpty())
                 <x-slot:filters>
-                    <select class="form-select" style="max-width: 300px" aria-label="Collection"
+                    <select class="form-select" style="max-width: 300px" data-label="Collection"
                         onchange="location.href = '{{ route('cms.hadith-books.index') }}?collection_id=' + this.value">
                         <option value="" disabled @selected(!$selected)>Choose a collection</option>
-                        @foreach ($collections->groupBy(fn($collection) => $collection->type->label()) as $label => $group)
+                        @foreach ($collections->groupBy(fn($collection) => $collection->type->groupLabel()) as $label => $group)
                             <optgroup label="{{ $label }}">
                                 @foreach ($group as $collection)
                                     <option value="{{ $collection->id }}" @selected($selected?->id === $collection->id)>
@@ -61,16 +61,16 @@
                     @if ($books->isNotEmpty())
                         <input type="search" class="form-control" data-filter="search" placeholder="Search name or number"
                             aria-label="Search name or number">
-                        <select class="form-select" data-filter="import" aria-label="Import status">
-                            <option value="">Any import status</option>
+                        <select class="form-select" data-filter="import" data-label="Import">
+                            <option value="">All</option>
                             <option value="needs_chapters">Waiting for chapters</option>
                             <option value="needs_hadiths">Waiting for hadiths</option>
                             <option value="done">Done</option>
                         </select>
-                        <select class="form-select" data-filter="visible" aria-label="Visibility">
-                            <option value="">Visible and hidden</option>
-                            <option value="yes">Only visible</option>
-                            <option value="no">Only hidden</option>
+                        <select class="form-select" data-filter="visible" data-label="Status">
+                            <option value="">All</option>
+                            <option value="yes">Visible</option>
+                            <option value="no">Hidden</option>
                         </select>
                     @endif
                 </x-slot:filters>

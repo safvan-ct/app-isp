@@ -16,6 +16,16 @@ enum HadithCollectionType: string {
         };
     }
 
+    /** Heading above its collections in a select box. */
+    public function groupLabel(): string
+    {
+        return match ($this) {
+            self::SUNNAH => 'From sunnah.com',
+            self::HADITH => 'From hadithapi.com',
+            self::OTHER  => 'Project files',
+        };
+    }
+
     public function description(): string
     {
         return match ($this) {

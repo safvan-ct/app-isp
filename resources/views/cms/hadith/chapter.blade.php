@@ -29,10 +29,10 @@
                     {{-- The server filters here: there can be thousands of chapters. --}}
                     <form method="GET" action="{{ route('cms.hadith-chapters.index') }}" class="list-filters" id="chapterFilters">
                         <x-cms.hadith-book-filter :books="$books" :collection="$selectedCollection" :book="$selectedBook" />
-                        <select class="form-select" name="status" aria-label="Visibility" onchange="this.form.submit()">
-                            <option value="">Visible and hidden</option>
-                            <option value="active" @selected($filters['status'] === 'active')>Only visible</option>
-                            <option value="inactive" @selected($filters['status'] === 'inactive')>Only hidden</option>
+                        <select class="form-select" name="status" data-label="Status" onchange="this.form.submit()">
+                            <option value="">All</option>
+                            <option value="active" @selected($filters['status'] === 'active')>Visible</option>
+                            <option value="inactive" @selected($filters['status'] === 'inactive')>Hidden</option>
                         </select>
                         <input type="search" class="form-control" name="search" value="{{ $filters['search'] }}"
                             placeholder="Search title or number" aria-label="Search title or number">

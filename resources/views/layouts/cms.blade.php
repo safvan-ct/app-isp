@@ -22,16 +22,8 @@
 
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
     <link rel="stylesheet" href="{{ asset('cms/css/theme.css') }}?v={{ filemtime(public_path('cms/css/theme.css')) }}" />
     <link rel="stylesheet" href="{{ asset('cms/css/mobile.css') }}?v={{ filemtime(public_path('cms/css/mobile.css')) }}" />
-
-    <style>
-        .choices__list--dropdown,
-        .choices__list[aria-expanded] {
-            z-index: 9999 !important;
-        }
-    </style>
 
     @stack('styles')
 </head>
@@ -180,7 +172,6 @@
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
 
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
 

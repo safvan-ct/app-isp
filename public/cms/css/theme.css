@@ -958,19 +958,94 @@
   background-color: #DC3545;
 }
 
-/* Choices.js */
-[data-pc-preset=desert] :is(.choices__inner, .choices__list--dropdown) {
-  border-color: #D9C7B0;
+/* Select boxes: selectBox() in custom.js puts a button and a list in front of the real select */
+.select-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 0;
+  pointer-events: none;
 }
-[data-pc-preset=desert] :is(.is-focused, .is-open) .choices__inner {
-  border-color: var(--desert-terracotta);
+.select-button {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
 }
-[data-pc-preset=desert] .choices__list--multiple .choices__item {
-  background-color: var(--desert-terracotta);
-  border-color: var(--desert-terracotta);
+.select-button:empty::before,
+.select-button > span:only-child:empty::before {
+  content: "\00a0";
 }
-[data-pc-preset=desert] .choices__list--dropdown .choices__item--selectable.is-highlighted {
-  background-color: var(--desert-sand);
+.select-label {
+  color: var(--desert-muted);
+}
+.select-list {
+  position: fixed;
+  z-index: 2000;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  max-width: min(440px, calc(100vw - 16px));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--desert-dune);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  color: var(--desert-night);
+  font-size: 0.925rem;
+  text-align: left;
+}
+.select-list .select-search {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--desert-dune);
+  outline: 0;
+  background: var(--desert-sand-soft);
+  color: inherit;
+}
+.select-list ul {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0.35rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: 0;
+  list-style: none;
+}
+.select-list .select-group {
+  padding: 0.7rem 0.75rem 0.25rem;
+  color: var(--desert-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.select-list .select-option {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.select-list .select-option:hover,
+.select-list .select-option.is-current {
+  background: var(--desert-sand);
+}
+.select-list .select-option[aria-selected=true] {
+  color: var(--desert-terracotta-dark);
+  font-weight: 600;
+}
+.select-list .select-option[aria-selected=true]::after {
+  content: "✓";
 }
 
 /* Messages of toastr */

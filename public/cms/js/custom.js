@@ -416,3 +416,279 @@ function resetCounts(button) {
             button.innerHTML = content;
         });
 }
+
+/**
+ * Select boxes: a button with a list that can be searched, in front of the real <select>.
+ *
+ * The <select> stays in the page and keeps the value, so forms, onchange and .val() work as always.
+ * data-label="Status" makes the button say "Status: All". Not for .form-select-sm and multiple.
+ */
+const SELECT_BOXES = "select:is(.form-select, .form-control):not(.form-select-sm, [multiple])";
+const SELECT_SEARCH_FROM = 9; // choices, before a list gets a search field
+let openSelect = null; // { select, close } of the open list
+
+// "Jami` at-Tirmidhi" becomes "jami at tirmidhi": signs and accents are not needed to find a name
+function searchText(text) {
+    return text
+        .normalize("NFD")
+        .replace(/[\p{M}`'’‘ʿʾ]/gu, "")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
+}
+
+// Make the button, or bring it up to date: text, classes, state and place
+function selectBox(select) {
+    if (!select.selectButton) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-haspopup", "listbox");
+        button.setAttribute("aria-expanded", "false");
+        button.addEventListener("click", () => openSelectList(select));
+        button.addEventListener("keydown", (event) => {
+            if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+            event.preventDefault();
+            openSelectList(select);
+        });
+
+        select.selectButton = button;
+        select.tabIndex = -1;
+        select.classList.add("select-native");
+        select.addEventListener("focus", () => button.focus()); // a click on its label
+        select.addEventListener("change", () => selectBox(select));
+
+        // select.value = "..." in a script gives no event
+        const native = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+        Object.defineProperty(select, "value", {
+            configurable: true,
+            get: () => native.get.call(select),
+            set: (value) => {
+                native.set.call(select, value);
+                selectBox(select);
+            },
+        });
+    }
+
+    const button = select.selectButton;
+    const option = select.options[select.selectedIndex];
+    const label = select.dataset.label;
+    const text = label && option?.value === "" && !option.disabled ? "All" : option?.text || "";
+    const name = label || select.getAttribute("aria-label") || select.labels?.[0]?.textContent.trim() || "";
+
+    button.className = `${select.className} form-select select-button`.replace(/\b(select-native|form-control)\b/g, "");
+    button.style.cssText = select.style.cssText;
+    button.disabled = select.disabled;
+    button.setAttribute("aria-label", name ? `${name}: ${text}` : text);
+
+    const content = document.createElement("span");
+    content.textContent = text;
+    if (label) {
+        const prefix = document.createElement("span");
+        prefix.className = "select-label";
+        prefix.textContent = `${label}: `;
+        button.replaceChildren(prefix, content);
+    } else {
+        button.replaceChildren(content);
+    }
+
+    if (select.nextElementSibling !== button) select.after(button);
+}
+
+function openSelectList(select) {
+    const wasOpen = openSelect?.select === select;
+    openSelect?.close();
+    if (wasOpen || select.disabled) return;
+
+    const button = select.selectButton;
+    const options = [...select.options].filter((option) => !option.disabled && !option.hidden);
+    const hasSearch = options.length >= SELECT_SEARCH_FROM;
+    const isPhone = window.matchMedia("(max-width: 767.98px)").matches;
+
+    // Beside the button, so that it stays inside its dialog. "popover" puts it above everything, and nothing cuts it off.
+    const box = document.createElement("div");
+    box.className = "select-list";
+    box.setAttribute("popover", "manual");
+    box.innerHTML = `
+        <input type="text" class="select-search" placeholder="Search" aria-label="Search" autocomplete="off"
+            role="combobox" aria-expanded="true" aria-controls="select-options">
+        <ul id="select-options" role="listbox" tabindex="-1"></ul>`;
+    const search = box.querySelector("input");
+    const list = box.querySelector("ul");
+    if (!hasSearch) search.remove();
+    const focused = hasSearch && !isPhone ? search : list; // on a phone the keyboard would cover the list
+
+    let shown = [];
+    let current = -1;
+
+    const mark = (index) => {
+        shown[current]?.item.classList.remove("is-current");
+        current = Math.max(0, Math.min(index, shown.length - 1));
+        const item = shown[current]?.item;
+        item?.classList.add("is-current");
+        item?.scrollIntoView({ block: "nearest" });
+        [search, list].forEach((el) => (item ? el.setAttribute("aria-activedescendant", item.id) : el.removeAttribute("aria-activedescendant")));
+    };
+
+    const draw = () => {
+        const words = searchText(search.value).split(" ").filter(Boolean);
+        let group = null;
+        shown = [];
+        list.replaceChildren();
+
+        options.forEach((option, i) => {
+            const text = searchText(option.text);
+            if (!words.every((word) => text.includes(word))) return;
+
+            const parent = option.parentElement.tagName === "OPTGROUP" ? option.parentElement : null;
+            if (parent && parent !== group) {
+                const heading = document.createElement("li");
+                heading.className = "select-group";
+                heading.setAttribute("role", "presentation");
+                heading.textContent = parent.label;
+                list.append(heading);
+            }
+            group = parent;
+
+            const item = document.createElement("li");
+            item.id = `select-option-${i}`;
+            item.className = "select-option";
+            item.setAttribute("role", "option");
+            item.setAttribute("aria-selected", option.selected);
+            item.textContent = option.text;
+            item.addEventListener("click", () => choose(option));
+            list.append(item);
+            shown.push({ option, item });
+        });
+
+        if (!shown.length) {
+            const empty = document.createElement("li");
+            empty.className = "select-group";
+            empty.textContent = "Nothing found";
+            list.append(empty);
+        }
+        current = -1;
+        mark(words.length ? 0 : shown.findIndex(({ option }) => option.selected));
+    };
+
+    const choose = (option) => {
+        const changed = !option.selected;
+        option.selected = true;
+        close();
+        button.focus();
+        if (changed) select.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+
+    // Phones: at the bottom, above the keyboard. Else below the button, or above it when there is more room.
+    const place = () => {
+        if (!button.isConnected) return close();
+
+        const view = window.visualViewport;
+        if (isPhone) {
+            const keyboard = view ? Math.max(0, window.innerHeight - view.height - view.offsetTop) : 0;
+            box.style.bottom = `${keyboard}px`;
+            box.style.maxHeight = `${Math.min(window.innerHeight * 0.75, (view?.height || window.innerHeight) - 20)}px`;
+            return;
+        }
+
+        const rect = button.getBoundingClientRect();
+        const below = window.innerHeight - rect.bottom - 12;
+        const above = rect.top - 12;
+        const isAbove = below < 260 && above > below;
+        box.style.minWidth = `${Math.min(Math.max(rect.width, 220), window.innerWidth - 16)}px`;
+        box.style.maxHeight = `${Math.min(isAbove ? above : below, 380)}px`;
+        box.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - box.offsetWidth - 8))}px`;
+        box.style.top = isAbove ? "auto" : `${rect.bottom + 4}px`;
+        box.style.bottom = isAbove ? `${window.innerHeight - rect.top + 4}px` : "auto";
+    };
+
+    const clickOutside = (event) => {
+        if (box.contains(event.target)) return;
+        close();
+        // The same tap must not open the list again, or on a phone press what is behind the list.
+        if (isPhone || button.contains(event.target)) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    };
+
+    const onScroll = (event) => !box.contains(event.target) && place();
+
+    function close() {
+        document.removeEventListener("click", clickOutside, true);
+        document.removeEventListener("scroll", onScroll, true);
+        window.removeEventListener("resize", place);
+        window.visualViewport?.removeEventListener("resize", place);
+        box.remove();
+        button.setAttribute("aria-expanded", "false");
+        openSelect = null;
+    }
+
+    box.addEventListener("keydown", (event) => {
+        const steps = { ArrowDown: current + 1, ArrowUp: current - 1, PageDown: current + 8, PageUp: current - 8 };
+
+        if (event.key in steps) {
+            mark(steps[event.key]);
+        } else if (event.key === "Enter" || (event.key === " " && event.target === list)) {
+            if (shown[current]) choose(shown[current].option);
+        } else if (event.key === "Escape") {
+            close();
+            button.focus();
+        } else {
+            if (event.key === "Tab") close();
+            return;
+        }
+        // Enter must not send the form, and Escape must not close the dialog behind the list.
+        event.preventDefault();
+        event.stopPropagation();
+    });
+    search.addEventListener("input", (event) => {
+        event.stopPropagation();
+        draw();
+    });
+
+    button.after(box);
+    button.setAttribute("aria-expanded", "true");
+    openSelect = { select, close };
+    box.showPopover?.();
+    place();
+    draw();
+    place(); // the width is known now
+    focused.focus({ preventScroll: true });
+
+    document.addEventListener("click", clickOutside, true);
+    document.addEventListener("scroll", onScroll, true);
+    window.addEventListener("resize", place);
+    window.visualViewport?.addEventListener("resize", place);
+}
+
+// $(select).val("...") in a script gives no event either
+const setSelectValue = $.valHooks.select.set;
+$.valHooks.select.set = function (select, value) {
+    const result = setSelectValue(select, value);
+    if (select.selectButton) selectBox(select);
+    return result;
+};
+
+$(function () {
+    const update = () => document.querySelectorAll(SELECT_BOXES).forEach(selectBox);
+    update();
+
+    // New and moved selects, new options, and a changed class, style or state
+    new MutationObserver((mutations) => {
+        const selects = new Set();
+        mutations.forEach(({ target, type, addedNodes }) => {
+            const owner = target.closest?.("select");
+            if (owner) selects.add(owner);
+            if (type === "childList" && !owner) {
+                addedNodes.forEach((node) => {
+                    if (node.matches?.("select")) selects.add(node);
+                    node.querySelectorAll?.("select").forEach((select) => selects.add(select));
+                });
+            }
+        });
+        selects.forEach((select) => select.isConnected && select.matches(SELECT_BOXES) && selectBox(select));
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "disabled"] });
+
+    document.addEventListener("reset", () => setTimeout(update)); // after the reset itself
+    window.addEventListener("pageshow", update); // the browser can put back an earlier choice
+});

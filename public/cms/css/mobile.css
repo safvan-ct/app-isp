@@ -205,7 +205,7 @@
   }
 
   /* Below 16px an iPhone zooms in on a field */
-  [data-pc-preset=desert] :is(input, select, textarea, .form-control, .form-select, .choices__input) {
+  [data-pc-preset=desert] :is(input, select, textarea, .form-control, .form-select) {
     font-size: 16px;
   }
 
@@ -334,5 +334,29 @@
   }
   .modal .modal-footer {
     bottom: 0;
+  }
+}
+
+/* The list of a select box comes up from the bottom, like a dialog. After theme.css, which places it at its button */
+@media (max-width: 767.98px) {
+  .select-list {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    font-size: 1rem;
+  }
+  .select-list::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+  }
+  .select-list ul {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .select-list .select-option {
+    min-height: 48px;
+    align-items: center;
   }
 }

@@ -30,21 +30,21 @@
             @if ($chapters->isNotEmpty())
                 <x-slot:filters>
                     <form method="GET" action="{{ route('cms.quran-verses.index') }}" class="list-filters" id="verseFilters">
-                        <select class="form-select" name="chapter_id" aria-label="Chapter" style="max-width: 240px" onchange="this.form.submit()">
+                        <select class="form-select" name="chapter_id" data-label="Chapter" style="max-width: 300px" onchange="this.form.submit()">
                             <option value="">All chapters</option>
                             @foreach ($chapters as $chapter)
                                 <option value="{{ $chapter->id }}" @selected($selectedChapter?->id === $chapter->id)>{{ $titleOf($chapter) }}</option>
                             @endforeach
                         </select>
-                        <select class="form-select" name="lang" aria-label="Translation" onchange="this.form.submit()">
+                        <select class="form-select" name="lang" data-label="Translation" onchange="this.form.submit()">
                             @foreach ($languages as $key => $name)
                                 <option value="{{ $key }}" @selected($filters['lang'] === $key)>{{ $name }}</option>
                             @endforeach
                         </select>
-                        <select class="form-select" name="status" aria-label="Visibility" onchange="this.form.submit()">
-                            <option value="">Visible and hidden</option>
-                            <option value="active" @selected($filters['status'] === 'active')>Only visible</option>
-                            <option value="inactive" @selected($filters['status'] === 'inactive')>Only hidden</option>
+                        <select class="form-select" name="status" data-label="Status" onchange="this.form.submit()">
+                            <option value="">All</option>
+                            <option value="active" @selected($filters['status'] === 'active')>Visible</option>
+                            <option value="inactive" @selected($filters['status'] === 'inactive')>Hidden</option>
                         </select>
                         <input type="search" class="form-control" name="search" value="{{ $filters['search'] }}"
                             placeholder="Search number or text" aria-label="Search number or text">

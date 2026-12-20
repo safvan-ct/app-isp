@@ -27,16 +27,16 @@
             @if ($chapters->isNotEmpty() || array_filter($filters))
                 <x-slot:filters>
                     <form method="GET" action="{{ route('cms.quran-chapters.index') }}" class="list-filters" id="chapterFilters">
-                        <select class="form-select" name="revelation" aria-label="Revelation" onchange="this.form.submit()">
-                            <option value="">Meccan and Medinan</option>
+                        <select class="form-select" name="revelation" data-label="Revealed in" onchange="this.form.submit()">
+                            <option value="">All</option>
                             @foreach (['Meccan', 'Medinan'] as $revelation)
-                                <option value="{{ $revelation }}" @selected($filters['revelation'] === $revelation)>Only {{ $revelation }}</option>
+                                <option value="{{ $revelation }}" @selected($filters['revelation'] === $revelation)>{{ $revelation }}</option>
                             @endforeach
                         </select>
-                        <select class="form-select" name="status" aria-label="Visibility" onchange="this.form.submit()">
-                            <option value="">Visible and hidden</option>
-                            <option value="active" @selected($filters['status'] === 'active')>Only visible</option>
-                            <option value="inactive" @selected($filters['status'] === 'inactive')>Only hidden</option>
+                        <select class="form-select" name="status" data-label="Status" onchange="this.form.submit()">
+                            <option value="">All</option>
+                            <option value="active" @selected($filters['status'] === 'active')>Visible</option>
+                            <option value="inactive" @selected($filters['status'] === 'inactive')>Hidden</option>
                         </select>
                         <input type="search" class="form-control" name="search" value="{{ $filters['search'] }}"
                             placeholder="Search name or number" aria-label="Search name or number">

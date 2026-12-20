@@ -52,25 +52,25 @@
                 <x-slot:filters>
                     <input type="search" class="form-control" data-filter="search" placeholder="Search name"
                         aria-label="Search name">
-                    <select class="form-select" data-filter="source" aria-label="Source">
+                    <select class="form-select" data-filter="source" data-label="Source">
                         <option value="">All sources</option>
                         @foreach ($types as $type)
                             <option value="{{ $type->value }}">{{ $type->label() }}
                                 ({{ $collections->where('type', $type)->count() }})</option>
                         @endforeach
                     </select>
-                    <select class="form-select" data-filter="import" aria-label="Import status">
-                        <option value="">Any import status</option>
+                    <select class="form-select" data-filter="import" data-label="Import">
+                        <option value="">All</option>
                         <option value="needs_books">Waiting for books ({{ $waiting->get('needs_books', 0) }})</option>
                         <option value="needs_chapters">Waiting for chapters ({{ $waiting->get('needs_chapters', 0) }})</option>
                         <option value="needs_hadiths">Waiting for hadiths ({{ $waiting->get('needs_hadiths', 0) }})</option>
                         <option value="done">Done ({{ $waiting->get('done', 0) }})</option>
                         <option value="nothing">Nothing to import ({{ $waiting->get('nothing', 0) }})</option>
                     </select>
-                    <select class="form-select" data-filter="visible" aria-label="Visibility">
-                        <option value="">Visible and hidden</option>
-                        <option value="yes">Only visible</option>
-                        <option value="no">Only hidden</option>
+                    <select class="form-select" data-filter="visible" data-label="Status">
+                        <option value="">All</option>
+                        <option value="yes">Visible</option>
+                        <option value="no">Hidden</option>
                     </select>
                 </x-slot:filters>
             @endif
