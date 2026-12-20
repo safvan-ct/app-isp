@@ -9,7 +9,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     @include('layouts.partials.cms-head')
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Roboto:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" />
     <link rel="stylesheet" href="{{ asset('cms/css/style.css') }}" id="main-style-link" />
     <link rel="stylesheet" href="{{ asset('cms/css/style-preset.css') }}" />
     <link rel="stylesheet" href="{{ asset('cms/css/theme.css') }}?v={{ filemtime(public_path('cms/css/theme.css')) }}" />

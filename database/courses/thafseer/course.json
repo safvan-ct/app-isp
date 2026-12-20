@@ -1,9 +1,13 @@
 {
     "title": {
-        "en": "Thafseer"
+        "en": "Thafseer",
+        "ml": "തഫ്സീർ",
+        "hi": "तफ़सीर"
     },
     "desc": {
-        "en": "Study the meanings and explanations of selected Quranic passages while learning the fundamentals, sources, and principles of Tafsir."
+        "en": "Study the meanings and explanations of selected Quranic passages while learning the fundamentals, sources, and principles of Tafsir.",
+        "ml": "തിരഞ്ഞെടുത്ത ഖുർആൻ ഭാഗങ്ങളുടെ അർത്ഥവും വിശദീകരണവും പഠിക്കാം; ഒപ്പം തഫ്സീറിന്റെ അടിസ്ഥാനങ്ങളും ഉറവിടങ്ങളും തത്വങ്ങളും.",
+        "hi": "क़ुरआन के चुने हुए हिस्सों का अर्थ और व्याख्या पढ़ें, और साथ ही तफ़सीर की बुनियादें, स्रोत और उसूल सीखें।"
     },
     "type": "intermediate",
     "sort": 5,
@@ -14,74 +18,84 @@
         {
             "slug": "introduction-to-tafsir",
             "title": {
-                "en": "Introduction to Tafsir"
+                "en": "Introduction to Tafsir",
+                "ml": "തഫ്സീർ: ഒരു ആമുഖം",
+                "hi": "तफ़सीर का परिचय"
             },
             "lessons": [
-                { "slug": "meaning-of-tafsir", "title": { "en": "Meaning of Tafsir" } },
-                { "slug": "importance-of-tafsir", "title": { "en": "Importance of Tafsir" } },
-                { "slug": "sources-of-tafsir", "title": { "en": "Sources of Tafsir" } },
-                { "slug": "quran-and-sunnah", "title": { "en": "Quran and Sunnah" } },
-                { "slug": "tafsir-by-quran", "title": { "en": "Tafsir by Quran" } },
-                { "slug": "tafsir-by-hadith", "title": { "en": "Tafsir by Hadith" } },
-                { "slug": "role-of-arabic-language", "title": { "en": "Role of Arabic Language" } }
+                { "slug": "meaning-of-tafsir", "title": { "en": "Meaning of Tafsir", "ml": "തഫ്സീറിന്റെ അർത്ഥം", "hi": "तफ़सीर का अर्थ" } },
+                { "slug": "importance-of-tafsir", "title": { "en": "Importance of Tafsir", "ml": "തഫ്സീറിന്റെ പ്രാധാന്യം", "hi": "तफ़सीर का महत्व" } },
+                { "slug": "sources-of-tafsir", "title": { "en": "Sources of Tafsir", "ml": "തഫ്സീറിന്റെ ഉറവിടങ്ങൾ", "hi": "तफ़सीर के स्रोत" } },
+                { "slug": "quran-and-sunnah", "title": { "en": "Quran and Sunnah", "ml": "ഖുർആനും സുന്നത്തും", "hi": "क़ुरआन और सुन्नत" } },
+                { "slug": "tafsir-by-quran", "title": { "en": "Tafsir by Quran", "ml": "ഖുർആൻ കൊണ്ടുള്ള തഫ്സീർ", "hi": "क़ुरआन से क़ुरआन की तफ़सीर" } },
+                { "slug": "tafsir-by-hadith", "title": { "en": "Tafsir by Hadith", "ml": "ഹദീസ് കൊണ്ടുള്ള തഫ്സീർ", "hi": "हदीस से तफ़सीर" } },
+                { "slug": "role-of-arabic-language", "title": { "en": "Role of Arabic Language", "ml": "അറബി ഭാഷയുടെ പങ്ക്", "hi": "अरबी भाषा की भूमिका" } }
             ]
         },
         {
             "slug": "surah-al-fatihah",
             "title": {
-                "en": "Surah Al-Fatihah"
+                "en": "Surah Al-Fatihah",
+                "ml": "സൂറത്തുൽ ഫാത്തിഹ",
+                "hi": "सूरह अल-फ़ातिहा"
             },
             "lessons": [
-                { "slug": "introduction-to-surah-al-fatihah", "title": { "en": "Introduction to Surah Al-Fatihah" } },
-                { "slug": "bismillah", "title": { "en": "Bismillah" } },
-                { "slug": "al-hamdulillahi-rabbil-alamin", "title": { "en": "Al-Hamdulillahi Rabbil Alamin" } },
-                { "slug": "ar-rahmanir-raheem", "title": { "en": "Ar-Rahmanir-Raheem" } },
-                { "slug": "maliki-yawmid-deen", "title": { "en": "Maliki Yawmid-Deen" } },
-                { "slug": "iyyaka-nabudu", "title": { "en": "Iyyaka Na'budu" } },
-                { "slug": "ihdinas-sirat-al-mustaqim", "title": { "en": "Ihdinas-Sirat al-Mustaqim" } },
-                { "slug": "amin", "title": { "en": "Amin" } }
+                { "slug": "introduction-to-surah-al-fatihah", "title": { "en": "Introduction to Surah Al-Fatihah", "ml": "സൂറത്തുൽ ഫാത്തിഹ: ഒരു ആമുഖം", "hi": "सूरह अल-फ़ातिहा का परिचय" } },
+                { "slug": "bismillah", "title": { "en": "Bismillah", "ml": "ബിസ്മില്ലാഹ്", "hi": "बिस्मिल्लाह" } },
+                { "slug": "al-hamdulillahi-rabbil-alamin", "title": { "en": "Al-Hamdulillahi Rabbil Alamin", "ml": "അൽഹംദുലില്ലാഹി റബ്ബിൽ ആലമീൻ", "hi": "अल्हम्दु लिल्लाहि रब्बिल आलमीन" } },
+                { "slug": "ar-rahmanir-raheem", "title": { "en": "Ar-Rahmanir-Raheem", "ml": "അർറഹ്‌മാനിർറഹീം", "hi": "अर-रहमानिर रहीम" } },
+                { "slug": "maliki-yawmid-deen", "title": { "en": "Maliki Yawmid-Deen", "ml": "മാലികി യൗമിദ്ദീൻ", "hi": "मालिकि यौमिद्दीन" } },
+                { "slug": "iyyaka-nabudu", "title": { "en": "Iyyaka Na'budu", "ml": "ഇയ്യാക നഅ്ബുദു", "hi": "इय्याका नअबुदु" } },
+                { "slug": "ihdinas-sirat-al-mustaqim", "title": { "en": "Ihdinas-Sirat al-Mustaqim", "ml": "ഇഹ്ദിനസ്സിറാത്തൽ മുസ്തഖീം", "hi": "इहदिनस सिरातल मुस्तक़ीम" } },
+                { "slug": "amin", "title": { "en": "Amin", "ml": "ആമീൻ", "hi": "आमीन" } }
             ]
         },
         {
             "slug": "short-surahs",
             "title": {
-                "en": "Short Surahs"
+                "en": "Short Surahs",
+                "ml": "ചെറിയ സൂറത്തുകൾ",
+                "hi": "छोटी सूरतें"
             },
             "lessons": [
-                { "slug": "surah-al-ikhlas", "title": { "en": "Surah Al-Ikhlas" } },
-                { "slug": "surah-al-falaq", "title": { "en": "Surah Al-Falaq" } },
-                { "slug": "surah-an-nas", "title": { "en": "Surah An-Nas" } },
-                { "slug": "surah-al-kawthar", "title": { "en": "Surah Al-Kawthar" } },
-                { "slug": "surah-al-asr", "title": { "en": "Surah Al-Asr" } },
-                { "slug": "surah-al-maun", "title": { "en": "Surah Al-Ma'un" } },
-                { "slug": "surah-al-kafirun", "title": { "en": "Surah Al-Kafirun" } },
-                { "slug": "surah-an-nasr", "title": { "en": "Surah An-Nasr" } }
+                { "slug": "surah-al-ikhlas", "title": { "en": "Surah Al-Ikhlas", "ml": "സൂറത്തുൽ ഇഖ്‌ലാസ്", "hi": "सूरह अल-इख़लास" } },
+                { "slug": "surah-al-falaq", "title": { "en": "Surah Al-Falaq", "ml": "സൂറത്തുൽ ഫലഖ്", "hi": "सूरह अल-फ़लक़" } },
+                { "slug": "surah-an-nas", "title": { "en": "Surah An-Nas", "ml": "സൂറത്തുന്നാസ്", "hi": "सूरह अन-नास" } },
+                { "slug": "surah-al-kawthar", "title": { "en": "Surah Al-Kawthar", "ml": "സൂറത്തുൽ കൗസർ", "hi": "सूरह अल-कौसर" } },
+                { "slug": "surah-al-asr", "title": { "en": "Surah Al-Asr", "ml": "സൂറത്തുൽ അസ്ർ", "hi": "सूरह अल-अस्र" } },
+                { "slug": "surah-al-maun", "title": { "en": "Surah Al-Ma'un", "ml": "സൂറത്തുൽ മാഊൻ", "hi": "सूरह अल-माऊन" } },
+                { "slug": "surah-al-kafirun", "title": { "en": "Surah Al-Kafirun", "ml": "സൂറത്തുൽ കാഫിറൂൻ", "hi": "सूरह अल-काफ़िरून" } },
+                { "slug": "surah-an-nasr", "title": { "en": "Surah An-Nasr", "ml": "സൂറത്തുന്നസ്ർ", "hi": "सूरह अन-नस्र" } }
             ]
         },
         {
             "slug": "selected-makki-surahs",
             "title": {
-                "en": "Selected Makki Surahs"
+                "en": "Selected Makki Surahs",
+                "ml": "തിരഞ്ഞെടുത്ത മക്കീ സൂറത്തുകൾ",
+                "hi": "चुनी हुई मक्की सूरतें"
             },
             "lessons": [
-                { "slug": "surah-ad-duha", "title": { "en": "Surah Ad-Duha" } },
-                { "slug": "surah-ash-sharh", "title": { "en": "Surah Ash-Sharh" } },
-                { "slug": "surah-at-tin", "title": { "en": "Surah At-Tin" } },
-                { "slug": "surah-al-alaq", "title": { "en": "Surah Al-Alaq" } },
-                { "slug": "surah-al-qadr", "title": { "en": "Surah Al-Qadr" } }
+                { "slug": "surah-ad-duha", "title": { "en": "Surah Ad-Duha", "ml": "സൂറത്തുദ്ദുഹാ", "hi": "सूरह अज़-ज़ुहा" } },
+                { "slug": "surah-ash-sharh", "title": { "en": "Surah Ash-Sharh", "ml": "സൂറത്തുശ്ശർഹ്", "hi": "सूरह अश-शर्ह" } },
+                { "slug": "surah-at-tin", "title": { "en": "Surah At-Tin", "ml": "സൂറത്തുത്തീൻ", "hi": "सूरह अत-तीन" } },
+                { "slug": "surah-al-alaq", "title": { "en": "Surah Al-Alaq", "ml": "സൂറത്തുൽ അലഖ്", "hi": "सूरह अल-अलक़" } },
+                { "slug": "surah-al-qadr", "title": { "en": "Surah Al-Qadr", "ml": "സൂറത്തുൽ ഖദ്ർ", "hi": "सूरह अल-क़द्र" } }
             ]
         },
         {
             "slug": "selected-madani-surahs",
             "title": {
-                "en": "Selected Madani Surahs"
+                "en": "Selected Madani Surahs",
+                "ml": "തിരഞ്ഞെടുത്ത മദനീ സൂറത്തുകൾ",
+                "hi": "चुनी हुई मदनी सूरतें"
             },
             "lessons": [
-                { "slug": "surah-al-baqarah-introduction", "title": { "en": "Surah Al-Baqarah — Introduction" } },
-                { "slug": "ayat-al-kursi", "title": { "en": "Ayat al-Kursi" } },
-                { "slug": "selected-verses-from-al-baqarah", "title": { "en": "Selected Verses from Al-Baqarah" } },
-                { "slug": "surah-al-hujurat", "title": { "en": "Surah Al-Hujurat" } },
-                { "slug": "surah-al-hujurat-social-etiquette", "title": { "en": "Surah Al-Hujurat — Social Etiquette" } }
+                { "slug": "surah-al-baqarah-introduction", "title": { "en": "Surah Al-Baqarah — Introduction", "ml": "സൂറത്തുൽ ബഖറ: ഒരു ആമുഖം", "hi": "सूरह अल-बक़रह का परिचय" } },
+                { "slug": "ayat-al-kursi", "title": { "en": "Ayat al-Kursi", "ml": "ആയത്തുൽ കുർസിയ്യ്", "hi": "आयतुल कुर्सी" } },
+                { "slug": "selected-verses-from-al-baqarah", "title": { "en": "Selected Verses from Al-Baqarah", "ml": "അൽ ബഖറയിലെ തിരഞ്ഞെടുത്ത വചനങ്ങൾ", "hi": "अल-बक़रह की चुनी हुई आयतें" } },
+                { "slug": "surah-al-hujurat", "title": { "en": "Surah Al-Hujurat", "ml": "സൂറത്തുൽ ഹുജുറാത്ത്", "hi": "सूरह अल-हुजुरात" } },
+                { "slug": "surah-al-hujurat-social-etiquette", "title": { "en": "Surah Al-Hujurat — Social Etiquette", "ml": "സൂറത്തുൽ ഹുജുറാത്ത്: സാമൂഹിക മര്യാദകൾ", "hi": "सूरह अल-हुजुरात: सामाजिक आदाब" } }
             ]
         }
     ]

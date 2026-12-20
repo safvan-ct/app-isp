@@ -52,7 +52,7 @@
 
         /* Fixed columns, so that languages and numbers stand below each other */
         .outline-lesson {
-            grid-template-columns: minmax(0, 1fr) repeat(var(--languages), 12.75rem) 12.5rem 2.75rem;
+            grid-template-columns: minmax(0, 1fr) repeat(var(--languages), 11.75rem) 11.5rem 2.75rem;
             border-top: 1px solid var(--desert-line);
         }
 
@@ -89,7 +89,7 @@
             color: var(--desert-muted);
         }
 
-        @media (max-width: 1199.98px) {
+        @media (max-width: 1399.98px) {
             .outline-lesson {
                 display: flex;
                 flex-wrap: wrap;

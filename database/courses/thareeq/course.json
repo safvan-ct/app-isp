@@ -1,9 +1,13 @@
 {
     "title": {
-        "en": "Thareeq"
+        "en": "Thareeq",
+        "ml": "താരീഖ്",
+        "hi": "तारीख़"
     },
     "desc": {
-        "en": "Explore Islamic history and the Seerah of Prophet Muhammad ﷺ, from pre-Islamic Arabia through the Makkan and Madinan periods and the era of the Khulafa al-Rashidun."
+        "en": "Explore Islamic history and the Seerah of Prophet Muhammad ﷺ, from pre-Islamic Arabia through the Makkan and Madinan periods and the era of the Khulafa al-Rashidun.",
+        "ml": "ഇസ്‌ലാമിക ചരിത്രവും മുഹമ്മദ് നബി ﷺ യുടെ ജീവിതചരിത്രവും അറിയാം: ഇസ്‌ലാമിനു മുമ്പുള്ള അറേബ്യ മുതൽ മക്കാ, മദീനാ കാലഘട്ടങ്ങളിലൂടെ ഖുലഫാഉർറാശിദുകളുടെ കാലം വരെ.",
+        "hi": "इस्लामी इतिहास और नबी मुहम्मद ﷺ की सीरत जानें: इस्लाम से पहले के अरब से लेकर मक्की और मदनी दौर और ख़ुलफ़ा-ए-राशिदीन के ज़माने तक।"
     },
     "type": "intermediate",
     "sort": 4,
@@ -14,89 +18,101 @@
         {
             "slug": "arabia-before-islam",
             "title": {
-                "en": "Arabia Before Islam"
+                "en": "Arabia Before Islam",
+                "ml": "ഇസ്‌ലാമിനു മുമ്പുള്ള അറേബ്യ",
+                "hi": "इस्लाम से पहले का अरब"
             },
             "lessons": [
-                { "slug": "arabian-peninsula", "title": { "en": "Arabian Peninsula" } },
-                { "slug": "society-before-islam", "title": { "en": "Society Before Islam" } },
-                { "slug": "religious-conditions", "title": { "en": "Religious Conditions" } },
-                { "slug": "social-conditions", "title": { "en": "Social Conditions" } },
-                { "slug": "economic-conditions", "title": { "en": "Economic Conditions" } }
+                { "slug": "arabian-peninsula", "title": { "en": "Arabian Peninsula", "ml": "അറേബ്യൻ ഉപദ്വീപ്", "hi": "अरब प्रायद्वीप" } },
+                { "slug": "society-before-islam", "title": { "en": "Society Before Islam", "ml": "ഇസ്‌ലാമിനു മുമ്പുള്ള സമൂഹം", "hi": "इस्लाम से पहले का समाज" } },
+                { "slug": "religious-conditions", "title": { "en": "Religious Conditions", "ml": "മതപരമായ അവസ്ഥ", "hi": "धार्मिक हालात" } },
+                { "slug": "social-conditions", "title": { "en": "Social Conditions", "ml": "സാമൂഹികമായ അവസ്ഥ", "hi": "सामाजिक हालात" } },
+                { "slug": "economic-conditions", "title": { "en": "Economic Conditions", "ml": "സാമ്പത്തികമായ അവസ്ഥ", "hi": "आर्थिक हालात" } }
             ]
         },
         {
             "slug": "life-of-prophet-muhammad",
             "title": {
-                "en": "Life of Prophet Muhammad ﷺ"
+                "en": "Life of Prophet Muhammad ﷺ",
+                "ml": "മുഹമ്മദ് നബി ﷺ യുടെ ജീവിതം",
+                "hi": "नबी मुहम्मद ﷺ की ज़िंदगी"
             },
             "lessons": [
-                { "slug": "birth-and-family", "title": { "en": "Birth and Family" } },
-                { "slug": "childhood", "title": { "en": "Childhood" } },
-                { "slug": "youth", "title": { "en": "Youth" } },
-                { "slug": "marriage-to-khadijah", "title": { "en": "Marriage to Khadijah رضي الله عنها" } },
-                { "slug": "beginning-of-prophethood", "title": { "en": "Beginning of Prophethood" } },
-                { "slug": "first-revelation", "title": { "en": "First Revelation" } }
+                { "slug": "birth-and-family", "title": { "en": "Birth and Family", "ml": "ജനനവും കുടുംബവും", "hi": "पैदाइश और ख़ानदान" } },
+                { "slug": "childhood", "title": { "en": "Childhood", "ml": "ബാല്യം", "hi": "बचपन" } },
+                { "slug": "youth", "title": { "en": "Youth", "ml": "യൗവനം", "hi": "जवानी" } },
+                { "slug": "marriage-to-khadijah", "title": { "en": "Marriage to Khadijah رضي الله عنها", "ml": "ഖദീജ رضي الله عنها യുമായുള്ള വിവാഹം", "hi": "ख़दीजा رضي الله عنها से निकाह" } },
+                { "slug": "beginning-of-prophethood", "title": { "en": "Beginning of Prophethood", "ml": "പ്രവാചകത്വത്തിന്റെ തുടക്കം", "hi": "नुबुव्वत की शुरुआत" } },
+                { "slug": "first-revelation", "title": { "en": "First Revelation", "ml": "ആദ്യത്തെ വഹ്‌യ്", "hi": "पहली वह्य" } }
             ]
         },
         {
             "slug": "makkan-period",
             "title": {
-                "en": "Makkan Period"
+                "en": "Makkan Period",
+                "ml": "മക്കാ കാലഘട്ടം",
+                "hi": "मक्की दौर"
             },
             "lessons": [
-                { "slug": "early-dawah", "title": { "en": "Early Da'wah" } },
-                { "slug": "secret-dawah", "title": { "en": "Secret Da'wah" } },
-                { "slug": "public-dawah", "title": { "en": "Public Da'wah" } },
-                { "slug": "persecution", "title": { "en": "Persecution" } },
-                { "slug": "migration-to-abyssinia", "title": { "en": "Migration to Abyssinia" } },
-                { "slug": "boycott", "title": { "en": "Boycott" } },
-                { "slug": "year-of-grief", "title": { "en": "Year of Grief" } },
-                { "slug": "isra-and-miraj", "title": { "en": "Isra and Mi'raj" } },
-                { "slug": "pledges-of-aqabah", "title": { "en": "Pledges of Aqabah" } }
+                { "slug": "early-dawah", "title": { "en": "Early Da'wah", "ml": "ആദ്യകാല ദഅ്‌വത്ത്", "hi": "शुरुआती दावत" } },
+                { "slug": "secret-dawah", "title": { "en": "Secret Da'wah", "ml": "രഹസ്യ ദഅ്‌വത്ത്", "hi": "छिपी दावत" } },
+                { "slug": "public-dawah", "title": { "en": "Public Da'wah", "ml": "പരസ്യ ദഅ്‌വത്ത്", "hi": "खुली दावत" } },
+                { "slug": "persecution", "title": { "en": "Persecution", "ml": "മർദനങ്ങൾ", "hi": "ज़ुल्म और सताया जाना" } },
+                { "slug": "migration-to-abyssinia", "title": { "en": "Migration to Abyssinia", "ml": "അബിസീനിയയിലേക്കുള്ള ഹിജ്റ", "hi": "हबशा की हिजरत" } },
+                { "slug": "boycott", "title": { "en": "Boycott", "ml": "ബഹിഷ്കരണം", "hi": "बहिष्कार" } },
+                { "slug": "year-of-grief", "title": { "en": "Year of Grief", "ml": "ദുഃഖവർഷം", "hi": "ग़म का साल" } },
+                { "slug": "isra-and-miraj", "title": { "en": "Isra and Mi'raj", "ml": "ഇസ്റാഉം മിഅ്‌റാജും", "hi": "इसरा और मेराज" } },
+                { "slug": "pledges-of-aqabah", "title": { "en": "Pledges of Aqabah", "ml": "അഖബ ഉടമ്പടികൾ", "hi": "अक़बा की बैअतें" } }
             ]
         },
         {
             "slug": "madinan-period",
             "title": {
-                "en": "Madinan Period"
+                "en": "Madinan Period",
+                "ml": "മദീനാ കാലഘട്ടം",
+                "hi": "मदनी दौर"
             },
             "lessons": [
-                { "slug": "hijrah", "title": { "en": "Hijrah" } },
-                { "slug": "building-of-madinah", "title": { "en": "Building of Madinah" } },
-                { "slug": "brotherhood-between-muhajirun-and-ansar", "title": { "en": "Brotherhood between Muhajirun and Ansar" } },
-                { "slug": "constitution-of-madinah", "title": { "en": "Constitution of Madinah" } },
-                { "slug": "battle-of-badr", "title": { "en": "Battle of Badr" } },
-                { "slug": "battle-of-uhud", "title": { "en": "Battle of Uhud" } },
-                { "slug": "battle-of-khandaq", "title": { "en": "Battle of Khandaq" } },
-                { "slug": "treaty-of-hudaybiyyah", "title": { "en": "Treaty of Hudaybiyyah" } },
-                { "slug": "conquest-of-makkah", "title": { "en": "Conquest of Makkah" } },
-                { "slug": "farewell-hajj", "title": { "en": "Farewell Hajj" } },
-                { "slug": "death-of-prophet-muhammad", "title": { "en": "Death of Prophet Muhammad ﷺ" } }
+                { "slug": "hijrah", "title": { "en": "Hijrah", "ml": "ഹിജ്റ", "hi": "हिजरत" } },
+                { "slug": "building-of-madinah", "title": { "en": "Building of Madinah", "ml": "മദീനയുടെ നിർമാണം", "hi": "मदीना का निर्माण" } },
+                { "slug": "brotherhood-between-muhajirun-and-ansar", "title": { "en": "Brotherhood between Muhajirun and Ansar", "ml": "മുഹാജിറുകളും അൻസാറുകളും തമ്മിലുള്ള സാഹോദര്യം", "hi": "मुहाजिरीन और अंसार का भाईचारा" } },
+                { "slug": "constitution-of-madinah", "title": { "en": "Constitution of Madinah", "ml": "മദീനാ ഭരണഘടന", "hi": "मदीना का संविधान" } },
+                { "slug": "battle-of-badr", "title": { "en": "Battle of Badr", "ml": "ബദ്ർ യുദ്ധം", "hi": "ग़ज़वा-ए-बद्र" } },
+                { "slug": "battle-of-uhud", "title": { "en": "Battle of Uhud", "ml": "ഉഹുദ് യുദ്ധം", "hi": "ग़ज़वा-ए-उहुद" } },
+                { "slug": "battle-of-khandaq", "title": { "en": "Battle of Khandaq", "ml": "ഖന്ദഖ് യുദ്ധം", "hi": "ग़ज़वा-ए-ख़ंदक़" } },
+                { "slug": "treaty-of-hudaybiyyah", "title": { "en": "Treaty of Hudaybiyyah", "ml": "ഹുദൈബിയ സന്ധി", "hi": "सुलह-ए-हुदैबिया" } },
+                { "slug": "conquest-of-makkah", "title": { "en": "Conquest of Makkah", "ml": "മക്കാ വിജയം", "hi": "मक्का की फ़त्ह" } },
+                { "slug": "farewell-hajj", "title": { "en": "Farewell Hajj", "ml": "വിടവാങ്ങൽ ഹജ്ജ്", "hi": "हज्जतुल विदा" } },
+                { "slug": "death-of-prophet-muhammad", "title": { "en": "Death of Prophet Muhammad ﷺ", "ml": "മുഹമ്മദ് നബി ﷺ യുടെ വഫാത്ത്", "hi": "नबी मुहम्मद ﷺ की वफ़ात" } }
             ]
         },
         {
             "slug": "khulafa-al-rashidun",
             "title": {
-                "en": "Khulafa al-Rashidun"
+                "en": "Khulafa al-Rashidun",
+                "ml": "ഖുലഫാഉർറാശിദുകൾ",
+                "hi": "ख़ुलफ़ा-ए-राशिदीन"
             },
             "lessons": [
-                { "slug": "abu-bakr", "title": { "en": "Abu Bakr رضي الله عنه" } },
-                { "slug": "umar", "title": { "en": "Umar رضي الله عنه" } },
-                { "slug": "uthman", "title": { "en": "Uthman رضي الله عنه" } },
-                { "slug": "ali", "title": { "en": "Ali رضي الله عنه" } }
+                { "slug": "abu-bakr", "title": { "en": "Abu Bakr رضي الله عنه", "ml": "അബൂബക്ർ رضي الله عنه", "hi": "अबू बक्र رضي الله عنه" } },
+                { "slug": "umar", "title": { "en": "Umar رضي الله عنه", "ml": "ഉമർ رضي الله عنه", "hi": "उमर رضي الله عنه" } },
+                { "slug": "uthman", "title": { "en": "Uthman رضي الله عنه", "ml": "ഉസ്മാൻ رضي الله عنه", "hi": "उस्मान رضي الله عنه" } },
+                { "slug": "ali", "title": { "en": "Ali رضي الله عنه", "ml": "അലി رضي الله عنه", "hi": "अली رضي الله عنه" } }
             ]
         },
         {
             "slug": "islamic-civilization",
             "title": {
-                "en": "Islamic Civilization"
+                "en": "Islamic Civilization",
+                "ml": "ഇസ്‌ലാമിക നാഗരികത",
+                "hi": "इस्लामी सभ्यता"
             },
             "lessons": [
-                { "slug": "spread-of-islam", "title": { "en": "Spread of Islam" } },
-                { "slug": "islamic-scholarship", "title": { "en": "Islamic Scholarship" } },
-                { "slug": "development-of-science", "title": { "en": "Development of Science" } },
-                { "slug": "islamic-literature", "title": { "en": "Islamic Literature" } },
-                { "slug": "major-muslim-scholars", "title": { "en": "Major Muslim Scholars" } }
+                { "slug": "spread-of-islam", "title": { "en": "Spread of Islam", "ml": "ഇസ്‌ലാമിന്റെ വ്യാപനം", "hi": "इस्लाम का फैलाव" } },
+                { "slug": "islamic-scholarship", "title": { "en": "Islamic Scholarship", "ml": "ഇസ്‌ലാമിക വൈജ്ഞാനിക പാരമ്പര്യം", "hi": "इस्लामी विद्या" } },
+                { "slug": "development-of-science", "title": { "en": "Development of Science", "ml": "ശാസ്ത്രത്തിന്റെ വളർച്ച", "hi": "विज्ञान का विकास" } },
+                { "slug": "islamic-literature", "title": { "en": "Islamic Literature", "ml": "ഇസ്‌ലാമിക സാഹിത്യം", "hi": "इस्लामी साहित्य" } },
+                { "slug": "major-muslim-scholars", "title": { "en": "Major Muslim Scholars", "ml": "പ്രമുഖ മുസ്‌ലിം പണ്ഡിതർ", "hi": "प्रमुख मुस्लिम विद्वान" } }
             ]
         }
     ]

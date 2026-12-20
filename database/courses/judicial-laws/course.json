@@ -1,9 +1,13 @@
 {
     "title": {
-        "en": "Judicial Laws"
+        "en": "Judicial Laws",
+        "ml": "നീതിന്യായ നിയമങ്ങൾ",
+        "hi": "न्यायिक क़ानून"
     },
     "desc": {
-        "en": "An advanced study of Islamic law covering Shariah, legal principles, family law, financial law, criminal law, evidence, and the Islamic judicial system."
+        "en": "An advanced study of Islamic law covering Shariah, legal principles, family law, financial law, criminal law, evidence, and the Islamic judicial system.",
+        "ml": "ഇസ്‌ലാമിക നിയമത്തിന്റെ ഉന്നത പഠനം: ശരീഅത്ത്, നിയമതത്വങ്ങൾ, കുടുംബനിയമം, സാമ്പത്തിക നിയമം, ക്രിമിനൽ നിയമം, തെളിവുകൾ, ഇസ്‌ലാമിക നീതിന്യായ വ്യവസ്ഥ.",
+        "hi": "इस्लामी क़ानून का उच्च स्तर का अध्ययन: शरीअत, क़ानूनी उसूल, पारिवारिक क़ानून, वित्तीय क़ानून, आपराधिक क़ानून, सबूत और इस्लामी न्याय व्यवस्था।"
     },
     "type": "advanced",
     "sort": 6,
@@ -14,98 +18,110 @@
         {
             "slug": "introduction-to-islamic-law",
             "title": {
-                "en": "Introduction to Islamic Law"
+                "en": "Introduction to Islamic Law",
+                "ml": "ഇസ്‌ലാമിക നിയമം: ഒരു ആമുഖം",
+                "hi": "इस्लामी क़ानून का परिचय"
             },
             "lessons": [
-                { "slug": "meaning-of-shariah", "title": { "en": "Meaning of Shariah" } },
-                { "slug": "meaning-of-fiqh", "title": { "en": "Meaning of Fiqh" } },
-                { "slug": "sources-of-islamic-law", "title": { "en": "Sources of Islamic Law" } },
-                { "slug": "quran-as-a-source-of-law", "title": { "en": "Quran as a Source of Law" } },
-                { "slug": "sunnah-as-a-source-of-law", "title": { "en": "Sunnah as a Source of Law" } },
-                { "slug": "ijma", "title": { "en": "Ijma" } },
-                { "slug": "qiyas", "title": { "en": "Qiyas" } },
-                { "slug": "maqasid-al-shariah", "title": { "en": "Maqasid al-Shariah" } }
+                { "slug": "meaning-of-shariah", "title": { "en": "Meaning of Shariah", "ml": "ശരീഅത്തിന്റെ അർത്ഥം", "hi": "शरीअत का अर्थ" } },
+                { "slug": "meaning-of-fiqh", "title": { "en": "Meaning of Fiqh", "ml": "ഫിഖ്ഹിന്റെ അർത്ഥം", "hi": "फ़िक़्ह का अर्थ" } },
+                { "slug": "sources-of-islamic-law", "title": { "en": "Sources of Islamic Law", "ml": "ഇസ്‌ലാമിക നിയമത്തിന്റെ ഉറവിടങ്ങൾ", "hi": "इस्लामी क़ानून के स्रोत" } },
+                { "slug": "quran-as-a-source-of-law", "title": { "en": "Quran as a Source of Law", "ml": "നിയമത്തിന്റെ ഉറവിടമായി ഖുർആൻ", "hi": "क़ानून के स्रोत के रूप में क़ुरआन" } },
+                { "slug": "sunnah-as-a-source-of-law", "title": { "en": "Sunnah as a Source of Law", "ml": "നിയമത്തിന്റെ ഉറവിടമായി സുന്നത്ത്", "hi": "क़ानून के स्रोत के रूप में सुन्नत" } },
+                { "slug": "ijma", "title": { "en": "Ijma", "ml": "ഇജ്മാഅ്", "hi": "इज्मा" } },
+                { "slug": "qiyas", "title": { "en": "Qiyas", "ml": "ഖിയാസ്", "hi": "क़ियास" } },
+                { "slug": "maqasid-al-shariah", "title": { "en": "Maqasid al-Shariah", "ml": "മഖാസിദുശ്ശരീഅ", "hi": "मक़ासिद-ए-शरीअत" } }
             ]
         },
         {
             "slug": "legal-principles",
             "title": {
-                "en": "Legal Principles"
+                "en": "Legal Principles",
+                "ml": "നിയമതത്വങ്ങൾ",
+                "hi": "क़ानूनी उसूल"
             },
             "lessons": [
-                { "slug": "intention-and-legal-rulings", "title": { "en": "Intention and Legal Rulings" } },
-                { "slug": "certainty-and-doubt", "title": { "en": "Certainty and Doubt" } },
-                { "slug": "hardship-and-ease", "title": { "en": "Hardship and Ease" } },
-                { "slug": "harm-and-its-removal", "title": { "en": "Harm and Its Removal" } },
-                { "slug": "custom-in-islamic-law", "title": { "en": "Custom in Islamic Law" } },
-                { "slug": "public-interest", "title": { "en": "Public Interest" } }
+                { "slug": "intention-and-legal-rulings", "title": { "en": "Intention and Legal Rulings", "ml": "നിയ്യത്തും നിയമവിധികളും", "hi": "नीयत और शरई अहकाम" } },
+                { "slug": "certainty-and-doubt", "title": { "en": "Certainty and Doubt", "ml": "ഉറപ്പും സംശയവും", "hi": "यक़ीन और शक" } },
+                { "slug": "hardship-and-ease", "title": { "en": "Hardship and Ease", "ml": "പ്രയാസവും എളുപ്പവും", "hi": "मुश्किल और आसानी" } },
+                { "slug": "harm-and-its-removal", "title": { "en": "Harm and Its Removal", "ml": "ഉപദ്രവവും അത് നീക്കലും", "hi": "नुक़सान और उसे दूर करना" } },
+                { "slug": "custom-in-islamic-law", "title": { "en": "Custom in Islamic Law", "ml": "ഇസ്‌ലാമിക നിയമത്തിൽ നാട്ടുനടപ്പ് (ഉർഫ്)", "hi": "इस्लामी क़ानून में उर्फ़ (रिवाज)" } },
+                { "slug": "public-interest", "title": { "en": "Public Interest", "ml": "പൊതുതാൽപര്യം", "hi": "जनहित" } }
             ]
         },
         {
             "slug": "family-law",
             "title": {
-                "en": "Family Law"
+                "en": "Family Law",
+                "ml": "കുടുംബനിയമം",
+                "hi": "पारिवारिक क़ानून"
             },
             "lessons": [
-                { "slug": "marriage", "title": { "en": "Marriage" } },
-                { "slug": "conditions-of-marriage", "title": { "en": "Conditions of Marriage" } },
-                { "slug": "rights-of-husband-and-wife", "title": { "en": "Rights of Husband and Wife" } },
-                { "slug": "mahr", "title": { "en": "Mahr" } },
-                { "slug": "divorce", "title": { "en": "Divorce" } },
-                { "slug": "khula", "title": { "en": "Khula" } },
-                { "slug": "iddah", "title": { "en": "Iddah" } },
-                { "slug": "child-custody", "title": { "en": "Child Custody" } },
-                { "slug": "maintenance", "title": { "en": "Maintenance" } }
+                { "slug": "marriage", "title": { "en": "Marriage", "ml": "നികാഹ്", "hi": "निकाह" } },
+                { "slug": "conditions-of-marriage", "title": { "en": "Conditions of Marriage", "ml": "നികാഹിന്റെ ശർത്തുകൾ", "hi": "निकाह की शर्तें" } },
+                { "slug": "rights-of-husband-and-wife", "title": { "en": "Rights of Husband and Wife", "ml": "ഭർത്താവിന്റെയും ഭാര്യയുടെയും അവകാശങ്ങൾ", "hi": "पति और पत्नी के हक़" } },
+                { "slug": "mahr", "title": { "en": "Mahr", "ml": "മഹ്ർ", "hi": "महर" } },
+                { "slug": "divorce", "title": { "en": "Divorce", "ml": "ത്വലാഖ്", "hi": "तलाक़" } },
+                { "slug": "khula", "title": { "en": "Khula", "ml": "ഖുൽഅ്", "hi": "ख़ुला" } },
+                { "slug": "iddah", "title": { "en": "Iddah", "ml": "ഇദ്ദ", "hi": "इद्दत" } },
+                { "slug": "child-custody", "title": { "en": "Child Custody", "ml": "കുട്ടികളുടെ സംരക്ഷണാവകാശം", "hi": "बच्चे की परवरिश का हक़" } },
+                { "slug": "maintenance", "title": { "en": "Maintenance", "ml": "ചെലവ് നൽകൽ (നഫഖ)", "hi": "नफ़क़ा (भरण-पोषण)" } }
             ]
         },
         {
             "slug": "financial-law",
             "title": {
-                "en": "Financial Law"
+                "en": "Financial Law",
+                "ml": "സാമ്പത്തിക നിയമം",
+                "hi": "वित्तीय क़ानून"
             },
             "lessons": [
-                { "slug": "ownership", "title": { "en": "Ownership" } },
-                { "slug": "contracts", "title": { "en": "Contracts" } },
-                { "slug": "buying-and-selling", "title": { "en": "Buying and Selling" } },
-                { "slug": "debt", "title": { "en": "Debt" } },
-                { "slug": "loan", "title": { "en": "Loan" } },
-                { "slug": "riba", "title": { "en": "Riba" } },
-                { "slug": "gharar", "title": { "en": "Gharar" } },
-                { "slug": "business-ethics", "title": { "en": "Business Ethics" } },
-                { "slug": "partnership", "title": { "en": "Partnership" } },
-                { "slug": "islamic-finance", "title": { "en": "Islamic Finance" } }
+                { "slug": "ownership", "title": { "en": "Ownership", "ml": "ഉടമസ്ഥത", "hi": "मिल्कियत" } },
+                { "slug": "contracts", "title": { "en": "Contracts", "ml": "കരാറുകൾ", "hi": "अनुबंध" } },
+                { "slug": "buying-and-selling", "title": { "en": "Buying and Selling", "ml": "വാങ്ങലും വിൽക്കലും", "hi": "ख़रीद और बिक्री" } },
+                { "slug": "debt", "title": { "en": "Debt", "ml": "കടബാധ്യത (ദൈൻ)", "hi": "क़र्ज़दारी (दैन)" } },
+                { "slug": "loan", "title": { "en": "Loan", "ml": "വായ്പ (ഖർള്)", "hi": "उधार (क़र्ज़)" } },
+                { "slug": "riba", "title": { "en": "Riba", "ml": "പലിശ (രിബ)", "hi": "रिबा (सूद)" } },
+                { "slug": "gharar", "title": { "en": "Gharar", "ml": "ഗറർ (അനിശ്ചിതത്വം)", "hi": "ग़रर (अनिश्चितता)" } },
+                { "slug": "business-ethics", "title": { "en": "Business Ethics", "ml": "കച്ചവട മര്യാദകൾ", "hi": "कारोबार के आदाब" } },
+                { "slug": "partnership", "title": { "en": "Partnership", "ml": "പങ്കാളിത്തം", "hi": "साझेदारी" } },
+                { "slug": "islamic-finance", "title": { "en": "Islamic Finance", "ml": "ഇസ്‌ലാമിക ധനകാര്യം", "hi": "इस्लामी वित्त" } }
             ]
         },
         {
             "slug": "criminal-law",
             "title": {
-                "en": "Criminal Law"
+                "en": "Criminal Law",
+                "ml": "ക്രിമിനൽ നിയമം",
+                "hi": "आपराधिक क़ानून"
             },
             "lessons": [
-                { "slug": "introduction-to-islamic-criminal-law", "title": { "en": "Introduction to Islamic Criminal Law" } },
-                { "slug": "categories-of-crimes", "title": { "en": "Categories of Crimes" } },
-                { "slug": "hudud", "title": { "en": "Hudud" } },
-                { "slug": "qisas", "title": { "en": "Qisas" } },
-                { "slug": "diyah", "title": { "en": "Diyah" } },
-                { "slug": "tazir", "title": { "en": "Ta'zir" } },
-                { "slug": "evidence-and-proof", "title": { "en": "Evidence and Proof" } }
+                { "slug": "introduction-to-islamic-criminal-law", "title": { "en": "Introduction to Islamic Criminal Law", "ml": "ഇസ്‌ലാമിക ക്രിമിനൽ നിയമം: ഒരു ആമുഖം", "hi": "इस्लामी आपराधिक क़ानून का परिचय" } },
+                { "slug": "categories-of-crimes", "title": { "en": "Categories of Crimes", "ml": "കുറ്റകൃത്യങ്ങളുടെ വിഭാഗങ്ങൾ", "hi": "अपराधों की श्रेणियाँ" } },
+                { "slug": "hudud", "title": { "en": "Hudud", "ml": "ഹുദൂദ്", "hi": "हुदूद" } },
+                { "slug": "qisas", "title": { "en": "Qisas", "ml": "ഖിസാസ്", "hi": "क़िसास" } },
+                { "slug": "diyah", "title": { "en": "Diyah", "ml": "ദിയത്ത്", "hi": "दियत" } },
+                { "slug": "tazir", "title": { "en": "Ta'zir", "ml": "തഅ്‌സീർ", "hi": "ताज़ीर" } },
+                { "slug": "evidence-and-proof", "title": { "en": "Evidence and Proof", "ml": "തെളിവുകളും സ്ഥിരീകരണവും", "hi": "सबूत और प्रमाण" } }
             ]
         },
         {
             "slug": "judicial-system",
             "title": {
-                "en": "Judicial System"
+                "en": "Judicial System",
+                "ml": "നീതിന്യായ വ്യവസ്ഥ",
+                "hi": "न्याय व्यवस्था"
             },
             "lessons": [
-                { "slug": "islamic-judiciary", "title": { "en": "Islamic Judiciary" } },
-                { "slug": "qualifications-of-a-judge", "title": { "en": "Qualifications of a Judge" } },
-                { "slug": "role-of-qadi", "title": { "en": "Role of Qadi" } },
-                { "slug": "witnesses", "title": { "en": "Witnesses" } },
-                { "slug": "evidence", "title": { "en": "Evidence" } },
-                { "slug": "testimony", "title": { "en": "Testimony" } },
-                { "slug": "dispute-resolution", "title": { "en": "Dispute Resolution" } },
-                { "slug": "reconciliation", "title": { "en": "Reconciliation" } },
-                { "slug": "judicial-ethics", "title": { "en": "Judicial Ethics" } }
+                { "slug": "islamic-judiciary", "title": { "en": "Islamic Judiciary", "ml": "ഇസ്‌ലാമിക നീതിന്യായ വിഭാഗം", "hi": "इस्लामी न्यायपालिका" } },
+                { "slug": "qualifications-of-a-judge", "title": { "en": "Qualifications of a Judge", "ml": "ന്യായാധിപന്റെ യോഗ്യതകൾ", "hi": "जज की योग्यताएँ" } },
+                { "slug": "role-of-qadi", "title": { "en": "Role of Qadi", "ml": "ഖാദിയുടെ ചുമതല", "hi": "क़ाज़ी की भूमिका" } },
+                { "slug": "witnesses", "title": { "en": "Witnesses", "ml": "സാക്ഷികൾ", "hi": "गवाह" } },
+                { "slug": "evidence", "title": { "en": "Evidence", "ml": "തെളിവുകൾ", "hi": "सबूत" } },
+                { "slug": "testimony", "title": { "en": "Testimony", "ml": "സാക്ഷ്യം", "hi": "गवाही" } },
+                { "slug": "dispute-resolution", "title": { "en": "Dispute Resolution", "ml": "തർക്ക പരിഹാരം", "hi": "विवाद का हल" } },
+                { "slug": "reconciliation", "title": { "en": "Reconciliation", "ml": "അനുരഞ്ജനം (സുൽഹ്)", "hi": "सुलह" } },
+                { "slug": "judicial-ethics", "title": { "en": "Judicial Ethics", "ml": "നീതിന്യായ മര്യാദകൾ", "hi": "न्याय के आदाब" } }
             ]
         }
     ]

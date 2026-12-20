@@ -94,6 +94,66 @@ it('keeps what staff edited or published', function () {
         ->and(LmsLessonQuestion::count())->toBe(2);
 });
 
+/** Changes the written lesson in its file. */
+function changeLessonFile(callable $change): void
+{
+    $path = config('app.lesson_files') . '/test-course/first.json';
+    $file = json_decode(File::get($path), true);
+
+    $file['lessons']['written'] = $change($file['lessons']['written']);
+    File::put($path, json_encode($file));
+}
+
+/** The written lesson as it was before Malayalam. */
+function withoutMalayalam(array $lesson): array
+{
+    unset($lesson['ml'], $lesson['references'][0]['title']['ml'], $lesson['references'][0]['text']['ml']);
+    foreach (array_keys($lesson['questions']) as $index) {
+        unset($lesson['questions'][$index]['ml']);
+    }
+
+    return $lesson;
+}
+
+it('imports a lesson that is written in English only', function () {
+    changeLessonFile(withoutMalayalam(...));
+
+    ($this->import)()->assertOk()->assertJson(['new_count' => 1]);
+
+    expect(LmsLessonContent::pluck('lang')->all())->toBe(['en']);
+});
+
+it('refuses a language that is only started', function () {
+    changeLessonFile(fn(array $lesson) => array_diff_key($lesson, ['ml' => 1]));
+
+    expect(implode(' ', ($this->import)()->assertStatus(500)->json('warnings')))->toContain('No Malayalam notes');
+});
+
+it('adds a new language to a published lesson without changing its texts', function () {
+    $complete = null;
+    changeLessonFile(function (array $lesson) use (&$complete) {
+        $complete = $lesson;
+
+        return withoutMalayalam($lesson);
+    });
+    ($this->import)();
+    LmsLessonContent::query()->update(['status' => true, 'reviewed_at' => now(), 'notes' => '<p>Staff</p>']);
+    $changed = LmsLessonQuestion::first();
+    $changed->translations()->update(['question' => 'Changed by staff']);
+    changeLessonFile(fn() => $complete);
+
+    ($this->import)()->assertOk()->assertJson(['updated_count' => 1]);
+
+    expect(LmsLessonContent::where('lang', 'en')->value('notes'))->toBe('<p>Staff</p>')
+        ->and((bool) LmsLessonContent::where('lang', 'ml')->value('status'))->toBeFalse()
+        ->and(collect(LmsLessonReference::sole()->translations)->pluck('lang')->all())->toBe(['en', 'ml'])
+        ->and($changed->translations()->count())->toBe(1)
+        ->and(LmsLessonQuestion::whereRelation('translations', 'lang', 'ml')->count())->toBe(2);
+
+    ($this->import)()->assertJson(['updated_count' => 1]); // the Malayalam draft again
+    expect(LmsLessonQuestion::whereRelation('translations', 'lang', 'ml')->count())->toBe(2);
+});
+
 it('adds no references or quiz to a lesson of staff that is online', function () {
     ($this->import)();
     LmsLessonReference::query()->delete();

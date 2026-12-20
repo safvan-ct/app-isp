@@ -20,7 +20,7 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold" for="title_{{ $lang }}">{{ config("app.languages.{$lang}") }} title</label>
                         <input type="text" class="form-control" id="title_{{ $lang }}" data-title="{{ $lang }}" maxlength="191"
-                            dir="auto" @required($lang === 'en')>
+                            lang="{{ $lang }}" dir="auto" @required($lang === 'en')>
                     </div>
                 @endforeach
 

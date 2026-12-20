@@ -1,11 +1,13 @@
 {
     "title": {
         "en": "Fundamentals of Islam",
-        "ml": "ഇസ്‌ലാമിന്റെ അടിസ്ഥാനങ്ങൾ"
+        "ml": "ഇസ്‌ലാമിന്റെ അടിസ്ഥാനങ്ങൾ",
+        "hi": "इस्लाम की बुनियादें"
     },
     "desc": {
         "en": "Learn the foundations of Islam, including Islam, Iman, Tawheed, the five pillars, prophets, and the essential beliefs and principles every Muslim should know.",
-        "ml": "ഇസ്‌ലാം, ഈമാൻ, തൗഹീദ്, അഞ്ച് സ്തംഭങ്ങൾ, പ്രവാചകന്മാർ തുടങ്ങി ഓരോ മുസ്‌ലിമും അറിഞ്ഞിരിക്കേണ്ട അടിസ്ഥാന വിശ്വാസങ്ങളും തത്വങ്ങളും പഠിക്കാം."
+        "ml": "ഇസ്‌ലാം, ഈമാൻ, തൗഹീദ്, അഞ്ച് സ്തംഭങ്ങൾ, പ്രവാചകന്മാർ തുടങ്ങി ഓരോ മുസ്‌ലിമും അറിഞ്ഞിരിക്കേണ്ട അടിസ്ഥാന വിശ്വാസങ്ങളും തത്വങ്ങളും പഠിക്കാം.",
+        "hi": "इस्लाम, ईमान, तौहीद, पाँच स्तंभ, नबी, और वे बुनियादी अक़ीदे और उसूल सीखें जो हर मुसलमान को जानने चाहिए।"
     },
     "type": "beginner",
     "sort": 1,
@@ -17,69 +19,78 @@
             "slug": "introduction-to-islam",
             "title": {
                 "en": "Introduction to Islam",
-                "ml": "ഇസ്‌ലാം: ഒരു ആമുഖം"
+                "ml": "ഇസ്‌ലാം: ഒരു ആമുഖം",
+                "hi": "इस्लाम का परिचय"
             },
             "lessons": [
-                { "slug": "meaning-of-islam", "title": { "en": "Meaning of Islam", "ml": "ഇസ്‌ലാമിന്റെ അർത്ഥം" } },
-                { "slug": "definition-of-islam", "title": { "en": "Definition of Islam", "ml": "ഇസ്‌ലാമിന്റെ നിർവചനം" } },
-                { "slug": "islam-iman-and-ihsan", "title": { "en": "Islam, Iman and Ihsan", "ml": "ഇസ്‌ലാം, ഈമാൻ, ഇഹ്‌സാൻ" } },
-                { "slug": "sources-of-islam", "title": { "en": "Sources of Islam", "ml": "ഇസ്‌ലാമിന്റെ ഉറവിടങ്ങൾ" } },
-                { "slug": "importance-of-seeking-knowledge", "title": { "en": "Importance of Seeking Knowledge", "ml": "വിജ്ഞാനം തേടുന്നതിന്റെ പ്രാധാന്യം" } }
+                { "slug": "meaning-of-islam", "title": { "en": "Meaning of Islam", "ml": "ഇസ്‌ലാമിന്റെ അർത്ഥം", "hi": "इस्लाम का अर्थ" } },
+                { "slug": "definition-of-islam", "title": { "en": "Definition of Islam", "ml": "ഇസ്‌ലാമിന്റെ നിർവചനം", "hi": "इस्लाम की परिभाषा" } },
+                { "slug": "islam-iman-and-ihsan", "title": { "en": "Islam, Iman and Ihsan", "ml": "ഇസ്‌ലാം, ഈമാൻ, ഇഹ്‌സാൻ", "hi": "इस्लाम, ईमान और एहसान" } },
+                { "slug": "sources-of-islam", "title": { "en": "Sources of Islam", "ml": "ഇസ്‌ലാമിന്റെ ഉറവിടങ്ങൾ", "hi": "इस्लाम के स्रोत" } },
+                { "slug": "importance-of-seeking-knowledge", "title": { "en": "Importance of Seeking Knowledge", "ml": "വിജ്ഞാനം തേടുന്നതിന്റെ പ്രാധാന്യം", "hi": "इल्म हासिल करने का महत्व" } }
             ]
         },
         {
             "slug": "iman",
             "title": {
-                "en": "Iman"
+                "en": "Iman",
+                "ml": "ഈമാൻ",
+                "hi": "ईमान"
             },
             "lessons": [
-                { "slug": "meaning-of-iman", "title": { "en": "Meaning of Iman" } },
-                { "slug": "belief-in-allah", "title": { "en": "Belief in Allah" } },
-                { "slug": "belief-in-the-angels", "title": { "en": "Belief in the Angels" } },
-                { "slug": "belief-in-the-books", "title": { "en": "Belief in the Books" } },
-                { "slug": "belief-in-the-messengers", "title": { "en": "Belief in the Messengers" } },
-                { "slug": "belief-in-the-last-day", "title": { "en": "Belief in the Last Day" } },
-                { "slug": "belief-in-qadar", "title": { "en": "Belief in Qadar" } }
+                { "slug": "meaning-of-iman", "title": { "en": "Meaning of Iman", "ml": "ഈമാനിന്റെ അർത്ഥം", "hi": "ईमान का अर्थ" } },
+                { "slug": "belief-in-allah", "title": { "en": "Belief in Allah", "ml": "അല്ലാഹുവിലുള്ള വിശ്വാസം", "hi": "अल्लाह पर ईमान" } },
+                { "slug": "belief-in-the-angels", "title": { "en": "Belief in the Angels", "ml": "മലക്കുകളിലുള്ള വിശ്വാസം", "hi": "फ़रिश्तों पर ईमान" } },
+                { "slug": "belief-in-the-books", "title": { "en": "Belief in the Books", "ml": "വേദഗ്രന്ഥങ്ങളിലുള്ള വിശ്വാസം", "hi": "किताबों पर ईमान" } },
+                { "slug": "belief-in-the-messengers", "title": { "en": "Belief in the Messengers", "ml": "ദൂതന്മാരിലുള്ള വിശ്വാസം", "hi": "रसूलों पर ईमान" } },
+                { "slug": "belief-in-the-last-day", "title": { "en": "Belief in the Last Day", "ml": "അന്ത്യദിനത്തിലുള്ള വിശ്വാസം", "hi": "आख़िरत के दिन पर ईमान" } },
+                { "slug": "belief-in-qadar", "title": { "en": "Belief in Qadar", "ml": "ഖദ്‌റിലുള്ള വിശ്വാസം", "hi": "तक़दीर पर ईमान" } }
             ]
         },
         {
             "slug": "five-pillars-of-islam",
             "title": {
-                "en": "Five Pillars of Islam"
+                "en": "Five Pillars of Islam",
+                "ml": "ഇസ്‌ലാമിന്റെ അഞ്ച് സ്തംഭങ്ങൾ",
+                "hi": "इस्लाम के पाँच स्तंभ"
             },
             "lessons": [
-                { "slug": "shahadah", "title": { "en": "Shahadah" } },
-                { "slug": "salah", "title": { "en": "Salah" } },
-                { "slug": "zakah", "title": { "en": "Zakah" } },
-                { "slug": "sawm", "title": { "en": "Sawm" } },
-                { "slug": "hajj", "title": { "en": "Hajj" } }
+                { "slug": "shahadah", "title": { "en": "Shahadah", "ml": "ശഹാദത്ത്", "hi": "शहादत" } },
+                { "slug": "salah", "title": { "en": "Salah", "ml": "നമസ്കാരം", "hi": "नमाज़" } },
+                { "slug": "zakah", "title": { "en": "Zakah", "ml": "സകാത്ത്", "hi": "ज़कात" } },
+                { "slug": "sawm", "title": { "en": "Sawm", "ml": "നോമ്പ്", "hi": "रोज़ा" } },
+                { "slug": "hajj", "title": { "en": "Hajj", "ml": "ഹജ്ജ്", "hi": "हज" } }
             ]
         },
         {
             "slug": "tawheed",
             "title": {
-                "en": "Tawheed"
+                "en": "Tawheed",
+                "ml": "തൗഹീദ്",
+                "hi": "तौहीद"
             },
             "lessons": [
-                { "slug": "meaning-of-tawheed", "title": { "en": "Meaning of Tawheed" } },
-                { "slug": "tawheed-al-rububiyyah", "title": { "en": "Tawheed al-Rububiyyah" } },
-                { "slug": "tawheed-al-uluhiyyah", "title": { "en": "Tawheed al-Uluhiyyah" } },
-                { "slug": "tawheed-al-asma-wa-al-sifat", "title": { "en": "Tawheed al-Asma wa al-Sifat" } },
-                { "slug": "shirk-and-its-types", "title": { "en": "Shirk and Its Types" } },
-                { "slug": "importance-of-tawheed", "title": { "en": "Importance of Tawheed" } }
+                { "slug": "meaning-of-tawheed", "title": { "en": "Meaning of Tawheed", "ml": "തൗഹീദിന്റെ അർത്ഥം", "hi": "तौहीद का अर्थ" } },
+                { "slug": "tawheed-al-rububiyyah", "title": { "en": "Tawheed al-Rububiyyah", "ml": "തൗഹീദുർറുബൂബിയ്യ", "hi": "तौहीद-ए-रुबूबियत" } },
+                { "slug": "tawheed-al-uluhiyyah", "title": { "en": "Tawheed al-Uluhiyyah", "ml": "തൗഹീദുൽ ഉലൂഹിയ്യ", "hi": "तौहीद-ए-उलूहियत" } },
+                { "slug": "tawheed-al-asma-wa-al-sifat", "title": { "en": "Tawheed al-Asma wa al-Sifat", "ml": "തൗഹീദുൽ അസ്മാഇ വസ്സ്വിഫാത്ത്", "hi": "तौहीद-ए-अस्मा व सिफ़ात" } },
+                { "slug": "shirk-and-its-types", "title": { "en": "Shirk and Its Types", "ml": "ശിർക്കും അതിന്റെ ഇനങ്ങളും", "hi": "शिर्क और उसकी क़िस्में" } },
+                { "slug": "importance-of-tawheed", "title": { "en": "Importance of Tawheed", "ml": "തൗഹീദിന്റെ പ്രാധാന്യം", "hi": "तौहीद का महत्व" } }
             ]
         },
         {
             "slug": "prophets-and-messengers",
             "title": {
-                "en": "Prophets and Messengers"
+                "en": "Prophets and Messengers",
+                "ml": "നബിമാരും റസൂലുകളും",
+                "hi": "नबी और रसूल"
             },
             "lessons": [
-                { "slug": "why-allah-sent-messengers", "title": { "en": "Why Allah Sent Messengers" } },
-                { "slug": "characteristics-of-prophets", "title": { "en": "Characteristics of Prophets" } },
-                { "slug": "major-prophets", "title": { "en": "Major Prophets" } },
-                { "slug": "prophet-muhammad", "title": { "en": "Prophet Muhammad ﷺ" } },
-                { "slug": "finality-of-prophethood", "title": { "en": "Finality of Prophethood" } }
+                { "slug": "why-allah-sent-messengers", "title": { "en": "Why Allah Sent Messengers", "ml": "അല്ലാഹു ദൂതന്മാരെ അയച്ചത് എന്തിന്", "hi": "अल्लाह ने रसूल क्यों भेजे" } },
+                { "slug": "characteristics-of-prophets", "title": { "en": "Characteristics of Prophets", "ml": "നബിമാരുടെ സവിശേഷതകൾ", "hi": "नबियों की विशेषताएँ" } },
+                { "slug": "major-prophets", "title": { "en": "Major Prophets", "ml": "പ്രമുഖ നബിമാർ", "hi": "प्रमुख नबी" } },
+                { "slug": "prophet-muhammad", "title": { "en": "Prophet Muhammad ﷺ", "ml": "മുഹമ്മദ് നബി ﷺ", "hi": "नबी मुहम्मद ﷺ" } },
+                { "slug": "finality-of-prophethood", "title": { "en": "Finality of Prophethood", "ml": "പ്രവാചകത്വത്തിന്റെ സമാപ്തി", "hi": "ख़त्म-ए-नुबुव्वत" } }
             ]
         }
     ]

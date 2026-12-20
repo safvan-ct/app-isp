@@ -1,9 +1,13 @@
 {
     "title": {
-        "en": "Fiqh"
+        "en": "Fiqh",
+        "ml": "ഫിഖ്ഹ്",
+        "hi": "फ़िक़्ह"
     },
     "desc": {
-        "en": "Study the practical rulings of Islam, including purification, Salah, fasting, Zakah, Hajj, and other essential matters of Islamic jurisprudence."
+        "en": "Study the practical rulings of Islam, including purification, Salah, fasting, Zakah, Hajj, and other essential matters of Islamic jurisprudence.",
+        "ml": "ശുദ്ധീകരണം, നമസ്കാരം, നോമ്പ്, സകാത്ത്, ഹജ്ജ് തുടങ്ങി ഇസ്‌ലാമിക കർമശാസ്ത്രത്തിലെ അത്യാവശ്യ വിഷയങ്ങളുടെ പ്രായോഗിക വിധികൾ പഠിക്കാം.",
+        "hi": "तहारत, नमाज़, रोज़ा, ज़कात, हज और इस्लामी फ़िक़्ह के दूसरे ज़रूरी विषयों के व्यावहारिक अहकाम पढ़ें।"
     },
     "type": "beginner",
     "sort": 2,
@@ -14,97 +18,109 @@
         {
             "slug": "introduction-to-fiqh",
             "title": {
-                "en": "Introduction to Fiqh"
+                "en": "Introduction to Fiqh",
+                "ml": "ഫിഖ്ഹ്: ഒരു ആമുഖം",
+                "hi": "फ़िक़्ह का परिचय"
             },
             "lessons": [
-                { "slug": "meaning-of-fiqh", "title": { "en": "Meaning of Fiqh" } },
-                { "slug": "sources-of-islamic-law", "title": { "en": "Sources of Islamic Law" } },
-                { "slug": "fard-wajib-sunnah-and-mustahabb", "title": { "en": "Fard, Wajib, Sunnah and Mustahabb" } },
-                { "slug": "haram-and-makruh", "title": { "en": "Haram and Makruh" } },
-                { "slug": "importance-of-fiqh", "title": { "en": "Importance of Fiqh" } }
+                { "slug": "meaning-of-fiqh", "title": { "en": "Meaning of Fiqh", "ml": "ഫിഖ്ഹിന്റെ അർത്ഥം", "hi": "फ़िक़्ह का अर्थ" } },
+                { "slug": "sources-of-islamic-law", "title": { "en": "Sources of Islamic Law", "ml": "ഇസ്‌ലാമിക നിയമത്തിന്റെ ഉറവിടങ്ങൾ", "hi": "इस्लामी क़ानून के स्रोत" } },
+                { "slug": "fard-wajib-sunnah-and-mustahabb", "title": { "en": "Fard, Wajib, Sunnah and Mustahabb", "ml": "ഫർള്, വാജിബ്, സുന്നത്ത്, മുസ്തഹബ്ബ്", "hi": "फ़र्ज़, वाजिब, सुन्नत और मुस्तहब" } },
+                { "slug": "haram-and-makruh", "title": { "en": "Haram and Makruh", "ml": "ഹറാമും മക്റൂഹും", "hi": "हराम और मकरूह" } },
+                { "slug": "importance-of-fiqh", "title": { "en": "Importance of Fiqh", "ml": "ഫിഖ്ഹിന്റെ പ്രാധാന്യം", "hi": "फ़िक़्ह का महत्व" } }
             ]
         },
         {
             "slug": "taharah",
             "title": {
-                "en": "Taharah"
+                "en": "Taharah",
+                "ml": "ത്വഹാറത്ത്",
+                "hi": "तहारत"
             },
             "lessons": [
-                { "slug": "meaning-of-taharah", "title": { "en": "Meaning of Taharah" } },
-                { "slug": "types-of-water", "title": { "en": "Types of Water" } },
-                { "slug": "najasah", "title": { "en": "Najasah" } },
-                { "slug": "istinja", "title": { "en": "Istinja" } },
-                { "slug": "wudu", "title": { "en": "Wudu" } },
-                { "slug": "nullifiers-of-wudu", "title": { "en": "Nullifiers of Wudu" } },
-                { "slug": "ghusl", "title": { "en": "Ghusl" } },
-                { "slug": "tayammum", "title": { "en": "Tayammum" } }
+                { "slug": "meaning-of-taharah", "title": { "en": "Meaning of Taharah", "ml": "ത്വഹാറത്തിന്റെ അർത്ഥം", "hi": "तहारत का अर्थ" } },
+                { "slug": "types-of-water", "title": { "en": "Types of Water", "ml": "വെള്ളത്തിന്റെ ഇനങ്ങൾ", "hi": "पानी की क़िस्में" } },
+                { "slug": "najasah", "title": { "en": "Najasah", "ml": "നജസ്", "hi": "नजासत" } },
+                { "slug": "istinja", "title": { "en": "Istinja", "ml": "ഇസ്തിൻജാഅ്", "hi": "इस्तिंजा" } },
+                { "slug": "wudu", "title": { "en": "Wudu", "ml": "വുളൂഅ്", "hi": "वुज़ू" } },
+                { "slug": "nullifiers-of-wudu", "title": { "en": "Nullifiers of Wudu", "ml": "വുളൂഅ് മുറിയുന്ന കാര്യങ്ങൾ", "hi": "वुज़ू तोड़ने वाली चीज़ें" } },
+                { "slug": "ghusl", "title": { "en": "Ghusl", "ml": "കുളി (ഗുസ്‌ൽ)", "hi": "ग़ुस्ल" } },
+                { "slug": "tayammum", "title": { "en": "Tayammum", "ml": "തയമ്മും", "hi": "तयम्मुम" } }
             ]
         },
         {
             "slug": "salah",
             "title": {
-                "en": "Salah"
+                "en": "Salah",
+                "ml": "നമസ്കാരം",
+                "hi": "नमाज़"
             },
             "lessons": [
-                { "slug": "importance-of-salah", "title": { "en": "Importance of Salah" } },
-                { "slug": "conditions-of-salah", "title": { "en": "Conditions of Salah" } },
-                { "slug": "times-of-salah", "title": { "en": "Times of Salah" } },
-                { "slug": "adhan-and-iqamah", "title": { "en": "Adhan and Iqamah" } },
-                { "slug": "how-to-perform-salah", "title": { "en": "How to Perform Salah" } },
-                { "slug": "pillars-of-salah", "title": { "en": "Pillars of Salah" } },
-                { "slug": "obligatory-acts-of-salah", "title": { "en": "Obligatory Acts of Salah" } },
-                { "slug": "sunnahs-of-salah", "title": { "en": "Sunnahs of Salah" } },
-                { "slug": "things-that-invalidate-salah", "title": { "en": "Things That Invalidate Salah" } },
-                { "slug": "sujood-al-sahw", "title": { "en": "Sujood al-Sahw" } }
+                { "slug": "importance-of-salah", "title": { "en": "Importance of Salah", "ml": "നമസ്കാരത്തിന്റെ പ്രാധാന്യം", "hi": "नमाज़ का महत्व" } },
+                { "slug": "conditions-of-salah", "title": { "en": "Conditions of Salah", "ml": "നമസ്കാരത്തിന്റെ ശർത്തുകൾ", "hi": "नमाज़ की शर्तें" } },
+                { "slug": "times-of-salah", "title": { "en": "Times of Salah", "ml": "നമസ്കാര സമയങ്ങൾ", "hi": "नमाज़ के वक़्त" } },
+                { "slug": "adhan-and-iqamah", "title": { "en": "Adhan and Iqamah", "ml": "ബാങ്കും ഇഖാമത്തും", "hi": "अज़ान और इक़ामत" } },
+                { "slug": "how-to-perform-salah", "title": { "en": "How to Perform Salah", "ml": "നമസ്കാരത്തിന്റെ രൂപം", "hi": "नमाज़ पढ़ने का तरीक़ा" } },
+                { "slug": "pillars-of-salah", "title": { "en": "Pillars of Salah", "ml": "നമസ്കാരത്തിന്റെ റുക്‌നുകൾ", "hi": "नमाज़ के अरकान" } },
+                { "slug": "obligatory-acts-of-salah", "title": { "en": "Obligatory Acts of Salah", "ml": "നമസ്കാരത്തിലെ വാജിബുകൾ", "hi": "नमाज़ के वाजिबात" } },
+                { "slug": "sunnahs-of-salah", "title": { "en": "Sunnahs of Salah", "ml": "നമസ്കാരത്തിലെ സുന്നത്തുകൾ", "hi": "नमाज़ की सुन्नतें" } },
+                { "slug": "things-that-invalidate-salah", "title": { "en": "Things That Invalidate Salah", "ml": "നമസ്കാരം ബാത്വിലാക്കുന്ന കാര്യങ്ങൾ", "hi": "नमाज़ तोड़ने वाली चीज़ें" } },
+                { "slug": "sujood-al-sahw", "title": { "en": "Sujood al-Sahw", "ml": "സഹ്‌വിന്റെ സുജൂദ്", "hi": "सज्दा-ए-सह्व" } }
             ]
         },
         {
             "slug": "fasting",
             "title": {
-                "en": "Fasting"
+                "en": "Fasting",
+                "ml": "നോമ്പ്",
+                "hi": "रोज़ा"
             },
             "lessons": [
-                { "slug": "meaning-and-importance-of-sawm", "title": { "en": "Meaning and Importance of Sawm" } },
-                { "slug": "conditions-of-fasting", "title": { "en": "Conditions of Fasting" } },
-                { "slug": "intention", "title": { "en": "Intention" } },
-                { "slug": "things-that-break-the-fast", "title": { "en": "Things That Break the Fast" } },
-                { "slug": "sunnahs-of-fasting", "title": { "en": "Sunnahs of Fasting" } },
-                { "slug": "excuses-for-breaking-the-fast", "title": { "en": "Excuses for Breaking the Fast" } },
-                { "slug": "qada-and-kaffarah", "title": { "en": "Qada and Kaffarah" } },
-                { "slug": "ramadan", "title": { "en": "Ramadan" } }
+                { "slug": "meaning-and-importance-of-sawm", "title": { "en": "Meaning and Importance of Sawm", "ml": "നോമ്പിന്റെ അർത്ഥവും പ്രാധാന്യവും", "hi": "रोज़े का अर्थ और महत्व" } },
+                { "slug": "conditions-of-fasting", "title": { "en": "Conditions of Fasting", "ml": "നോമ്പിന്റെ ശർത്തുകൾ", "hi": "रोज़े की शर्तें" } },
+                { "slug": "intention", "title": { "en": "Intention", "ml": "നിയ്യത്ത്", "hi": "नीयत" } },
+                { "slug": "things-that-break-the-fast", "title": { "en": "Things That Break the Fast", "ml": "നോമ്പ് മുറിയുന്ന കാര്യങ്ങൾ", "hi": "रोज़ा तोड़ने वाली चीज़ें" } },
+                { "slug": "sunnahs-of-fasting", "title": { "en": "Sunnahs of Fasting", "ml": "നോമ്പിന്റെ സുന്നത്തുകൾ", "hi": "रोज़े की सुन्नतें" } },
+                { "slug": "excuses-for-breaking-the-fast", "title": { "en": "Excuses for Breaking the Fast", "ml": "നോമ്പ് ഒഴിവാക്കാനുള്ള ഇളവുകൾ", "hi": "रोज़ा छोड़ने के उज़्र" } },
+                { "slug": "qada-and-kaffarah", "title": { "en": "Qada and Kaffarah", "ml": "ഖളാഉം കഫ്ഫാറത്തും", "hi": "क़ज़ा और कफ़्फ़ारा" } },
+                { "slug": "ramadan", "title": { "en": "Ramadan", "ml": "റമദാൻ", "hi": "रमज़ान" } }
             ]
         },
         {
             "slug": "zakah",
             "title": {
-                "en": "Zakah"
+                "en": "Zakah",
+                "ml": "സകാത്ത്",
+                "hi": "ज़कात"
             },
             "lessons": [
-                { "slug": "meaning-of-zakah", "title": { "en": "Meaning of Zakah" } },
-                { "slug": "conditions-of-zakah", "title": { "en": "Conditions of Zakah" } },
-                { "slug": "nisab", "title": { "en": "Nisab" } },
-                { "slug": "zakah-on-wealth", "title": { "en": "Zakah on Wealth" } },
-                { "slug": "zakah-on-gold-and-silver", "title": { "en": "Zakah on Gold and Silver" } },
-                { "slug": "eligible-recipients", "title": { "en": "Eligible Recipients" } },
-                { "slug": "zakah-al-fitr", "title": { "en": "Zakah al-Fitr" } }
+                { "slug": "meaning-of-zakah", "title": { "en": "Meaning of Zakah", "ml": "സകാത്തിന്റെ അർത്ഥം", "hi": "ज़कात का अर्थ" } },
+                { "slug": "conditions-of-zakah", "title": { "en": "Conditions of Zakah", "ml": "സകാത്തിന്റെ ശർത്തുകൾ", "hi": "ज़कात की शर्तें" } },
+                { "slug": "nisab", "title": { "en": "Nisab", "ml": "നിസാബ്", "hi": "निसाब" } },
+                { "slug": "zakah-on-wealth", "title": { "en": "Zakah on Wealth", "ml": "സമ്പത്തിന്റെ സകാത്ത്", "hi": "माल की ज़कात" } },
+                { "slug": "zakah-on-gold-and-silver", "title": { "en": "Zakah on Gold and Silver", "ml": "സ്വർണത്തിന്റെയും വെള്ളിയുടെയും സകാത്ത്", "hi": "सोने और चाँदी की ज़कात" } },
+                { "slug": "eligible-recipients", "title": { "en": "Eligible Recipients", "ml": "സകാത്തിന്റെ അവകാശികൾ", "hi": "ज़कात के हक़दार" } },
+                { "slug": "zakah-al-fitr", "title": { "en": "Zakah al-Fitr", "ml": "ഫിത്വ്‌ർ സകാത്ത്", "hi": "ज़कातुल फ़ित्र" } }
             ]
         },
         {
             "slug": "hajj-and-umrah",
             "title": {
-                "en": "Hajj and Umrah"
+                "en": "Hajj and Umrah",
+                "ml": "ഹജ്ജും ഉംറയും",
+                "hi": "हज और उमरा"
             },
             "lessons": [
-                { "slug": "introduction-to-hajj", "title": { "en": "Introduction to Hajj" } },
-                { "slug": "conditions-of-hajj", "title": { "en": "Conditions of Hajj" } },
-                { "slug": "ihram", "title": { "en": "Ihram" } },
-                { "slug": "miqat", "title": { "en": "Miqat" } },
-                { "slug": "tawaf", "title": { "en": "Tawaf" } },
-                { "slug": "sai", "title": { "en": "Sa'i" } },
-                { "slug": "arafah", "title": { "en": "Arafah" } },
-                { "slug": "muzdalifah", "title": { "en": "Muzdalifah" } },
-                { "slug": "mina", "title": { "en": "Mina" } },
-                { "slug": "umrah", "title": { "en": "Umrah" } }
+                { "slug": "introduction-to-hajj", "title": { "en": "Introduction to Hajj", "ml": "ഹജ്ജ്: ഒരു ആമുഖം", "hi": "हज का परिचय" } },
+                { "slug": "conditions-of-hajj", "title": { "en": "Conditions of Hajj", "ml": "ഹജ്ജിന്റെ ശർത്തുകൾ", "hi": "हज की शर्तें" } },
+                { "slug": "ihram", "title": { "en": "Ihram", "ml": "ഇഹ്‌റാം", "hi": "इहराम" } },
+                { "slug": "miqat", "title": { "en": "Miqat", "ml": "മീഖാത്ത്", "hi": "मीक़ात" } },
+                { "slug": "tawaf", "title": { "en": "Tawaf", "ml": "ത്വവാഫ്", "hi": "तवाफ़" } },
+                { "slug": "sai", "title": { "en": "Sa'i", "ml": "സഅ്‌യ്", "hi": "सई" } },
+                { "slug": "arafah", "title": { "en": "Arafah", "ml": "അറഫ", "hi": "अरफ़ा" } },
+                { "slug": "muzdalifah", "title": { "en": "Muzdalifah", "ml": "മുസ്ദലിഫ", "hi": "मुज़दलिफ़ा" } },
+                { "slug": "mina", "title": { "en": "Mina", "ml": "മിന", "hi": "मिना" } },
+                { "slug": "umrah", "title": { "en": "Umrah", "ml": "ഉംറ", "hi": "उमरा" } }
             ]
         }
     ]

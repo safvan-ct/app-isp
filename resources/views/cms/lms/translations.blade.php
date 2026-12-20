@@ -82,8 +82,8 @@
                     <td class="main">
                         <div class="row-meta d-md-none">{{ $language }}</div>
                         @if ($text)
-                            <div class="row-title" dir="auto">{{ $text->title }}</div>
-                            <div class="row-meta description-text" dir="auto">{{ $text->desc ? Str::limit(strip_tags($text->desc), 140) : 'No description' }}</div>
+                            <div class="row-title" lang="{{ $text->lang }}" dir="auto">{{ $text->title }}</div>
+                            <div class="row-meta description-text" lang="{{ $text->lang }}" dir="auto">{{ $text->desc ? Str::limit(strip_tags($text->desc), 140) : 'No description' }}</div>
                         @else
                             <span class="text-muted">Not written</span>
                         @endif

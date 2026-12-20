@@ -19,6 +19,7 @@ class CheckLessonFiles extends Command
         foreach ($this->argument('course') ? [$this->argument('course')] : $files->courses() as $slug) {
             $course  = $files->course($slug);
             $written = 0;
+            $missing = array_fill_keys(config('app.lesson_languages'), 0);
             $report  = fn(string $place, array $problems) => array_walk($problems, function ($problem) use ($place, &$found) {
                 $this->error("{$place}: {$problem}");
                 $found++;
@@ -35,6 +36,9 @@ class CheckLessonFiles extends Command
 
                 foreach ($files->lessons($slug, $chapter['slug']) as $lessonSlug => $lesson) {
                     $written++;
+                    foreach (array_diff(array_keys($missing), LmsLessonFiles::languages($lesson)) as $lang) {
+                        $missing[$lang]++;
+                    }
                     $report("{$slug}/{$chapter['slug']}/{$lessonSlug}", isset($outline[$lessonSlug])
                         ? $checker->lessonProblems($lesson, $outline[$lessonSlug])
                         : ['This lesson is not in course.json.']);
@@ -42,6 +46,9 @@ class CheckLessonFiles extends Command
             }
 
             $this->line("{$slug}: {$written} written lessons checked.");
+            foreach (array_filter($missing) as $lang => $count) {
+                $this->line("  {$count} of them not written in " . config("app.languages.{$lang}") . '.');
+            }
         }
 
         $found ? $this->error("{$found} problem(s).") : $this->info('No problems.');

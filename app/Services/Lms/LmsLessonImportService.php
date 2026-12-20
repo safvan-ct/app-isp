@@ -174,7 +174,7 @@ class LmsLessonImportService
         $hasShared = $lesson->allReferences()->exists() || $lesson->allQuestions()->exists();
         $changed   = false;
 
-        foreach (config('app.lesson_languages') as $lang) {
+        foreach (LmsLessonFiles::languages($file) as $lang) {
             $content = $contents->get($lang);
 
             if ($content && ! $isDraft($content)) {
@@ -194,8 +194,11 @@ class LmsLessonImportService
         // References and quiz have no switch of their own: added to a lesson that is online, visitors would see them at once.
         if ($contents->every($isDraft) && ($contents->isNotEmpty() || ! $hasShared)) {
             $this->saveReferences($lesson, $file['references']);
-            $this->saveQuestions($lesson, $file['questions']);
+            $this->saveQuestions($lesson, $file['questions'], LmsLessonFiles::languages($file));
             $changed = true;
+        } else {
+            $offline = array_filter(LmsLessonFiles::languages($file), fn($lang) => ! $contents->get($lang)?->status);
+            $changed = $this->addLanguages($lesson, $file, $offline) || $changed;
         }
 
         return match (true) {
@@ -203,6 +206,45 @@ class LmsLessonImportService
             $contents->isEmpty()   => 'new',
             default                => 'updated',
         };
+    }
+
+    /**
+     * References and quiz of a lesson that staff edited or published get only the languages they do not have yet.
+     * An item counts as the same one when its English text is still that of the file.
+     *
+     * @param  string[]  $languages  Only languages that are not online
+     */
+    private function addLanguages(LmsLesson $lesson, array $file, array $languages): bool
+    {
+        $added      = false;
+        $references = collect($file['references'])->keyBy(fn($item) => $item['title']['en'] . "\n" . $item['text']['en']);
+        $questions  = collect($file['questions'])->keyBy(fn($item) => json_encode([$item['correct'], $item['en']['question'], $item['en']['options']]));
+
+        foreach ($lesson->allReferences()->get() as $reference) {
+            $texts   = collect($reference->translations)->keyBy('lang');
+            $source  = $references->get(($texts['en']['title'] ?? '') . "\n" . ($texts['en']['text'] ?? ''));
+            $missing = $source ? array_filter($languages, fn($lang) => ! $texts->has($lang)) : [];
+
+            if ($missing) {
+                $new = array_map(fn($lang) => ['lang' => $lang, 'title' => $source['title'][$lang], 'text' => $source['text'][$lang]], $missing);
+                $reference->update(['translations' => [...$texts->values(), ...array_values($new)]]);
+                $added = true;
+            }
+        }
+
+        foreach ($lesson->allQuestions()->with('translations')->get() as $question) {
+            $texts  = $question->translations->keyBy('lang');
+            $source = $questions->get(json_encode([$question->correct_option, $texts->get('en')?->question, $texts->get('en')?->options]));
+
+            foreach ($source ? $languages : [] as $lang) {
+                if (! $texts->has($lang)) {
+                    $question->translations()->create(['lang' => $lang] + $source[$lang]);
+                    $added = true;
+                }
+            }
+        }
+
+        return $added;
     }
 
     private function saveReferences(LmsLesson $lesson, array $references): void
@@ -233,14 +275,14 @@ class LmsLessonImportService
         }
     }
 
-    private function saveQuestions(LmsLesson $lesson, array $questions): void
+    private function saveQuestions(LmsLesson $lesson, array $questions, array $languages): void
     {
         $lesson->allQuestions()->get()->each->delete();
 
         foreach ($questions as $index => $file) {
             $question = $lesson->allQuestions()->create(['correct_option' => $file['correct'], 'sort' => $index + 1, 'status' => true]);
 
-            foreach (config('app.lesson_languages') as $lang) {
+            foreach ($languages as $lang) {
                 $question->translations()->create(['lang' => $lang] + $file[$lang]);
             }
         }

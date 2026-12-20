@@ -51,6 +51,21 @@ class LmsLessonFiles
         }, $this->courses());
     }
 
+    /**
+     * The languages of a written lesson. English always belongs to it. Another one belongs to it as soon as
+     * any of its texts is there, and then it has to be complete.
+     *
+     * @return string[]
+     */
+    public static function languages(array $lesson): array
+    {
+        $hasText = fn(string $lang) => ! empty($lesson[$lang])
+            || collect($lesson['references'] ?? [])->contains(fn($reference) => ! empty($reference['title'][$lang]) || ! empty($reference['text'][$lang]))
+            || collect($lesson['questions'] ?? [])->contains(fn($question) => ! empty($question[$lang]));
+
+        return array_values(array_filter(config('app.lesson_languages'), fn($lang) => $lang === 'en' || $hasText($lang)));
+    }
+
     /** Long texts may be a list of lines. */
     public static function text(string | array | null $text): string
     {

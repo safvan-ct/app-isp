@@ -130,8 +130,8 @@ return [
         'ml' => 'Malayalam',
     ],
 
-    // Languages in which lessons are written. Each one is reviewed and published by itself. Add 'hi' for Hindi.
-    'lesson_languages' => ['en', 'ml'],
+    // Languages in which lessons are written. Each one is reviewed and published by itself. English comes first.
+    'lesson_languages' => ['en', 'ml', 'hi'],
 
     // Lessons that are written as files and imported in the CMS, see the README there
     'lesson_files'     => database_path('courses'),

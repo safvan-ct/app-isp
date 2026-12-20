@@ -24,6 +24,9 @@
 :root,
 [data-bs-theme=light],
 [data-pc-preset=desert] {
+  /* Roboto has no Malayalam and Hindi letters: these come from the Noto fonts, as on the website */
+  --bs-font-sans-serif: "Roboto", "Noto Sans Malayalam", "Noto Sans Devanagari", sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
   --bs-blue: #A35839;
   --bs-primary: #A35839;
   --bs-primary-rgb: 163, 88, 57;
@@ -1060,4 +1063,10 @@
 }
 [data-pc-preset=desert] .toast-warning {
   background-color: #8C6225;
+}
+
+/* Malayalam and Hindi letters are taller. Give texts and fields their lang, so that lines do not touch */
+:lang(ml),
+:lang(hi) {
+  line-height: 1.8;
 }

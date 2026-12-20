@@ -1,9 +1,13 @@
 {
     "title": {
-        "en": "Akhlaq"
+        "en": "Akhlaq",
+        "ml": "അഖ്‌ലാഖ്",
+        "hi": "अख़लाक़"
     },
     "desc": {
-        "en": "Learn Islamic manners and character development, including sincerity, patience, truthfulness, respect for parents, social etiquette, and avoiding bad character."
+        "en": "Learn Islamic manners and character development, including sincerity, patience, truthfulness, respect for parents, social etiquette, and avoiding bad character.",
+        "ml": "ആത്മാർത്ഥത, ക്ഷമ, സത്യസന്ധത, മാതാപിതാക്കളോടുള്ള ആദരവ്, സാമൂഹിക മര്യാദകൾ, ദുഃസ്വഭാവങ്ങൾ ഒഴിവാക്കൽ എന്നിവ ഉൾപ്പെടെ ഇസ്‌ലാമിക സ്വഭാവമര്യാദകളും വ്യക്തിത്വ വികസനവും പഠിക്കാം.",
+        "hi": "सच्ची नीयत, सब्र, सच्चाई, माता-पिता का सम्मान, समाज में रहने के आदाब और बुरी आदतों से बचना: इस्लामी अख़लाक़ और चरित्र निर्माण सीखें।"
     },
     "type": "beginner",
     "sort": 3,
@@ -14,87 +18,99 @@
         {
             "slug": "introduction-to-akhlaq",
             "title": {
-                "en": "Introduction to Akhlaq"
+                "en": "Introduction to Akhlaq",
+                "ml": "അഖ്‌ലാഖ്: ഒരു ആമുഖം",
+                "hi": "अख़लाक़ का परिचय"
             },
             "lessons": [
-                { "slug": "meaning-of-akhlaq", "title": { "en": "Meaning of Akhlaq" } },
-                { "slug": "importance-of-good-character", "title": { "en": "Importance of Good Character" } },
-                { "slug": "character-and-iman", "title": { "en": "Character and Iman" } },
-                { "slug": "character-of-prophet-muhammad", "title": { "en": "Character of Prophet Muhammad ﷺ" } }
+                { "slug": "meaning-of-akhlaq", "title": { "en": "Meaning of Akhlaq", "ml": "അഖ്‌ലാഖിന്റെ അർത്ഥം", "hi": "अख़लाक़ का अर्थ" } },
+                { "slug": "importance-of-good-character", "title": { "en": "Importance of Good Character", "ml": "സൽസ്വഭാവത്തിന്റെ പ്രാധാന്യം", "hi": "अच्छे अख़लाक़ का महत्व" } },
+                { "slug": "character-and-iman", "title": { "en": "Character and Iman", "ml": "സ്വഭാവവും ഈമാനും", "hi": "अख़लाक़ और ईमान" } },
+                { "slug": "character-of-prophet-muhammad", "title": { "en": "Character of Prophet Muhammad ﷺ", "ml": "മുഹമ്മദ് നബി ﷺ യുടെ സ്വഭാവം", "hi": "नबी मुहम्मद ﷺ के अख़लाक़" } }
             ]
         },
         {
             "slug": "character-with-allah",
             "title": {
-                "en": "Character with Allah"
+                "en": "Character with Allah",
+                "ml": "അല്ലാഹുവിനോടുള്ള മര്യാദകൾ",
+                "hi": "अल्लाह के साथ अख़लाक़"
             },
             "lessons": [
-                { "slug": "ikhlas", "title": { "en": "Ikhlas" } },
-                { "slug": "taqwa", "title": { "en": "Taqwa" } },
-                { "slug": "tawakkul", "title": { "en": "Tawakkul" } },
-                { "slug": "shukr", "title": { "en": "Shukr" } },
-                { "slug": "sabr", "title": { "en": "Sabr" } },
-                { "slug": "tawbah", "title": { "en": "Tawbah" } }
+                { "slug": "ikhlas", "title": { "en": "Ikhlas", "ml": "ഇഖ്‌ലാസ്", "hi": "इख़लास" } },
+                { "slug": "taqwa", "title": { "en": "Taqwa", "ml": "തഖ്‌വ", "hi": "तक़वा" } },
+                { "slug": "tawakkul", "title": { "en": "Tawakkul", "ml": "തവക്കുൽ", "hi": "तवक्कुल" } },
+                { "slug": "shukr", "title": { "en": "Shukr", "ml": "ശുക്ർ", "hi": "शुक्र" } },
+                { "slug": "sabr", "title": { "en": "Sabr", "ml": "സബ്ർ", "hi": "सब्र" } },
+                { "slug": "tawbah", "title": { "en": "Tawbah", "ml": "തൗബ", "hi": "तौबा" } }
             ]
         },
         {
             "slug": "character-with-parents",
             "title": {
-                "en": "Character with Parents"
+                "en": "Character with Parents",
+                "ml": "മാതാപിതാക്കളോടുള്ള മര്യാദകൾ",
+                "hi": "माता-पिता के साथ अख़लाक़"
             },
             "lessons": [
-                { "slug": "rights-of-parents", "title": { "en": "Rights of Parents" } },
-                { "slug": "birr-al-walidayn", "title": { "en": "Birr al-Walidayn" } },
-                { "slug": "respecting-parents", "title": { "en": "Respecting Parents" } },
-                { "slug": "serving-parents", "title": { "en": "Serving Parents" } },
-                { "slug": "prohibited-behaviour-towards-parents", "title": { "en": "Prohibited Behaviour Towards Parents" } }
+                { "slug": "rights-of-parents", "title": { "en": "Rights of Parents", "ml": "മാതാപിതാക്കളുടെ അവകാശങ്ങൾ", "hi": "माता-पिता के हक़" } },
+                { "slug": "birr-al-walidayn", "title": { "en": "Birr al-Walidayn", "ml": "ബിർറുൽ വാലിദൈൻ: മാതാപിതാക്കൾക്ക് നന്മ ചെയ്യൽ", "hi": "बिर्रुल वालिदैन: माता-पिता के साथ भलाई" } },
+                { "slug": "respecting-parents", "title": { "en": "Respecting Parents", "ml": "മാതാപിതാക്കളെ ആദരിക്കൽ", "hi": "माता-पिता का सम्मान" } },
+                { "slug": "serving-parents", "title": { "en": "Serving Parents", "ml": "മാതാപിതാക്കളെ സേവിക്കൽ", "hi": "माता-पिता की सेवा" } },
+                { "slug": "prohibited-behaviour-towards-parents", "title": { "en": "Prohibited Behaviour Towards Parents", "ml": "മാതാപിതാക്കളോട് വിലക്കപ്പെട്ട പെരുമാറ്റം", "hi": "माता-पिता के साथ मना किया गया व्यवहार" } }
             ]
         },
         {
             "slug": "character-with-people",
             "title": {
-                "en": "Character with People"
+                "en": "Character with People",
+                "ml": "ജനങ്ങളോടുള്ള മര്യാദകൾ",
+                "hi": "लोगों के साथ अख़लाक़"
             },
             "lessons": [
-                { "slug": "truthfulness", "title": { "en": "Truthfulness" } },
-                { "slug": "trustworthiness", "title": { "en": "Trustworthiness" } },
-                { "slug": "justice", "title": { "en": "Justice" } },
-                { "slug": "mercy", "title": { "en": "Mercy" } },
-                { "slug": "forgiveness", "title": { "en": "Forgiveness" } },
-                { "slug": "humility", "title": { "en": "Humility" } },
-                { "slug": "keeping-promises", "title": { "en": "Keeping Promises" } },
-                { "slug": "good-speech", "title": { "en": "Good Speech" } }
+                { "slug": "truthfulness", "title": { "en": "Truthfulness", "ml": "സത്യസന്ധത", "hi": "सच्चाई" } },
+                { "slug": "trustworthiness", "title": { "en": "Trustworthiness", "ml": "വിശ്വസ്തത", "hi": "अमानतदारी" } },
+                { "slug": "justice", "title": { "en": "Justice", "ml": "നീതി", "hi": "इंसाफ़" } },
+                { "slug": "mercy", "title": { "en": "Mercy", "ml": "കാരുണ്യം", "hi": "रहमत" } },
+                { "slug": "forgiveness", "title": { "en": "Forgiveness", "ml": "വിട്ടുവീഴ്ച", "hi": "माफ़ करना" } },
+                { "slug": "humility", "title": { "en": "Humility", "ml": "വിനയം", "hi": "विनम्रता" } },
+                { "slug": "keeping-promises", "title": { "en": "Keeping Promises", "ml": "വാഗ്ദാനം പാലിക്കൽ", "hi": "वादा निभाना" } },
+                { "slug": "good-speech", "title": { "en": "Good Speech", "ml": "നല്ല സംസാരം", "hi": "अच्छी बात कहना" } }
             ]
         },
         {
             "slug": "bad-character",
             "title": {
-                "en": "Bad Character"
+                "en": "Bad Character",
+                "ml": "ദുഃസ്വഭാവങ്ങൾ",
+                "hi": "बुरे अख़लाक़"
             },
             "lessons": [
-                { "slug": "lying", "title": { "en": "Lying" } },
-                { "slug": "backbiting", "title": { "en": "Backbiting" } },
-                { "slug": "slander", "title": { "en": "Slander" } },
-                { "slug": "envy", "title": { "en": "Envy" } },
-                { "slug": "arrogance", "title": { "en": "Arrogance" } },
-                { "slug": "anger", "title": { "en": "Anger" } },
-                { "slug": "suspicion", "title": { "en": "Suspicion" } },
-                { "slug": "mockery", "title": { "en": "Mockery" } }
+                { "slug": "lying", "title": { "en": "Lying", "ml": "കള്ളം പറയൽ", "hi": "झूठ बोलना" } },
+                { "slug": "backbiting", "title": { "en": "Backbiting", "ml": "പരദൂഷണം (ഗീബത്ത്)", "hi": "ग़ीबत" } },
+                { "slug": "slander", "title": { "en": "Slander", "ml": "അപവാദം (ബുഹ്താൻ)", "hi": "बोहतान" } },
+                { "slug": "envy", "title": { "en": "Envy", "ml": "അസൂയ", "hi": "हसद" } },
+                { "slug": "arrogance", "title": { "en": "Arrogance", "ml": "അഹങ്കാരം", "hi": "घमंड" } },
+                { "slug": "anger", "title": { "en": "Anger", "ml": "കോപം", "hi": "ग़ुस्सा" } },
+                { "slug": "suspicion", "title": { "en": "Suspicion", "ml": "ദുഃസംശയം", "hi": "बदगुमानी" } },
+                { "slug": "mockery", "title": { "en": "Mockery", "ml": "പരിഹാസം", "hi": "मज़ाक़ उड़ाना" } }
             ]
         },
         {
             "slug": "social-etiquette",
             "title": {
-                "en": "Social Etiquette"
+                "en": "Social Etiquette",
+                "ml": "സാമൂഹിക മര്യാദകൾ",
+                "hi": "सामाजिक आदाब"
             },
             "lessons": [
-                { "slug": "rights-of-neighbours", "title": { "en": "Rights of Neighbours" } },
-                { "slug": "rights-of-relatives", "title": { "en": "Rights of Relatives" } },
-                { "slug": "visiting-the-sick", "title": { "en": "Visiting the Sick" } },
-                { "slug": "greeting-others", "title": { "en": "Greeting Others" } },
-                { "slug": "eating-etiquette", "title": { "en": "Eating Etiquette" } },
-                { "slug": "speaking-etiquette", "title": { "en": "Speaking Etiquette" } },
-                { "slug": "meeting-and-sitting-etiquette", "title": { "en": "Meeting and Sitting Etiquette" } }
+                { "slug": "rights-of-neighbours", "title": { "en": "Rights of Neighbours", "ml": "അയൽവാസികളുടെ അവകാശങ്ങൾ", "hi": "पड़ोसियों के हक़" } },
+                { "slug": "rights-of-relatives", "title": { "en": "Rights of Relatives", "ml": "ബന്ധുക്കളുടെ അവകാശങ്ങൾ", "hi": "रिश्तेदारों के हक़" } },
+                { "slug": "visiting-the-sick", "title": { "en": "Visiting the Sick", "ml": "രോഗിയെ സന്ദർശിക്കൽ", "hi": "बीमार का हाल पूछने जाना" } },
+                { "slug": "greeting-others", "title": { "en": "Greeting Others", "ml": "സലാം പറയൽ", "hi": "सलाम करना" } },
+                { "slug": "eating-etiquette", "title": { "en": "Eating Etiquette", "ml": "ഭക്ഷണ മര്യാദകൾ", "hi": "खाने के आदाब" } },
+                { "slug": "speaking-etiquette", "title": { "en": "Speaking Etiquette", "ml": "സംസാര മര്യാദകൾ", "hi": "बातचीत के आदाब" } },
+                { "slug": "meeting-and-sitting-etiquette", "title": { "en": "Meeting and Sitting Etiquette", "ml": "കണ്ടുമുട്ടുമ്പോഴും ഇരിക്കുമ്പോഴുമുള്ള മര്യാദകൾ", "hi": "मिलने और बैठने के आदाब" } }
             ]
         }
     ]

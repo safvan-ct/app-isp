@@ -41,9 +41,10 @@ class LmsLessonFileChecker
      */
     public function lessonProblems(array $lesson, array $outline): array
     {
-        $problems = [];
+        $problems  = [];
+        $languages = LmsLessonFiles::languages($lesson);
 
-        foreach (config('app.lesson_languages') as $lang) {
+        foreach ($languages as $lang) {
             $name  = config("app.languages.{$lang}");
             $notes = LmsLessonFiles::text($lesson[$lang]['notes'] ?? null);
 
@@ -64,15 +65,19 @@ class LmsLessonFileChecker
             }
         }
 
-        return [...$problems, ...$this->referenceProblems($lesson['references'] ?? []), ...$this->questionProblems($lesson['questions'] ?? [])];
+        return [
+            ...$problems,
+            ...$this->referenceProblems($lesson['references'] ?? [], $languages),
+            ...$this->questionProblems($lesson['questions'] ?? [], $languages),
+        ];
     }
 
-    private function referenceProblems(array $references): array
+    private function referenceProblems(array $references, array $languages): array
     {
         $problems = $references ? [] : ['No references.'];
 
         foreach ($references as $reference) {
-            foreach (config('app.lesson_languages') as $lang) {
+            foreach ($languages as $lang) {
                 if (empty($reference['title'][$lang]) || empty($reference['text'][$lang])) {
                     $problems[] = 'A reference has no title or explanation in ' . config("app.languages.{$lang}") . '.';
                 }
@@ -91,7 +96,7 @@ class LmsLessonFileChecker
         return array_values(array_filter($problems));
     }
 
-    private function questionProblems(array $questions): array
+    private function questionProblems(array $questions, array $languages): array
     {
         $problems = count($questions) >= 3 ? [] : ['Fewer than 3 questions.'];
 
@@ -99,7 +104,7 @@ class LmsLessonFileChecker
             $name   = 'Question ' . ($index + 1);
             $counts = [];
 
-            foreach (config('app.lesson_languages') as $lang) {
+            foreach ($languages as $lang) {
                 $options  = $question[$lang]['options'] ?? [];
                 $counts[] = count($options);
 

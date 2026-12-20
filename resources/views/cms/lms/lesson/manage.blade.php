@@ -45,6 +45,110 @@
             padding-top: 0.75rem;
         }
 
+        .reference-list {
+            background: #fff;
+            border: 1px solid var(--desert-dune);
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .reference-row {
+            display: grid;
+            grid-template-columns: 1.25rem repeat(var(--languages), minmax(0, 1fr)) 12rem 2.75rem;
+            gap: 0.5rem 1.25rem;
+            align-items: start;
+            padding: 1rem 1rem 1rem 1.25rem;
+        }
+
+        .reference-row+.reference-row {
+            border-top: 1px solid var(--desert-line);
+        }
+
+        .reference-number {
+            color: var(--desert-muted);
+            font-weight: 600;
+        }
+
+        .reference-text h3 {
+            margin: 0 0 0.25rem;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.6;
+            color: var(--desert-night);
+        }
+
+        .reference-text p {
+            margin: 0;
+            color: var(--desert-muted);
+            overflow-wrap: anywhere;
+        }
+
+        .reference-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .source-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.7rem;
+            border: 1px solid var(--desert-dune);
+            border-radius: 8px;
+            background: var(--desert-sand-soft);
+            color: var(--desert-terracotta-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .source-button:hover {
+            border-color: var(--desert-terracotta);
+            color: var(--desert-terracotta-dark);
+        }
+
+        .source-button.has-problem {
+            border-color: var(--bs-danger);
+            color: var(--bs-danger);
+        }
+
+        .reference-row .dropdown {
+            justify-self: end;
+        }
+
+        .source-part+.source-part {
+            border-top: 1px solid var(--desert-line);
+            margin-top: 1rem;
+            padding-top: 1rem;
+        }
+
+        .source-part .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            line-height: 2;
+            color: var(--desert-night);
+        }
+
+        @media (max-width: 1199.98px) {
+            .reference-row {
+                position: relative;
+                grid-template-columns: 1.25rem minmax(0, 1fr);
+                padding-right: 3.5rem;
+            }
+
+            .reference-text,
+            .reference-sources {
+                grid-column: 2;
+            }
+
+            .reference-row .dropdown {
+                position: absolute;
+                top: 0.65rem;
+                right: 0.75rem;
+            }
+        }
+
         .source-text {
             border: 1px solid var(--desert-line);
             border-radius: 8px;
@@ -97,6 +201,8 @@
                 @php
                     $state = $lesson->state($code);
                     $written = $lesson->allContents->firstWhere('lang', $code);
+                    $untitled = array_keys(array_filter(['course' => $course, 'chapter' => $chapter],
+                        fn($item) => !$item->allTranslations->where('lang', $code)->where('status', true)->value('title')));
                 @endphp
                 <div class="language-row">
                     <x-cms.lms-lesson-state :lesson="$lesson" :lang="$code" />
@@ -105,6 +211,10 @@
                             Published by {{ $written->reviewer?->name ?? 'somebody' }}, {{ $written->reviewed_at->format('j M Y') }}
                         @elseif ($written?->origin === 'claude')
                             Written by Claude. Please read everything before you publish it.
+                        @endif
+                        @if ($state !== LmsLessonState::MISSING && $untitled)
+                            <span class="d-block text-danger">Visitors cannot open it in {{ $languageName($code) }} yet: the {{ implode(' and the ', $untitled) }}
+                                {{ count($untitled) > 1 ? 'have' : 'has' }} no {{ $languageName($code) }} title that is switched on.</span>
                         @endif
                     </span>
                     @can('active lessons')
@@ -149,15 +259,15 @@
                     <fieldset @disabled(!$canEdit)>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="title">Title</label>
-                            <input type="text" class="form-control" id="title" value="{{ $translation?->title }}" maxlength="191" dir="auto" required>
+                            <input type="text" class="form-control" id="title" value="{{ $translation?->title }}" maxlength="191" lang="{{ $lang }}" dir="auto" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="desc">Short description</label>
-                            <textarea class="form-control" id="desc" rows="2" maxlength="2000" dir="auto">{{ $translation?->desc }}</textarea>
+                            <textarea class="form-control" id="desc" rows="2" maxlength="2000" lang="{{ $lang }}" dir="auto">{{ $translation?->desc }}</textarea>
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="notes">Notes</label>
-                            <textarea class="form-control" id="notes" rows="12" dir="auto">{{ $content?->notes }}</textarea>
+                            <textarea class="form-control" id="notes" rows="12" lang="{{ $lang }}" dir="auto">{{ $content?->notes }}</textarea>
                         </div>
 
                         <div class="mb-3">
@@ -192,82 +302,129 @@
                     <button type="button" class="btn btn-primary mb-3" onclick="openReference()">Add reference</button>
                 @endif
 
-                @forelse ($lesson->allReferences as $reference)
-                    <article class="editor-card">
-                        <div class="d-flex align-items-start justify-content-between gap-2">
-                            <h3 class="h5 fw-bold mb-2">{{ $loop->iteration }}. {{ $reference->title }}</h3>
+                <div class="reference-list" style="--languages: {{ count($languages) }}">
+                    @forelse ($lesson->allReferences as $reference)
+                        @php
+                            // What a button says and opens. "problem" is for a source that should not be published like this.
+                            $sources = [
+                                ...$reference->quranReferences->map(fn($quran) => [
+                                    'id' => "verse-{$quran->id}",
+                                    'label' => "Quran {$quran->address()}",
+                                    'place' => $quran->surah->displayName(),
+                                    'texts' => $verses[$quran->id]->map(fn($verse) => [
+                                        'number' => $quran->verse_to ? "{$verse->quran_chapter_id}:{$verse->number_in_chapter}" : null,
+                                        'arabic' => $verse->text,
+                                        'meanings' => collect($languages)->mapWithKeys(fn($code) => [$code => $verse->translations->firstWhere('lang', $code)?->text])->filter(),
+                                    ]),
+                                    'problem' => $verses[$quran->id]->count() === ($quran->verse_to ?? $quran->verse_no) - $quran->verse_no + 1 ? null : 'Not found',
+                                    'remove' => route('cms.lessons.verses.destroy', $quran),
+                                    'question' => 'Remove this verse from the reference?',
+                                ]),
+                                ...$reference->hadithReferences->map(fn($link) => [
+                                    'id' => "hadith-{$link->id}",
+                                    'label' => trim("{$link->hadithVerse->book->collection->name} {$link->hadithVerse->hadith_number}"),
+                                    'place' => "{$link->hadithVerse->book->name}, {$link->hadithVerse->book->collection->type->label()}",
+                                    'grading' => $link->hadithVerse->status,
+                                    'texts' => [[
+                                        'number' => null,
+                                        'arabic' => $link->hadithVerse->text,
+                                        'meanings' => collect(['en' => $link->hadithVerse->translations->firstWhere('lang', 'en')?->text])->filter(),
+                                    ]],
+                                    'problem' => !$link->hadithVerse->status ? 'No grading' : ($isWeak($link->hadithVerse->status) ? $link->hadithVerse->status : null),
+                                    'remove' => route('cms.lessons.hadiths.destroy', $link),
+                                    'question' => 'Remove this hadith from the reference?',
+                                    'translate' => true,
+                                ]),
+                            ];
+                        @endphp
+                        <article class="reference-row">
+                            <span class="reference-number">{{ $loop->iteration }}</span>
+
+                            @foreach ($languages as $code)
+                                @php $text = collect($reference->translations)->firstWhere('lang', $code); @endphp
+                                <div class="reference-text" lang="{{ $code }}" dir="auto">
+                                    @if (!empty($text['title']) || !empty($text['text']))
+                                        <h3>{{ $text['title'] ?? $reference->title }}</h3>
+                                        <p>{{ $text['text'] ?? '' }}</p>
+                                    @else
+                                        <p>{{ $languageName($code) }}: not written</p>
+                                    @endif
+                                </div>
+                            @endforeach
+
+                            <div class="reference-sources">
+                                @foreach ($sources as $source)
+                                    <button type="button" class="source-button {{ $source['problem'] ? 'has-problem' : '' }}" data-source="{{ $source['id'] }}"
+                                        aria-haspopup="dialog" onclick="openSource(this)">
+                                        @if ($source['problem'])
+                                            <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+                                        @endif
+                                        {{ $source['label'] }}{{ $source['problem'] ? ": {$source['problem']}" : '' }}
+                                        <i class="ti ti-arrows-maximize" aria-hidden="true"></i>
+                                    </button>
+                                    <template id="{{ $source['id'] }}">
+                                        <header data-label="{{ $source['label'] }}" data-remove="{{ $source['remove'] }}" data-question="{{ $source['question'] }}">
+                                            {{ $source['place'] }}
+                                            @isset($source['grading'])
+                                                <span class="badge ms-1 {{ $source['problem'] ? 'bg-light-danger text-danger' : 'bg-light-success text-success' }}">{{ $source['grading'] }}</span>
+                                            @endisset
+                                        </header>
+                                        @if ($source['problem'] === 'Not found')
+                                            <p class="text-danger">This verse is not in the database or is hidden.</p>
+                                        @elseif ($source['problem'] === 'No grading')
+                                            <p class="text-danger">This hadith has no grading.</p>
+                                        @endif
+                                        @foreach ($source['texts'] as $text)
+                                            <div class="source-part">
+                                                @if ($text['number'])
+                                                    <strong>{{ $text['number'] }}</strong>
+                                                @endif
+                                                <p class="arabic" dir="rtl" lang="ar">{{ $text['arabic'] }}</p>
+                                                @foreach ($text['meanings'] as $code => $meaning)
+                                                    <p lang="{{ $code }}">{{ $meaning }}</p>
+                                                @endforeach
+                                            </div>
+                                        @endforeach
+                                        @isset($source['translate'])
+                                            <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                                                <span class="text-muted"><i class="ti ti-language" aria-hidden="true"></i> Google Translate</span>
+                                                @foreach (array_diff($languages, $text['meanings']->keys()->all()) as $code)
+                                                    <button type="button" class="btn btn-sm btn-outline-primary" data-translate="{{ $code }}" aria-pressed="false"
+                                                        onclick="translateHadith(this)">{{ $languageName($code) }}</button>
+                                                @endforeach
+                                            </div>
+                                            <div class="mt-3" data-translated aria-live="polite"></div>
+                                        @endisset
+                                    </template>
+                                @endforeach
+
+                                @if ($reference->source_url)
+                                    <a class="source-button" href="{{ $reference->source_url }}" target="_blank" rel="noopener noreferrer" title="{{ $reference->source_url }}">
+                                        {{ Str::after(parse_url($reference->source_url, PHP_URL_HOST) ?: 'Link', 'www.') }} <i class="ti ti-external-link" aria-hidden="true"></i>
+                                    </a>
+                                @endif
+
+                                @if ($canEdit && !$sources)
+                                    <button type="button" class="btn btn-sm btn-outline-primary" data-quran="{{ route('cms.lessons.verses.store', $reference) }}"
+                                        data-hadith="{{ route('cms.lessons.hadiths.store', $reference) }}" onclick="openSearch(this)">Add verse or hadith</button>
+                                @endif
+                            </div>
+
                             @if ($canEdit)
                                 <x-cms.row-menu :label="$reference->title">
                                     <li><button type="button" class="dropdown-item"
                                             onclick="openReference({{ Js::from(['url' => route('cms.lessons.references.update', $reference), 'texts' => collect($reference->translations)->keyBy('lang'), 'title' => $reference->title, 'source_url' => $reference->source_url]) }})">Edit</button></li>
+                                    <li><button type="button" class="dropdown-item" data-quran="{{ route('cms.lessons.verses.store', $reference) }}"
+                                            data-hadith="{{ route('cms.lessons.hadiths.store', $reference) }}" onclick="openSearch(this)">Add verse or hadith</button></li>
                                     <li><button type="button" class="dropdown-item text-danger" data-url="{{ route('cms.lessons.references.destroy', $reference) }}"
                                             data-question="Remove this reference with its verses and hadiths?" onclick="removeItem(this)">Remove</button></li>
                                 </x-cms.row-menu>
                             @endif
-                        </div>
-
-                        @foreach ($languages as $code)
-                            @php $text = $reference->textIn($code)['text']; @endphp
-                            @if ($text)
-                                <p class="mb-2" dir="auto"><span class="text-muted small d-block">{{ $languageName($code) }}</span>{{ $text }}</p>
-                            @endif
-                        @endforeach
-
-                        @if ($reference->source_url)
-                            <p class="mb-2"><a href="{{ $reference->source_url }}" target="_blank" rel="noopener noreferrer" style="overflow-wrap: anywhere">{{ $reference->source_url }}</a></p>
-                        @endif
-
-                        @foreach ($reference->quranReferences as $quran)
-                            <div class="source-text">
-                                <div class="d-flex align-items-center justify-content-between gap-2">
-                                    <strong>Quran: {{ $quran->surah->displayName() }} {{ $quran->address() }}</strong>
-                                    @if ($canEdit)
-                                        <button type="button" class="btn btn-sm btn-link text-danger p-0" data-url="{{ route('cms.lessons.verses.destroy', $quran) }}"
-                                            data-question="Remove this verse from the reference?" onclick="removeItem(this)">Remove</button>
-                                    @endif
-                                </div>
-                                @forelse ($verses[$quran->id] as $verse)
-                                    <p class="arabic" dir="rtl" lang="ar">{{ $verse->text }}</p>
-                                    @foreach ($languages as $code)
-                                        @if ($meaning = $verse->translations->firstWhere('lang', $code)?->text)
-                                            <p class="mb-1">{{ $meaning }}</p>
-                                        @endif
-                                    @endforeach
-                                @empty
-                                    <p class="text-danger">This verse is not in the database or is hidden.</p>
-                                @endforelse
-                            </div>
-                        @endforeach
-
-                        @foreach ($reference->hadithReferences as $link)
-                            @php $hadith = $link->hadithVerse; @endphp
-                            <div class="source-text">
-                                <div class="d-flex align-items-center justify-content-between gap-2">
-                                    <span>
-                                        <strong>Hadith: {{ $hadith->displayName() }}</strong>
-                                        <span class="badge {{ !$hadith->status || $isWeak($hadith->status) ? 'bg-light-danger text-danger' : 'bg-light-success text-success' }}">{{ $hadith->status ?: 'No grading' }}</span>
-                                    </span>
-                                    @if ($canEdit)
-                                        <button type="button" class="btn btn-sm btn-link text-danger p-0" data-url="{{ route('cms.lessons.hadiths.destroy', $link) }}"
-                                            data-question="Remove this hadith from the reference?" onclick="removeItem(this)">Remove</button>
-                                    @endif
-                                </div>
-                                <div class="long-text">
-                                    <p class="arabic" dir="rtl" lang="ar">{{ $hadith->text }}</p>
-                                    <p>{{ $hadith->translations->firstWhere('lang', 'en')?->text }}</p>
-                                </div>
-                            </div>
-                        @endforeach
-
-                        @if ($canEdit)
-                            <button type="button" class="btn btn-sm btn-outline-primary mt-3"
-                                data-quran="{{ route('cms.lessons.verses.store', $reference) }}" data-hadith="{{ route('cms.lessons.hadiths.store', $reference) }}"
-                                onclick="openSearch(this)">Add verse or hadith</button>
-                        @endif
-                    </article>
-                @empty
-                    <div class="editor-card text-center text-muted py-5">No references yet.</div>
-                @endforelse
+                        </article>
+                    @empty
+                        <div class="text-center text-muted py-5">No references yet.</div>
+                    @endforelse
+                </div>
             </div>
 
             {{-- Quiz --}}
@@ -292,7 +449,7 @@
                         <div class="row g-3">
                             @foreach ($languages as $code)
                                 @php $text = $question->translations->firstWhere('lang', $code); @endphp
-                                <div class="col-md-6">
+                                <div class="col-lg" lang="{{ $code }}">
                                     <span class="text-muted small">{{ $languageName($code) }}</span>
                                     @if ($text)
                                         <p class="fw-semibold mb-0" dir="auto">{{ $text->question }}</p>
@@ -324,10 +481,32 @@
         </div>
     </div>
 
+    {{-- The text of a verse or hadith, from its <template> --}}
+    <div class="modal fade" id="sourceModal" tabindex="-1" aria-labelledby="sourceHeading" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <div>
+                        <h4 class="modal-title fw-bold text-dark" id="sourceHeading"></h4>
+                        <div class="text-muted" id="sourcePlace"></div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="sourceBody"></div>
+                <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                    @if ($canEdit)
+                        <button type="button" class="btn btn-link text-danger px-0 me-auto" id="sourceRemove" onclick="removeSource(this)">Remove</button>
+                    @endif
+                    <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     @if ($canEdit)
         {{-- Reference: title and explanation in each language --}}
         <div class="modal fade" id="referenceModal" tabindex="-1" aria-labelledby="referenceHeading" aria-hidden="true">
-            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
                 <form id="referenceForm" class="modal-content border-0 shadow-lg rounded-4">
                     <div class="modal-header border-0 pb-0 pt-4 px-4">
                         <h4 class="modal-title fw-bold text-dark" id="referenceHeading">Reference</h4>
@@ -336,11 +515,11 @@
                     <div class="modal-body p-4">
                         <div class="row g-4">
                             @foreach ($languages as $code)
-                                <div class="col-md-6" data-language="{{ $code }}">
+                                <div class="col-md" data-language="{{ $code }}">
                                     <label class="form-label fw-semibold" for="ref_title_{{ $code }}">{{ $languageName($code) }} title</label>
-                                    <input type="text" class="form-control mb-3" id="ref_title_{{ $code }}" data-part="title" maxlength="191" dir="auto">
+                                    <input type="text" class="form-control mb-3" id="ref_title_{{ $code }}" data-part="title" maxlength="191" lang="{{ $code }}" dir="auto">
                                     <label class="form-label fw-semibold" for="ref_text_{{ $code }}">{{ $languageName($code) }} explanation</label>
-                                    <textarea class="form-control" id="ref_text_{{ $code }}" data-part="text" rows="5" maxlength="5000" dir="auto"></textarea>
+                                    <textarea class="form-control" id="ref_text_{{ $code }}" data-part="text" rows="5" maxlength="5000" lang="{{ $code }}" dir="auto"></textarea>
                                 </div>
                             @endforeach
                         </div>
@@ -395,7 +574,7 @@
                             @foreach ($languages as $code)
                                 <div class="col-md">
                                     <label class="form-label fw-semibold" for="question_{{ $code }}">{{ $languageName($code) }} question</label>
-                                    <textarea class="form-control" id="question_{{ $code }}" rows="2" maxlength="1000" dir="auto"></textarea>
+                                    <textarea class="form-control" id="question_{{ $code }}" rows="2" maxlength="1000" lang="{{ $code }}" dir="auto"></textarea>
                                 </div>
                             @endforeach
                         </div>
@@ -407,7 +586,7 @@
                                 <div class="row g-2 flex-grow-1">
                                     @foreach ($languages as $code)
                                         <div class="col-md">
-                                            <input type="text" class="form-control" data-option="{{ $code }}" maxlength="500" dir="auto"
+                                            <input type="text" class="form-control" data-option="{{ $code }}" maxlength="500" lang="{{ $code }}" dir="auto"
                                                 placeholder="{{ $languageName($code) }}" aria-label="Answer {{ $i + 1 }} in {{ $languageName($code) }}">
                                         </div>
                                     @endforeach
@@ -419,7 +598,7 @@
                             @foreach ($languages as $code)
                                 <div class="col-md">
                                     <label class="form-label fw-semibold" for="explanation_{{ $code }}">{{ $languageName($code) }} explanation</label>
-                                    <textarea class="form-control" id="explanation_{{ $code }}" rows="2" maxlength="2000" dir="auto"></textarea>
+                                    <textarea class="form-control" id="explanation_{{ $code }}" rows="2" maxlength="2000" lang="{{ $code }}" dir="auto"></textarea>
                                 </div>
                             @endforeach
                         </div>
@@ -467,8 +646,82 @@
             if (await ask(question)) saveChange(url, 'PATCH');
         }
 
+        // ---------- Sources ----------
+        function openSource(button) {
+            // importNode and not cloneNode: jQuery cannot work with nodes that still belong to the template
+            const source = document.importNode(document.getElementById(button.dataset.source).content, true);
+            const header = source.querySelector('header');
+            header.remove();
+
+            $('#sourceHeading').text(header.dataset.label);
+            $('#sourcePlace').empty().append(header.childNodes);
+            $('#sourceBody').empty().append(source).scrollTop(0);
+            $('#sourceRemove').attr({ 'data-url': header.dataset.remove, 'data-question': header.dataset.question });
+            bootstrap.Modal.getOrCreateInstance('#sourceModal').show();
+        }
+
+        // Google Translate in the browser, the same way as on the website. Only shown, never saved.
+        const translations = new Map();
+
+        /** Pieces of at most 400 characters, cut at the end of a sentence or at least of a word. */
+        function textPieces(text) {
+            const pieces = [];
+            while (text.length > 400) {
+                let cut = text.lastIndexOf('. ', 400);
+                if (cut <= 0) cut = text.lastIndexOf(' ', 400);
+                if (cut <= 0) cut = 399;
+                pieces.push(text.slice(0, cut + 1).trim());
+                text = text.slice(cut + 1).trim();
+            }
+            return text ? [...pieces, text] : pieces;
+        }
+
+        async function googleTranslate(text, from, to) {
+            const key = `${from}:${to}:${text}`;
+            if (!translations.has(key)) {
+                const pieces = await Promise.all(textPieces(text).map(async (piece) => {
+                    const query = new URLSearchParams({ client: 'gtx', sl: from, tl: to, dt: 't', q: piece });
+                    const response = await fetch(`https://translate.googleapis.com/translate_a/single?${query}`, { referrerPolicy: 'no-referrer' });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    return (await response.json())[0].map((part) => part[0]).join('');
+                }));
+                translations.set(key, pieces.join(' '));
+            }
+            return translations.get(key);
+        }
+
+        async function translateHadith(button) {
+            const body = button.closest('.modal-body');
+            const target = $('[data-translated]', body);
+            const source = body.querySelector('.source-part [lang=en]') || body.querySelector('.source-part .arabic');
+            const lang = button.dataset.translate;
+
+            $('[data-translate]', body).attr('aria-pressed', 'false').removeClass('active');
+            $(button).attr('aria-pressed', 'true').addClass('active');
+            target.html('<p class="text-muted mb-0">Translating...</p>');
+
+            const text = await googleTranslate(source.textContent.trim(), source.lang, lang).catch(() => null);
+            if (!button.classList.contains('active')) return; // another language was chosen meanwhile
+
+            target.empty();
+            if (text) {
+                $('<p class="mb-1">').attr('lang', lang).text(text).appendTo(target);
+                $('<small class="text-muted">').text('Translated by Google. It can contain mistakes and is not saved.').appendTo(target);
+            } else {
+                $(button).attr('aria-pressed', 'false').removeClass('active');
+                toastr.error('Google Translate did not answer. Please try again.');
+            }
+        }
+
+        // The question comes when this dialog is closed, so that there are never two on top of each other
+        function removeSource(button) {
+            $('#sourceModal').one('hidden.bs.modal', () => removeItem(button));
+            bootstrap.Modal.getInstance('#sourceModal').hide();
+        }
+
         // ---------- Lesson ----------
         ClassicEditor.create(document.getElementById('notes'), {
+            language: { ui: 'en', content: '{{ $lang }}' },
             toolbar: ['heading', '|', 'bold', 'italic', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'link', 'insertTable', '|', 'undo', 'redo'],
             heading: {
                 options: [
@@ -489,8 +742,8 @@
             const row = $(`
                 <div class="d-flex gap-2 mb-2" data-key-note>
                     <div class="flex-grow-1">
-                        <input type="text" class="form-control mb-1" data-part="title" maxlength="255" dir="auto" placeholder="Key point" aria-label="Key point">
-                        <textarea class="form-control" data-part="desc" rows="2" maxlength="2000" dir="auto" placeholder="Explanation" aria-label="Explanation"></textarea>
+                        <input type="text" class="form-control mb-1" data-part="title" maxlength="255" lang="{{ $lang }}" dir="auto" placeholder="Key point" aria-label="Key point">
+                        <textarea class="form-control" data-part="desc" rows="2" maxlength="2000" lang="{{ $lang }}" dir="auto" placeholder="Explanation" aria-label="Explanation"></textarea>
                     </div>
                     <button type="button" class="btn btn-link text-danger px-2" aria-label="Remove key point"><i class="ti ti-trash"></i></button>
                 </div>`);
