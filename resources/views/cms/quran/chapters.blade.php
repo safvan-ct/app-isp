@@ -8,7 +8,7 @@
         ['Chapters with missing verses', $stats['incomplete']],
         ['Visible to visitors', $stats['active'], ['url' => route('cms.quran-chapters.index', array_filter(['status' => 'active', 'per_page' => $chapters->perPage()] + $filters)), 'visible' => true]],
     ];
-    $confirm = $stats['total'] ? 'Import the chapters again? Arabic and English names that were edited here are replaced.' : '';
+    $confirm = $stats['total'] ? 'Arabic and English names that were edited here are replaced.' : '';
 @endphp
 
 @section('content')

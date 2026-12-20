@@ -15,11 +15,6 @@
 
 @push('styles')
     <style>
-        .lesson-editor {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
         .lesson-editor .nav-tabs .nav-link {
             font-weight: 600;
             color: var(--desert-muted);
@@ -93,15 +88,11 @@
 @endpush
 
 @section('content')
-    <div class="lesson-editor">
-        <x-cms.page-header :title="$title" :breadcrumb="[
-            ['label' => 'Courses', 'link' => route('cms.courses.index')],
-            ['label' => $course->displayTitle(), 'link' => route('cms.courses.show', $course)],
-            ['label' => $chapter->displayTitle()],
-        ]" />
+    <div class="list-page lesson-editor">
+        <x-cms.list-head :title="$title" :path="['Courses' => route('cms.courses.index'), $course->displayTitle() => route('cms.courses.show', $course)]" />
 
         {{-- Online or not, for each language --}}
-        <div class="editor-card">
+        <div class="editor-card mt-3">
             @foreach ($languages as $code)
                 @php
                     $state = $lesson->state($code);
@@ -122,7 +113,7 @@
                                 onclick="saveChange('{{ route('cms.lessons.languages.unpublish', [$lesson, $code]) }}', 'PATCH')">Take offline</button>
                         @elseif ($state === LmsLessonState::REVIEW)
                             <button type="button" class="btn btn-sm btn-primary"
-                                onclick="publish('{{ route('cms.lessons.languages.publish', [$lesson, $code]) }}')">Publish {{ $languageName($code) }}</button>
+                                onclick="publish('{{ route('cms.lessons.languages.publish', [$lesson, $code]) }}', '{{ $languageName($code) }}')">Publish {{ $languageName($code) }}</button>
                         @endif
                     @endcan
                 </div>
@@ -462,12 +453,18 @@
             if (hasUnsavedText) event.preventDefault();
         });
 
-        function publish(url) {
+        async function publish(url, language) {
             if (hasUnsavedText) {
                 toastr.error('Please save your changes first.');
                 return;
             }
-            if (confirm('Did you read the lesson, its references and its quiz? Visitors will see them.')) saveChange(url, 'PATCH');
+
+            const question = {
+                title: `Publish ${language}?`,
+                text: 'Visitors will see the lesson, its references and its quiz. Please publish only after you have read all of it.',
+                button: `Publish ${language}`,
+            };
+            if (await ask(question)) saveChange(url, 'PATCH');
         }
 
         // ---------- Lesson ----------

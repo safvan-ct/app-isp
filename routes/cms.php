@@ -117,8 +117,7 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     Route::resource('courses', LmsCourseController::class)->only('index', 'show', 'store', 'update');
 
     // Course Translations
-    Route::get('course-translations/dataTable', [LmsCourseTranslationController::class, 'dataTable'])->name('course-translations.dataTable');
-    Route::get('course-translations/{course_id}/{translation?}', [LmsCourseTranslationController::class, 'index'])->name('course-translations.index');
+    Route::get('course-translations/{course_id}', [LmsCourseTranslationController::class, 'index'])->name('course-translations.index');
     Route::patch('course-translations/status/{course_translation}', [LmsCourseTranslationController::class, 'status'])->name('course-translations.status');
     Route::resource('course-translations', LmsCourseTranslationController::class)->only('store', 'update');
 

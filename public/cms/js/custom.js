@@ -73,9 +73,60 @@ function storeData(data, url, method, table = "dataTable") {
     });
 }
 
+/**
+ * Ask before something happens, in place of the confirm() box of the browser.
+ *
+ *     if (await ask({ title: "Publish English?", text: "Visitors will see it.", button: "Publish" })) ...
+ *
+ * danger: true makes the button red, for a step that cannot be undone. Cancel, Escape and a click beside the dialog mean no.
+ */
+function ask({ title = "Are you sure?", text = "", button = "Continue", danger = false }) {
+    const dialog = $(`
+        <div class="modal fade" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askText">
+            <div class="modal-dialog modal-dialog-centered" style="max-width: 440px">
+                <div class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-body p-4">
+                        <h4 class="fw-bold text-dark mb-2" id="askTitle"></h4>
+                        <p class="text-muted mb-4" id="askText"></p>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn rounded-3 px-4" data-yes></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>`);
+    const yes = dialog.find("[data-yes]");
+    let answer = false;
+
+    // As text, because a question can contain a title that somebody typed
+    dialog.find("#askTitle").text(title);
+    dialog.find("#askText").text(text).toggleClass("d-none", !text);
+    yes.text(button).addClass(danger ? "btn-danger" : "btn-primary");
+
+    return new Promise((resolve) => {
+        const modal = new bootstrap.Modal(dialog.appendTo("body")[0]);
+
+        yes.on("click", () => {
+            answer = true;
+            modal.hide();
+        });
+        dialog.on("shown.bs.modal", () => {
+            if (answer) return modal.hide(); // a click while the dialog was still sliding in
+            (danger ? dialog.find("[data-bs-dismiss]") : yes).trigger("focus");
+        });
+        dialog.on("hidden.bs.modal", () => {
+            modal.dispose();
+            dialog.remove();
+            resolve(answer);
+        });
+        modal.show();
+    });
+}
+
 // Data Delete
 async function deleteItem(url, token, table = "dataTable") {
-    if (!confirm("Are you sure you want to delete this item?")) return;
+    if (!(await ask({ title: "Delete this item?", text: "This cannot be undone.", button: "Delete", danger: true }))) return;
 
     showLoader();
     toastr.clear();
@@ -325,8 +376,8 @@ function toggleRow(input, url, token) {
  * data-import: the endpoint. data-choice: what to import (JSON). data-after: the page that opens next.
  * data-confirm: a question to ask first (optional).
  */
-function runImport(button) {
-    if (button.dataset.confirm && !confirm(button.dataset.confirm)) return;
+async function runImport(button) {
+    if (button.dataset.confirm && !(await ask({ title: button.textContent.trim() + "?", text: button.dataset.confirm, button: "Import" }))) return;
 
     const text = button.textContent;
     const next = () => (location.href = button.dataset.after);
@@ -733,6 +784,8 @@ function moveItem(button, step) {
 }
 
 // Asks data-question, deletes data-url and loads the page again
-function removeItem(button) {
-    if (confirm(button.dataset.question)) saveChange(button.dataset.url, "DELETE");
+async function removeItem(button) {
+    const word = button.textContent.trim(); // "Delete" or "Remove"
+
+    if (await ask({ title: button.dataset.question, text: "This cannot be undone.", button: word, danger: true })) saveChange(button.dataset.url, "DELETE");
 }

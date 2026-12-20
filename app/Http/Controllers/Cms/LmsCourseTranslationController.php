@@ -7,12 +7,10 @@ use App\Models\LmsCourseTranslation;
 use App\Repository\Lms\LmsCourseTranslationInterface;
 use Exception;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
-use Yajra\DataTables\Facades\DataTables;
 
 class LmsCourseTranslationController extends Controller implements HasMiddleware
 {
@@ -23,29 +21,19 @@ class LmsCourseTranslationController extends Controller implements HasMiddleware
     public static function middleware(): array
     {
         return [
-            new Middleware(PermissionMiddleware::using('view courses'), only: ['index', 'dataTable']),
+            new Middleware(PermissionMiddleware::using('view courses'), only: ['index']),
             new Middleware(PermissionMiddleware::using('store courses'), only: ['store']),
             new Middleware(PermissionMiddleware::using('update courses'), only: ['update']),
             new Middleware(PermissionMiddleware::using('active courses'), only: ['status']),
         ];
     }
 
-    public function index(string | int $course_id, ?string $translation = null): View
+    public function index(string | int $course_id): View
     {
         $course      = $this->courseTranslationRepository->getCourse($course_id);
-        $transl      = $translation ? $this->courseTranslationRepository->find($translation) : null;
         $instructors = $this->courseTranslationRepository->getInstructors();
 
-        return view('cms.lms.translations', compact('course', 'transl', 'instructors'));
-    }
-
-    public function dataTable(Request $request): JsonResponse
-    {
-        $query = $this->courseTranslationRepository->dataTable($request->course_id);
-
-        return DataTables::of($query)
-            ->rawColumns(['objectives', 'desc', 'key_points'])
-            ->make(true);
+        return view('cms.lms.translations', compact('course', 'instructors'));
     }
 
     public function store(StoreRequest $request): JsonResponse

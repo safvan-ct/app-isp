@@ -1,316 +1,250 @@
 @extends('layouts.cms')
 
+@php
+    $languages = config('app.languages');
+    // The languages of the lessons first
+    $codes = array_unique([...config('app.lesson_languages'), ...array_keys($languages)]);
+    $written = $course->allTranslations->keyBy('lang');
+    $coursePage = route('cms.courses.show', $course);
+@endphp
+
 @push('styles')
     <style>
-        .ck-editor__editable_inline {
+        .cms-list .description-text {
+            max-width: 60ch;
+            margin-top: 0.15rem;
+        }
+
+        .cms-list .description-edit {
+            width: 110px;
+            text-align: right;
+        }
+
+        .key-point {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+            gap: 0.5rem;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        #descriptionModal .ck-editor__editable_inline {
             min-height: 150px;
         }
+
         .ck.ck-balloon-panel,
         .ck.ck-dropdown__panel {
             z-index: 1060 !important;
+        }
+
+        @media (max-width: 767.98px) {
+            .cms-list tbody td.description-edit {
+                display: block;
+                grid-column: 3;
+                grid-row: 1;
+            }
+
+            .key-point {
+                grid-template-columns: minmax(0, 1fr) auto;
+            }
+
+            .key-point textarea {
+                grid-column: 1 / 3;
+                grid-row: 2;
+            }
         }
     </style>
 @endpush
 
 @section('content')
-    <x-cms.page-header title="Course Description" :breadcrumb="[['label' => 'Courses', 'link' => route('cms.courses.index')], ['label' => $course->displayTitle(), 'link' => route('cms.courses.show', $course)], ['label' => 'Description']]" />
-
-    <div class="row">
-        <div class="col-sm-12">
-            <div class="card">
-                <div class="card-body">
-                    <x-cms.alert type="success" />
-                    <x-cms.table :headers="['#', 'Lang', 'Title', 'Duration (weeks)', 'Status', 'Actions']" />
-                </div>
-            </div>
+    <div class="list-page">
+        <div class="mb-3">
+            <x-cms.list-head title="Course description" :path="['Courses' => route('cms.courses.index'), $course->displayTitle() => $coursePage]" />
         </div>
+
+        <x-cms.list :pager="false">
+            <x-slot:head>
+                <th style="width: 130px">Language</th>
+                <th>Title and description</th>
+                <th>Duration</th>
+                <th>Instructor</th>
+                <th class="switch">Visible</th>
+                <th><span class="visually-hidden">Edit</span></th>
+            </x-slot:head>
+
+            @foreach ($codes as $code)
+                @php
+                    $text = $written->get($code);
+                    $language = $languages[$code];
+                @endphp
+                <tr>
+                    <td class="fw-semibold">{{ $language }}</td>
+                    <td class="main">
+                        <div class="row-meta d-md-none">{{ $language }}</div>
+                        @if ($text)
+                            <div class="row-title" dir="auto">{{ $text->title }}</div>
+                            <div class="row-meta description-text" dir="auto">{{ $text->desc ? Str::limit(strip_tags($text->desc), 140) : 'No description' }}</div>
+                        @else
+                            <span class="text-muted">Not written</span>
+                        @endif
+                    </td>
+                    <td class="text-nowrap">{{ $text?->duration ? $text->duration . ' ' . Str::plural('week', (int) $text->duration) : '–' }}</td>
+                    <td>{{ $text?->author?->name ?? '–' }}</td>
+                    <td class="switch">
+                        @if ($text)
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" aria-label="Visible: {{ $language }}" @checked($text->status)
+                                    @cannot('active courses') disabled @endcannot
+                                    onchange="toggleRow(this, '{{ route('cms.course-translations.status', $text) }}', csrfToken)">
+                            </div>
+                        @endif
+                    </td>
+                    <td class="description-edit">
+                        @if ($text && Auth::user()->can('update courses'))
+                            <button type="button" class="btn btn-sm btn-outline-primary" aria-label="Edit {{ $language }}"
+                                onclick="openDescription({{ Js::from([
+                                    'heading' => "Edit {$language}",
+                                    'url' => route('cms.course-translations.update', $text),
+                                    'method' => 'PUT',
+                                    'text' => $text->only(['lang', 'title', 'desc', 'objectives', 'key_points', 'duration', 'author_id']),
+                                ]) }})">Edit</button>
+                        @elseif (!$text && Auth::user()->can('store courses'))
+                            <button type="button" class="btn btn-sm btn-primary" aria-label="Add {{ $language }}"
+                                onclick="openDescription({{ Js::from([
+                                    'heading' => "Add {$language}",
+                                    'url' => route('cms.course-translations.store'),
+                                    'method' => 'POST',
+                                    // Both are the same in every language as a rule
+                                    'text' => ['lang' => $code, 'duration' => $written->first()?->duration, 'author_id' => $written->first()?->author_id],
+                                ]) }})">Add</button>
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+        </x-cms.list>
     </div>
 
-    <x-cms.modal size="modal-lg">
-        <input type="hidden" id="edit_id">
-        <input type="hidden" id="course_id" value="{{ $course->id }}">
+    @canany(['store courses', 'update courses'])
+        <div class="modal fade" id="descriptionModal" tabindex="-1" aria-labelledby="descriptionHeading" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <form id="descriptionForm" class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header border-0 pb-0 pt-4 px-4">
+                        <h4 class="modal-title fw-bold text-dark" id="descriptionHeading"></h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
 
-        <div class="row">
-            <div class="col-md-6 form-group mb-3">
-                <label for="lang">Language <span class="text-danger">*</span></label>
-                <select id="lang" class="form-control">
-                    @foreach (config('app.languages') as $code => $language)
-                        <option value="{{ $code }}" @selected($code === 'en')>{{ $language }}</option>
-                    @endforeach
-                </select>
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="title">Title</label>
+                            <input type="text" class="form-control" id="title" maxlength="191" dir="auto" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold" for="author_id">Instructor</label>
+                                <select class="form-select" id="author_id">
+                                    <option value="">None</option>
+                                    @foreach ($instructors as $instructor)
+                                        <option value="{{ $instructor->id }}">{{ $instructor->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold" for="duration">Duration in weeks</label>
+                                <input type="number" class="form-control" id="duration" min="0">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="desc">Description</label>
+                            <textarea class="form-control" id="desc" rows="3" dir="auto"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="objectives">What students learn</label>
+                            <textarea class="form-control" id="objectives"></textarea>
+                        </div>
+
+                        <div class="form-label fw-semibold">Key points</div>
+                        <div id="keyPoints"></div>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="addKeyPoint()">Add key point</button>
+
+                        <template id="keyPointRow">
+                            <div class="key-point">
+                                <input type="text" class="form-control" placeholder="Topic" aria-label="Topic" dir="auto">
+                                <textarea class="form-control" rows="1" placeholder="Description" aria-label="Description" dir="auto"></textarea>
+                                <button type="button" class="btn btn-link text-danger px-2" aria-label="Remove key point" onclick="this.parentElement.remove()">
+                                    <i class="ti ti-trash"></i>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                        <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary rounded-3 px-4">Save</button>
+                    </div>
+                </form>
             </div>
-
-            <div class="col-md-6 form-group mb-3">
-                <label for="title">Title <span class="text-danger">*</span></label>
-                <input type="text" id="title" class="form-control" placeholder="Course Title">
-            </div>
         </div>
-
-        <div class="row">
-            <div class="col-md-6 form-group mb-3">
-                <label for="author_id">Instructor / Author</label>
-                <select id="author_id" class="form-control">
-                    <option value="">Select Instructor (Optional)</option>
-                    @foreach ($instructors as $instructor)
-                        <option value="{{ $instructor->id }}">{{ $instructor->name }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="col-md-6 form-group mb-3">
-                <label for="duration">Duration (in weeks)</label>
-                <input type="number" id="duration" class="form-control" placeholder="e.g. 120" min="0">
-            </div>
-        </div>
-
-        <div class="form-group mb-3">
-            <label for="desc">Description</label>
-            <textarea id="desc" class="form-control" rows="3" placeholder="Course Description"></textarea>
-        </div>
-
-        <div class="form-group mb-3">
-            <label for="objectives" class="form-label fw-bold">Objectives (Rich Text)</label>
-            <textarea id="objectives" class="form-control"></textarea>
-        </div>
-
-        <div class="form-group mb-3">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <label class="form-label mb-0 fw-bold">Key Points (Topics & Descriptions)</label>
-                <button type="button" class="btn btn-sm btn-outline-primary" onclick="addKeyPointRow()">
-                    <i class="fa fa-plus"></i> Add More
-                </button>
-            </div>
-            <div id="key_points_container"></div>
-        </div>
-
-        <div class="d-flex justify-content-end">
-            <x-cms.button class="btn btn-primary" onclick="createUpdatePost()">Save</x-cms.button>
-        </div>
-    </x-cms.modal>
+    @endcanany
 @endsection
 
-@push('scripts')
-    <script src="https://cdn.ckeditor.com/ckeditor5/40.0.0/classic/ckeditor.js"></script>
+@canany(['store courses', 'update courses'])
+    @push('scripts')
+        <script src="https://cdn.ckeditor.com/ckeditor5/40.0.0/classic/ckeditor.js"></script>
+        <script>
+            let descriptionTarget = {};
+            let objectivesEditor = null;
 
-    <script>
-        let objectivesEditor = null;
+            // Without the editor (its server cannot be reached) the plain text field still works.
+            if (window.ClassicEditor) {
+                ClassicEditor
+                    .create(document.getElementById('objectives'), {
+                        toolbar: ['heading', '|', 'bold', 'italic', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'undo', 'redo']
+                    })
+                    .then((editor) => (objectivesEditor = editor))
+                    .catch(console.error);
+            }
 
-        $(document).ready(function() {
-            ClassicEditor
-                .create(document.querySelector('#objectives'), {
-                    toolbar: [
-                        'heading', '|',
-                        'bold', 'italic', 'link', '|',
-                        'bulletedList', 'numberedList', 'blockQuote', '|',
-                        'undo', 'redo'
-                    ]
-                })
-                .then(editor => {
-                    objectivesEditor = editor;
-                })
-                .catch(error => {
-                    console.error('CKEditor initialization error:', error);
+            function addKeyPoint(point = {}) {
+                const row = document.getElementById('keyPointRow').content.firstElementChild.cloneNode(true);
+                row.querySelector('input').value = point.topic || '';
+                row.querySelector('textarea').value = point.desc || point.description || '';
+                document.getElementById('keyPoints').append(row);
+            }
+
+            function openDescription({ heading, url, method, text }) {
+                descriptionTarget = { url, method, lang: text.lang };
+
+                $('#descriptionHeading').text(heading);
+                ['title', 'desc', 'duration', 'author_id'].forEach((field) => $(`#${field}`).val(text[field] ?? ''));
+                objectivesEditor ? objectivesEditor.setData(text.objectives || '') : $('#objectives').val(text.objectives || '');
+
+                $('#keyPoints').empty();
+                (text.key_points || []).forEach(addKeyPoint);
+
+                bootstrap.Modal.getOrCreateInstance('#descriptionModal').show();
+            }
+
+            $('#descriptionForm').on('submit', function(event) {
+                event.preventDefault();
+
+                const points = $('.key-point', this).get()
+                    .map((row) => ({ topic: row.querySelector('input').value.trim(), desc: row.querySelector('textarea').value.trim() }))
+                    .filter((point) => point.topic || point.desc);
+
+                saveChange(descriptionTarget.url, descriptionTarget.method, {
+                    course_id: @json($course->id),
+                    lang: descriptionTarget.lang,
+                    title: $('#title').val().trim(),
+                    author_id: $('#author_id').val() || null,
+                    duration: $('#duration').val() || null,
+                    desc: $('#desc').val(),
+                    objectives: objectivesEditor ? objectivesEditor.getData() : $('#objectives').val(),
+                    key_points: points,
                 });
-
-            $('#dataTable').DataTable({
-                pageLength: 10,
-                processing: true,
-                serverSide: true,
-                ajax: {
-                    url: "{{ route('cms.course-translations.dataTable') }}",
-                    data: function(d) {
-                        d.course_id = "{{ $course->id }}";
-                    }
-                },
-                columns: [
-                    {
-                        data: 'id',
-                        name: 'id'
-                    },
-                    {
-                        data: 'lang',
-                        name: 'lang'
-                    },
-                    {
-                        data: 'title',
-                        name: 'title'
-                    },
-                    {
-                        data: 'duration',
-                        name: 'duration',
-                        render: function(data) {
-                            return data ? data + ' weeks' : '-';
-                        }
-                    },
-                    {
-                        data: 'status',
-                        name: 'status',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            let label = data ? 'Active' : 'Inactive';
-                            let text = data ? 'text-success' : 'text-danger';
-                            let url = "{{ route('cms.course-translations.status', ':id') }}".replace(':id', row.id);
-                            return `<button onclick="toggleActive('${url}')" class="${text} btn btn-link">${label}</button>`;
-                        }
-                    },
-                    {
-                        data: null,
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            window['rowData' + row.id] = row;
-                            return `<button onclick="createUpdate(${row.id})" class="btn btn-link">Edit</button>`;
-                        }
-                    },
-                ],
-                columnDefs: [{
-                    targets: '_all',
-                    className: 'text-center'
-                }],
-                initComplete: function() {
-                    $('#dataTable_filter')
-                        .addClass('d-flex align-items-center justify-content-end')
-                        .append('<button type="button" onclick="createUpdate(0)" class="btn btn-primary btn-sm ms-2"><i class="fa fa-plus"></i> Add Translation</button>');
-                }
             });
-        });
-
-        function addKeyPointRow(topic = '', desc = '') {
-            const rowId = 'kp_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-            const safeTopic = $('<div>').text(topic).html();
-            const safeDesc = $('<div>').text(desc).html();
-
-            const html = `
-                <div class="card card-body bg-light mb-2 p-2 border key-point-row" id="${rowId}">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="badge bg-secondary">Key Point</span>
-                        <button type="button" class="btn btn-sm btn-link text-danger p-0" onclick="$('#${rowId}').remove()">
-                            <i class="fa fa-trash"></i> Remove
-                        </button>
-                    </div>
-                    <div class="row g-2">
-                        <div class="col-md-5">
-                            <input type="text" class="form-control form-control-sm key-point-topic" placeholder="Topic title" value="${safeTopic}">
-                        </div>
-                        <div class="col-md-7">
-                            <textarea class="form-control form-control-sm key-point-desc" rows="2" placeholder="Topic description">${safeDesc}</textarea>
-                        </div>
-                    </div>
-                </div>
-            `;
-            $('#key_points_container').append(html);
-        }
-
-        function decodeHtml(html) {
-            if (!html) return '';
-            const txt = document.createElement('textarea');
-            txt.innerHTML = html;
-            let decoded = txt.value;
-            if (decoded.includes('&lt;') && decoded.includes('&gt;')) {
-                txt.innerHTML = decoded;
-                decoded = txt.value;
-            }
-            return decoded;
-        }
-
-        function createUpdate(id) {
-            toastr.clear();
-            const isCreate = id === 0;
-
-            $('.createUpdate').modal('show');
-            $('.modal-title').text(isCreate ? 'Add Translation' : 'Update Translation');
-            $('.create').toggleClass('d-none', !isCreate);
-
-            $('#edit_id').val(isCreate ? '' : id);
-
-            if (isCreate) {
-                $('#lang').val('en');
-                $('#title').val('');
-                $('#author_id').val('');
-                $('#duration').val('');
-                $('#desc').val('');
-
-                if (objectivesEditor) {
-                    objectivesEditor.setData('');
-                } else {
-                    $('#objectives').val('');
-                }
-
-                $('#key_points_container').empty();
-                addKeyPointRow();
-            } else {
-                let row = window['rowData' + id];
-                if (row) {
-                    $('#lang').val(row.lang);
-                    $('#title').val(row.title);
-                    $('#author_id').val(row.author_id ?? '');
-                    $('#duration').val(row.duration ?? '');
-                    $('#desc').val(row.desc ?? '');
-
-                    const objContent = decodeHtml(row.objectives ?? '');
-                    if (objectivesEditor) {
-                        objectivesEditor.setData(objContent);
-                    } else {
-                        $('#objectives').val(objContent);
-                    }
-
-                    $('#key_points_container').empty();
-                    let kps = row.key_points;
-                    if (typeof kps === 'string') {
-                        try { kps = JSON.parse(kps); } catch (e) { kps = []; }
-                    }
-                    if (Array.isArray(kps) && kps.length > 0) {
-                        kps.forEach(function(kp) {
-                            addKeyPointRow(kp.topic ?? '', kp.desc ?? kp.description ?? '');
-                        });
-                    } else {
-                        addKeyPointRow();
-                    }
-                }
-            }
-        }
-
-        function createUpdatePost() {
-            const keyPoints = [];
-            $('#key_points_container .key-point-row').each(function() {
-                const topic = $(this).find('.key-point-topic').val().trim();
-                const desc = $(this).find('.key-point-desc').val().trim();
-                if (topic || desc) {
-                    keyPoints.push({ topic: topic, desc: desc });
-                }
-            });
-
-            const objectivesContent = objectivesEditor ? objectivesEditor.getData() : $('#objectives').val();
-
-            const data = {
-                _token: "{{ csrf_token() }}",
-                id: $('#edit_id').val(),
-                course_id: $('#course_id').val(),
-                lang: $('#lang').val(),
-                title: $('#title').val(),
-                author_id: $('#author_id').val() || null,
-                duration: $('#duration').val() || null,
-                desc: $('#desc').val(),
-                objectives: objectivesContent,
-                key_points: keyPoints,
-            };
-
-            if (!data.title.trim()) {
-                toastr.error('Please fill Title field');
-                return;
-            }
-
-            let url = "{{ route('cms.course-translations.store') }}";
-            let method = "POST";
-
-            if (data.id) {
-                url = "{{ route('cms.course-translations.update', ':id') }}".replace(':id', data.id);
-                method = "PUT";
-            }
-
-            storeData(data, url, method);
-        }
-    </script>
-@endpush
+        </script>
+    @endpush
+@endcanany

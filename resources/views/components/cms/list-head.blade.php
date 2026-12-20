@@ -1,12 +1,17 @@
 {{--
-    Top of the Quran and Hadith list screens: title, buttons (slot "actions") and stats.
+    Top of the Quran, Hadith and LMS screens: title, buttons (slot "actions") and stats.
+
+    path: [label => link] of the screens above this one, shown over the title. The last one is the back arrow on phones.
 
     stats: [[label, number, what a click does (optional)]]. A click is ['filter' => [name, value]] for a list that is
     fully on the page (see filterRows() in custom.js), or ['url' => ...]. "visible" marks the number that follows the switches.
 --}}
-@props(['title', 'stats'])
+@props(['title', 'stats' => [], 'path' => []])
 
 @section('title', $title)
+@if ($path)
+    @section('back', end($path))
+@endif
 
 @push('styles')
     <style>
@@ -21,6 +26,20 @@
             line-height: 1.3;
             color: var(--desert-night);
             margin: 0;
+        }
+
+        .list-path {
+            margin-bottom: 0.25rem;
+            color: var(--desert-muted);
+            font-weight: 500;
+        }
+
+        .list-path a {
+            color: var(--desert-terracotta-dark);
+        }
+
+        .list-path a:hover {
+            text-decoration: underline;
         }
 
         .list-stats {
@@ -56,6 +75,13 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* The top bar of the app shows the title and a back arrow */
+        @media (max-width: 1024px) {
+            .list-path {
+                display: none;
+            }
+        }
+
         @media (max-width: 767.98px) {
             .list-stats {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -70,10 +96,20 @@
 @endpush
 
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-    <h1>{{ $title }}</h1>
+    <div>
+        @if ($path)
+            <nav class="list-path" aria-label="Path">
+                @foreach ($path as $label => $link)
+                    <a href="{{ $link }}">{{ $label }}</a> <span aria-hidden="true">/</span>
+                @endforeach
+            </nav>
+        @endif
+        <h1>{{ $title }}</h1>
+    </div>
     <div class="d-flex flex-wrap gap-2">{{ $actions ?? '' }}</div>
 </div>
 
+@if ($stats)
 <div class="list-stats">
     @foreach ($stats as $stat)
         @php
@@ -90,3 +126,4 @@
         @endif
     @endforeach
 </div>
+@endif

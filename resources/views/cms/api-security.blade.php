@@ -150,8 +150,14 @@
 
 @push('scripts')
     <script>
-        function blockIp(ip) {
-            if (confirm(`Block ${ip}? The website then shows no content to anyone who uses this address. A mosque, a school or a mobile network can share one address.`)) {
+        async function blockIp(ip) {
+            const question = {
+                title: `Block ${ip}?`,
+                text: 'The website then shows no content to anyone who uses this address. A mosque, a school or a mobile network can share one address.',
+                button: 'Block',
+                danger: true,
+            };
+            if (await ask(question)) {
                 changeBlock("{{ route('cms.api-security.store') }}", "POST", { ip });
             }
         }

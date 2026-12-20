@@ -4,10 +4,12 @@
     pages: the paginator when the server pages the list, with form = id of its filter form. Without it the browser pages
     the rows (<tr data-row>), see filterRows() in public/cms/js/custom.js.
 
+    :pager="false" is for a short list that always shows all its rows.
+
     Cells: "main" (name), "num" (numbers), "step" (next step), "switch", "menu". On a phone a row becomes a block:
     only main, step, switch and menu stay, so repeat what matters in a .row-meta line inside main.
 --}}
-@props(['isEmpty' => false, 'pages' => null, 'form' => null])
+@props(['isEmpty' => false, 'pages' => null, 'form' => null, 'pager' => true])
 
 @once
     @push('styles')
@@ -229,6 +231,7 @@
             <tbody>{{ $slot }}</tbody>
         </table>
 
+        @if ($pager)
         <div class="d-none text-center border-top px-3 py-5" data-no-match>
             <p class="mb-2">Nothing matches here.</p>
             <button type="button" class="btn btn-sm btn-outline-primary" onclick="clearRowFilters()">Show all</button>
@@ -274,5 +277,6 @@
                 </ul>
             </nav>
         </div>
+        @endif
     @endif
 </section>
