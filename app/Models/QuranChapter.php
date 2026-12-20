@@ -39,6 +39,12 @@ class QuranChapter extends Model
             ->active();
     }
 
+    /** For the CMS, such as "Al-Baqara" */
+    public function displayName(): string
+    {
+        return $this->translations->firstWhere('lang', 'en')?->name ?? $this->name;
+    }
+
     // --------------------
     // Verses
     // --------------------

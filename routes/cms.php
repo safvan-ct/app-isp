@@ -3,9 +3,7 @@ use App\Http\Controllers\Cms\ApiSecurityController;
 use App\Http\Controllers\Cms\CourseController;
 use App\Http\Controllers\Cms\CourseTranslationController;
 use App\Http\Controllers\Cms\ChapterController;
-use App\Http\Controllers\Cms\ChapterTranslationController;
 use App\Http\Controllers\Cms\LessonController;
-use App\Http\Controllers\Cms\LessonTranslationController;
 use App\Http\Controllers\Cms\LessonDetailController;
 use App\Http\Controllers\Cms\CmsAuthController;
 use App\Http\Controllers\Cms\DashboardController;
@@ -112,11 +110,11 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     // API Security
     Route::resource('api-security', ApiSecurityController::class)->only('index', 'store', 'destroy')->parameters(['api-security' => 'api_blocked_ip']);
 
-    // Courses
-    Route::get('courses/dataTable', [CourseController::class, 'dataTable'])->name('courses.dataTable');
+    // Courses (show = the outline with chapters and lessons)
     Route::patch('courses/status/{course}', [CourseController::class, 'status'])->name('courses.status');
+    Route::post('courses/import', [CourseController::class, 'import'])->name('courses.import');
     Route::post('courses/sort', [CourseController::class, 'sort'])->name('courses.sort');
-    Route::resource('courses', CourseController::class)->only('index', 'store', 'update');
+    Route::resource('courses', CourseController::class)->only('index', 'show', 'store', 'update');
 
     // Course Translations
     Route::get('course-translations/dataTable', [CourseTranslationController::class, 'dataTable'])->name('course-translations.dataTable');
@@ -125,63 +123,40 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     Route::resource('course-translations', CourseTranslationController::class)->only('store', 'update');
 
     // Chapters
-    Route::get('chapters/dataTable', [ChapterController::class, 'dataTable'])->name('chapters.dataTable');
     Route::get('chapters/{course_id?}', [ChapterController::class, 'index'])->name('chapters.index');
     Route::patch('chapters/status/{chapter}', [ChapterController::class, 'status'])->name('chapters.status');
     Route::post('chapters/sort', [ChapterController::class, 'sort'])->name('chapters.sort');
-    Route::resource('chapters', ChapterController::class)->only('store', 'update');
-
-    // Chapter Translations
-    Route::get('chapter-translations/dataTable', [ChapterTranslationController::class, 'dataTable'])->name('chapter-translations.dataTable');
-    Route::get('chapter-translations/{chapter_id}/{translation?}', [ChapterTranslationController::class, 'index'])->name('chapter-translations.index');
-    Route::patch('chapter-translations/status/{chapter_translation}', [ChapterTranslationController::class, 'status'])->name('chapter-translations.status');
-    Route::resource('chapter-translations', ChapterTranslationController::class)->only('store', 'update');
+    Route::resource('chapters', ChapterController::class)->only('store', 'update', 'destroy');
 
     // Lessons
-    Route::get('lessons/dataTable', [LessonController::class, 'dataTable'])->name('lessons.dataTable');
-    Route::get('lessons/{chapter_id?}', [LessonController::class, 'index'])->name('lessons.index');
     Route::patch('lessons/status/{lesson}', [LessonController::class, 'status'])->name('lessons.status');
     Route::post('lessons/sort', [LessonController::class, 'sort'])->name('lessons.sort');
-    Route::resource('lessons', LessonController::class)->only('store', 'update');
+    Route::resource('lessons', LessonController::class)->only('index', 'store', 'update', 'destroy');
 
-    // Lesson Translations
-    Route::get('lesson-translations/dataTable', [LessonTranslationController::class, 'dataTable'])->name('lesson-translations.dataTable');
-    Route::get('lesson-translations/{lesson_id}/{translation?}', [LessonTranslationController::class, 'index'])->name('lesson-translations.index');
-    Route::patch('lesson-translations/status/{lesson_translation}', [LessonTranslationController::class, 'status'])->name('lesson-translations.status');
-    Route::resource('lesson-translations', LessonTranslationController::class)->only('store', 'update');
+    // Lesson editor
+    Route::controller(LessonDetailController::class)->name('lessons.')->group(function () {
+        Route::get('lessons/search/quran', 'searchQuran')->name('search.quran');
+        Route::get('lessons/search/hadith', 'searchHadith')->name('search.hadith');
+        Route::get('lessons/{lesson}/manage', 'manage')->name('manage');
 
-    // Lesson Details & Content Studio (Contents, References, Quran & Hadith References)
-    Route::get('lessons/{lesson_id}/manage', [LessonDetailController::class, 'manage'])->name('lessons.manage');
-    Route::get('lessons/{lesson}/references-list', [LessonDetailController::class, 'referencesList'])->name('lessons.references.list');
-    Route::get('lessons/hadith-verses/search', [LessonDetailController::class, 'hadithVerses'])->name('lessons.hadith-verses.search');
+        Route::prefix('lessons/{lesson}/languages/{lang}')->whereIn('lang', config('app.lesson_languages'))->name('languages.')->group(function () {
+            Route::put('/', 'saveLanguage')->name('update');
+            Route::patch('publish', 'publish')->name('publish');
+            Route::patch('unpublish', 'unpublish')->name('unpublish');
+        });
 
-    // 1. Lesson Contents
-    Route::get('lessons/{lesson}/contents/dataTable', [LessonDetailController::class, 'contentDataTable'])->name('lessons.contents.dataTable');
-    Route::post('lessons/{lesson}/contents', [LessonDetailController::class, 'storeContent'])->name('lessons.contents.store');
-    Route::put('lessons/{lesson}/contents/{content}', [LessonDetailController::class, 'updateContent'])->name('lessons.contents.update');
-    Route::patch('lessons/{lesson}/contents/{content}/status', [LessonDetailController::class, 'statusContent'])->name('lessons.contents.status');
-    Route::delete('lessons/{lesson}/contents/{content}', [LessonDetailController::class, 'deleteContent'])->name('lessons.contents.destroy');
+        Route::post('lessons/{lesson}/references', 'storeReference')->name('references.store');
+        Route::put('lesson-references/{reference}', 'updateReference')->name('references.update');
+        Route::delete('lesson-references/{reference}', 'destroyReference')->name('references.destroy');
+        Route::post('lesson-references/{reference}/verses', 'storeQuran')->name('verses.store');
+        Route::delete('lesson-verses/{quran}', 'destroyQuran')->name('verses.destroy');
+        Route::post('lesson-references/{reference}/hadiths', 'storeHadith')->name('hadiths.store');
+        Route::delete('lesson-hadiths/{hadith}', 'destroyHadith')->name('hadiths.destroy');
 
-    // 2. Lesson References (General)
-    Route::get('lessons/{lesson}/references/dataTable', [LessonDetailController::class, 'referenceDataTable'])->name('lessons.references.dataTable');
-    Route::post('lessons/{lesson}/references', [LessonDetailController::class, 'storeReference'])->name('lessons.references.store');
-    Route::put('lessons/{lesson}/references/{reference}', [LessonDetailController::class, 'updateReference'])->name('lessons.references.update');
-    Route::patch('lessons/{lesson}/references/{reference}/status', [LessonDetailController::class, 'statusReference'])->name('lessons.references.status');
-    Route::delete('lessons/{lesson}/references/{reference}', [LessonDetailController::class, 'deleteReference'])->name('lessons.references.destroy');
-
-    // 3. Lesson Quran References
-    Route::get('lessons/{lesson}/quran-references/dataTable', [LessonDetailController::class, 'quranDataTable'])->name('lessons.quran-references.dataTable');
-    Route::post('lessons/{lesson}/quran-references', [LessonDetailController::class, 'storeQuran'])->name('lessons.quran-references.store');
-    Route::put('lessons/{lesson}/quran-references/{quran}', [LessonDetailController::class, 'updateQuran'])->name('lessons.quran-references.update');
-    Route::patch('lessons/{lesson}/quran-references/{quran}/status', [LessonDetailController::class, 'statusQuran'])->name('lessons.quran-references.status');
-    Route::delete('lessons/{lesson}/quran-references/{quran}', [LessonDetailController::class, 'deleteQuran'])->name('lessons.quran-references.destroy');
-
-    // 4. Lesson Hadith References
-    Route::get('lessons/{lesson}/hadith-references/dataTable', [LessonDetailController::class, 'hadithDataTable'])->name('lessons.hadith-references.dataTable');
-    Route::post('lessons/{lesson}/hadith-references', [LessonDetailController::class, 'storeHadith'])->name('lessons.hadith-references.store');
-    Route::put('lessons/{lesson}/hadith-references/{hadith}', [LessonDetailController::class, 'updateHadith'])->name('lessons.hadith-references.update');
-    Route::patch('lessons/{lesson}/hadith-references/{hadith}/status', [LessonDetailController::class, 'statusHadith'])->name('lessons.hadith-references.status');
-    Route::delete('lessons/{lesson}/hadith-references/{hadith}', [LessonDetailController::class, 'deleteHadith'])->name('lessons.hadith-references.destroy');
+        Route::post('lessons/{lesson}/questions', 'storeQuestion')->name('questions.store');
+        Route::put('lesson-questions/{question}', 'updateQuestion')->name('questions.update');
+        Route::delete('lesson-questions/{question}', 'destroyQuestion')->name('questions.destroy');
+    });
 
     Route::get('users/datatable', [UserController::class, 'dataTable'])->name('users.datatable');
     Route::patch('users/{user}/active', [UserController::class, 'status'])->name('users.active');

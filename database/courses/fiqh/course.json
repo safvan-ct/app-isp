@@ -1,0 +1,111 @@
+{
+    "title": {
+        "en": "Fiqh"
+    },
+    "desc": {
+        "en": "Study the practical rulings of Islam, including purification, Salah, fasting, Zakah, Hajj, and other essential matters of Islamic jurisprudence."
+    },
+    "type": "beginner",
+    "sort": 2,
+    "duration": 16,
+    "coming_soon": false,
+    "author": "Al-Athar Academy",
+    "chapters": [
+        {
+            "slug": "introduction-to-fiqh",
+            "title": {
+                "en": "Introduction to Fiqh"
+            },
+            "lessons": [
+                { "slug": "meaning-of-fiqh", "title": { "en": "Meaning of Fiqh" } },
+                { "slug": "sources-of-islamic-law", "title": { "en": "Sources of Islamic Law" } },
+                { "slug": "fard-wajib-sunnah-and-mustahabb", "title": { "en": "Fard, Wajib, Sunnah and Mustahabb" } },
+                { "slug": "haram-and-makruh", "title": { "en": "Haram and Makruh" } },
+                { "slug": "importance-of-fiqh", "title": { "en": "Importance of Fiqh" } }
+            ]
+        },
+        {
+            "slug": "taharah",
+            "title": {
+                "en": "Taharah"
+            },
+            "lessons": [
+                { "slug": "meaning-of-taharah", "title": { "en": "Meaning of Taharah" } },
+                { "slug": "types-of-water", "title": { "en": "Types of Water" } },
+                { "slug": "najasah", "title": { "en": "Najasah" } },
+                { "slug": "istinja", "title": { "en": "Istinja" } },
+                { "slug": "wudu", "title": { "en": "Wudu" } },
+                { "slug": "nullifiers-of-wudu", "title": { "en": "Nullifiers of Wudu" } },
+                { "slug": "ghusl", "title": { "en": "Ghusl" } },
+                { "slug": "tayammum", "title": { "en": "Tayammum" } }
+            ]
+        },
+        {
+            "slug": "salah",
+            "title": {
+                "en": "Salah"
+            },
+            "lessons": [
+                { "slug": "importance-of-salah", "title": { "en": "Importance of Salah" } },
+                { "slug": "conditions-of-salah", "title": { "en": "Conditions of Salah" } },
+                { "slug": "times-of-salah", "title": { "en": "Times of Salah" } },
+                { "slug": "adhan-and-iqamah", "title": { "en": "Adhan and Iqamah" } },
+                { "slug": "how-to-perform-salah", "title": { "en": "How to Perform Salah" } },
+                { "slug": "pillars-of-salah", "title": { "en": "Pillars of Salah" } },
+                { "slug": "obligatory-acts-of-salah", "title": { "en": "Obligatory Acts of Salah" } },
+                { "slug": "sunnahs-of-salah", "title": { "en": "Sunnahs of Salah" } },
+                { "slug": "things-that-invalidate-salah", "title": { "en": "Things That Invalidate Salah" } },
+                { "slug": "sujood-al-sahw", "title": { "en": "Sujood al-Sahw" } }
+            ]
+        },
+        {
+            "slug": "fasting",
+            "title": {
+                "en": "Fasting"
+            },
+            "lessons": [
+                { "slug": "meaning-and-importance-of-sawm", "title": { "en": "Meaning and Importance of Sawm" } },
+                { "slug": "conditions-of-fasting", "title": { "en": "Conditions of Fasting" } },
+                { "slug": "intention", "title": { "en": "Intention" } },
+                { "slug": "things-that-break-the-fast", "title": { "en": "Things That Break the Fast" } },
+                { "slug": "sunnahs-of-fasting", "title": { "en": "Sunnahs of Fasting" } },
+                { "slug": "excuses-for-breaking-the-fast", "title": { "en": "Excuses for Breaking the Fast" } },
+                { "slug": "qada-and-kaffarah", "title": { "en": "Qada and Kaffarah" } },
+                { "slug": "ramadan", "title": { "en": "Ramadan" } }
+            ]
+        },
+        {
+            "slug": "zakah",
+            "title": {
+                "en": "Zakah"
+            },
+            "lessons": [
+                { "slug": "meaning-of-zakah", "title": { "en": "Meaning of Zakah" } },
+                { "slug": "conditions-of-zakah", "title": { "en": "Conditions of Zakah" } },
+                { "slug": "nisab", "title": { "en": "Nisab" } },
+                { "slug": "zakah-on-wealth", "title": { "en": "Zakah on Wealth" } },
+                { "slug": "zakah-on-gold-and-silver", "title": { "en": "Zakah on Gold and Silver" } },
+                { "slug": "eligible-recipients", "title": { "en": "Eligible Recipients" } },
+                { "slug": "zakah-al-fitr", "title": { "en": "Zakah al-Fitr" } }
+            ]
+        },
+        {
+            "slug": "hajj-and-umrah",
+            "title": {
+                "en": "Hajj and Umrah"
+            },
+            "lessons": [
+                { "slug": "introduction-to-hajj", "title": { "en": "Introduction to Hajj" } },
+                { "slug": "conditions-of-hajj", "title": { "en": "Conditions of Hajj" } },
+                { "slug": "ihram", "title": { "en": "Ihram" } },
+                { "slug": "miqat", "title": { "en": "Miqat" } },
+                { "slug": "tawaf", "title": { "en": "Tawaf" } },
+                { "slug": "sai", "title": { "en": "Sa'i" } },
+                { "slug": "arafah", "title": { "en": "Arafah" } },
+                { "slug": "muzdalifah", "title": { "en": "Muzdalifah" } },
+                { "slug": "mina", "title": { "en": "Mina" } },
+                { "slug": "umrah", "title": { "en": "Umrah" } }
+            ]
+        }
+    ]
+}

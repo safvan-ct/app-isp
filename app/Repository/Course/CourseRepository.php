@@ -3,38 +3,50 @@ namespace App\Repository\Course;
 
 use App\Enums\CourseType;
 use App\Models\Course;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class CourseRepository implements CourseInterface
 {
-    public function dataTable(): Builder
-    {
-        $locale = app()->getLocale();
+    use SavesTitles;
 
-        return Course::query()
-            ->leftJoin('course_translations', function ($join) use ($locale) {
-                $join->on('courses.id', '=', 'course_translations.course_id')
-                    ->where('course_translations.lang', '=', $locale);
-            })
-            ->select([
-                'courses.id',
-                'courses.slug',
-                'courses.type',
-                'courses.sort',
-                'courses.status',
-                'courses.coming_soon',
-                'course_translations.title as title',
-            ]);
+    public function getList(): Collection
+    {
+        return Course::with(['allTranslations:id,course_id,lang,title,status', 'lessons' => $this->lessonStates(...)])
+            ->withCount('chapters')
+            ->orderBy('sort')
+            ->orderBy('id')
+            ->get();
+    }
+
+    public function getOutline(Course $course): Course
+    {
+        return $course->load([
+            'allTranslations',
+            'chapters.allTranslations',
+            'chapters.lessons' => fn($q) => $this->lessonStates($q)->withCount(['allReferences', 'questions']),
+        ]);
+    }
+
+    /** What Lesson::state() needs, without the long texts. */
+    private function lessonStates($query)
+    {
+        return $query->with(['allTranslations:id,lesson_id,lang,title,status', 'allContents:id,lesson_id,lang,status']);
     }
 
     public function store(array $data): Course
     {
+        // Hidden until staff switch it on: a new course has no lessons yet
         $data['coming_soon'] = ! empty($data['coming_soon']);
-        $data['status']      = $data['status'] ?? true;
+        $data['status']      = $data['status'] ?? false;
         $data['sort']        = (Course::max('sort') ?? 0) + 1;
 
-        return Course::create($data);
+        return DB::transaction(function () use ($data) {
+            $course = Course::create($data);
+            $this->saveTitles($course, $data['titles'] ?? [], true);
+
+            return $course;
+        });
     }
 
     public function update(array $data, Course $course): bool
@@ -43,7 +55,11 @@ class CourseRepository implements CourseInterface
             $data['coming_soon'] = ! empty($data['coming_soon']);
         }
 
-        return $course->update($data);
+        return DB::transaction(function () use ($data, $course) {
+            $this->saveTitles($course, $data['titles'] ?? [], true);
+
+            return $course->update($data);
+        });
     }
 
     public function status(Course | string $course): bool
@@ -137,8 +153,8 @@ class CourseRepository implements CourseInterface
                 $q->where('lang', $lang)->where('status', true);
             })
             ->withCount([
-                'chapters' => function ($q) {
-                    $q->where('status', true);
+                'chapters' => function ($q) use ($lang) {
+                    $q->where('status', true)->whereHas('translations', fn($tq) => $tq->where('lang', $lang));
                 },
             ])
             ->with([
@@ -153,6 +169,7 @@ class CourseRepository implements CourseInterface
                 'chapters'     => function ($q) use ($lang) {
                     $q->select(['id', 'course_id', 'slug', 'sort', 'status'])
                         ->where('status', true)
+                        ->whereHas('translations', fn($tq) => $tq->where('lang', $lang))
                         ->orderBy('sort', 'asc')
                         ->with([
                             'translations' => function ($tq) use ($lang) {
@@ -163,6 +180,7 @@ class CourseRepository implements CourseInterface
                             'lessons'      => function ($lq) use ($lang) {
                                 $lq->select(['id', 'chapter_id', 'slug', 'sort', 'status'])
                                     ->where('status', true)
+                                    ->whereHas('translations', fn($tq) => $tq->where('lang', $lang))
                                     ->orderBy('sort', 'asc')
                                     ->with([
                                         'translations' => function ($ltq) use ($lang) {

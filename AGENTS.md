@@ -17,7 +17,7 @@ It serves three content areas, each translated into `ar`, `en`, `hi`, `ml` (`con
 
 - **Quran**: chapters → verses
 - **Hadith**: collections → books → chapters → verses (one verse row = one hadith). A collection is a work from one source, such as Sahih al-Bukhari from sunnah.com. A book is a part of it, such as "Revelation"
-- **Courses** (menu label "LMS"): courses → chapters → lessons → contents and references
+- **Courses** (menu label "LMS"): courses → chapters → lessons → texts, references and quiz. Each language of a lesson goes online by itself (section 9)
 
 Main packages: spatie/laravel-permission 6, yajra/laravel-datatables 12, Laravel Breeze (login), Pest 3 (tests).
 
@@ -50,6 +50,8 @@ app/Http/Resources/Api/          JSON shape of every API response
 app/Repository/{Area}/           XInterface + XRepository: the only place for queries
 app/Jobs/                        background work: the imports of Quran verses, hadith chapters and hadiths
 app/Services/                    API composition, imports, image upload, outgoing HTTP
+app/Services/Lesson/             lesson files: reading, checking, finding verses and hadiths, import
+app/Console/Commands/            lessons:search and lessons:check, both only read
 app/Services/HadithCollection/   one class per hadith source (sunnah.com, hadithapi.com, JSON files)
 app/Providers/RepositoryServiceProvider.php              binds each interface to its repository
 app/Providers/AuthServiceProvider.php                    Developer/Owner bypass
@@ -95,8 +97,8 @@ Two exceptions exist: `DashboardController` counts rows directly, and `Controlle
 ### Routes
 - CMS routes sit in the `cms.` group of `routes/cms.php`, behind `auth` and `not.customer`.
 - URLs are plural kebab-case: `hadith-chapter-translations`.
-- Per entity: `X/dataTable`, `X/status/{model}` (PATCH), `X/sort` (POST, courses area), then `Route::resource(...)->only(...)`.
-- Put fixed paths such as `courses/dataTable` **above** routes with a parameter, or the parameter swallows them.
+- Per entity: `X/dataTable` (older screens), `X/status/{model}` (PATCH), `X/sort` (POST, courses area), then `Route::resource(...)->only(...)`.
+- Put fixed paths such as `course-translations/dataTable` **above** routes with a parameter, or the parameter swallows them.
 - The route parameter name must match the controller argument (`{hadith_book}` ↔ `HadithBook $hadithBook`). A missing record then returns 404 by itself.
 
 ### Controllers
@@ -141,7 +143,7 @@ Standard method names. Use them, do not invent synonyms:
 | `getBySlug…` | `(string $slug, …): Model` | API single record, throws 404 |
 
 - Type the method in the interface **and** the class. Bind new pairs in `RepositoryServiceProvider`.
-- Lesson contents and references share one `LessonDetailInterface` with suffixed names (`storeContent`, `updateQuranReference`).
+- The languages, references and quiz of a lesson share one `LessonDetailInterface` with suffixed names (`saveLanguage`, `storeQuranReference`). Courses, chapters and lessons save their titles through the trait `SavesTitles`.
 
 ### Services
 Only for API composition, imports, files and outgoing HTTP. CMS CRUD goes from controller straight to repository. Read settings with `config()`, never `env()`, outside `config/`.
@@ -158,9 +160,10 @@ Every unique key in the database needs a matching validation rule, so a duplicat
 |---|---|---|
 | `courses` | `slug` | `Course/StoreRequest` |
 | `chapters` | `course_id + slug` | `Chapter/StoreRequest` |
-| `lessons` | `chapter_id + slug` | `Lesson/StoreRequest` |
-| `lesson_contents` | `lesson_id + lang` | `LessonContent/StoreRequest` |
-| `*_translations` (all 9 tables) | `parent_id + lang` | `{Entity}Translation/StoreRequest` ¹ |
+| `lessons` | `chapter_id + slug` | `Lesson/StoreRequest`, stricter: unique in the whole course, because the website opens a lesson by course and slug |
+| `lesson_contents`, `lesson_question_translations` | `parent_id + lang` | no rule: saving updates the row of that language |
+| `chapter_translations`, `lesson_translations` | `parent_id + lang` | no rule: saving updates the row of that language |
+| Other `*_translations` | `parent_id + lang` | `{Entity}Translation/StoreRequest` ¹ |
 | `quran_chapters` | `name`; `slug` | `QuranChapter/StoreRequest`; slug is not editable |
 | `quran_verses` | `quran_chapter_id + number_in_chapter` | not editable |
 | `hadith_collections` | `type + slug` | `HadithCollection/StoreRequest`; both are fixed after creation, and staff can only add type `other` |
@@ -282,25 +285,30 @@ hadith_collections ─┬─ hadith_collection_translations
 hadith_books ─┬─ hadith_book_translations
               ├─ hadith_chapters ─┬─ hadith_chapter_translations
               │                   └─ hadith_verses ── hadith_verse_translations
-import_logs → hadith_collections, hadith_books, hadith_chapters, quran_chapters   (one row per run of any Quran or hadith import; links set null on delete)
+import_logs → hadith_collections, hadith_books, hadith_chapters, quran_chapters   (one row per run of any import; links set null on delete)
 api_refusals, api_blocked_ips   (section 8; api_blocked_ips.created_by → users, set null)
 courses ─┬─ course_translations ── author_id → instructors (set null)
          └─ chapters ─┬─ chapter_translations
                       └─ lessons ─┬─ lesson_translations
-                                  ├─ lesson_contents            (notes + key_notes, one per language)
-                                  └─ lesson_references ─┬─ lesson_reference_quran  → quran_chapters
-                                                        └─ lesson_reference_hadith → hadith_verses
+                                  ├─ lesson_contents            (notes, key_notes, video, audio, review; one per language)
+                                  ├─ lesson_references ─┬─ lesson_reference_quran  → quran_chapters   (verse_no to verse_to)
+                                  │                     └─ lesson_reference_hadith → hadith_verses
+                                  └─ lesson_questions ── lesson_question_translations   (options in the same order in each language)
 ```
 
 - Quran and Hadith translations store `created_by → users`. A user who created one cannot be hard-deleted; `users` uses soft deletes.
 - **Hadith stats** are stored numbers of two kinds. From the source: `hadith_collections.total_hadith` and `available_hadith`, `hadith_books.hadith_count` (null when the source does not say). Imported here, hidden rows included: `hadith_collections.book_count`, `chapter_count` and `imported_hadith_count`, `hadith_books.chapter_count` and `imported_hadith_count`, `hadith_chapters.hadith_count`. Only `HadithCollectionRepository::refreshStats()` writes the imported ones: every import calls it, and so does `hadith-books/reset-counts`. The CMS shows both: "6,678 of 7,276". Visitors and the API get `HadithBook::hadithTotal()`.
 - **`auto_hidden`** on collections, books and chapters: after a hadith import, `hideEmpty()` switches off what has no hadiths and sets 1. It switches back on (and sets null) when hadiths arrive, and also through "Reset Counts" (`showFilled()`), which never hides anything. A hidden collection is switched on by an import only when the whole collection was imported without failures. When staff use the switch of such a row it becomes 0, and imports leave it alone. Failed books are not judged.
+- **A language of a lesson is online when both `lesson_translations.status` and `lesson_contents.status` are on.** Only `LessonDetailRepository::publish()` and `unpublish()` switch them, and `Lesson::state($lang)` reads them (`App\Enums\LessonState`: online, to review, not written). References and questions have no language switch: they show in every language that is online. New texts start offline, and so does a new course. `config('app.lesson_languages')` lists the languages of the editor.
+- `lesson_contents.origin` is `claude` for a text that an import wrote and nobody changed. Every change by staff, also to a reference or question, sets `staff` for the whole lesson (`changedByStaff()`), so that an import never overwrites it.
+- `lesson_references.translations` is `[{lang, title, text}]`; `title` repeats the English one. `LessonReference::textIn($lang)` reads it.
+- Lesson notes and course objectives are HTML. `App\Support\CleanHtml` removes scripts when notes are saved and when the API sends them. Use it for every new HTML field.
 - `hadith_chapters.source_key` is the id of the chapter at the source (`1.10`). Sort chapters by `sort`, then `id`, never by `chapter_number`: as text, 10 comes before 2. The same goes for hadiths: `hadith_verses.source_key` is their id at the source (`urn` of sunnah.com), and `hadith_number` is text.
 - `hadith_verses.hadith_chapter_id` is null when the book has no chapters. Deleting a chapter keeps its hadiths.
 - `quran_verse_translations` repeats `quran_chapter_id` and `number_in_chapter`. Keep them equal to the verse.
 - `string()` columns are **191 characters** (`Schema::defaultStringLength(191)`). Use `max:191` in new rules.
 - **The Quran, Hadith, import log and user tables are live on a production server (since 2026-12-19): never edit their existing migrations.** This covers `quran_*`, `hadith_*`, `import_logs` and `users`. Every change goes into a new migration file, such as `2026_12_20_100000_add_x_to_hadith_books_table.php`. It must keep the existing rows: give a new column a default or make it nullable, fill it for old rows where needed, and write a `down()`. Never answer such a change with a reset. Report `php artisan migrate --force` for the server and a backup before it (section 2).
-- The course tables (`courses`, `chapters`, `lessons`, `lesson_*`, `instructors`) were not named as live. Ask the owner before changing one of their existing migrations.
+- The course tables (`courses`, `chapters`, `lessons`, `lesson_*`, `instructors`) also get new migrations only: the server has courses.
 - A migration must also run on SQLite, or every test fails. SQLite cannot drop an indexed column: see `2026_09_05_150000_update_lesson_references_relations.php`.
 
 ## 10. Login, roles and permissions
@@ -318,7 +326,6 @@ Permission names are `{action} {entity}`, with actions `view store update active
 |---|---|---|
 | Quran, Hadith, users, staff, roles, permissions | plural: `view hadith-books` | singular: `update hadith-book` |
 | Courses, chapters, lessons | plural: `view courses` | plural: `update courses` |
-| Their translations | `view lessons-translations` | `update lessons-translation` |
 | Import log (Quran and hadith) | `view import-logs` | none |
 | Deleting a hadith collection | – | `delete hadith-collection`, given to no role: Developer and Owner pass anyway |
 | API Security (IP addresses) | `view api-security` | `update api-security` (block, unblock), both given to no role: Developer and Owner pass anyway |
@@ -332,6 +339,7 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 - Components: `<x-cms.page-header>`, `<x-cms.table :headers="[]">`, `<x-cms.modal>`, `<x-cms.button>`, `<x-cms.alert>`, `<x-cms.input>`, `<x-cms.stat-card>` (number cards of the dashboard and Import Logs; the dashboard shows a card only with the `view` permission of its screen), `<x-cms.back-button>` (the only Back button: first in the pill row of a banner, beside `.banner-pill` labels). The four hadith translation screens and the Quran verse one show `<x-cms.translation-list>` at the left (4 columns) and the form at the right (8).
 - The Quran Chapters and Verses and the Hadith Collections, Books, Chapters and Verses screens share one design: `<x-cms.list-head>` (title, buttons, stats) and `<x-cms.list>` (filters, table, 10/25/50/100 rows per page; a block per row on a phone) with `<x-cms.row-menu>` (the `…` menu) per row. `App\Enums\HadithSetupState` decides what a collection or book still needs ("Next step"); a finished import in the log counts as done, also when the source had nothing. Reference: `resources/views/cms/hadith/collection.blade.php`. The name of a row opens the next level. Chapters and hadiths also share `<x-cms.hadith-book-filter>` (collection and book) and `<x-cms.hadith-import>` (import dialog).
 - Helpers in `public/cms/js/custom.js`: `storeData(data, url, method, table)`, `updateStatus(url, token, table)`, `deleteItem(url, token, table)`, `ajaxError(xhr, fallback)`. For `<x-cms.list>`: `filterRows()` filters and pages by itself from `data-filter` fields (lists that are fully on the page; chapters filter on the server) and remembers filters, page and rows per page in `sessionStorage`, `toggleRow(input, url, token)` saves a switch without a reload. Use `ajaxError` in every custom error handler, so users see the field message.
+- LMS: `courses/{course}` is the outline with chapters and lessons (there is no chapter screen: `/cms/chapters` forwards to it), `lessons` the list of all lessons with their state, `lessons/{lesson}/manage` the editor. `<x-cms.titles-modal>` with `openTitles({...})` edits titles and web address of a course, chapter or lesson, `<x-cms.lesson-state>` shows the state of a language. Helpers: `saveChange(url, method, data)` sends JSON and loads the page again, `moveItem(button, step)` moves a row inside `[data-sort-list]`, `removeItem(button)` asks and deletes.
 - `toggleActive(url)` is defined in `layouts/cms.blade.php` and calls `updateStatus`.
 - Hide buttons with `@can('update courses')`, and protect the controller too. `@can` alone protects nothing.
 - Tab title and icons: `layouts/partials/cms-head.blade.php` gives `Page name | Al-Athar CMS`. `<x-cms.page-header>` and `<x-cms.list-head>` set the name from their `title`; a page without them, or that needs another name, sets `@section('title', '...')` above its content (the first one wins).
@@ -340,7 +348,7 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 - Colours: `public/cms/css/theme.css` holds the desert palette of the website (`--desert-*`, same names and values as `isp-web/src/styles/global.css`) and puts it over the purchased `style.css` and `style-preset.css`, which stay unchanged. It belongs to `<body data-pc-preset="desert">` in both CMS layouts. In views use the variables (`var(--desert-dune)`, `var(--desert-banner)` for a dark banner) or the Bootstrap classes, no own hex colours. No white text on `--desert-gold` (contrast too low): use `--desert-gold-dark` or `--desert-terracotta`. If the palette of the website changes, change this file too.
 - Select boxes: write a normal `<select class="form-select">`. `selectBox()` in `custom.js` puts a button and a list in front of it, with a search field from 9 choices. The real select keeps the value, so `name`, `onchange`, `.val()` and changed options work as always, and nothing else has to be called. A filter gets `data-label="Status"` (shown as "Status: All") and an empty first option; a field with a `<label>` does not. `form-select-sm` and `multiple` stay plain.
 - Assets in `public/cms` are plain files with no build step. The project has no Vite, Tailwind or npm.
-- The imports of Quran chapters, hadith collections and books run at once and answer with `status`, `message`, `warnings`. The imports of Quran verses, hadith chapters and hadiths run in the background and answer 202 with `message` and `log_id`; the dialog then opens Import Logs, where staff click Reload to see the progress. `runImport(button)` in `custom.js` starts any import from a button (`data-import`, `data-choice`, `data-after`, `data-confirm`). `importOne(button)` does it for one collection from the details in Import Logs and shows the answer in its place. `resetCounts(button)` is behind "Reset Counts" beside the Hadith title of the dashboard: it posts to `hadith-books/reset-counts`. The Quran has no stored counts, so it has no such button.
+- The imports of Quran chapters, hadith collections, books and lessons run at once and answer with `status`, `message`, `warnings`. The imports of Quran verses, hadith chapters and hadiths run in the background and answer 202 with `message` and `log_id`; the dialog then opens Import Logs, where staff click Reload to see the progress. `runImport(button)` in `custom.js` starts any import from a button (`data-import`, `data-choice`, `data-after`, `data-confirm`). `importOne(button)` does it for one collection from the details in Import Logs and shows the answer in its place. `resetCounts(button)` is behind "Reset Counts" beside the Hadith title of the dashboard: it posts to `hadith-books/reset-counts`. The Quran has no stored counts, so it has no such button.
 
 **Language:** `SetLocale` uses `session('lang')`, default `ml`, on CMS pages. No screen changes it; `users.lang` does. The API ignores it and uses `?translation=`.
 
@@ -348,11 +356,11 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 
 | Data | Source | Code |
 |---|---|---|
-| Courses, chapters, lessons | `database/courses/chapters_and_lessons.json` | `CourseSeeder`, `ChapterLessonSeeder` |
+| Courses, chapters, lessons | Files in `database/courses`, imported in the CMS per course | `LessonImportService` + `app/Services/Lesson` |
 | Hadith collections, books and chapters | Chosen in the CMS: `sunnah` = api.sunnah.com (`SUNNAH_API_KEY`), `hadith` = hadithapi.com (`HADITH_API_KEY`), `other` = `database/hadees/*.json` | `HadithCollectionImportService`, `HadithBookImportService`, `HadithChapterImportService`, `HadithVerseImportService` + one `CollectionSource` class per type in `app/Services/HadithCollection` |
 | Quran | Imported in the CMS from api.alquran.cloud, no key | `QuranChapterImportService`, `QuranVerseImportService` + `app/Services/Quran` |
 
-`DatabaseSeeder` runs roles and users; the calls for courses and lessons are commented out. Quran and hadith data have no seeder.
+`DatabaseSeeder` runs roles and users. Quran, hadith and course data have no seeder.
 
 Quran: staff run **Import Chapters → Import Verses** (all chapters or one).
 
@@ -375,7 +383,13 @@ Hadith: staff fill it in the CMS: **Import Collections → Import Books → Impo
 - An import never removes anything. A collection is deleted with Delete in its `…` menu, with everything below it. That is refused (422) while an import of its source is busy or while lessons refer to its hadiths. If the source still lists the collection, Import Collections brings it back.
 - `CollectionTexts` holds Arabic and Malayalam names, writers and descriptions. They only fill empty fields. A source can have its own slug for a collection (`bukhari`, not `sahih-bukhari`): add such a slug to `SAME_AS` there, not a second copy of the texts.
 
-**Import log:** every Quran and hadith import runs inside `ImportLogService::run()` (at once) or `queue()` and `perform()` (background), the only place that writes `import_logs`. The screen is `/cms/import-logs` (its own menu item). A new import adds a case to `ImportType` (and `ImportSource` for a new source) and returns `status`, `message`, `warnings`, `new_count`, `updated_count`, `skipped_count`, `results` (per collection or Quran chapter). Start a warning with `Hadith #12: `, `Page 3: `, `Collection "Name": `, `Chapter "2": ` (Quran) or `Book "bukhari 65": ` and the log groups equal reasons. Imports with parts call `addProgress()` (background) or `partDone()` / `partFailed()` (at once). Only "Check again" for books (`check=1`) removes its log, with `discard()`, when nothing was found and nothing failed.
+Lessons: **`database/courses/README.md` holds the rules for writing them. Read it before you write or change a lesson.** In short: references only from the Quran, sunnah.com and type Other (`LessonSources::HADITH_TYPES`, also used by the hadith search of the lesson editor); never quote a verse or hadith, give its address and a few of its words; only Sahih and Hasan; all four schools in fiqh; English and Malayalam; doubts go into `check`.
+
+- `php artisan lessons:search "topic"` finds verses and hadiths with their address, `php artisan lessons:check {course}` checks the files against the database. The import runs the same check and leaves out a lesson with a problem.
+- The import adds what is missing in the outline, with the course switched off, and brings in texts as hidden drafts (`origin` = `claude`). Importing again replaces only drafts that nobody edited, reviewed or published. References and quiz are replaced only when this is true for every language, because they have no switch of their own.
+- Courses, chapters and lessons are recognised by slug. A slug in the files must stay as it is.
+
+**Import log:** every import runs inside `ImportLogService::run()` (at once) or `queue()` and `perform()` (background), the only place that writes `import_logs`. The screen is `/cms/import-logs` (its own menu item). A new import adds a case to `ImportType` (and `ImportSource` for a new source) and returns `status`, `message`, `warnings`, `new_count`, `updated_count`, `skipped_count`, `results` (per collection or Quran chapter). Start a warning with `Hadith #12: `, `Page 3: `, `Collection "Name": `, `Chapter "2": ` (Quran), `Lesson "Title": ` or `Book "bukhari 65": ` and the log groups equal reasons. Imports with parts call `addProgress()` (background) or `partDone()` / `partFailed()` (at once). Only "Check again" for books (`check=1`) removes its log, with `discard()`, when nothing was found and nothing failed.
 
 **Background steps:** an import in the queue works for `queue.import_step_seconds` (240), and then queues its next step, because shared hosting cuts off long processes. A step skips what is in `done_parts` and `failed_parts`, and `perform()` returns null while work is left. So keep nothing in variables between groups: `addProgress()` writes the parts with their counts and notes into the log after each group. A step that was cut off is repeated after `retry_after` (1200 s), at most 3 times. Keep this order: `RunImport::LOCK_SECONDS` < `retry_after` < `ImportLog::STALE_AFTER_MINUTES`.
 
@@ -443,8 +457,8 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 **CMS**
 - `Staff/StoreRequest` accepts any existing role, including `Developer` and `Owner`. The form does not offer them, but a user with `store staff` or `update staff` could send one and gain full access.
 - `users/{user}` and `staffs/{staff}` accept any user id, so one screen can edit the other's users.
-- `courses/sort`, `chapters/sort` and `lessons/sort` work, but no screen uses them. The unused `sortData()` helper sends `{order: [{id, position}]}`, while the endpoints expect `[{id, sort}]`.
-- Course translations check the `courses` permissions; chapter and lesson translations have their own. The seeded `courses-translation` permissions are unused.
+- `courses/sort` works, but no screen uses it. The unused `sortData()` helper sends `{order: [{id, position}]}`, while the endpoints expect `[{id, sort}]`, as `moveItem()` does.
+- The seeded permissions `courses-translation`, `chapters-translation` and `lessons-translation` are unused: titles and texts need `update courses`, `update chapters` or `update lessons`, publishing needs `active lessons`.
 - `SetLocale` and the sidebar mention roles that are never seeded (`topic staff`, `hadith staff`, `quran staff`).
 
 **Leftovers**

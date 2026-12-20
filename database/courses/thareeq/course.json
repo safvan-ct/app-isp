@@ -1,0 +1,103 @@
+{
+    "title": {
+        "en": "Thareeq"
+    },
+    "desc": {
+        "en": "Explore Islamic history and the Seerah of Prophet Muhammad ﷺ, from pre-Islamic Arabia through the Makkan and Madinan periods and the era of the Khulafa al-Rashidun."
+    },
+    "type": "intermediate",
+    "sort": 4,
+    "duration": 14,
+    "coming_soon": false,
+    "author": "Al-Athar Academy",
+    "chapters": [
+        {
+            "slug": "arabia-before-islam",
+            "title": {
+                "en": "Arabia Before Islam"
+            },
+            "lessons": [
+                { "slug": "arabian-peninsula", "title": { "en": "Arabian Peninsula" } },
+                { "slug": "society-before-islam", "title": { "en": "Society Before Islam" } },
+                { "slug": "religious-conditions", "title": { "en": "Religious Conditions" } },
+                { "slug": "social-conditions", "title": { "en": "Social Conditions" } },
+                { "slug": "economic-conditions", "title": { "en": "Economic Conditions" } }
+            ]
+        },
+        {
+            "slug": "life-of-prophet-muhammad",
+            "title": {
+                "en": "Life of Prophet Muhammad ﷺ"
+            },
+            "lessons": [
+                { "slug": "birth-and-family", "title": { "en": "Birth and Family" } },
+                { "slug": "childhood", "title": { "en": "Childhood" } },
+                { "slug": "youth", "title": { "en": "Youth" } },
+                { "slug": "marriage-to-khadijah", "title": { "en": "Marriage to Khadijah رضي الله عنها" } },
+                { "slug": "beginning-of-prophethood", "title": { "en": "Beginning of Prophethood" } },
+                { "slug": "first-revelation", "title": { "en": "First Revelation" } }
+            ]
+        },
+        {
+            "slug": "makkan-period",
+            "title": {
+                "en": "Makkan Period"
+            },
+            "lessons": [
+                { "slug": "early-dawah", "title": { "en": "Early Da'wah" } },
+                { "slug": "secret-dawah", "title": { "en": "Secret Da'wah" } },
+                { "slug": "public-dawah", "title": { "en": "Public Da'wah" } },
+                { "slug": "persecution", "title": { "en": "Persecution" } },
+                { "slug": "migration-to-abyssinia", "title": { "en": "Migration to Abyssinia" } },
+                { "slug": "boycott", "title": { "en": "Boycott" } },
+                { "slug": "year-of-grief", "title": { "en": "Year of Grief" } },
+                { "slug": "isra-and-miraj", "title": { "en": "Isra and Mi'raj" } },
+                { "slug": "pledges-of-aqabah", "title": { "en": "Pledges of Aqabah" } }
+            ]
+        },
+        {
+            "slug": "madinan-period",
+            "title": {
+                "en": "Madinan Period"
+            },
+            "lessons": [
+                { "slug": "hijrah", "title": { "en": "Hijrah" } },
+                { "slug": "building-of-madinah", "title": { "en": "Building of Madinah" } },
+                { "slug": "brotherhood-between-muhajirun-and-ansar", "title": { "en": "Brotherhood between Muhajirun and Ansar" } },
+                { "slug": "constitution-of-madinah", "title": { "en": "Constitution of Madinah" } },
+                { "slug": "battle-of-badr", "title": { "en": "Battle of Badr" } },
+                { "slug": "battle-of-uhud", "title": { "en": "Battle of Uhud" } },
+                { "slug": "battle-of-khandaq", "title": { "en": "Battle of Khandaq" } },
+                { "slug": "treaty-of-hudaybiyyah", "title": { "en": "Treaty of Hudaybiyyah" } },
+                { "slug": "conquest-of-makkah", "title": { "en": "Conquest of Makkah" } },
+                { "slug": "farewell-hajj", "title": { "en": "Farewell Hajj" } },
+                { "slug": "death-of-prophet-muhammad", "title": { "en": "Death of Prophet Muhammad ﷺ" } }
+            ]
+        },
+        {
+            "slug": "khulafa-al-rashidun",
+            "title": {
+                "en": "Khulafa al-Rashidun"
+            },
+            "lessons": [
+                { "slug": "abu-bakr", "title": { "en": "Abu Bakr رضي الله عنه" } },
+                { "slug": "umar", "title": { "en": "Umar رضي الله عنه" } },
+                { "slug": "uthman", "title": { "en": "Uthman رضي الله عنه" } },
+                { "slug": "ali", "title": { "en": "Ali رضي الله عنه" } }
+            ]
+        },
+        {
+            "slug": "islamic-civilization",
+            "title": {
+                "en": "Islamic Civilization"
+            },
+            "lessons": [
+                { "slug": "spread-of-islam", "title": { "en": "Spread of Islam" } },
+                { "slug": "islamic-scholarship", "title": { "en": "Islamic Scholarship" } },
+                { "slug": "development-of-science", "title": { "en": "Development of Science" } },
+                { "slug": "islamic-literature", "title": { "en": "Islamic Literature" } },
+                { "slug": "major-muslim-scholars", "title": { "en": "Major Muslim Scholars" } }
+            ]
+        }
+    ]
+}

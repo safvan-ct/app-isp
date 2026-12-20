@@ -1,0 +1,101 @@
+{
+    "title": {
+        "en": "Akhlaq"
+    },
+    "desc": {
+        "en": "Learn Islamic manners and character development, including sincerity, patience, truthfulness, respect for parents, social etiquette, and avoiding bad character."
+    },
+    "type": "beginner",
+    "sort": 3,
+    "duration": 10,
+    "coming_soon": false,
+    "author": "Al-Athar Academy",
+    "chapters": [
+        {
+            "slug": "introduction-to-akhlaq",
+            "title": {
+                "en": "Introduction to Akhlaq"
+            },
+            "lessons": [
+                { "slug": "meaning-of-akhlaq", "title": { "en": "Meaning of Akhlaq" } },
+                { "slug": "importance-of-good-character", "title": { "en": "Importance of Good Character" } },
+                { "slug": "character-and-iman", "title": { "en": "Character and Iman" } },
+                { "slug": "character-of-prophet-muhammad", "title": { "en": "Character of Prophet Muhammad ﷺ" } }
+            ]
+        },
+        {
+            "slug": "character-with-allah",
+            "title": {
+                "en": "Character with Allah"
+            },
+            "lessons": [
+                { "slug": "ikhlas", "title": { "en": "Ikhlas" } },
+                { "slug": "taqwa", "title": { "en": "Taqwa" } },
+                { "slug": "tawakkul", "title": { "en": "Tawakkul" } },
+                { "slug": "shukr", "title": { "en": "Shukr" } },
+                { "slug": "sabr", "title": { "en": "Sabr" } },
+                { "slug": "tawbah", "title": { "en": "Tawbah" } }
+            ]
+        },
+        {
+            "slug": "character-with-parents",
+            "title": {
+                "en": "Character with Parents"
+            },
+            "lessons": [
+                { "slug": "rights-of-parents", "title": { "en": "Rights of Parents" } },
+                { "slug": "birr-al-walidayn", "title": { "en": "Birr al-Walidayn" } },
+                { "slug": "respecting-parents", "title": { "en": "Respecting Parents" } },
+                { "slug": "serving-parents", "title": { "en": "Serving Parents" } },
+                { "slug": "prohibited-behaviour-towards-parents", "title": { "en": "Prohibited Behaviour Towards Parents" } }
+            ]
+        },
+        {
+            "slug": "character-with-people",
+            "title": {
+                "en": "Character with People"
+            },
+            "lessons": [
+                { "slug": "truthfulness", "title": { "en": "Truthfulness" } },
+                { "slug": "trustworthiness", "title": { "en": "Trustworthiness" } },
+                { "slug": "justice", "title": { "en": "Justice" } },
+                { "slug": "mercy", "title": { "en": "Mercy" } },
+                { "slug": "forgiveness", "title": { "en": "Forgiveness" } },
+                { "slug": "humility", "title": { "en": "Humility" } },
+                { "slug": "keeping-promises", "title": { "en": "Keeping Promises" } },
+                { "slug": "good-speech", "title": { "en": "Good Speech" } }
+            ]
+        },
+        {
+            "slug": "bad-character",
+            "title": {
+                "en": "Bad Character"
+            },
+            "lessons": [
+                { "slug": "lying", "title": { "en": "Lying" } },
+                { "slug": "backbiting", "title": { "en": "Backbiting" } },
+                { "slug": "slander", "title": { "en": "Slander" } },
+                { "slug": "envy", "title": { "en": "Envy" } },
+                { "slug": "arrogance", "title": { "en": "Arrogance" } },
+                { "slug": "anger", "title": { "en": "Anger" } },
+                { "slug": "suspicion", "title": { "en": "Suspicion" } },
+                { "slug": "mockery", "title": { "en": "Mockery" } }
+            ]
+        },
+        {
+            "slug": "social-etiquette",
+            "title": {
+                "en": "Social Etiquette"
+            },
+            "lessons": [
+                { "slug": "rights-of-neighbours", "title": { "en": "Rights of Neighbours" } },
+                { "slug": "rights-of-relatives", "title": { "en": "Rights of Relatives" } },
+                { "slug": "visiting-the-sick", "title": { "en": "Visiting the Sick" } },
+                { "slug": "greeting-others", "title": { "en": "Greeting Others" } },
+                { "slug": "eating-etiquette", "title": { "en": "Eating Etiquette" } },
+                { "slug": "speaking-etiquette", "title": { "en": "Speaking Etiquette" } },
+                { "slug": "meeting-and-sitting-etiquette", "title": { "en": "Meeting and Sitting Etiquette" } }
+            ]
+        }
+    ]
+}

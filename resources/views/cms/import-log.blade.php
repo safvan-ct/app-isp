@@ -52,6 +52,7 @@
         ImportType::VERSES => $log->isCompleted()
             ? $viewStep($log, 'verse', 'View the hadiths')
             : $importStep($log, 'verse', 'Import hadiths again'),
+        ImportType::LESSONS => ['permission' => 'view lessons', 'text' => 'View the lessons', 'url' => route('cms.lessons.index')],
     };
 
     $cards = [
@@ -159,7 +160,7 @@
             <div class="card-body text-center py-5">
                 <h5 class="fw-bold">{{ array_filter($filters) ? 'No import matches these filters' : 'Nothing has been imported yet' }}</h5>
                 <p class="text-muted mb-0">
-                    Every import of the Quran and the hadiths is listed here.
+                    Every import of the Quran, the hadiths and the lessons is listed here.
                 </p>
             </div>
         @else
@@ -313,7 +314,7 @@
                         @endif
 
                         @if ($log->results)
-                            <h6 class="fw-bold mt-4 mb-2">{{ $log->type->isQuran() ? 'Chapters' : 'Collections' }}</h6>
+                            <h6 class="fw-bold mt-4 mb-2">{{ $log->type->isQuran() || $log->type === ImportType::LESSONS ? 'Chapters' : 'Collections' }}</h6>
                             <div class="table-responsive">
                                 <table class="table table-sm mb-0">
                                     <thead>

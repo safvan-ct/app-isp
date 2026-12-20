@@ -1,74 +1,30 @@
 <?php
 namespace App\Repository\Course;
 
-use App\Models\Chapter;
 use App\Models\Lesson;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class LessonRepository implements LessonInterface
 {
-    public function dataTable(?int $chapterId = null): Builder
-    {
-        $locale = app()->getLocale();
+    use SavesTitles;
 
+    public function getList(): Collection
+    {
         return Lesson::query()
-            ->when($chapterId, fn($q) => $q->where('lessons.chapter_id', $chapterId))
-            ->leftJoin('chapters', 'lessons.chapter_id', '=', 'chapters.id')
-            ->leftJoin('chapter_translations', function ($join) use ($locale) {
-                $join->on('chapters.id', '=', 'chapter_translations.chapter_id')
-                    ->where('chapter_translations.lang', '=', $locale);
-            })
-            ->leftJoin('courses', 'chapters.course_id', '=', 'courses.id')
-            ->leftJoin('course_translations', function ($join) use ($locale) {
-                $join->on('courses.id', '=', 'course_translations.course_id')
-                    ->where('course_translations.lang', '=', $locale);
-            })
-            ->leftJoin('lesson_translations', function ($join) use ($locale) {
-                $join->on('lessons.id', '=', 'lesson_translations.lesson_id')
-                    ->where('lesson_translations.lang', '=', $locale);
-            })
-            ->select([
-                'lessons.id',
-                'lessons.chapter_id',
-                'lessons.slug',
-                'lessons.sort',
-                'lessons.status',
-                'lesson_translations.title as title',
-                'chapter_translations.title as chapter_title',
-                'chapters.slug as chapter_slug',
-                'course_translations.title as course_title',
-                'courses.slug as course_slug',
-            ]);
-    }
-
-    public function getChapter(int | string $chapterId): Chapter
-    {
-        return Chapter::with('course')->findOrFail($chapterId);
-    }
-
-    public function getChapters(): Collection
-    {
-        $locale = app()->getLocale();
-
-        return Chapter::query()
-            ->leftJoin('courses', 'chapters.course_id', '=', 'courses.id')
-            ->leftJoin('course_translations', function ($join) use ($locale) {
-                $join->on('courses.id', '=', 'course_translations.course_id')
-                    ->where('course_translations.lang', '=', $locale);
-            })
-            ->leftJoin('chapter_translations', function ($join) use ($locale) {
-                $join->on('chapters.id', '=', 'chapter_translations.chapter_id')
-                    ->where('chapter_translations.lang', '=', $locale);
-            })
-            ->select([
-                'chapters.id',
-                'chapters.slug',
-                'chapter_translations.title as title',
-                'courses.slug as course_slug',
-                'course_translations.title as course_title',
+            ->join('chapters', 'lessons.chapter_id', '=', 'chapters.id')
+            ->join('courses', 'chapters.course_id', '=', 'courses.id')
+            ->select('lessons.*')
+            ->with([
+                'chapter.allTranslations',
+                'chapter.course.allTranslations:id,course_id,lang,title,status',
+                'allTranslations:id,lesson_id,lang,title,status',
+                'allContents:id,lesson_id,lang,status',
             ])
+            ->withCount(['allReferences', 'questions'])
+            ->orderBy('courses.sort')->orderBy('courses.id')
+            ->orderBy('chapters.sort')->orderBy('chapters.id')
+            ->orderBy('lessons.sort')->orderBy('lessons.id')
             ->get();
     }
 
@@ -83,12 +39,21 @@ class LessonRepository implements LessonInterface
         $maxSort        = Lesson::where('chapter_id', $data['chapter_id'])->max('sort') ?? 0;
         $data['sort']   = $maxSort + 1;
 
-        return Lesson::create($data);
+        return DB::transaction(function () use ($data) {
+            $lesson = Lesson::create($data);
+            $this->saveTitles($lesson, $data['titles'] ?? [], false);
+
+            return $lesson;
+        });
     }
 
     public function update(array $data, Lesson $lesson): bool
     {
-        return $lesson->update($data);
+        return DB::transaction(function () use ($data, $lesson) {
+            $this->saveTitles($lesson, $data['titles'] ?? [], false);
+
+            return $lesson->update($data);
+        });
     }
 
     public function status(Lesson | string $lesson): bool
@@ -109,6 +74,11 @@ class LessonRepository implements LessonInterface
                 }
             }
         });
+    }
+
+    public function destroy(Lesson $lesson): bool
+    {
+        return $lesson->delete();
     }
 
     public function getBySlugWithDetails(string $slug, string $lang): Lesson

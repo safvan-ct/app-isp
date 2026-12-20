@@ -2,30 +2,32 @@
 namespace App\Http\Requests\LessonReference;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Validator;
 
 class StoreRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     */
+    /** translations: {"en": {"title": "...", "text": "..."}, "ml": {...}} */
     public function rules(): array
     {
         return [
-            'lesson_id'              => ['required', 'exists:lessons,id'],
-            'title'                  => ['required', 'string', 'max:255'],
-            'simplified'             => ['nullable', 'string'],
-            'translations'           => ['nullable', 'array'],
-            'translations.*.lang'    => ['nullable', 'string', 'max:10'],
-            'translations.*.text'    => ['nullable', 'string'],
-            'status'                 => ['nullable', 'boolean'],
+            'translations'         => ['required', 'array:' . implode(',', config('app.lesson_languages'))],
+            'translations.*.title' => ['nullable', 'string', 'max:191'],
+            'translations.*.text'  => ['nullable', 'string', 'max:5000'],
+            'source_url'           => ['nullable', 'url:http,https', 'max:500'],
         ];
+    }
+
+    public function after(): array
+    {
+        return [function (Validator $validator) {
+            if (collect((array) $this->input('translations'))->pluck('title')->filter()->isEmpty()) {
+                $validator->errors()->add('translations', 'Please give the reference a title.');
+            }
+        }];
     }
 }

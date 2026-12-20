@@ -12,17 +12,25 @@ class LessonReferenceQuran extends Model
         'lesson_reference_id',
         'surah_id',
         'verse_no',
+        'verse_to',
         'status',
     ];
 
     protected $casts = [
         'verse_no' => 'integer',
+        'verse_to' => 'integer',
         'status'   => 'boolean',
     ];
 
     public function scopeActive($query)
     {
         return $query->where('status', true);
+    }
+
+    /** Such as "2:255" or "2:255-257" */
+    public function address(): string
+    {
+        return "{$this->surah_id}:{$this->verse_no}" . ($this->verse_to ? "-{$this->verse_to}" : '');
     }
 
     public function reference(): BelongsTo

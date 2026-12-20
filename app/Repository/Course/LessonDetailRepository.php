@@ -1,273 +1,320 @@
 <?php
 namespace App\Repository\Course;
 
-use App\Models\HadithBook;
 use App\Models\HadithVerse;
 use App\Models\Lesson;
 use App\Models\LessonContent;
+use App\Models\LessonQuestion;
 use App\Models\LessonReference;
 use App\Models\LessonReferenceHadith;
 use App\Models\LessonReferenceQuran;
-use App\Models\QuranChapter;
+use App\Models\QuranVerse;
+use App\Support\CleanHtml;
+use App\Services\Lesson\LessonSources;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class LessonDetailRepository implements LessonDetailInterface
 {
-    public function getLesson(int | string $lessonId): Lesson
+    public function getForEditor(Lesson $lesson): Lesson
     {
-        return Lesson::with([
-            'chapter.course.translations',
-            'chapter.translations',
-            'translations',
-            'allContents',
-            'allReferences.allQuranReferences.surah',
-            'allReferences.allHadithReferences.hadithVerse.book',
-        ])->findOrFail($lessonId);
-    }
-
-    public function getLessonReferences(int | string $lessonId): Collection
-    {
-        return LessonReference::where('lesson_id', $lessonId)->orderBy('id')->get();
-    }
-
-    public function getSurahs(): Collection
-    {
-        $locale = app()->getLocale();
-
-        return QuranChapter::with(['translations' => function ($query) use ($locale) {
-            $query->where('lang', $locale);
-        }])->orderBy('id')->get();
-    }
-
-    public function getHadithBooks(): Collection
-    {
-        $locale = app()->getLocale();
-
-        return HadithBook::with(['translations' => function ($query) use ($locale) {
-            $query->where('lang', $locale);
-        }])->orderBy('id')->get();
-    }
-
-    public function searchHadithVerses(?string $query = null, ?int $bookId = null): Collection
-    {
-        return HadithVerse::query()
-            ->with(['book.translations', 'chapter.translations'])
-            ->when($bookId, fn($q) => $q->where('hadith_book_id', $bookId))
-            ->when($query, function ($q) use ($query) {
-                $q->where(function ($sub) use ($query) {
-                    $sub->where('hadith_number', 'like', "%{$query}%")
-                        ->orWhere('heading', 'like', "%{$query}%")
-                        ->orWhere('text', 'like', "%{$query}%");
-                });
-            })
-            ->limit(50)
-            ->get();
+        return $lesson->load([
+            'chapter.allTranslations',
+            'chapter.course.allTranslations',
+            'allTranslations',
+            'allContents.reviewer',
+            'allReferences.quranReferences.surah.translations',
+            'allReferences.hadithReferences.hadithVerse' => fn($q) => $q->with(['translations', 'book.collection']),
+            'questions.translations',
+        ]);
     }
 
     // ==========================================
-    // Lesson Contents
+    // Languages
     // ==========================================
-    public function contentDataTable(int | string $lessonId): Builder
+    public function saveLanguage(Lesson $lesson, string $lang, array $data): void
     {
-        return LessonContent::query()
-            ->where('lesson_id', $lessonId)
-            ->select(['id', 'lesson_id', 'lang', 'notes', 'key_notes', 'status', 'created_at']);
+        DB::transaction(function () use ($lesson, $lang, $data) {
+            $lesson->allTranslations()
+                ->firstOrNew(['lang' => $lang], ['status' => false])
+                ->fill(['title' => $data['title'], 'desc' => $data['desc'] ?? null])
+                ->save();
+
+            $texts = [
+                'notes'     => CleanHtml::clean($data['notes'] ?? null),
+                'key_notes' => $this->keyNotes($data['key_notes'] ?? []),
+                'video_url' => $data['video_url'] ?? null,
+                'audio_url' => $data['audio_url'] ?? null,
+            ];
+            $content = $lesson->allContents()->firstOrNew(['lang' => $lang], ['status' => false]);
+
+            if ($content->exists || array_filter($texts)) {
+                $content->fill($texts + ['origin' => LessonContent::ORIGIN_STAFF])->save();
+            }
+        });
     }
 
-    public function findContent(int | string $id): ?LessonContent
+    private function keyNotes(array $notes): array
     {
-        return LessonContent::find($id);
+        return collect($notes)
+            ->map(fn($note) => ['title' => trim($note['title'] ?? ''), 'desc' => trim($note['desc'] ?? '')])
+            ->filter(fn($note) => $note['title'] !== '' || $note['desc'] !== '')
+            ->values()
+            ->all();
     }
 
-    public function storeContent(array $data): LessonContent
+    public function missingForPublish(Lesson $lesson, string $lang): array
     {
-        $data['status'] = $data['status'] ?? true;
-        return LessonContent::create($data);
+        $title = $lesson->allTranslations()->where('lang', $lang)->value('title');
+        $notes = $lesson->allContents()->where('lang', $lang)->value('notes');
+
+        return array_keys(array_filter([
+            'the title' => ! $title,
+            'the notes' => trim(strip_tags((string) $notes)) === '',
+        ]));
     }
 
-    public function updateContent(array $data, LessonContent $content): bool
+    public function publish(Lesson $lesson, string $lang, int $userId): void
     {
-        return $content->update($data);
+        DB::transaction(function () use ($lesson, $lang, $userId) {
+            $lesson->allTranslations()->where('lang', $lang)->update(['status' => true]);
+            $lesson->allContents()->where('lang', $lang)->update(['status' => true, 'reviewed_by' => $userId, 'reviewed_at' => now()]);
+        });
     }
 
-    public function statusContent(LessonContent | int | string $content): bool
+    public function unpublish(Lesson $lesson, string $lang): void
     {
-        if (! $content instanceof LessonContent) {
-            $content = LessonContent::findOrFail($content);
-        }
-
-        return $content->update(['status' => ! $content->status]);
+        DB::transaction(function () use ($lesson, $lang) {
+            $lesson->allTranslations()->where('lang', $lang)->update(['status' => false]);
+            $lesson->allContents()->where('lang', $lang)->update(['status' => false]);
+        });
     }
 
-    public function deleteContent(LessonContent | int | string $content): bool
+    /** References and quiz belong to all languages: after a change by staff, an import leaves the whole lesson alone. */
+    private function changedByStaff(int $lessonId): void
     {
-        if (! $content instanceof LessonContent) {
-            $content = LessonContent::findOrFail($content);
-        }
-
-        return $content->delete();
+        LessonContent::where('lesson_id', $lessonId)->update(['origin' => LessonContent::ORIGIN_STAFF]);
     }
 
     // ==========================================
-    // General References
+    // References
     // ==========================================
-    public function referenceDataTable(int | string $lessonId): Builder
+    public function storeReference(Lesson $lesson, array $data): LessonReference
     {
-        return LessonReference::query()
-            ->select('lesson_references.*')
-            ->where('lesson_references.lesson_id', $lessonId)
-            ->withCount(['allQuranReferences', 'allHadithReferences']);
-    }
+        $this->changedByStaff($lesson->id);
 
-
-    public function findReference(int | string $id): ?LessonReference
-    {
-        return LessonReference::find($id);
-    }
-
-    public function storeReference(array $data): LessonReference
-    {
-        $data['status'] = $data['status'] ?? true;
-        return LessonReference::create($data);
+        return $lesson->allReferences()->create($this->referenceTexts($data) + [
+            'sort'   => (LessonReference::where('lesson_id', $lesson->id)->max('sort') ?? 0) + 1,
+            'status' => true,
+        ]);
     }
 
     public function updateReference(array $data, LessonReference $reference): bool
     {
-        return $reference->update($data);
+        $this->changedByStaff($reference->lesson_id);
+
+        return $reference->update($this->referenceTexts($data, $reference));
     }
 
-    public function statusReference(LessonReference | int | string $reference): bool
+    /** "title" is the English one, or the first one there is. Languages that are not in the form stay. */
+    private function referenceTexts(array $data, ?LessonReference $reference = null): array
     {
-        if (! $reference instanceof LessonReference) {
-            $reference = LessonReference::findOrFail($reference);
-        }
+        $texts = collect($data['translations'])
+            ->map(fn($text, $lang) => ['lang' => $lang, 'title' => trim($text['title'] ?? ''), 'text' => trim($text['text'] ?? '')])
+            ->filter(fn($text) => $text['title'] !== '' || $text['text'] !== '');
+        $others = collect($reference?->translations)->whereNotIn('lang', config('app.lesson_languages'));
 
-        return $reference->update(['status' => ! $reference->status]);
+        return [
+            'title'        => ($texts['en']['title'] ?? '') ?: $texts->pluck('title')->filter()->first(),
+            'translations' => $texts->values()->concat($others)->values()->all(),
+            'source_url'   => $data['source_url'] ?? null,
+        ];
     }
 
-    public function deleteReference(LessonReference | int | string $reference): bool
+    public function destroyReference(LessonReference $reference): bool
     {
-        if (! $reference instanceof LessonReference) {
-            $reference = LessonReference::findOrFail($reference);
-        }
+        $this->changedByStaff($reference->lesson_id);
 
         return $reference->delete();
     }
 
-    // ==========================================
-    // Quran References (Belongs to LessonReference)
-    // ==========================================
-    public function quranReferenceDataTable(int | string $lessonId): Builder
+    public function storeQuranReference(LessonReference $reference, array $data): LessonReferenceQuran
     {
-        $locale = app()->getLocale();
+        $this->changedByStaff($reference->lesson_id);
 
-        return LessonReferenceQuran::query()
-            ->whereHas('reference', function ($q) use ($lessonId) {
-                $q->where('lesson_id', $lessonId);
+        return $reference->allQuranReferences()->create([
+            'surah_id' => $data['surah_id'],
+            'verse_no' => $data['verse_no'],
+            'verse_to' => ($data['verse_to'] ?? 0) > $data['verse_no'] ? $data['verse_to'] : null,
+            'status'   => true,
+        ]);
+    }
+
+    public function destroyQuranReference(LessonReferenceQuran $quran): bool
+    {
+        $this->changedByStaff($quran->reference->lesson_id);
+
+        return $quran->delete();
+    }
+
+    public function storeHadithReference(LessonReference $reference, int $hadithId): LessonReferenceHadith
+    {
+        $this->changedByStaff($reference->lesson_id);
+
+        return $reference->allHadithReferences()->firstOrCreate(
+            ['hadith_verse_id' => $hadithId],
+            ['verse_no' => (int) HadithVerse::whereKey($hadithId)->value('hadith_number'), 'status' => true]
+        );
+    }
+
+    public function destroyHadithReference(LessonReferenceHadith $hadith): bool
+    {
+        $this->changedByStaff($hadith->reference->lesson_id);
+
+        return $hadith->delete();
+    }
+
+    public function versesOf(Collection $references): Collection
+    {
+        if ($references->isEmpty()) {
+            return collect();
+        }
+
+        $verses = QuranVerse::with('translations')
+            ->active()
+            ->where(function (Builder $q) use ($references) {
+                foreach ($references as $reference) {
+                    $q->orWhere(fn($q) => $q->where('quran_chapter_id', $reference->surah_id)
+                            ->whereBetween('number_in_chapter', [$reference->verse_no, $reference->verse_to ?? $reference->verse_no]));
+                }
             })
-            ->with([
-                'reference' => function ($q) {
-                    $q->select(['id', 'lesson_id', 'title']);
-                },
-                'surah.translations' => function ($query) use ($locale) {
-                    $query->where('lang', $locale);
-                },
-            ])
-            ->select(['id', 'lesson_reference_id', 'surah_id', 'verse_no', 'status', 'created_at']);
-    }
+            ->orderBy('id')
+            ->get();
 
-    public function findQuranReference(int | string $id): ?LessonReferenceQuran
-    {
-        return LessonReferenceQuran::find($id);
-    }
-
-    public function storeQuranReference(array $data): LessonReferenceQuran
-    {
-        $data['status'] = $data['status'] ?? true;
-        return LessonReferenceQuran::create($data);
-    }
-
-    public function updateQuranReference(array $data, LessonReferenceQuran $reference): bool
-    {
-        return $reference->update($data);
-    }
-
-    public function statusQuranReference(LessonReferenceQuran | int | string $reference): bool
-    {
-        if (! $reference instanceof LessonReferenceQuran) {
-            $reference = LessonReferenceQuran::findOrFail($reference);
-        }
-
-        return $reference->update(['status' => ! $reference->status]);
-    }
-
-    public function deleteQuranReference(LessonReferenceQuran | int | string $reference): bool
-    {
-        if (! $reference instanceof LessonReferenceQuran) {
-            $reference = LessonReferenceQuran::findOrFail($reference);
-        }
-
-        return $reference->delete();
+        return $references->mapWithKeys(fn($reference) => [
+            $reference->id => $verses
+                ->where('quran_chapter_id', $reference->surah_id)
+                ->whereBetween('number_in_chapter', [$reference->verse_no, $reference->verse_to ?? $reference->verse_no])
+                ->values(),
+        ]);
     }
 
     // ==========================================
-    // Hadith References (Belongs to LessonReference)
+    // Quiz
     // ==========================================
-    public function hadithReferenceDataTable(int | string $lessonId): Builder
+    public function storeQuestion(Lesson $lesson, array $data): LessonQuestion
     {
-        $locale = app()->getLocale();
+        return DB::transaction(function () use ($lesson, $data) {
+            $this->changedByStaff($lesson->id);
 
-        return LessonReferenceHadith::query()
-            ->whereHas('reference', function ($q) use ($lessonId) {
-                $q->where('lesson_id', $lessonId);
-            })
-            ->with([
-                'reference' => function ($q) {
-                    $q->select(['id', 'lesson_id', 'title']);
-                },
-                'hadithVerse.book.translations' => function ($query) use ($locale) {
-                    $query->where('lang', $locale);
-                },
-                'hadithVerse.chapter.translations' => function ($query) use ($locale) {
-                    $query->where('lang', $locale);
-                },
-            ])
-            ->select(['id', 'lesson_reference_id', 'hadith_verse_id', 'verse_no', 'status', 'created_at']);
+            $question = LessonQuestion::create([
+                'lesson_id'      => $lesson->id,
+                'correct_option' => $data['correct_option'],
+                'sort'           => (LessonQuestion::where('lesson_id', $lesson->id)->max('sort') ?? 0) + 1,
+                'status'         => true,
+            ]);
+            $this->saveQuestionTexts($question, $data['translations']);
+
+            return $question;
+        });
     }
 
-
-    public function findHadithReference(int | string $id): ?LessonReferenceHadith
+    public function updateQuestion(array $data, LessonQuestion $question): void
     {
-        return LessonReferenceHadith::find($id);
+        DB::transaction(function () use ($data, $question) {
+            $this->changedByStaff($question->lesson_id);
+            $question->update(['correct_option' => $data['correct_option']]);
+            $this->saveQuestionTexts($question, $data['translations']);
+        });
     }
 
-    public function storeHadithReference(array $data): LessonReferenceHadith
+    /** A language that was emptied in the form is removed. */
+    private function saveQuestionTexts(LessonQuestion $question, array $translations): void
     {
-        $data['status'] = $data['status'] ?? true;
-        return LessonReferenceHadith::create($data);
-    }
-
-    public function updateHadithReference(array $data, LessonReferenceHadith $reference): bool
-    {
-        return $reference->update($data);
-    }
-
-    public function statusHadithReference(LessonReferenceHadith | int | string $reference): bool
-    {
-        if (! $reference instanceof LessonReferenceHadith) {
-            $reference = LessonReferenceHadith::findOrFail($reference);
+        foreach ($translations as $lang => $text) {
+            $question->translations()->updateOrCreate(['lang' => $lang], [
+                'question'    => $text['question'],
+                'options'     => array_values($text['options']),
+                'explanation' => $text['explanation'] ?? null,
+            ]);
         }
 
-        return $reference->update(['status' => ! $reference->status]);
+        $question->translations()->whereNotIn('lang', array_keys($translations))->delete();
     }
 
-    public function deleteHadithReference(LessonReferenceHadith | int | string $reference): bool
+    public function destroyQuestion(LessonQuestion $question): bool
     {
-        if (! $reference instanceof LessonReferenceHadith) {
-            $reference = LessonReferenceHadith::findOrFail($reference);
+        $this->changedByStaff($question->lesson_id);
+
+        return $question->delete();
+    }
+
+    // ==========================================
+    // Search
+    // ==========================================
+    public function searchQuran(string $text, int $limit = 20): Collection
+    {
+        $query = QuranVerse::with(['translations', 'chapter.translations'])->active()->orderBy('id')->limit($limit);
+
+        if (preg_match('/^(.+?)[\s:]+(\d{1,3})(?:\s*-\s*(\d{1,3}))?$/u', trim($text), $match)) {
+            $found = (clone $query)
+                ->whereBetween('number_in_chapter', [(int) $match[2], (int) ($match[3] ?? $match[2])])
+                ->whereHas('chapter', fn($q) => ctype_digit($match[1])
+                        ? $q->whereKey((int) $match[1])
+                        : $q->where('slug', 'like', $this->like(str_replace(' ', '-', $match[1]))))
+                ->get();
+
+            if ($found->isNotEmpty()) {
+                return $found;
+            }
         }
 
-        return $reference->delete();
+        return $query->whereHas('translations', fn($q) => $this->hasWords($q, $text))->get();
+    }
+
+    public function searchHadith(string $text, int $limit = 20): Collection
+    {
+        $query = HadithVerse::query()
+            ->select('hadith_verses.*')
+            ->join('hadith_books', 'hadith_verses.hadith_book_id', '=', 'hadith_books.id')
+            ->join('hadith_collections', 'hadith_books.hadith_collection_id', '=', 'hadith_collections.id')
+            ->with(['translations', 'book.collection'])
+            ->where('hadith_verses.is_active', true)
+            ->whereIn('hadith_collections.type', LessonSources::HADITH_TYPES)
+            ->orderByRaw("case hadith_collections.slug when 'bukhari' then 1 when 'muslim' then 2 else 3 end")
+            ->orderByRaw("case hadith_collections.type when 'sunnah' then 1 else 2 end")
+            ->orderBy('hadith_collections.priority')
+            ->orderBy('hadith_verses.id')
+            ->limit($limit);
+
+        if (preg_match('/^(.+?)[\s:#]+(\d+ ?[a-z]?)$/iu', trim($text), $match)) {
+            $found = (clone $query)
+                ->where('hadith_verses.hadith_number', $match[2])
+                ->where(fn($q) => $q->where('hadith_collections.name', 'like', $this->like($match[1]))
+                        ->orWhere('hadith_collections.slug', 'like', $this->like(str_replace(' ', '', $match[1]))))
+                ->get();
+
+            if ($found->isNotEmpty()) {
+                return $found;
+            }
+        }
+
+        return $query->whereHas('translations', fn($q) => $this->hasWords($q, $text))->get();
+    }
+
+    /** Every word must be in the text, in any order. */
+    private function hasWords(Builder $query, string $text): Builder
+    {
+        foreach (preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY) as $word) {
+            $query->where('text', 'like', $this->like($word));
+        }
+
+        return $query;
+    }
+
+    private function like(string $text): string
+    {
+        return '%' . addcslashes(trim($text), '%_\\') . '%';
     }
 }

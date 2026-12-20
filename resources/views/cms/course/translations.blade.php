@@ -13,7 +13,7 @@
 @endpush
 
 @section('content')
-    <x-cms.page-header title="Course Translations" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Courses', 'link' => route('cms.courses.index')], ['label' => 'Translations']]" />
+    <x-cms.page-header title="Course Description" :breadcrumb="[['label' => 'Courses', 'link' => route('cms.courses.index')], ['label' => $course->displayTitle(), 'link' => route('cms.courses.show', $course)], ['label' => 'Description']]" />
 
     <div class="row">
         <div class="col-sm-12">
@@ -34,10 +34,9 @@
             <div class="col-md-6 form-group mb-3">
                 <label for="lang">Language <span class="text-danger">*</span></label>
                 <select id="lang" class="form-control">
-                    <option value="en">English (en)</option>
-                    <option value="ml">Malayalam (ml)</option>
-                    <option value="ar">Arabic (ar)</option>
-                    <option value="ur">Urdu (ur)</option>
+                    @foreach (config('app.languages') as $code => $language)
+                        <option value="{{ $code }}" @selected($code === 'en')>{{ $language }}</option>
+                    @endforeach
                 </select>
             </div>
 

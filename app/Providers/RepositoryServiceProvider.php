@@ -5,8 +5,6 @@ use App\Repository\ApiSecurity\ApiSecurityInterface;
 use App\Repository\ApiSecurity\ApiSecurityRepository;
 use App\Repository\Course\ChapterInterface;
 use App\Repository\Course\ChapterRepository;
-use App\Repository\Course\ChapterTranslationInterface;
-use App\Repository\Course\ChapterTranslationRepository;
 use App\Repository\Course\CourseInterface;
 use App\Repository\Course\CourseRepository;
 use App\Repository\Course\CourseTranslationInterface;
@@ -15,8 +13,6 @@ use App\Repository\Course\LessonDetailInterface;
 use App\Repository\Course\LessonDetailRepository;
 use App\Repository\Course\LessonInterface;
 use App\Repository\Course\LessonRepository;
-use App\Repository\Course\LessonTranslationInterface;
-use App\Repository\Course\LessonTranslationRepository;
 use App\Repository\Hadith\HadithBookInterface;
 use App\Repository\Hadith\HadithBookRepository;
 use App\Repository\Hadith\HadithBookTranslationInterface;
@@ -84,9 +80,7 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(CourseInterface::class, CourseRepository::class);
         $this->app->bind(CourseTranslationInterface::class, CourseTranslationRepository::class);
         $this->app->bind(ChapterInterface::class, ChapterRepository::class);
-        $this->app->bind(ChapterTranslationInterface::class, ChapterTranslationRepository::class);
         $this->app->bind(LessonInterface::class, LessonRepository::class);
-        $this->app->bind(LessonTranslationInterface::class, LessonTranslationRepository::class);
         $this->app->bind(LessonDetailInterface::class, LessonDetailRepository::class);
     }
 

@@ -20,8 +20,6 @@ class CmsMenu
         'hadith-chapters'    => ['hadith-chapters', 'hadith-chapter-translations'],
         'hadith-verses'      => ['hadith-verses', 'hadith-verse-translations'],
         'courses'            => ['courses', 'course-translations'],
-        'chapters'           => ['chapters', 'chapter-translations'],
-        'lessons'            => ['lessons', 'lesson-translations'],
     ];
 
     private string $route;
@@ -60,8 +58,7 @@ class CmsMenu
             $this->user->can('view import-logs') ? $this->item('Import Logs', 'ti-history', 'import-logs') : null,
             $this->group('LMS', 'ti-school', $this->user->can('view courses') ? [
                 $this->page('Courses', 'ti-school', 'courses'),
-                $this->page('Chapters', 'ti-layout-list', 'chapters'),
-                $this->page('Lessons', 'ti-notes', 'lessons'),
+                $this->user->can('view lessons') ? $this->page('Lessons', 'ti-notes', 'lessons') : null,
             ] : [], tab: 'Courses'),
             $this->user->can('view users') ? $this->item('Users', 'ti-users', 'users') : null,
             $this->group('Staffs and Roles', 'ti-user-check', $seesStaff ? [

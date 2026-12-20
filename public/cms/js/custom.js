@@ -692,3 +692,47 @@ $(function () {
     document.addEventListener("reset", () => setTimeout(update)); // after the reset itself
     window.addEventListener("pageshow", update); // the browser can put back an earlier choice
 });
+
+/**
+ * Sends a change as JSON, shows the answer and loads the page again (or does "after").
+ * data-... of forms with lists inside, such as a quiz question, cannot be sent by storeData().
+ */
+function saveChange(url, method, data = {}, after = () => location.reload()) {
+    toastr.clear();
+    showLoader();
+
+    return $.ajax({
+        url: url,
+        type: method,
+        data: JSON.stringify(data),
+        contentType: "application/json",
+        headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"), Accept: "application/json" },
+    })
+        .done(function (res) {
+            toastr.success(res.message);
+            setTimeout(after, 500);
+        })
+        .fail(function (xhr) {
+            hideLoader();
+            toastr.error(ajaxError(xhr));
+        });
+}
+
+// Moves a chapter or lesson one place up (-1) or down (1). The neighbours are the [data-sort-id] in the same [data-sort-list].
+function moveItem(button, step) {
+    const item = button.closest("[data-sort-id]");
+    const list = item.closest("[data-sort-list]");
+    const items = [...list.children].filter((el) => el.dataset.sortId);
+    const from = items.indexOf(item);
+    const to = from + step;
+
+    if (to < 0 || to >= items.length) return;
+
+    items.splice(to, 0, items.splice(from, 1)[0]);
+    saveChange(list.dataset.sortUrl, "POST", items.map((el, i) => ({ id: el.dataset.sortId, sort: i + 1 })));
+}
+
+// Asks data-question, deletes data-url and loads the page again
+function removeItem(button) {
+    if (confirm(button.dataset.question)) saveChange(button.dataset.url, "DELETE");
+}

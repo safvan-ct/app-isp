@@ -12,6 +12,8 @@ class LessonReference extends Model
         'title',
         'simplified',
         'translations',
+        'sort',
+        'source_url',
         'status',
     ];
 
@@ -28,6 +30,14 @@ class LessonReference extends Model
     public function lesson(): BelongsTo
     {
         return $this->belongsTo(Lesson::class);
+    }
+
+    /** Title and explanation in a language; the title falls back to the first one. */
+    public function textIn(string $lang): array
+    {
+        $text = collect($this->translations)->firstWhere('lang', $lang) ?? [];
+
+        return ['title' => $text['title'] ?? $this->title, 'text' => $text['text'] ?? null];
     }
 
     public function quranReferences(): HasMany

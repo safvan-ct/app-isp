@@ -2,74 +2,60 @@
 namespace App\Repository\Course;
 
 use App\Models\Lesson;
-use App\Models\LessonContent;
+use App\Models\LessonQuestion;
 use App\Models\LessonReference;
 use App\Models\LessonReferenceHadith;
 use App\Models\LessonReferenceQuran;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
+/** Everything inside one lesson: its languages, references and quiz. */
 interface LessonDetailInterface
 {
-    public function getLesson(int | string $lessonId): Lesson;
+    public function getForEditor(Lesson $lesson): Lesson;
 
-    public function getLessonReferences(int | string $lessonId): Collection;
+    // Languages
+    public function saveLanguage(Lesson $lesson, string $lang, array $data): void;
 
-    public function getSurahs(): Collection;
+    /** What must still be written before this language can go online. */
+    public function missingForPublish(Lesson $lesson, string $lang): array;
 
-    public function getHadithBooks(): Collection;
+    public function publish(Lesson $lesson, string $lang, int $userId): void;
 
-    public function searchHadithVerses(?string $query = null, ?int $bookId = null): Collection;
+    public function unpublish(Lesson $lesson, string $lang): void;
 
-    // Lesson Contents
-    public function contentDataTable(int | string $lessonId): Builder;
-
-    public function findContent(int | string $id): ?LessonContent;
-
-    public function storeContent(array $data): LessonContent;
-
-    public function updateContent(array $data, LessonContent $content): bool;
-
-    public function statusContent(LessonContent | int | string $content): bool;
-
-    public function deleteContent(LessonContent | int | string $content): bool;
-
-    // General References
-    public function referenceDataTable(int | string $lessonId): Builder;
-
-    public function findReference(int | string $id): ?LessonReference;
-
-    public function storeReference(array $data): LessonReference;
+    // References
+    public function storeReference(Lesson $lesson, array $data): LessonReference;
 
     public function updateReference(array $data, LessonReference $reference): bool;
 
-    public function statusReference(LessonReference | int | string $reference): bool;
+    public function destroyReference(LessonReference $reference): bool;
 
-    public function deleteReference(LessonReference | int | string $reference): bool;
+    public function storeQuranReference(LessonReference $reference, array $data): LessonReferenceQuran;
 
-    // Quran References
-    public function quranReferenceDataTable(int | string $lessonId): Builder;
+    public function destroyQuranReference(LessonReferenceQuran $quran): bool;
 
-    public function findQuranReference(int | string $id): ?LessonReferenceQuran;
+    public function storeHadithReference(LessonReference $reference, int $hadithId): LessonReferenceHadith;
 
-    public function storeQuranReference(array $data): LessonReferenceQuran;
+    public function destroyHadithReference(LessonReferenceHadith $hadith): bool;
 
-    public function updateQuranReference(array $data, LessonReferenceQuran $reference): bool;
+    /**
+     * The verses of Quran references, by the id of the reference.
+     *
+     * @param Collection<int, LessonReferenceQuran> $references
+     */
+    public function versesOf(Collection $references): Collection;
 
-    public function statusQuranReference(LessonReferenceQuran | int | string $reference): bool;
+    // Quiz
+    public function storeQuestion(Lesson $lesson, array $data): LessonQuestion;
 
-    public function deleteQuranReference(LessonReferenceQuran | int | string $reference): bool;
+    public function updateQuestion(array $data, LessonQuestion $question): void;
 
-    // Hadith References
-    public function hadithReferenceDataTable(int | string $lessonId): Builder;
+    public function destroyQuestion(LessonQuestion $question): bool;
 
-    public function findHadithReference(int | string $id): ?LessonReferenceHadith;
+    // Search
+    /** By address ("2:255", "al-baqara 255") or by words of a translation. */
+    public function searchQuran(string $text, int $limit = 20): Collection;
 
-    public function storeHadithReference(array $data): LessonReferenceHadith;
-
-    public function updateHadithReference(array $data, LessonReferenceHadith $reference): bool;
-
-    public function statusHadithReference(LessonReferenceHadith | int | string $reference): bool;
-
-    public function deleteHadithReference(LessonReferenceHadith | int | string $reference): bool;
+    /** By number ("bukhari 8") or by words of the translation. Bukhari and Muslim come first. */
+    public function searchHadith(string $text, int $limit = 20): Collection;
 }

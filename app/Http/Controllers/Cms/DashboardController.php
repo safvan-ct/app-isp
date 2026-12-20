@@ -100,7 +100,7 @@ class DashboardController extends Controller
         }
 
         if (Gate::allows('view chapters')) {
-            $cards[] = $this->visibleCard('Chapters', 'ti-layout-list', 'info', Chapter::class, 'status', route('cms.chapters.index'));
+            $cards[] = $this->visibleCard('Chapters', 'ti-layout-list', 'info', Chapter::class, 'status', route('cms.courses.index'));
         }
 
         if (Gate::allows('view lessons')) {

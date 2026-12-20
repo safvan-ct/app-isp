@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Resources\Api;
 
+use App\Support\CleanHtml;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -18,7 +19,7 @@ class CourseTranslationDetailResource extends JsonResource
             'lang'           => $this->lang,
             'title'          => $this->title,
             'desc'           => $this->desc,
-            'objectives'     => $this->objectives,
+            'objectives'     => CleanHtml::clean($this->objectives),
             'key_points'     => $this->key_points,
             'duration'       => $this->duration,
             'chapters_count' => (int) ($this->chapters_count ?? $this->modules_count ?? 0),

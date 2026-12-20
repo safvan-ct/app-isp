@@ -7,7 +7,7 @@ use App\Enums\ImportType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** One run of any Quran or hadith import. Written only by ImportLogService. */
+/** One run of any import. Written only by ImportLogService. */
 class ImportLog extends Model
 {
     /** A running import that shows no progress for this long was cut off. Longer than "retry_after" of the queue, which continues it. */

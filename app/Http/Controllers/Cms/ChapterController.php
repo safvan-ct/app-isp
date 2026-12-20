@@ -7,12 +7,11 @@ use App\Models\Chapter;
 use App\Repository\Course\ChapterInterface;
 use Exception;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
-use Yajra\DataTables\Facades\DataTables;
 
 class ChapterController extends Controller implements HasMiddleware
 {
@@ -23,28 +22,19 @@ class ChapterController extends Controller implements HasMiddleware
     public static function middleware(): array
     {
         return [
-            new Middleware(PermissionMiddleware::using('view chapters'), only: ['index', 'dataTable']),
+            new Middleware(PermissionMiddleware::using('view chapters'), only: ['index']),
             new Middleware(PermissionMiddleware::using('store chapters'), only: ['store']),
             new Middleware(PermissionMiddleware::using('update chapters'), only: ['update']),
             new Middleware(PermissionMiddleware::using('active chapters'), only: ['status']),
             new Middleware(PermissionMiddleware::using('sort chapters'), only: ['sort']),
+            new Middleware(PermissionMiddleware::using('delete chapters'), only: ['destroy']),
         ];
     }
 
-    public function index(?string $course_id = null): View
+    /** Chapters are part of the course outline. Old links end up there. */
+    public function index(?string $course_id = null): RedirectResponse
     {
-        $courses = $this->chapterRepository->getCourses();
-        $course  = $course_id ? $this->chapterRepository->getCourse($course_id) : null;
-
-        return view('cms.course.chapter.index', compact('courses', 'course'));
-    }
-
-    public function dataTable(Request $request): JsonResponse
-    {
-        $courseId = $request->filled('course_id') ? (int) $request->course_id : null;
-        $query    = $this->chapterRepository->dataTable($courseId);
-
-        return DataTables::of($query)->make(true);
+        return $course_id ? redirect()->route('cms.courses.show', $course_id) : redirect()->route('cms.courses.index');
     }
 
     public function store(StoreRequest $request): JsonResponse
@@ -82,6 +72,20 @@ class ChapterController extends Controller implements HasMiddleware
         try {
             $this->chapterRepository->sort($request->all());
             return response()->json(['message' => 'Chapter sort updated successfully']);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function destroy(Chapter $chapter): JsonResponse
+    {
+        if ($this->chapterRepository->hasOnlineLesson($chapter)) {
+            return response()->json(['message' => 'A lesson of this chapter is online. Take it offline first.'], 422);
+        }
+
+        try {
+            $this->chapterRepository->destroy($chapter);
+            return response()->json(['message' => 'Chapter deleted successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }

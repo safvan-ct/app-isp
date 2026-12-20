@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 
+use App\Enums\LessonState;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -68,12 +69,46 @@ class Lesson extends Model
 
     public function references(): HasMany
     {
-        return $this->hasMany(LessonReference::class)->active();
+        return $this->hasMany(LessonReference::class)->active()->orderBy('sort')->orderBy('id');
     }
 
     public function allReferences(): HasMany
     {
-        return $this->hasMany(LessonReference::class);
+        return $this->hasMany(LessonReference::class)->orderBy('sort')->orderBy('id');
+    }
+
+    public function questions(): HasMany
+    {
+        return $this->hasMany(LessonQuestion::class)->active()->orderBy('sort')->orderBy('id');
+    }
+
+    public function allQuestions(): HasMany
+    {
+        return $this->hasMany(LessonQuestion::class)->orderBy('sort')->orderBy('id');
+    }
+
+    /** Needs allTranslations and allContents. */
+    public function state(string $lang): LessonState
+    {
+        $content = $this->allContents->firstWhere('lang', $lang);
+
+        return match (true) {
+            ! $content => LessonState::MISSING,
+            $content->status && $this->allTranslations->firstWhere('lang', $lang)?->status => LessonState::ONLINE,
+            default => LessonState::REVIEW,
+        };
+    }
+
+    /** Needs allTranslations and allContents. */
+    public function isOnline(): bool
+    {
+        return $this->allContents->contains(fn($content) => $this->state($content->lang) === LessonState::ONLINE);
+    }
+
+    /** For the CMS: the English title, or the first one there is. Needs allTranslations. */
+    public function displayTitle(): string
+    {
+        return ($this->allTranslations->firstWhere('lang', 'en') ?? $this->allTranslations->first())?->title ?? $this->slug;
     }
 
     public function quranReferences(): HasManyThrough

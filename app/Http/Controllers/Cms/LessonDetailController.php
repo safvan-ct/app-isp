@@ -2,16 +2,19 @@
 namespace App\Http\Controllers\Cms;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\LessonContent\StoreRequest as StoreContentRequest;
+use App\Http\Requests\LessonLanguage\StoreRequest as StoreLanguageRequest;
+use App\Http\Requests\LessonQuestion\StoreRequest as StoreQuestionRequest;
 use App\Http\Requests\LessonReference\StoreRequest as StoreReferenceRequest;
 use App\Http\Requests\LessonReferenceHadith\StoreRequest as StoreHadithRequest;
 use App\Http\Requests\LessonReferenceQuran\StoreRequest as StoreQuranRequest;
+use App\Http\Requests\LessonSearch\SearchRequest;
 use App\Models\Lesson;
-use App\Models\LessonContent;
+use App\Models\LessonQuestion;
 use App\Models\LessonReference;
 use App\Models\LessonReferenceHadith;
 use App\Models\LessonReferenceQuran;
 use App\Repository\Course\LessonDetailInterface;
+use Closure;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -19,8 +22,8 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
-use Yajra\DataTables\Facades\DataTables;
 
+/** The editor of one lesson. Every change answers with JSON, and the page loads again. */
 class LessonDetailController extends Controller implements HasMiddleware
 {
     public function __construct(
@@ -30,297 +33,143 @@ class LessonDetailController extends Controller implements HasMiddleware
     public static function middleware(): array
     {
         return [
-            new Middleware(PermissionMiddleware::using('view lessons'), only: [
-                'manage',
-                'referencesList',
-                'hadithVerses',
-                'contentDataTable',
-                'referenceDataTable',
-                'quranDataTable',
-                'hadithDataTable',
-            ]),
-            new Middleware(PermissionMiddleware::using('store lessons'), only: [
-                'storeContent',
-                'storeReference',
-                'storeQuran',
-                'storeHadith',
-            ]),
+            new Middleware(PermissionMiddleware::using('view lessons'), only: ['manage', 'searchQuran', 'searchHadith']),
+            new Middleware(PermissionMiddleware::using('active lessons'), only: ['publish', 'unpublish']),
             new Middleware(PermissionMiddleware::using('update lessons'), only: [
-                'updateContent',
-                'updateReference',
-                'updateQuran',
-                'updateHadith',
-            ]),
-            new Middleware(PermissionMiddleware::using('active lessons'), only: [
-                'statusContent',
-                'statusReference',
-                'statusQuran',
-                'statusHadith',
-            ]),
-            new Middleware(PermissionMiddleware::using('delete lessons'), only: [
-                'deleteContent',
-                'deleteReference',
-                'deleteQuran',
-                'deleteHadith',
+                'saveLanguage',
+                'storeReference', 'updateReference', 'destroyReference',
+                'storeQuran', 'destroyQuran', 'storeHadith', 'destroyHadith',
+                'storeQuestion', 'updateQuestion', 'destroyQuestion',
             ]),
         ];
     }
 
-    public function manage(string | int $lesson_id): View
+    public function manage(Request $request, Lesson $lesson): View
     {
-        $lesson           = $this->lessonDetailRepository->getLesson($lesson_id);
-        $lessonReferences = $this->lessonDetailRepository->getLessonReferences($lesson_id);
-        $surahs           = $this->lessonDetailRepository->getSurahs();
-        $hadithBooks      = $this->lessonDetailRepository->getHadithBooks();
+        $languages = config('app.lesson_languages');
+        $lang      = in_array($request->query('lang'), $languages, true) ? $request->query('lang') : $languages[0];
+        $lesson    = $this->lessonDetailRepository->getForEditor($lesson);
+        $verses    = $this->lessonDetailRepository->versesOf($lesson->allReferences->flatMap->quranReferences);
 
-        return view('cms.course.lesson.manage', compact('lesson', 'lessonReferences', 'surahs', 'hadithBooks'));
-    }
-
-    public function referencesList(Lesson $lesson): JsonResponse
-    {
-        $references = $this->lessonDetailRepository->getLessonReferences($lesson->id);
-
-        return response()->json($references);
-    }
-
-    public function hadithVerses(Request $request): JsonResponse
-    {
-        $verses = $this->lessonDetailRepository->searchHadithVerses(
-            $request->query('query'),
-            $request->query('book_id') ? (int) $request->query('book_id') : null
-        );
-
-        return response()->json($verses);
+        return view('cms.course.lesson.manage', compact('lesson', 'lang', 'languages', 'verses'));
     }
 
     // ==========================================
-    // 1. Lesson Contents
+    // Languages
     // ==========================================
-    public function contentDataTable(Request $request, Lesson $lesson): JsonResponse
+    public function saveLanguage(StoreLanguageRequest $request, Lesson $lesson, string $lang): JsonResponse
     {
-        $query = $this->lessonDetailRepository->contentDataTable($lesson->id);
-
-        return DataTables::of($query)
-            ->rawColumns(['notes', 'key_notes'])
-            ->make(true);
+        return $this->answer('Lesson saved', fn() => $this->lessonDetailRepository->saveLanguage($lesson, $lang, $request->validated()));
     }
 
-    public function storeContent(StoreContentRequest $request, Lesson $lesson): JsonResponse
+    public function publish(Request $request, Lesson $lesson, string $lang): JsonResponse
     {
-        try {
-            $data              = $request->validated();
-            $data['lesson_id'] = $lesson->id;
-            $this->lessonDetailRepository->storeContent($data);
+        $missing = $this->lessonDetailRepository->missingForPublish($lesson, $lang);
 
-            return response()->json(['message' => 'Lesson notes & content created successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
+        if ($missing) {
+            return response()->json(['message' => 'Please write and save ' . implode(' and ', $missing) . ' first.'], 422);
         }
+
+        return $this->answer($this->languageName($lang) . ' is online', fn() => $this->lessonDetailRepository->publish($lesson, $lang, $request->user()->id));
     }
 
-    public function updateContent(StoreContentRequest $request, Lesson $lesson, LessonContent $content): JsonResponse
+    public function unpublish(Lesson $lesson, string $lang): JsonResponse
     {
-        try {
-            $data              = $request->validated();
-            $data['lesson_id'] = $lesson->id;
-            $this->lessonDetailRepository->updateContent($data, $content);
-
-            return response()->json(['message' => 'Lesson notes & content updated successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
-    }
-
-    public function statusContent(Lesson $lesson, LessonContent $content): JsonResponse
-    {
-        try {
-            $this->lessonDetailRepository->statusContent($content);
-
-            return response()->json(['message' => 'Content status updated successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
-    }
-
-    public function deleteContent(Lesson $lesson, LessonContent $content): JsonResponse
-    {
-        try {
-            $this->lessonDetailRepository->deleteContent($content);
-
-            return response()->json(['message' => 'Content deleted successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+        return $this->answer($this->languageName($lang) . ' is offline', fn() => $this->lessonDetailRepository->unpublish($lesson, $lang));
     }
 
     // ==========================================
-    // 2. Lesson References (General)
+    // References
     // ==========================================
-    public function referenceDataTable(Request $request, Lesson $lesson): JsonResponse
-    {
-        $query = $this->lessonDetailRepository->referenceDataTable($lesson->id);
-
-        return DataTables::of($query)
-            ->rawColumns(['simplified', 'translations'])
-            ->make(true);
-    }
-
     public function storeReference(StoreReferenceRequest $request, Lesson $lesson): JsonResponse
     {
-        try {
-            $data              = $request->validated();
-            $data['lesson_id'] = $lesson->id;
-            $this->lessonDetailRepository->storeReference($data);
-
-            return response()->json(['message' => 'Reference created successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+        return $this->answer('Reference added', fn() => $this->lessonDetailRepository->storeReference($lesson, $request->validated()));
     }
 
-    public function updateReference(StoreReferenceRequest $request, Lesson $lesson, LessonReference $reference): JsonResponse
+    public function updateReference(StoreReferenceRequest $request, LessonReference $reference): JsonResponse
     {
-        try {
-            $data              = $request->validated();
-            $data['lesson_id'] = $lesson->id;
-            $this->lessonDetailRepository->updateReference($data, $reference);
-
-            return response()->json(['message' => 'Reference updated successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+        return $this->answer('Reference saved', fn() => $this->lessonDetailRepository->updateReference($request->validated(), $reference));
     }
 
-    public function statusReference(Lesson $lesson, LessonReference $reference): JsonResponse
+    public function destroyReference(LessonReference $reference): JsonResponse
     {
-        try {
-            $this->lessonDetailRepository->statusReference($reference);
-
-            return response()->json(['message' => 'Reference status updated successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+        return $this->answer('Reference removed', fn() => $this->lessonDetailRepository->destroyReference($reference));
     }
 
-    public function deleteReference(Lesson $lesson, LessonReference $reference): JsonResponse
+    public function storeQuran(StoreQuranRequest $request, LessonReference $reference): JsonResponse
     {
-        try {
-            $this->lessonDetailRepository->deleteReference($reference);
+        return $this->answer('Verse added', fn() => $this->lessonDetailRepository->storeQuranReference($reference, $request->validated()));
+    }
 
-            return response()->json(['message' => 'Reference deleted successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+    public function destroyQuran(LessonReferenceQuran $quran): JsonResponse
+    {
+        return $this->answer('Verse removed', fn() => $this->lessonDetailRepository->destroyQuranReference($quran));
+    }
+
+    public function storeHadith(StoreHadithRequest $request, LessonReference $reference): JsonResponse
+    {
+        return $this->answer('Hadith added', fn() => $this->lessonDetailRepository->storeHadithReference($reference, $request->validated('hadith_verse_id')));
+    }
+
+    public function destroyHadith(LessonReferenceHadith $hadith): JsonResponse
+    {
+        return $this->answer('Hadith removed', fn() => $this->lessonDetailRepository->destroyHadithReference($hadith));
     }
 
     // ==========================================
-    // 3. Quran References
+    // Quiz
     // ==========================================
-    public function quranDataTable(Request $request, Lesson $lesson): JsonResponse
+    public function storeQuestion(StoreQuestionRequest $request, Lesson $lesson): JsonResponse
     {
-        $query = $this->lessonDetailRepository->quranReferenceDataTable($lesson->id);
-
-        return DataTables::of($query)->make(true);
+        return $this->answer('Question added', fn() => $this->lessonDetailRepository->storeQuestion($lesson, $request->validated()));
     }
 
-    public function storeQuran(StoreQuranRequest $request, Lesson $lesson): JsonResponse
+    public function updateQuestion(StoreQuestionRequest $request, LessonQuestion $question): JsonResponse
     {
-        try {
-            $data = $request->validated();
-            $this->lessonDetailRepository->storeQuranReference($data);
-
-            return response()->json(['message' => 'Quran reference added successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+        return $this->answer('Question saved', fn() => $this->lessonDetailRepository->updateQuestion($request->validated(), $question));
     }
 
-    public function updateQuran(StoreQuranRequest $request, Lesson $lesson, LessonReferenceQuran $quran): JsonResponse
+    public function destroyQuestion(LessonQuestion $question): JsonResponse
     {
-        try {
-            $data = $request->validated();
-            $this->lessonDetailRepository->updateQuranReference($data, $quran);
-
-            return response()->json(['message' => 'Quran reference updated successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
-    }
-
-    public function statusQuran(Lesson $lesson, LessonReferenceQuran $quran): JsonResponse
-    {
-        try {
-            $this->lessonDetailRepository->statusQuranReference($quran);
-
-            return response()->json(['message' => 'Quran reference status updated successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
-    }
-
-    public function deleteQuran(Lesson $lesson, LessonReferenceQuran $quran): JsonResponse
-    {
-        try {
-            $this->lessonDetailRepository->deleteQuranReference($quran);
-
-            return response()->json(['message' => 'Quran reference deleted successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+        return $this->answer('Question removed', fn() => $this->lessonDetailRepository->destroyQuestion($question));
     }
 
     // ==========================================
-    // 4. Hadith References
+    // Search
     // ==========================================
-    public function hadithDataTable(Request $request, Lesson $lesson): JsonResponse
+    public function searchQuran(SearchRequest $request): JsonResponse
     {
-        $query = $this->lessonDetailRepository->hadithReferenceDataTable($lesson->id);
-
-        return DataTables::of($query)->make(true);
+        return response()->json($this->lessonDetailRepository->searchQuran($request->validated('text'))->map(fn($verse) => [
+            'surah_id' => $verse->quran_chapter_id,
+            'verse_no' => $verse->number_in_chapter,
+            'label'    => $verse->chapter->displayName() . " {$verse->quran_chapter_id}:{$verse->number_in_chapter}",
+            'arabic'   => $verse->text,
+            'text'     => $verse->translations->firstWhere('lang', 'en')?->text,
+        ]));
     }
 
-    public function storeHadith(StoreHadithRequest $request, Lesson $lesson): JsonResponse
+    public function searchHadith(SearchRequest $request): JsonResponse
     {
-        try {
-            $data = $request->validated();
-            $this->lessonDetailRepository->storeHadithReference($data);
-
-            return response()->json(['message' => 'Hadith reference added successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+        return response()->json($this->lessonDetailRepository->searchHadith($request->validated('text'))->map(fn($hadith) => [
+            'hadith_verse_id' => $hadith->id,
+            'label'           => $hadith->displayName(),
+            'grading'         => $hadith->status,
+            'arabic'          => $hadith->text,
+            'text'            => $hadith->translations->firstWhere('lang', 'en')?->text,
+        ]));
     }
 
-    public function updateHadith(StoreHadithRequest $request, Lesson $lesson, LessonReferenceHadith $hadith): JsonResponse
+    private function languageName(string $lang): string
     {
-        try {
-            $data = $request->validated();
-            $this->lessonDetailRepository->updateHadithReference($data, $hadith);
-
-            return response()->json(['message' => 'Hadith reference updated successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
+        return config("app.languages.{$lang}", $lang);
     }
 
-
-    public function statusHadith(Lesson $lesson, LessonReferenceHadith $hadith): JsonResponse
+    private function answer(string $message, Closure $change): JsonResponse
     {
         try {
-            $this->lessonDetailRepository->statusHadithReference($hadith);
+            $change();
 
-            return response()->json(['message' => 'Hadith reference status updated successfully']);
-        } catch (Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
-        }
-    }
-
-    public function deleteHadith(Lesson $lesson, LessonReferenceHadith $hadith): JsonResponse
-    {
-        try {
-            $this->lessonDetailRepository->deleteHadithReference($hadith);
-
-            return response()->json(['message' => 'Hadith reference deleted successfully']);
+            return response()->json(['message' => $message]);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }

@@ -1,167 +1,164 @@
 @extends('layouts.cms')
 
-@section('content')
-    <x-cms.page-header title="Courses" :breadcrumb="[['label' => 'Dashboard', 'link' => route('cms.dashboard')], ['label' => 'Courses']]" />
+@php
+    use App\Enums\LessonState;
 
-    <div class="row">
-        <div class="col-sm-12">
-            <div class="card">
-                <div class="card-body">
-                    <x-cms.alert type="success" />
-                    <x-cms.table :headers="['#', 'Title', 'Slug', 'Type', 'Coming Soon', 'Status', 'Actions']" />
+    $languages = config('app.lesson_languages');
+    $lessons = $courses->flatMap->lessons;
+    $online = fn($lessons, $lang) => $lessons->filter(fn($lesson) => $lesson->state($lang) === LessonState::ONLINE)->count();
+    $toReview = $lessons->filter(fn($lesson) => collect($languages)->contains(fn($lang) => $lesson->state($lang) === LessonState::REVIEW))->count();
+    $stats = [
+        ['Courses', $courses->count()],
+        ['Lessons', $lessons->count(), ['url' => route('cms.lessons.index')]],
+        ['Lessons to review', $toReview, ['url' => route('cms.lessons.index')]],
+        ['Visible to visitors', $courses->where('status', true)->count(), ['filter' => ['visible', 'yes'], 'visible' => true]],
+    ];
+@endphp
+
+@section('content')
+    <div class="list-page">
+        <x-cms.list-head title="Courses" :stats="$stats">
+            <x-slot:actions>
+                @can('store lessons')
+                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#importModal">Import lessons</button>
+                @endcan
+                @can('store courses')
+                    <button type="button" class="btn btn-primary"
+                        onclick="openTitles({ heading: 'Add course', url: '{{ route('cms.courses.store') }}' })">Add course</button>
+                @endcan
+            </x-slot:actions>
+        </x-cms.list-head>
+
+        <x-cms.list :is-empty="$courses->isEmpty()">
+            @if ($courses->isNotEmpty())
+                <x-slot:filters>
+                    <input type="search" class="form-control" data-filter="search" placeholder="Search course" aria-label="Search course">
+                    <select class="form-select" data-filter="type" data-label="Level">
+                        <option value="">All</option>
+                        @foreach ($types as $type)
+                            <option value="{{ $type->value }}">{{ $type->label() }}</option>
+                        @endforeach
+                    </select>
+                    <select class="form-select" data-filter="visible" data-label="Status">
+                        <option value="">All</option>
+                        <option value="yes">Visible</option>
+                        <option value="no">Hidden</option>
+                    </select>
+                </x-slot:filters>
+            @endif
+
+            <x-slot:head>
+                <th>Course</th>
+                <th class="num">Chapters</th>
+                <th class="num">Lessons</th>
+                @foreach ($languages as $lang)
+                    <th class="num">{{ config("app.languages.{$lang}") }} online</th>
+                @endforeach
+                <th class="switch">Visible</th>
+                <th><span class="visually-hidden">More</span></th>
+            </x-slot:head>
+
+            <x-slot:empty>
+                <h5 class="fw-bold">No courses yet</h5>
+                <p class="mb-0">A course has chapters, and a chapter has lessons.</p>
+            </x-slot:empty>
+
+            @foreach ($courses as $course)
+                @php
+                    $title = $course->displayTitle();
+                    $total = $course->lessons->count();
+                @endphp
+                <tr data-row data-search="{{ Str::lower($course->allTranslations->pluck('title')->push($course->slug)->implode(' ')) }}"
+                    data-type="{{ $course->type->value }}" data-visible="{{ $course->status ? 'yes' : 'no' }}">
+                    <td class="main">
+                        <a class="row-title" href="{{ route('cms.courses.show', $course) }}">{{ $title }}</a>
+                        <div class="row-meta">
+                            {{ $course->type->label() }}{{ $course->coming_soon ? ', coming soon' : '' }}
+                            <span class="d-block d-md-none">
+                                {{ $total }} lessons{{ collect($languages)->map(fn($lang) => ', ' . $online($course->lessons, $lang) . ' online in ' . config("app.languages.{$lang}"))->implode('') }}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="num">{{ $course->chapters_count ?: '–' }}</td>
+                    <td class="num">{{ $total ?: '–' }}</td>
+                    @foreach ($languages as $lang)
+                        <td class="num">{{ $total ? $online($course->lessons, $lang) . " of {$total}" : '–' }}</td>
+                    @endforeach
+                    <td class="switch">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" aria-label="Visible: {{ $title }}" @checked($course->status)
+                                @cannot('active courses') disabled @endcannot
+                                onchange="toggleRow(this, '{{ route('cms.courses.status', $course) }}', csrfToken)">
+                        </div>
+                    </td>
+                    <td class="menu">
+                        <x-cms.row-menu :label="$title">
+                            <li><a class="dropdown-item" href="{{ route('cms.courses.show', $course) }}">Chapters and lessons</a></li>
+                            <li><a class="dropdown-item" href="{{ route('cms.course-translations.index', $course) }}">Description</a></li>
+                            @can('update courses')
+                                <li><button type="button" class="dropdown-item"
+                                        onclick="openTitles({{ Js::from([
+                                            'heading' => 'Edit course',
+                                            'url' => route('cms.courses.update', $course),
+                                            'method' => 'PUT',
+                                            'titles' => $course->allTranslations->pluck('title', 'lang'),
+                                            'slug' => $course->slug,
+                                            'fields' => ['type' => $course->type->value, 'coming_soon' => $course->coming_soon],
+                                        ]) }})">Edit</button></li>
+                            @endcan
+                        </x-cms.row-menu>
+                    </td>
+                </tr>
+            @endforeach
+        </x-cms.list>
+    </div>
+
+    @can('store lessons')
+        <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importHeading" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header border-0 pb-0 pt-4 px-4">
+                        <h4 class="modal-title fw-bold text-dark" id="importHeading">Import lessons</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        @foreach ($files as $file)
+                            <div class="d-flex align-items-center justify-content-between gap-3 py-2 {{ $loop->first ? '' : 'border-top' }}">
+                                <span>
+                                    <strong class="d-block text-dark">{{ $file['title'] }}</strong>
+                                    <span class="text-muted small">{{ $file['written'] }} of {{ $file['total'] }} lessons written</span>
+                                </span>
+                                <button type="button" class="btn btn-sm btn-primary text-nowrap" data-import="{{ route('cms.courses.import') }}"
+                                    data-choice="{{ json_encode(['course' => $file['slug']]) }}" data-after="{{ route('cms.import-logs.index') }}"
+                                    onclick="runImport(this)">Import</button>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    @endcan
 
-    <x-cms.modal>
-        <input type="hidden" id="edit_id">
-        
-        <div class="form-group mb-3">
-            <label for="slug">Slug</label>
-            <input type="text" id="slug" class="form-control" placeholder="course-slug">
-        </div>
-
-        <div class="form-group mb-3">
-            <label for="type">Type</label>
-            <select id="type" class="form-control">
-                @foreach ($types as $type)
-                    <option value="{{ $type->value }}">{{ $type->label() }}</option>
-                @endforeach
-            </select>
-        </div>
-
-        <div class="form-group mb-3 form-check">
-            <input type="checkbox" id="coming_soon" class="form-check-input">
-            <label for="coming_soon" class="form-check-label">Coming Soon</label>
-        </div>
-
-        <div class="d-flex justify-content-end">
-            <x-cms.button class="btn btn-primary" onclick="createUpdatePost()">Save</x-cms.button>
-        </div>
-    </x-cms.modal>
+    @canany(['store courses', 'update courses'])
+        <x-cms.titles-modal :languages="array_unique([...$languages, 'ar'])">
+            <div class="mb-3">
+                <label class="form-label fw-semibold" for="course_type">Level</label>
+                <select class="form-select" id="course_type" name="type">
+                    @foreach ($types as $type)
+                        <option value="{{ $type->value }}">{{ $type->label() }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="coming_soon" name="coming_soon">
+                <label class="form-check-label" for="coming_soon">Show as "coming soon"</label>
+            </div>
+        </x-cms.titles-modal>
+    @endcanany
 @endsection
 
 @push('scripts')
     <script>
-        $(document).ready(function() {
-            $('#dataTable').DataTable({
-                pageLength: 10,
-                processing: true,
-                serverSide: true,
-                ajax: {
-                    url: "{{ route('cms.courses.dataTable') }}",
-                },
-                columns: [
-                    {
-                        data: 'id',
-                        name: 'courses.id'
-                    },
-                    {
-                        data: 'title',
-                        name: 'course_translations.title'
-                    },
-                    {
-                        data: 'slug',
-                        name: 'courses.slug'
-                    },
-                    {
-                        data: 'type',
-                        name: 'courses.type',
-                        render: function(data) {
-                            return data ? data.charAt(0).toUpperCase() + data.slice(1) : '';
-                        }
-                    },
-                    {
-                        data: 'coming_soon',
-                        name: 'courses.coming_soon',
-                        render: function(data, type, row) {
-                            return data ? '<span class="badge bg-warning">Yes</span>' : '<span class="badge bg-secondary">No</span>';
-                        }
-                    },
-                    {
-                        data: 'status',
-                        name: 'courses.status',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            let label = data ? 'Active' : 'Inactive';
-                            let text = data ? 'text-success' : 'text-danger';
-                            let url = "{{ route('cms.courses.status', ':id') }}".replace(':id', row.id);
-                            return `<button onclick="toggleActive('${url}')" class="${text} btn btn-link">${label}</button>`;
-                        }
-                    },
-                    {
-                        data: null,
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            const translUrl = "{{ route('cms.course-translations.index', [':id']) }}".replace(':id', row.id);
-                            const chaptersUrl = "{{ route('cms.chapters.index', [':id']) }}".replace(':id', row.id);
-                            return `<a href="${chaptersUrl}" class="btn btn-link">Chapters</a> |
-                                <a href="${translUrl}" class="btn btn-link">Translations</a> |
-                                <button onclick="createUpdate(${row.id})" class="btn btn-link" id="editBtn${row.id}" data-slug="${row.slug}" data-type="${row.type}" data-coming_soon="${row.coming_soon}">Edit</button>`;
-                        }
-                    },
-                ],
-                columnDefs: [{
-                    targets: '_all',
-                    className: 'text-center'
-                }],
-                initComplete: function() {
-                    $('#dataTable_filter')
-                        .addClass('d-flex align-items-center justify-content-end')
-                        .append('<button type="button" onclick="createUpdate(0)" class="btn btn-primary btn-sm ms-2"><i class="fa fa-plus"></i> Add Course</button>');
-                }
-            });
-        });
-
-        function createUpdate(id) {
-            toastr.clear();
-
-            const isCreate = id === 0;
-
-            $('.createUpdate').modal('show');
-            $('.modal-title').text(isCreate ? 'Create Course' : 'Update Course');
-            $('.create').toggleClass('d-none', !isCreate);
-
-            $('#edit_id').val(isCreate ? '' : id);
-            $('#slug').val(isCreate ? '' : $(`#editBtn${id}`).data('slug'));
-            
-            if (!isCreate) {
-                const typeVal = $(`#editBtn${id}`).data('type')?.toString().toLowerCase();
-                $('#type').val(typeVal);
-            } else {
-                $('#type').val($('#type option:first').val());
-            }
-
-            $('#coming_soon').prop('checked', isCreate ? false : Boolean($(`#editBtn${id}`).data('coming_soon')));
-        }
-
-        function createUpdatePost() {
-            const data = {
-                _token: "{{ csrf_token() }}",
-                id: $('#edit_id').val(),
-                slug: $('#slug').val(),
-                type: $('#type').val(),
-                coming_soon: $('#coming_soon').is(':checked') ? 1 : 0
-            };
-
-            if (!data.slug.trim()) {
-                toastr.error('Please fill Slug field');
-                return;
-            }
-
-            let url = "{{ route('cms.courses.store') }}";
-            let method = "POST";
-
-            if (data.id) {
-                url = "{{ route('cms.courses.update', ':id') }}".replace(':id', data.id);
-                method = "PUT";
-            }
-
-            storeData(data, url, method);
-        }
+        const csrfToken = '{{ csrf_token() }}';
     </script>
 @endpush

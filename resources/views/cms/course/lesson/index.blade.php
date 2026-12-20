@@ -1,190 +1,72 @@
 @extends('layouts.cms')
 
+@php
+    use App\Enums\LessonState;
+
+    $count = fn($lang, $state) => $lessons->filter(fn($lesson) => $lesson->state($lang) === $state)->count();
+    $stats = [['Lessons', $lessons->count()]];
+    foreach (array_slice($languages, 0, 2) as $lang) {
+        $stats[] = ['To review in ' . config("app.languages.{$lang}"), $count($lang, LessonState::REVIEW), ['filter' => [$lang, 'review']]];
+    }
+    $stats[] = ['Online', $lessons->filter->isOnline()->count()];
+    $courses = $lessons->map(fn($lesson) => $lesson->chapter->course)->unique('id');
+@endphp
+
 @section('content')
-    <x-cms.page-header :title="isset($chapter) ? 'Lessons - ' . ($chapter->translation ? $chapter->translation->title : $chapter->slug) : 'Lessons'" :breadcrumb="[
-        ['label' => 'Dashboard', 'link' => route('cms.dashboard')],
-        ['label' => 'Courses', 'link' => route('cms.courses.index')],
-        ['label' => 'Chapters', 'link' => route('cms.chapters.index')],
-        ['label' => 'Lessons'],
-    ]" />
+    <div class="list-page">
+        <x-cms.list-head title="Lessons" :stats="$stats" />
 
-    <div class="row">
-        <div class="col-sm-12">
-            <div class="card">
-                <div class="card-body">
-                    <x-cms.alert type="success" />
-
-                    <div class="d-none">
-                        <select id="chapter_filter" class="form-select selectFilter me-2" style="width: 250px;">
-                            <option value="">All Chapters</option>
-                            @foreach ($chapters as $ch)
-                                <option value="{{ $ch->id }}" {{ isset($chapter) && $chapter->id == $ch->id ? 'selected' : '' }}>
-                                    {{ ($ch->course_title ?: $ch->course_slug) . ' → ' . ($ch->title ?: $ch->slug) }}
-                                </option>
+        <x-cms.list :is-empty="$lessons->isEmpty()">
+            @if ($lessons->isNotEmpty())
+                <x-slot:filters>
+                    <input type="search" class="form-control" data-filter="search" placeholder="Search lesson or chapter" aria-label="Search lesson or chapter">
+                    <select class="form-select" data-filter="course" data-label="Course">
+                        <option value="">All</option>
+                        @foreach ($courses as $course)
+                            <option value="{{ $course->id }}">{{ $course->displayTitle() }}</option>
+                        @endforeach
+                    </select>
+                    @foreach ($languages as $lang)
+                        <select class="form-select" data-filter="{{ $lang }}" data-label="{{ config("app.languages.{$lang}") }}">
+                            <option value="">All</option>
+                            @foreach (LessonState::cases() as $state)
+                                <option value="{{ $state->value }}">{{ $state->label() }}</option>
                             @endforeach
                         </select>
-                    </div>
+                    @endforeach
+                </x-slot:filters>
+            @endif
 
-                    <x-cms.table :headers="['#', 'Chapter', 'Title', 'Slug', 'Status', 'Actions']" />
-                </div>
-            </div>
-        </div>
+            <x-slot:head>
+                <th>Lesson</th>
+                <th class="num">References</th>
+                <th class="num">Questions</th>
+                <th>Languages</th>
+            </x-slot:head>
+
+            <x-slot:empty>
+                <h5 class="fw-bold">No lessons yet</h5>
+                <p>Open a course to add chapters and lessons.</p>
+                <a class="btn btn-primary" href="{{ route('cms.courses.index') }}">Courses</a>
+            </x-slot:empty>
+
+            @foreach ($lessons as $lesson)
+                @php $chapter = $lesson->chapter; @endphp
+                <tr data-row data-search="{{ Str::lower($lesson->allTranslations->concat($chapter->allTranslations)->pluck('title')->push($lesson->slug)->implode(' ')) }}"
+                    data-course="{{ $chapter->course_id }}" @foreach ($languages as $lang) data-{{ $lang }}="{{ $lesson->state($lang)->value }}" @endforeach>
+                    <td class="main">
+                        <a class="row-title" href="{{ route('cms.lessons.manage', $lesson) }}">{{ $lesson->displayTitle() }}</a>
+                        <div class="row-meta">{{ $chapter->course->displayTitle() }}, {{ $chapter->displayTitle() }}{{ $lesson->status ? '' : ', hidden' }}</div>
+                    </td>
+                    <td class="num">{{ $lesson->all_references_count ?: '–' }}</td>
+                    <td class="num">{{ $lesson->questions_count ?: '–' }}</td>
+                    <td class="step" style="width: auto">
+                        @foreach ($languages as $lang)
+                            <x-cms.lesson-state :lesson="$lesson" :lang="$lang" />
+                        @endforeach
+                    </td>
+                </tr>
+            @endforeach
+        </x-cms.list>
     </div>
-
-    <x-cms.modal>
-        <input type="hidden" id="edit_id">
-
-        <div class="form-group mb-3">
-            <label for="chapter_id">Chapter <span class="text-danger">*</span></label>
-            <select id="chapter_id" class="form-control">
-                @foreach ($chapters as $ch)
-                    <option value="{{ $ch->id }}" {{ isset($chapter) && $chapter->id == $ch->id ? 'selected' : '' }}>
-                        {{ ($ch->course_title ?: $ch->course_slug) . ' → ' . ($ch->title ?: $ch->slug) }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-
-        <div class="form-group mb-3">
-            <label for="slug">Slug <span class="text-danger">*</span></label>
-            <input type="text" id="slug" class="form-control" placeholder="lesson-slug">
-        </div>
-
-        <div class="d-flex justify-content-end">
-            <x-cms.button class="btn btn-primary" onclick="createUpdatePost()">Save</x-cms.button>
-        </div>
-    </x-cms.modal>
 @endsection
-
-@push('scripts')
-    <script>
-        $(document).ready(function() {
-            const table = $('#dataTable').DataTable({
-                pageLength: 10,
-                processing: true,
-                serverSide: true,
-                ajax: {
-                    url: "{{ route('cms.lessons.dataTable') }}",
-                    data: function(d) {
-                        d.chapter_id = $('#chapter_filter').val();
-                    }
-                },
-                columns: [
-                    {
-                        data: 'id',
-                        name: 'lessons.id'
-                    },
-                    {
-                        data: 'chapter_title',
-                        name: 'chapter_translations.title',
-                        render: function(data, type, row) {
-                            const course = row.course_title || row.course_slug || '';
-                            const chapter = data || row.chapter_slug || '-';
-                            return course ? `${course} → ${chapter}` : chapter;
-                        }
-                    },
-                    {
-                        data: 'title',
-                        name: 'lesson_translations.title',
-                        render: function(data) {
-                            return data || '-';
-                        }
-                    },
-                    {
-                        data: 'slug',
-                        name: 'lessons.slug'
-                    },
-                    {
-                        data: 'status',
-                        name: 'lessons.status',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            let label = data ? 'Active' : 'Inactive';
-                            let text = data ? 'text-success' : 'text-danger';
-                            let url = "{{ route('cms.lessons.status', ':id') }}".replace(':id', row.id);
-                            return `<button onclick="toggleActive('${url}')" class="${text} btn btn-link">${label}</button>`;
-                        }
-                    },
-                    {
-                        data: null,
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            const translUrl = "{{ route('cms.lesson-translations.index', [':id']) }}".replace(':id', row.id);
-                            const manageUrl = "{{ route('cms.lessons.manage', [':id']) }}".replace(':id', row.id);
-                            return `<a href="${manageUrl}" class="btn btn-sm btn-outline-primary me-1"><i class="fa fa-layer-group"></i> Content & References</a>
-                                <a href="${translUrl}" class="btn btn-link">Translations</a> |
-                                <button onclick="createUpdate(${row.id})" class="btn btn-link" id="editBtn${row.id}" data-slug="${row.slug}" data-chapter_id="${row.chapter_id}">Edit</button>`;
-                        }
-                    },
-                ],
-                columnDefs: [{
-                    targets: '_all',
-                    className: 'text-center'
-                }],
-                initComplete: function() {
-                    $('#dataTable_filter')
-                        .addClass('d-flex align-items-center justify-content-end')
-                        .prepend($('#chapter_filter').removeClass('d-none'))
-                        .append('<button type="button" onclick="createUpdate(0)" class="btn btn-primary btn-sm ms-2"><i class="fa fa-plus"></i> Add Lesson</button>');
-                }
-            });
-
-            $('#chapter_filter').on('change', function() {
-                table.ajax.reload();
-            });
-        });
-
-        function createUpdate(id) {
-            toastr.clear();
-            const isCreate = id === 0;
-
-            $('.createUpdate').modal('show');
-            $('.modal-title').text(isCreate ? 'Create Lesson' : 'Update Lesson');
-            $('.create').toggleClass('d-none', !isCreate);
-
-            $('#edit_id').val(isCreate ? '' : id);
-            $('#slug').val(isCreate ? '' : $(`#editBtn${id}`).data('slug'));
-
-            if (isCreate) {
-                const currentFilter = $('#chapter_filter').val();
-                if (currentFilter) {
-                    $('#chapter_id').val(currentFilter);
-                }
-            } else {
-                $('#chapter_id').val($(`#editBtn${id}`).data('chapter_id'));
-            }
-        }
-
-        function createUpdatePost() {
-            const data = {
-                _token: "{{ csrf_token() }}",
-                id: $('#edit_id').val(),
-                chapter_id: $('#chapter_id').val(),
-                slug: $('#slug').val(),
-            };
-
-            if (!data.chapter_id) {
-                toastr.error('Please select Chapter');
-                return;
-            }
-
-            if (!data.slug.trim()) {
-                toastr.error('Please fill Slug field');
-                return;
-            }
-
-            let url = "{{ route('cms.lessons.store') }}";
-            let method = "POST";
-
-            if (data.id) {
-                url = "{{ route('cms.lessons.update', ':id') }}".replace(':id', data.id);
-                method = "PUT";
-            }
-
-            storeData(data, url, method);
-        }
-    </script>
-@endpush

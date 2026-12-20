@@ -1,0 +1,86 @@
+{
+    "title": {
+        "en": "Fundamentals of Islam",
+        "ml": "ഇസ്‌ലാമിന്റെ അടിസ്ഥാനങ്ങൾ"
+    },
+    "desc": {
+        "en": "Learn the foundations of Islam, including Islam, Iman, Tawheed, the five pillars, prophets, and the essential beliefs and principles every Muslim should know.",
+        "ml": "ഇസ്‌ലാം, ഈമാൻ, തൗഹീദ്, അഞ്ച് സ്തംഭങ്ങൾ, പ്രവാചകന്മാർ തുടങ്ങി ഓരോ മുസ്‌ലിമും അറിഞ്ഞിരിക്കേണ്ട അടിസ്ഥാന വിശ്വാസങ്ങളും തത്വങ്ങളും പഠിക്കാം."
+    },
+    "type": "beginner",
+    "sort": 1,
+    "duration": 12,
+    "coming_soon": false,
+    "author": "Al-Athar Academy",
+    "chapters": [
+        {
+            "slug": "introduction-to-islam",
+            "title": {
+                "en": "Introduction to Islam",
+                "ml": "ഇസ്‌ലാം: ഒരു ആമുഖം"
+            },
+            "lessons": [
+                { "slug": "meaning-of-islam", "title": { "en": "Meaning of Islam", "ml": "ഇസ്‌ലാമിന്റെ അർത്ഥം" } },
+                { "slug": "definition-of-islam", "title": { "en": "Definition of Islam", "ml": "ഇസ്‌ലാമിന്റെ നിർവചനം" } },
+                { "slug": "islam-iman-and-ihsan", "title": { "en": "Islam, Iman and Ihsan", "ml": "ഇസ്‌ലാം, ഈമാൻ, ഇഹ്‌സാൻ" } },
+                { "slug": "sources-of-islam", "title": { "en": "Sources of Islam", "ml": "ഇസ്‌ലാമിന്റെ ഉറവിടങ്ങൾ" } },
+                { "slug": "importance-of-seeking-knowledge", "title": { "en": "Importance of Seeking Knowledge", "ml": "വിജ്ഞാനം തേടുന്നതിന്റെ പ്രാധാന്യം" } }
+            ]
+        },
+        {
+            "slug": "iman",
+            "title": {
+                "en": "Iman"
+            },
+            "lessons": [
+                { "slug": "meaning-of-iman", "title": { "en": "Meaning of Iman" } },
+                { "slug": "belief-in-allah", "title": { "en": "Belief in Allah" } },
+                { "slug": "belief-in-the-angels", "title": { "en": "Belief in the Angels" } },
+                { "slug": "belief-in-the-books", "title": { "en": "Belief in the Books" } },
+                { "slug": "belief-in-the-messengers", "title": { "en": "Belief in the Messengers" } },
+                { "slug": "belief-in-the-last-day", "title": { "en": "Belief in the Last Day" } },
+                { "slug": "belief-in-qadar", "title": { "en": "Belief in Qadar" } }
+            ]
+        },
+        {
+            "slug": "five-pillars-of-islam",
+            "title": {
+                "en": "Five Pillars of Islam"
+            },
+            "lessons": [
+                { "slug": "shahadah", "title": { "en": "Shahadah" } },
+                { "slug": "salah", "title": { "en": "Salah" } },
+                { "slug": "zakah", "title": { "en": "Zakah" } },
+                { "slug": "sawm", "title": { "en": "Sawm" } },
+                { "slug": "hajj", "title": { "en": "Hajj" } }
+            ]
+        },
+        {
+            "slug": "tawheed",
+            "title": {
+                "en": "Tawheed"
+            },
+            "lessons": [
+                { "slug": "meaning-of-tawheed", "title": { "en": "Meaning of Tawheed" } },
+                { "slug": "tawheed-al-rububiyyah", "title": { "en": "Tawheed al-Rububiyyah" } },
+                { "slug": "tawheed-al-uluhiyyah", "title": { "en": "Tawheed al-Uluhiyyah" } },
+                { "slug": "tawheed-al-asma-wa-al-sifat", "title": { "en": "Tawheed al-Asma wa al-Sifat" } },
+                { "slug": "shirk-and-its-types", "title": { "en": "Shirk and Its Types" } },
+                { "slug": "importance-of-tawheed", "title": { "en": "Importance of Tawheed" } }
+            ]
+        },
+        {
+            "slug": "prophets-and-messengers",
+            "title": {
+                "en": "Prophets and Messengers"
+            },
+            "lessons": [
+                { "slug": "why-allah-sent-messengers", "title": { "en": "Why Allah Sent Messengers" } },
+                { "slug": "characteristics-of-prophets", "title": { "en": "Characteristics of Prophets" } },
+                { "slug": "major-prophets", "title": { "en": "Major Prophets" } },
+                { "slug": "prophet-muhammad", "title": { "en": "Prophet Muhammad ﷺ" } },
+                { "slug": "finality-of-prophethood", "title": { "en": "Finality of Prophethood" } }
+            ]
+        }
+    ]
+}

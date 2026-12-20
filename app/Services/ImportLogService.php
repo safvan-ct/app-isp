@@ -17,7 +17,7 @@ use RuntimeException;
 use Throwable;
 
 /**
- * The one place that writes import logs. Every Quran and hadith import runs inside run() or, in the background, inside perform().
+ * The one place that writes import logs. Every import runs inside run() or, in the background, inside perform().
  */
 class ImportLogService
 {
@@ -228,7 +228,7 @@ class ImportLogService
 
         foreach ($warnings as $warning) {
             $warning = $this->hideKeys($warning);
-            $hasRef  = preg_match('/^(Hadith #|Page |Collection "|Book "|Chapter ")([^":]+)"?: /', $warning, $match);
+            $hasRef  = preg_match('/^(Hadith #|Page |Collection "|Book "|Chapter "|Lesson ")([^":]+)"?: /', $warning, $match);
             $reason  = ucfirst($hasRef ? substr($warning, strlen($match[0])) : $warning);
 
             $issues[$reason] ??= ['reason' => $reason, 'unit' => $hasRef ? strtolower(trim($match[1], ' #"')) : null, 'count' => 0, 'refs' => []];

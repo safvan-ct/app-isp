@@ -1,0 +1,112 @@
+{
+    "title": {
+        "en": "Judicial Laws"
+    },
+    "desc": {
+        "en": "An advanced study of Islamic law covering Shariah, legal principles, family law, financial law, criminal law, evidence, and the Islamic judicial system."
+    },
+    "type": "advanced",
+    "sort": 6,
+    "duration": 20,
+    "coming_soon": true,
+    "author": "Al-Athar Academy",
+    "chapters": [
+        {
+            "slug": "introduction-to-islamic-law",
+            "title": {
+                "en": "Introduction to Islamic Law"
+            },
+            "lessons": [
+                { "slug": "meaning-of-shariah", "title": { "en": "Meaning of Shariah" } },
+                { "slug": "meaning-of-fiqh", "title": { "en": "Meaning of Fiqh" } },
+                { "slug": "sources-of-islamic-law", "title": { "en": "Sources of Islamic Law" } },
+                { "slug": "quran-as-a-source-of-law", "title": { "en": "Quran as a Source of Law" } },
+                { "slug": "sunnah-as-a-source-of-law", "title": { "en": "Sunnah as a Source of Law" } },
+                { "slug": "ijma", "title": { "en": "Ijma" } },
+                { "slug": "qiyas", "title": { "en": "Qiyas" } },
+                { "slug": "maqasid-al-shariah", "title": { "en": "Maqasid al-Shariah" } }
+            ]
+        },
+        {
+            "slug": "legal-principles",
+            "title": {
+                "en": "Legal Principles"
+            },
+            "lessons": [
+                { "slug": "intention-and-legal-rulings", "title": { "en": "Intention and Legal Rulings" } },
+                { "slug": "certainty-and-doubt", "title": { "en": "Certainty and Doubt" } },
+                { "slug": "hardship-and-ease", "title": { "en": "Hardship and Ease" } },
+                { "slug": "harm-and-its-removal", "title": { "en": "Harm and Its Removal" } },
+                { "slug": "custom-in-islamic-law", "title": { "en": "Custom in Islamic Law" } },
+                { "slug": "public-interest", "title": { "en": "Public Interest" } }
+            ]
+        },
+        {
+            "slug": "family-law",
+            "title": {
+                "en": "Family Law"
+            },
+            "lessons": [
+                { "slug": "marriage", "title": { "en": "Marriage" } },
+                { "slug": "conditions-of-marriage", "title": { "en": "Conditions of Marriage" } },
+                { "slug": "rights-of-husband-and-wife", "title": { "en": "Rights of Husband and Wife" } },
+                { "slug": "mahr", "title": { "en": "Mahr" } },
+                { "slug": "divorce", "title": { "en": "Divorce" } },
+                { "slug": "khula", "title": { "en": "Khula" } },
+                { "slug": "iddah", "title": { "en": "Iddah" } },
+                { "slug": "child-custody", "title": { "en": "Child Custody" } },
+                { "slug": "maintenance", "title": { "en": "Maintenance" } }
+            ]
+        },
+        {
+            "slug": "financial-law",
+            "title": {
+                "en": "Financial Law"
+            },
+            "lessons": [
+                { "slug": "ownership", "title": { "en": "Ownership" } },
+                { "slug": "contracts", "title": { "en": "Contracts" } },
+                { "slug": "buying-and-selling", "title": { "en": "Buying and Selling" } },
+                { "slug": "debt", "title": { "en": "Debt" } },
+                { "slug": "loan", "title": { "en": "Loan" } },
+                { "slug": "riba", "title": { "en": "Riba" } },
+                { "slug": "gharar", "title": { "en": "Gharar" } },
+                { "slug": "business-ethics", "title": { "en": "Business Ethics" } },
+                { "slug": "partnership", "title": { "en": "Partnership" } },
+                { "slug": "islamic-finance", "title": { "en": "Islamic Finance" } }
+            ]
+        },
+        {
+            "slug": "criminal-law",
+            "title": {
+                "en": "Criminal Law"
+            },
+            "lessons": [
+                { "slug": "introduction-to-islamic-criminal-law", "title": { "en": "Introduction to Islamic Criminal Law" } },
+                { "slug": "categories-of-crimes", "title": { "en": "Categories of Crimes" } },
+                { "slug": "hudud", "title": { "en": "Hudud" } },
+                { "slug": "qisas", "title": { "en": "Qisas" } },
+                { "slug": "diyah", "title": { "en": "Diyah" } },
+                { "slug": "tazir", "title": { "en": "Ta'zir" } },
+                { "slug": "evidence-and-proof", "title": { "en": "Evidence and Proof" } }
+            ]
+        },
+        {
+            "slug": "judicial-system",
+            "title": {
+                "en": "Judicial System"
+            },
+            "lessons": [
+                { "slug": "islamic-judiciary", "title": { "en": "Islamic Judiciary" } },
+                { "slug": "qualifications-of-a-judge", "title": { "en": "Qualifications of a Judge" } },
+                { "slug": "role-of-qadi", "title": { "en": "Role of Qadi" } },
+                { "slug": "witnesses", "title": { "en": "Witnesses" } },
+                { "slug": "evidence", "title": { "en": "Evidence" } },
+                { "slug": "testimony", "title": { "en": "Testimony" } },
+                { "slug": "dispute-resolution", "title": { "en": "Dispute Resolution" } },
+                { "slug": "reconciliation", "title": { "en": "Reconciliation" } },
+                { "slug": "judicial-ethics", "title": { "en": "Judicial Ethics" } }
+            ]
+        }
+    ]
+}

@@ -39,6 +39,14 @@ class HadithVerse extends Model
         return $query->where(fn($q) => $q->whereNull('hadith_chapter_id')->orWhereHas('chapter', fn($q) => $q->active()));
     }
 
+    /** For the CMS, such as "Sahih al-Bukhari 8 (Sunnah)". Needs book.collection. */
+    public function displayName(): string
+    {
+        $collection = $this->book->collection;
+
+        return trim("{$collection->name} {$this->hadith_number}") . " ({$collection->type->label()})";
+    }
+
     // --------------------
     // Translations
     // --------------------

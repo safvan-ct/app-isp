@@ -4,6 +4,7 @@ namespace App\Models;
 use App\Enums\CourseType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Course extends Model
@@ -43,9 +44,20 @@ class Course extends Model
         return $this->hasMany(CourseTranslation::class);
     }
 
+    /** For the CMS: the English title, or the first one there is. Needs allTranslations. */
+    public function displayTitle(): string
+    {
+        return ($this->allTranslations->firstWhere('lang', 'en') ?? $this->allTranslations->first())?->title ?? $this->slug;
+    }
+
     public function currentTranslation(): HasOne
     {
         return $this->hasOne(CourseTranslation::class)->active();
+    }
+
+    public function lessons(): HasManyThrough
+    {
+        return $this->hasManyThrough(Lesson::class, Chapter::class);
     }
 
     public function chapters(): HasMany

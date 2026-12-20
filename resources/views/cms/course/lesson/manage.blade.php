@@ -1,1310 +1,663 @@
 @extends('layouts.cms')
 
+@php
+    use App\Enums\LessonState;
+
+    $chapter = $lesson->chapter;
+    $course = $chapter->course;
+    $title = $lesson->displayTitle();
+    $translation = $lesson->allTranslations->firstWhere('lang', $lang);
+    $content = $lesson->allContents->firstWhere('lang', $lang);
+    $canEdit = Auth::user()->can('update lessons');
+    $languageName = fn($lang) => config("app.languages.{$lang}");
+    $isWeak = fn($grading) => $grading && !preg_match('/^(sahih|hasan)/i', $grading);
+@endphp
+
 @push('styles')
     <style>
-        .ck-editor__editable_inline {
-            min-height: 200px;
+        .lesson-editor {
+            max-width: 1100px;
+            margin: 0 auto;
         }
-        .ck.ck-balloon-panel,
-        .ck.ck-dropdown__panel {
-            z-index: 1060 !important;
-        }
-        .lesson-header-card {
-            background: var(--desert-banner);
-            color: #fff;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        .nav-tabs .nav-link {
+
+        .lesson-editor .nav-tabs .nav-link {
             font-weight: 600;
             color: var(--desert-muted);
-            border-radius: 8px 8px 0 0;
-            padding: 0.75rem 1.25rem;
-            transition: all 0.2s ease;
         }
-        .nav-tabs .nav-link.active {
+
+        .lesson-editor .nav-tabs .nav-link.active {
             color: var(--desert-terracotta);
-            background-color: #fff;
-            border-color: var(--desert-dune) var(--desert-dune) #fff;
         }
-        .repeater-card {
-            background-color: var(--desert-sand-soft);
+
+        .editor-card {
+            background: #fff;
             border: 1px solid var(--desert-dune);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .language-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 1rem;
+        }
+
+        .language-row+.language-row {
+            border-top: 1px solid var(--desert-line);
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+        }
+
+        .source-text {
+            border: 1px solid var(--desert-line);
             border-radius: 8px;
-            padding: 1rem;
-            margin-bottom: 0.75rem;
-            position: relative;
+            background: var(--desert-sand-soft);
+            padding: 0.85rem 1rem;
+            margin-top: 0.75rem;
+            color: var(--desert-night);
+        }
+
+        .source-text .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            line-height: 2;
+            margin: 0.5rem 0;
+        }
+
+        .source-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .source-text .long-text {
+            max-height: 260px;
+            overflow: auto;
+            white-space: pre-line;
+        }
+
+        .quiz-options {
+            list-style: none;
+            margin: 0.5rem 0 0;
+            padding: 0;
+        }
+
+        .quiz-options li {
+            padding: 0.2rem 0;
+        }
+
+        .lesson-editor .ck-editor__editable_inline {
+            min-height: 320px;
         }
     </style>
 @endpush
 
 @section('content')
-    <x-cms.page-header :title="'Lesson Studio - ' . ($lesson->translation ? $lesson->translation->title : $lesson->slug)" :breadcrumb="[
-        ['label' => 'Dashboard', 'link' => route('cms.dashboard')],
-        ['label' => 'Courses', 'link' => route('cms.courses.index')],
-        ['label' => 'Chapters', 'link' => route('cms.chapters.index', $lesson->chapter?->course_id)],
-        ['label' => 'Lessons', 'link' => route('cms.lessons.index', $lesson->chapter_id)],
-        ['label' => 'Studio & References'],
-    ]" />
+    <div class="lesson-editor">
+        <x-cms.page-header :title="$title" :breadcrumb="[
+            ['label' => 'Courses', 'link' => route('cms.courses.index')],
+            ['label' => $course->displayTitle(), 'link' => route('cms.courses.show', $course)],
+            ['label' => $chapter->displayTitle()],
+        ]" />
 
-    <!-- Lesson Top Overview Banner -->
-    <div class="lesson-header-card">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div>
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                    <x-cms.back-button to="Lessons" :href="route('cms.lessons.index', $lesson->chapter_id)" />
-                    <span class="badge bg-primary px-2 py-1"><i class="fa fa-book-open me-1"></i> Lesson</span>
-                    <span class="badge {{ $lesson->status ? 'bg-success' : 'bg-danger' }}">
-                        {{ $lesson->status ? 'Active' : 'Inactive' }}
+        {{-- Online or not, for each language --}}
+        <div class="editor-card">
+            @foreach ($languages as $code)
+                @php
+                    $state = $lesson->state($code);
+                    $written = $lesson->allContents->firstWhere('lang', $code);
+                @endphp
+                <div class="language-row">
+                    <x-cms.lesson-state :lesson="$lesson" :lang="$code" />
+                    <span class="text-muted small flex-grow-1">
+                        @if ($state === LessonState::ONLINE && $written->reviewed_at)
+                            Published by {{ $written->reviewer?->name ?? 'somebody' }}, {{ $written->reviewed_at->format('j M Y') }}
+                        @elseif ($written?->origin === 'claude')
+                            Written by Claude. Please read everything before you publish it.
+                        @endif
                     </span>
+                    @can('active lessons')
+                        @if ($state === LessonState::ONLINE)
+                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                                onclick="saveChange('{{ route('cms.lessons.languages.unpublish', [$lesson, $code]) }}', 'PATCH')">Take offline</button>
+                        @elseif ($state === LessonState::REVIEW)
+                            <button type="button" class="btn btn-sm btn-primary"
+                                onclick="publish('{{ route('cms.lessons.languages.publish', [$lesson, $code]) }}')">Publish {{ $languageName($code) }}</button>
+                        @endif
+                    @endcan
                 </div>
-                <h3 class="text-white mb-1 fw-bold">
-                    {{ $lesson->translation ? $lesson->translation->title : $lesson->slug }}
-                </h3>
-                <div class="text-white-50 fs-6">
-                    <span><strong>Course:</strong> {{ $lesson->chapter?->course?->translation?->title ?: $lesson->chapter?->course?->slug }}</span>
-                    <span class="mx-2">•</span>
-                    <span><strong>Chapter:</strong> {{ $lesson->chapter?->translation?->title ?: $lesson->chapter?->slug }}</span>
-                    <span class="mx-2">•</span>
-                    <span><strong>Slug:</strong> <code>{{ $lesson->slug }}</code></span>
-                </div>
-            </div>
-            <div class="d-flex gap-2">
-                <a href="{{ route('cms.lesson-translations.index', $lesson->id) }}" class="btn btn-outline-light btn-sm">
-                    <i class="fa fa-language me-1"></i> Translations
-                </a>
-            </div>
+            @endforeach
+            @if (!$lesson->status || !$chapter->status || !$course->status)
+                <p class="text-muted small mb-0 mt-3">
+                    Visitors do not see this lesson yet, because the {{ !$course->status ? 'course' : (!$chapter->status ? 'chapter' : 'lesson') }} is hidden.
+                </p>
+            @endif
         </div>
-    </div>
 
-    <!-- Main Navigation Tabs -->
-    <div class="card shadow-sm border-0">
-        <div class="card-header bg-white pb-0 border-bottom">
-            <ul class="nav nav-tabs card-header-tabs" id="lessonTabs" role="tablist">
+        <ul class="nav nav-tabs mb-3" role="tablist">
+            @foreach (['text' => 'Lesson', 'references' => "References ({$lesson->allReferences->count()})", 'quiz' => "Quiz ({$lesson->questions->count()})"] as $tab => $label)
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="contents-tab" data-bs-toggle="tab" data-bs-target="#tab-contents" type="button" role="tab">
-                        <i class="fa fa-file-text me-2 text-primary"></i> 1. Lesson Contents & Notes
-                    </button>
+                    <button type="button" class="nav-link {{ $loop->first ? 'active' : '' }}" data-bs-toggle="tab" data-bs-target="#tab-{{ $tab }}"
+                        data-tab="{{ $tab }}" role="tab">{{ $label }}</button>
                 </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="references-tab" data-bs-toggle="tab" data-bs-target="#tab-references" type="button" role="tab">
-                        <i class="fa fa-bookmark me-2 text-info"></i> 2. Lesson References
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="quran-tab" data-bs-toggle="tab" data-bs-target="#tab-quran" type="button" role="tab">
-                        <i class="fa fa-quran me-2 text-success"></i> 3. Quran References
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="hadith-tab" data-bs-toggle="tab" data-bs-target="#tab-hadith" type="button" role="tab">
-                        <i class="fa fa-book me-2 text-warning"></i> 4. Hadith References
-                    </button>
-                </li>
-            </ul>
-        </div>
+            @endforeach
+        </ul>
 
-        <div class="card-body">
-            <div class="tab-content" id="lessonTabsContent">
+        <div class="tab-content">
+            {{-- Lesson --}}
+            <div class="tab-pane fade show active" id="tab-text" role="tabpanel">
+                <form id="lessonForm" class="editor-card">
+                    <div class="btn-group mb-3" role="group" aria-label="Language">
+                        @foreach ($languages as $code)
+                            <a class="btn btn-sm {{ $code === $lang ? 'btn-primary' : 'btn-outline-primary' }}"
+                                href="{{ route('cms.lessons.manage', ['lesson' => $lesson, 'lang' => $code]) }}"
+                                @if ($code === $lang) aria-current="true" @endif>{{ $languageName($code) }}</a>
+                        @endforeach
+                    </div>
 
-                <!-- ======================================================== -->
-                <!-- TAB 1: LESSON CONTENTS & NOTES -->
-                <!-- ======================================================== -->
-                <div class="tab-pane fade show active" id="tab-contents" role="tabpanel">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div>
-                            <h5 class="mb-0 fw-bold">Lesson Notes & Key Points</h5>
-                            <small class="text-muted">Rich notes, descriptions, and structured key takeaway points per language.</small>
+                    <fieldset @disabled(!$canEdit)>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="title">Title</label>
+                            <input type="text" class="form-control" id="title" value="{{ $translation?->title }}" maxlength="191" dir="auto" required>
                         </div>
-                        <button type="button" class="btn btn-primary btn-sm" onclick="openContentModal(0)">
-                            <i class="fa fa-plus me-1"></i> Add Lesson Content
-                        </button>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-striped w-100" id="contentsTable">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Language</th>
-                                    <th>Notes (Preview)</th>
-                                    <th>Key Points</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- ======================================================== -->
-                <!-- TAB 2: LESSON REFERENCES -->
-                <!-- ======================================================== -->
-                <div class="tab-pane fade" id="tab-references" role="tabpanel">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div>
-                            <h5 class="mb-0 fw-bold">Lesson References Hub</h5>
-                            <small class="text-muted">Reference citations, simplified commentary, multi-language translations, and linked Quran / Hadith verses.</small>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="desc">Short description</label>
+                            <textarea class="form-control" id="desc" rows="2" maxlength="2000" dir="auto">{{ $translation?->desc }}</textarea>
                         </div>
-                        <button type="button" class="btn btn-info text-white btn-sm" onclick="openReferenceModal(0)">
-                            <i class="fa fa-plus me-1"></i> Add Reference
-                        </button>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-striped w-100" id="referencesTable">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Reference Title</th>
-                                    <th>Simplified Note</th>
-                                    <th>Translations</th>
-                                    <th>Linked Quran</th>
-                                    <th>Linked Hadith</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- ======================================================== -->
-                <!-- TAB 3: QURAN REFERENCES -->
-                <!-- ======================================================== -->
-                <div class="tab-pane fade" id="tab-quran" role="tabpanel">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div>
-                            <h5 class="mb-0 fw-bold">Quran References (Ayah Linkage)</h5>
-                            <small class="text-muted">Link specific Quran Surah and Ayah verses directly to a Lesson Reference.</small>
-                        </div>
-                        <button type="button" class="btn btn-success btn-sm" onclick="openQuranModal(0)">
-                            <i class="fa fa-plus me-1"></i> Add Quran Reference
-                        </button>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-striped w-100" id="quranTable">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Belongs To Reference</th>
-                                    <th>Surah Name</th>
-                                    <th>Surah Number</th>
-                                    <th>Verse / Ayah No</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- ======================================================== -->
-                <!-- TAB 4: HADITH REFERENCES -->
-                <!-- ======================================================== -->
-                <div class="tab-pane fade" id="tab-hadith" role="tabpanel">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div>
-                            <h5 class="mb-0 fw-bold">Hadith References (Collection Linkage)</h5>
-                            <small class="text-muted">Link authentic Hadith collections and specific Hadith verses to a Lesson Reference.</small>
-                        </div>
-                        <button type="button" class="btn btn-warning text-dark btn-sm" onclick="openHadithModal(0)">
-                            <i class="fa fa-plus me-1"></i> Add Hadith Reference
-                        </button>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-striped w-100" id="hadithTable">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Belongs To Reference</th>
-                                    <th>Hadith Book</th>
-                                    <th>Chapter & Hadith #</th>
-                                    <th>Verse / Number</th>
-                                    <th>Preview Text</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                        </table>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================================= -->
-    <!-- MODAL 1: LESSON CONTENT (NOTES & KEY POINTS) -->
-    <!-- ========================================================================= -->
-    <div class="modal fade" id="contentModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="contentModalTitle">Add Lesson Content</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" id="content_edit_id">
-
-                    <div class="form-group mb-3">
-                        <label for="content_lang" class="form-label fw-bold">Language <span class="text-danger">*</span></label>
-                        <select id="content_lang" class="form-select">
-                            <option value="en">English (en)</option>
-                            <option value="ml">Malayalam (ml)</option>
-                            <option value="ar">Arabic (ar)</option>
-                            <option value="ur">Urdu (ur)</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="content_notes" class="form-label fw-bold">Lesson Notes (Rich Text)</label>
-                        <textarea id="content_notes" class="form-control"></textarea>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <label class="form-label mb-0 fw-bold">Key Notes / Points</label>
-                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addKeyNoteRow()">
-                                <i class="fa fa-plus"></i> Add Key Point
-                            </button>
-                        </div>
-                        <div id="key_notes_container"></div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" onclick="saveContentPost()">Save Content</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================================= -->
-    <!-- MODAL 2: GENERAL REFERENCE -->
-    <!-- ========================================================================= -->
-    <div class="modal fade" id="referenceModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="referenceModalTitle">Add Lesson Reference</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" id="reference_edit_id">
-
-                    <div class="form-group mb-3">
-                        <label for="reference_title" class="form-label fw-bold">Title / Citation <span class="text-danger">*</span></label>
-                        <input type="text" id="reference_title" class="form-control" placeholder="e.g. Tafsir Ibn Kathir, Vol 1, Page 204">
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="reference_simplified" class="form-label fw-bold">Simplified Explanation / Summary</label>
-                        <textarea id="reference_simplified" class="form-control" rows="3" placeholder="Brief explanation or summary of this reference..."></textarea>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <label class="form-label mb-0 fw-bold">Multi-Language Translations</label>
-                            <button type="button" class="btn btn-sm btn-outline-info" onclick="addRefTranslationRow()">
-                                <i class="fa fa-plus"></i> Add Translation
-                            </button>
-                        </div>
-                        <div id="ref_translations_container"></div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-info text-white" onclick="saveReferencePost()">Save Reference</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================================= -->
-    <!-- MODAL 3: QURAN REFERENCE -->
-    <!-- ========================================================================= -->
-    <div class="modal fade" id="quranModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="quranModalTitle">Add Quran Reference</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" id="quran_edit_id">
-
-                    <div class="form-group mb-3">
-                        <label for="quran_reference_id" class="form-label fw-bold">Belongs to Lesson Reference <span class="text-danger">*</span></label>
-                        <select id="quran_reference_id" class="form-select reference-select-dropdown">
-                            <option value="">-- Select Lesson Reference --</option>
-                            @foreach ($lessonReferences as $lRef)
-                                <option value="{{ $lRef->id }}">{{ $lRef->title }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="quran_surah_id" class="form-label fw-bold">Surah (Chapter) <span class="text-danger">*</span></label>
-                        <select id="quran_surah_id" class="form-select" onchange="updateSurahHint()">
-                            <option value="">-- Select Surah --</option>
-                            @foreach ($surahs as $surah)
-                                @php
-                                    $sTrans = $surah->translations->first();
-                                    $sTitle = $sTrans ? $sTrans->name : $surah->name;
-                                @endphp
-                                <option value="{{ $surah->id }}" data-verses="{{ $surah->no_of_verses }}" data-name="{{ $surah->name }}" data-title="{{ $sTitle }}">
-                                    {{ $surah->id }}. {{ $surah->name }} ({{ $sTitle }}) - {{ $surah->no_of_verses }} Verses
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="quran_verse_no" class="form-label fw-bold">Verse / Ayah Number <span class="text-danger">*</span></label>
-                        <input type="number" id="quran_verse_no" class="form-control" placeholder="e.g. 255" min="1">
-                        <small id="surah_verse_hint" class="text-muted d-block mt-1"></small>
-                    </div>
-
-                    <div class="alert alert-light border py-2 px-3 mb-0" id="quran_preview_badge" style="display: none;">
-                        <i class="fa fa-info-circle text-success me-1"></i> <span id="quran_preview_text"></span>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-success" onclick="saveQuranPost()">Save Quran Reference</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================================= -->
-    <!-- MODAL 4: HADITH REFERENCE -->
-    <!-- ========================================================================= -->
-    <div class="modal fade" id="hadithModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="hadithModalTitle">Add Hadith Reference</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" id="hadith_edit_id">
-
-                    <div class="form-group mb-3">
-                        <label for="hadith_reference_id" class="form-label fw-bold">Belongs to Lesson Reference <span class="text-danger">*</span></label>
-                        <select id="hadith_reference_id" class="form-select reference-select-dropdown">
-                            <option value="">-- Select Lesson Reference --</option>
-                            @foreach ($lessonReferences as $lRef)
-                                <option value="{{ $lRef->id }}">{{ $lRef->title }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="hadith_book_filter" class="form-label fw-bold">Filter by Hadith Book</label>
-                            <select id="hadith_book_filter" class="form-select" onchange="fetchHadithVerses()">
-                                <option value="">All Hadith Books</option>
-                                @foreach ($hadithBooks as $hBook)
-                                    @php
-                                        $bTrans = $hBook->translations->first();
-                                        $bTitle = $bTrans ? $bTrans->title : $hBook->slug;
-                                    @endphp
-                                    <option value="{{ $hBook->id }}">{{ $bTitle }} ({{ $hBook->slug }})</option>
-                                @endforeach
-                            </select>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="notes">Notes</label>
+                            <textarea class="form-control" id="notes" rows="12" dir="auto">{{ $content?->notes }}</textarea>
                         </div>
 
-                        <div class="col-md-6 form-group mb-3">
-                            <label for="hadith_verse_search" class="form-label fw-bold">Search Hadith</label>
-                            <div class="input-group">
-                                <input type="text" id="hadith_verse_search" class="form-control" placeholder="Type hadith number or text..." onkeyup="debounceFetchHadith()">
-                                <button class="btn btn-outline-secondary" type="button" onclick="fetchHadithVerses()"><i class="fa fa-search"></i></button>
+                        <div class="mb-3">
+                            <span class="form-label fw-semibold d-block">Key points</span>
+                            <div id="keyNotes"></div>
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addKeyNote()">Add key point</button>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" for="video_url">Video link</label>
+                                <input type="url" class="form-control" id="video_url" value="{{ $content?->video_url }}" maxlength="191"
+                                    placeholder="https://www.youtube.com/watch?v=...">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" for="audio_url">Audio link (MP3)</label>
+                                <input type="url" class="form-control" id="audio_url" value="{{ $content?->audio_url }}" maxlength="191"
+                                    placeholder="https://.../lesson.mp3">
                             </div>
                         </div>
-                    </div>
+                    </fieldset>
 
-                    <div class="form-group mb-3">
-                        <label for="hadith_verse_id" class="form-label fw-bold">Select Hadith Record <span class="text-danger">*</span></label>
-                        <select id="hadith_verse_id" class="form-select" onchange="onHadithSelectChange()">
-                            <option value="">-- Search and Select Hadith --</option>
-                        </select>
-                    </div>
+                    @if ($canEdit)
+                        <button type="submit" class="btn btn-primary mt-4">Save {{ $languageName($lang) }}</button>
+                    @endif
+                </form>
+            </div>
 
-                    <div class="form-group mb-3">
-                        <label for="hadith_verse_no" class="form-label fw-bold">Verse / Reference Number <span class="text-danger">*</span></label>
-                        <input type="number" id="hadith_verse_no" class="form-control" placeholder="e.g. 1" min="1">
-                    </div>
+            {{-- References --}}
+            <div class="tab-pane fade" id="tab-references" role="tabpanel">
+                @if ($canEdit)
+                    <button type="button" class="btn btn-primary mb-3" onclick="openReference()">Add reference</button>
+                @endif
 
-                    <div class="alert alert-light border py-2 px-3 mb-0" id="hadith_preview_box" style="display: none;">
-                        <h6 class="fw-bold mb-1" id="hadith_preview_heading"></h6>
-                        <p class="small text-muted mb-0" id="hadith_preview_text"></p>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-warning text-dark" onclick="saveHadithPost()">Save Hadith Reference</button>
-                </div>
+                @forelse ($lesson->allReferences as $reference)
+                    <article class="editor-card">
+                        <div class="d-flex align-items-start justify-content-between gap-2">
+                            <h3 class="h5 fw-bold mb-2">{{ $loop->iteration }}. {{ $reference->title }}</h3>
+                            @if ($canEdit)
+                                <x-cms.row-menu :label="$reference->title">
+                                    <li><button type="button" class="dropdown-item"
+                                            onclick="openReference({{ Js::from(['url' => route('cms.lessons.references.update', $reference), 'texts' => collect($reference->translations)->keyBy('lang'), 'title' => $reference->title, 'source_url' => $reference->source_url]) }})">Edit</button></li>
+                                    <li><button type="button" class="dropdown-item text-danger" data-url="{{ route('cms.lessons.references.destroy', $reference) }}"
+                                            data-question="Remove this reference with its verses and hadiths?" onclick="removeItem(this)">Remove</button></li>
+                                </x-cms.row-menu>
+                            @endif
+                        </div>
+
+                        @foreach ($languages as $code)
+                            @php $text = $reference->textIn($code)['text']; @endphp
+                            @if ($text)
+                                <p class="mb-2" dir="auto"><span class="text-muted small d-block">{{ $languageName($code) }}</span>{{ $text }}</p>
+                            @endif
+                        @endforeach
+
+                        @if ($reference->source_url)
+                            <p class="mb-2"><a href="{{ $reference->source_url }}" target="_blank" rel="noopener noreferrer" style="overflow-wrap: anywhere">{{ $reference->source_url }}</a></p>
+                        @endif
+
+                        @foreach ($reference->quranReferences as $quran)
+                            <div class="source-text">
+                                <div class="d-flex align-items-center justify-content-between gap-2">
+                                    <strong>Quran: {{ $quran->surah->displayName() }} {{ $quran->address() }}</strong>
+                                    @if ($canEdit)
+                                        <button type="button" class="btn btn-sm btn-link text-danger p-0" data-url="{{ route('cms.lessons.verses.destroy', $quran) }}"
+                                            data-question="Remove this verse from the reference?" onclick="removeItem(this)">Remove</button>
+                                    @endif
+                                </div>
+                                @forelse ($verses[$quran->id] as $verse)
+                                    <p class="arabic" dir="rtl" lang="ar">{{ $verse->text }}</p>
+                                    @foreach ($languages as $code)
+                                        @if ($meaning = $verse->translations->firstWhere('lang', $code)?->text)
+                                            <p class="mb-1">{{ $meaning }}</p>
+                                        @endif
+                                    @endforeach
+                                @empty
+                                    <p class="text-danger">This verse is not in the database or is hidden.</p>
+                                @endforelse
+                            </div>
+                        @endforeach
+
+                        @foreach ($reference->hadithReferences as $link)
+                            @php $hadith = $link->hadithVerse; @endphp
+                            <div class="source-text">
+                                <div class="d-flex align-items-center justify-content-between gap-2">
+                                    <span>
+                                        <strong>Hadith: {{ $hadith->displayName() }}</strong>
+                                        <span class="badge {{ !$hadith->status || $isWeak($hadith->status) ? 'bg-light-danger text-danger' : 'bg-light-success text-success' }}">{{ $hadith->status ?: 'No grading' }}</span>
+                                    </span>
+                                    @if ($canEdit)
+                                        <button type="button" class="btn btn-sm btn-link text-danger p-0" data-url="{{ route('cms.lessons.hadiths.destroy', $link) }}"
+                                            data-question="Remove this hadith from the reference?" onclick="removeItem(this)">Remove</button>
+                                    @endif
+                                </div>
+                                <div class="long-text">
+                                    <p class="arabic" dir="rtl" lang="ar">{{ $hadith->text }}</p>
+                                    <p>{{ $hadith->translations->firstWhere('lang', 'en')?->text }}</p>
+                                </div>
+                            </div>
+                        @endforeach
+
+                        @if ($canEdit)
+                            <button type="button" class="btn btn-sm btn-outline-primary mt-3"
+                                data-quran="{{ route('cms.lessons.verses.store', $reference) }}" data-hadith="{{ route('cms.lessons.hadiths.store', $reference) }}"
+                                onclick="openSearch(this)">Add verse or hadith</button>
+                        @endif
+                    </article>
+                @empty
+                    <div class="editor-card text-center text-muted py-5">No references yet.</div>
+                @endforelse
+            </div>
+
+            {{-- Quiz --}}
+            <div class="tab-pane fade" id="tab-quiz" role="tabpanel">
+                @if ($canEdit)
+                    <button type="button" class="btn btn-primary mb-3" onclick="openQuestion()">Add question</button>
+                @endif
+
+                @forelse ($lesson->questions as $question)
+                    <article class="editor-card">
+                        <div class="d-flex align-items-start justify-content-between gap-2">
+                            <h3 class="h6 fw-bold mb-0">Question {{ $loop->iteration }}</h3>
+                            @if ($canEdit)
+                                <x-cms.row-menu label="question {{ $loop->iteration }}">
+                                    <li><button type="button" class="dropdown-item"
+                                            onclick="openQuestion({{ Js::from(['url' => route('cms.lessons.questions.update', $question), 'correct' => $question->correct_option, 'texts' => $question->translations->keyBy('lang')->map->only('question', 'options', 'explanation')]) }})">Edit</button></li>
+                                    <li><button type="button" class="dropdown-item text-danger" data-url="{{ route('cms.lessons.questions.destroy', $question) }}"
+                                            data-question="Remove this question?" onclick="removeItem(this)">Remove</button></li>
+                                </x-cms.row-menu>
+                            @endif
+                        </div>
+                        <div class="row g-3">
+                            @foreach ($languages as $code)
+                                @php $text = $question->translations->firstWhere('lang', $code); @endphp
+                                <div class="col-md-6">
+                                    <span class="text-muted small">{{ $languageName($code) }}</span>
+                                    @if ($text)
+                                        <p class="fw-semibold mb-0" dir="auto">{{ $text->question }}</p>
+                                        <ul class="quiz-options">
+                                            @foreach ($text->options as $option)
+                                                <li class="{{ $loop->index === $question->correct_option ? 'text-success fw-semibold' : '' }}" dir="auto">
+                                                    <i class="ti {{ $loop->index === $question->correct_option ? 'ti-circle-check' : 'ti-circle' }}" aria-hidden="true"></i>
+                                                    {{ $option }}
+                                                    @if ($loop->index === $question->correct_option)
+                                                        <span class="visually-hidden">(right answer)</span>
+                                                    @endif
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                        @if ($text->explanation)
+                                            <p class="text-muted small mb-0 mt-2" dir="auto">{{ $text->explanation }}</p>
+                                        @endif
+                                    @else
+                                        <p class="text-muted mb-0">Not written.</p>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    </article>
+                @empty
+                    <div class="editor-card text-center text-muted py-5">No questions yet.</div>
+                @endforelse
             </div>
         </div>
     </div>
+
+    @if ($canEdit)
+        {{-- Reference: title and explanation in each language --}}
+        <div class="modal fade" id="referenceModal" tabindex="-1" aria-labelledby="referenceHeading" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <form id="referenceForm" class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header border-0 pb-0 pt-4 px-4">
+                        <h4 class="modal-title fw-bold text-dark" id="referenceHeading">Reference</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="row g-4">
+                            @foreach ($languages as $code)
+                                <div class="col-md-6" data-language="{{ $code }}">
+                                    <label class="form-label fw-semibold" for="ref_title_{{ $code }}">{{ $languageName($code) }} title</label>
+                                    <input type="text" class="form-control mb-3" id="ref_title_{{ $code }}" data-part="title" maxlength="191" dir="auto">
+                                    <label class="form-label fw-semibold" for="ref_text_{{ $code }}">{{ $languageName($code) }} explanation</label>
+                                    <textarea class="form-control" id="ref_text_{{ $code }}" data-part="text" rows="5" maxlength="5000" dir="auto"></textarea>
+                                </div>
+                            @endforeach
+                        </div>
+                        <label class="form-label fw-semibold mt-3" for="ref_source">Link to a book or page (optional)</label>
+                        <input type="url" class="form-control" id="ref_source" maxlength="500" placeholder="https://">
+                    </div>
+                    <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                        <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary rounded-3 px-4">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {{-- Search in our Quran and hadiths --}}
+        <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchHeading" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header border-0 pb-0 pt-4 px-4">
+                        <h4 class="modal-title fw-bold text-dark" id="searchHeading">Add verse or hadith</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <form id="searchForm">
+                            <div class="btn-group mb-3" role="group" aria-label="Where to search">
+                                <input type="radio" class="btn-check" name="search_in" id="in_quran" value="quran" checked>
+                                <label class="btn btn-outline-primary" for="in_quran">Quran</label>
+                                <input type="radio" class="btn-check" name="search_in" id="in_hadith" value="hadith">
+                                <label class="btn btn-outline-primary" for="in_hadith">Hadith</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="search" class="form-control" id="searchText" minlength="2" maxlength="100" required aria-label="Search">
+                                <button type="submit" class="btn btn-primary">Search</button>
+                            </div>
+                        </form>
+                        <div id="searchResults" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Question: all languages side by side, with the same right answer --}}
+        <div class="modal fade" id="questionModal" tabindex="-1" aria-labelledby="questionHeading" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                <form id="questionForm" class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header border-0 pb-0 pt-4 px-4">
+                        <h4 class="modal-title fw-bold text-dark" id="questionHeading">Question</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="row g-3 mb-3">
+                            @foreach ($languages as $code)
+                                <div class="col-md">
+                                    <label class="form-label fw-semibold" for="question_{{ $code }}">{{ $languageName($code) }} question</label>
+                                    <textarea class="form-control" id="question_{{ $code }}" rows="2" maxlength="1000" dir="auto"></textarea>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <span class="form-label fw-semibold d-block">Answers: 2 to 4. Mark the right one.</span>
+                        @for ($i = 0; $i < 4; $i++)
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <input type="radio" class="form-check-input flex-shrink-0 mt-0" name="correct" value="{{ $i }}" aria-label="Answer {{ $i + 1 }} is right">
+                                <div class="row g-2 flex-grow-1">
+                                    @foreach ($languages as $code)
+                                        <div class="col-md">
+                                            <input type="text" class="form-control" data-option="{{ $code }}" maxlength="500" dir="auto"
+                                                placeholder="{{ $languageName($code) }}" aria-label="Answer {{ $i + 1 }} in {{ $languageName($code) }}">
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endfor
+
+                        <div class="row g-3 mt-1">
+                            @foreach ($languages as $code)
+                                <div class="col-md">
+                                    <label class="form-label fw-semibold" for="explanation_{{ $code }}">{{ $languageName($code) }} explanation</label>
+                                    <textarea class="form-control" id="explanation_{{ $code }}" rows="2" maxlength="2000" dir="auto"></textarea>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 pb-4 px-4">
+                        <button type="button" class="btn btn-light rounded-3 px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary rounded-3 px-4">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endif
 @endsection
 
 @push('scripts')
     <script src="https://cdn.ckeditor.com/ckeditor5/40.0.0/classic/ckeditor.js"></script>
-
     <script>
-        const lessonId = "{{ $lesson->id }}";
-        const csrfToken = "{{ csrf_token() }}";
-        let contentNotesEditor = null;
-        let debounceTimer = null;
+        const languages = {{ Js::from($languages) }};
+        let notesEditor = null;
+        let hasUnsavedText = false;
 
-        $(document).ready(function() {
-            // Initialize CKEditor 5 for Lesson Content
-            ClassicEditor
-                .create(document.querySelector('#content_notes'), {
-                    toolbar: [
-                        'heading', '|',
-                        'bold', 'italic', 'underline', 'strikethrough', '|',
-                        'bulletedList', 'numberedList', 'blockQuote', '|',
-                        'link', 'insertTable', '|',
-                        'undo', 'redo'
-                    ]
-                })
-                .then(editor => {
-                    contentNotesEditor = editor;
-                })
-                .catch(error => {
-                    console.error('CKEditor Error:', error);
-                });
+        // The open tab survives the reload after a change
+        const tabMemory = 'lesson-tab';
+        $('[data-tab]').on('shown.bs.tab', (event) => sessionStorage.setItem(tabMemory, event.target.dataset.tab));
+        $(() => {
+            const saved = document.querySelector(`[data-tab="${sessionStorage.getItem(tabMemory)}"]`);
+            if (saved) bootstrap.Tab.getOrCreateInstance(saved).show();
+        });
 
-            // 1. Initialize Contents DataTable
-            $('#contentsTable').DataTable({
-                pageLength: 10,
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('cms.lessons.contents.dataTable', $lesson->id) }}",
-                columns: [
-                    { data: 'id', name: 'id', className: 'text-center' },
-                    { 
-                        data: 'lang', 
-                        name: 'lang', 
-                        className: 'text-center',
-                        render: function(data) {
-                            return `<span class="badge bg-secondary text-uppercase">${data}</span>`;
-                        }
-                    },
-                    { 
-                        data: 'notes', 
-                        name: 'notes',
-                        render: function(data) {
-                            if (!data) return '<span class="text-muted">-</span>';
-                            const decoded = decodeHtml(data);
-                            const plain = $('<div>').html(decoded).text();
-                            const preview = plain.length > 70 ? plain.substring(0, 70) + '...' : plain;
-                            return escapeHtml(preview);
-                        }
-                    },
-                    { 
-                        data: 'key_notes', 
-                        name: 'key_notes',
-                        className: 'text-center',
-                        render: function(data) {
-                            if (Array.isArray(data) && data.length > 0) {
-                                return `<span class="badge bg-light-primary text-primary">${data.length} Points</span>`;
-                            }
-                            return '<span class="text-muted">0</span>';
-                        }
-                    },
-                    { 
-                        data: 'status', 
-                        name: 'status',
-                        className: 'text-center',
-                        render: function(data, type, row) {
-                            const label = data ? 'Active' : 'Inactive';
-                            const text = data ? 'text-success' : 'text-danger';
-                            const url = "{{ route('cms.lessons.contents.status', [$lesson->id, ':id']) }}".replace(':id', row.id);
-                            return `<button onclick="updateStatus('${url}', '${csrfToken}', 'contentsTable')" class="${text} btn btn-link p-0">${label}</button>`;
-                        }
-                    },
-                    { 
-                        data: null, 
-                        name: 'actions',
-                        className: 'text-center',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            window['contentRow' + row.id] = row;
-                            const delUrl = "{{ route('cms.lessons.contents.destroy', [$lesson->id, ':id']) }}".replace(':id', row.id);
-                            return `<button onclick="openContentModal(${row.id})" class="btn btn-sm btn-link">Edit</button> |
-                                    <button onclick="deleteItem('${delUrl}', '${csrfToken}', 'contentsTable')" class="btn btn-sm btn-link text-danger">Delete</button>`;
-                        }
-                    }
-                ]
+        window.addEventListener('beforeunload', (event) => {
+            if (hasUnsavedText) event.preventDefault();
+        });
+
+        function publish(url) {
+            if (hasUnsavedText) {
+                toastr.error('Please save your changes first.');
+                return;
+            }
+            if (confirm('Did you read the lesson, its references and its quiz? Visitors will see them.')) saveChange(url, 'PATCH');
+        }
+
+        // ---------- Lesson ----------
+        ClassicEditor.create(document.getElementById('notes'), {
+            toolbar: ['heading', '|', 'bold', 'italic', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'link', 'insertTable', '|', 'undo', 'redo'],
+            heading: {
+                options: [
+                    { model: 'paragraph', title: 'Text', class: 'ck-heading_paragraph' },
+                    { model: 'heading2', view: 'h2', title: 'Heading', class: 'ck-heading_heading2' },
+                    { model: 'heading3', view: 'h3', title: 'Small heading', class: 'ck-heading_heading3' },
+                ],
+            },
+        }).then((editor) => {
+            notesEditor = editor;
+            @unless ($canEdit)
+                editor.enableReadOnlyMode('permission');
+            @endunless
+            editor.model.document.on('change:data', () => (hasUnsavedText = true));
+        }).catch((error) => console.error(error));
+
+        function addKeyNote(note = {}) {
+            const row = $(`
+                <div class="d-flex gap-2 mb-2" data-key-note>
+                    <div class="flex-grow-1">
+                        <input type="text" class="form-control mb-1" data-part="title" maxlength="255" dir="auto" placeholder="Key point" aria-label="Key point">
+                        <textarea class="form-control" data-part="desc" rows="2" maxlength="2000" dir="auto" placeholder="Explanation" aria-label="Explanation"></textarea>
+                    </div>
+                    <button type="button" class="btn btn-link text-danger px-2" aria-label="Remove key point"><i class="ti ti-trash"></i></button>
+                </div>`);
+            row.find('[data-part=title]').val(note.title || '');
+            row.find('[data-part=desc]').val(note.desc || '');
+            row.find('button').on('click', () => {
+                row.remove();
+                hasUnsavedText = true;
             });
+            row.appendTo('#keyNotes');
+        }
 
-            // 2. Initialize References DataTable
-            $('#referencesTable').DataTable({
-                pageLength: 10,
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('cms.lessons.references.dataTable', $lesson->id) }}",
-                columns: [
-                    { data: 'id', name: 'id', className: 'text-center' },
-                    { data: 'title', name: 'title', className: 'fw-bold' },
-                    { 
-                        data: 'simplified', 
-                        name: 'simplified',
-                        render: function(data) {
-                            return data ? (data.length > 60 ? data.substring(0, 60) + '...' : data) : '<span class="text-muted">-</span>';
-                        }
-                    },
-                    { 
-                        data: 'translations', 
-                        name: 'translations',
-                        className: 'text-center',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data) {
-                            if (Array.isArray(data) && data.length > 0) {
-                                return `<span class="badge bg-light-info text-info">${data.length} Languages</span>`;
-                            }
-                            return '<span class="text-muted">None</span>';
-                        }
-                    },
-                    { 
-                        data: 'all_quran_references_count', 
-                        name: 'all_quran_references_count',
-                        className: 'text-center',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data) {
-                            return `<span class="badge bg-light-success text-success">${data || 0} Verses</span>`;
-                        }
-                    },
-                    { 
-                        data: 'all_hadith_references_count', 
-                        name: 'all_hadith_references_count',
-                        className: 'text-center',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data) {
-                            return `<span class="badge bg-light-warning text-dark">${data || 0} Hadiths</span>`;
-                        }
-                    },
-                    { 
-                        data: 'status', 
-                        name: 'status',
-                        className: 'text-center',
-                        render: function(data, type, row) {
-                            const label = data ? 'Active' : 'Inactive';
-                            const text = data ? 'text-success' : 'text-danger';
-                            const url = "{{ route('cms.lessons.references.status', [$lesson->id, ':id']) }}".replace(':id', row.id);
-                            return `<button onclick="updateStatus('${url}', '${csrfToken}', 'referencesTable')" class="${text} btn btn-link p-0">${label}</button>`;
-                        }
-                    },
-                    { 
-                        data: null, 
-                        name: 'actions',
-                        className: 'text-center',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            window['refRow' + row.id] = row;
-                            const delUrl = "{{ route('cms.lessons.references.destroy', [$lesson->id, ':id']) }}".replace(':id', row.id);
-                            return `<button onclick="openReferenceModal(${row.id})" class="btn btn-sm btn-link">Edit</button> |
-                                    <button onclick="deleteReferenceItem('${delUrl}')" class="btn btn-sm btn-link text-danger">Delete</button>`;
-                        }
-                    }
-                ]
+        ({{ Js::from($content?->key_notes ?: []) }}).forEach(addKeyNote);
+
+        $('#lessonForm').on('input', () => (hasUnsavedText = true)).on('submit', (event) => {
+            event.preventDefault();
+
+            saveChange('{{ route('cms.lessons.languages.update', [$lesson, $lang]) }}', 'PUT', {
+                title: $('#title').val().trim(),
+                desc: $('#desc').val().trim(),
+                notes: notesEditor ? notesEditor.getData() : $('#notes').val(),
+                key_notes: $('[data-key-note]').map((_, row) => ({
+                    title: $('[data-part=title]', row).val(),
+                    desc: $('[data-part=desc]', row).val(),
+                })).get(),
+                video_url: $('#video_url').val().trim() || null,
+                audio_url: $('#audio_url').val().trim() || null,
+            }).done(() => (hasUnsavedText = false));
+        });
+
+        // ---------- References ----------
+        let referenceTarget = null;
+
+        function openReference(reference = null) {
+            referenceTarget = reference;
+            document.getElementById('referenceForm').reset();
+            $('#referenceHeading').text(reference ? 'Edit reference' : 'Add reference');
+            $('#ref_source').val(reference?.source_url || '');
+            $('[data-language]').each((_, column) => {
+                const text = reference?.texts[column.dataset.language] || {};
+                $('[data-part=title]', column).val(text.title || (reference && column.dataset.language === languages[0] ? reference.title : ''));
+                $('[data-part=text]', column).val(text.text || '');
             });
+            bootstrap.Modal.getOrCreateInstance('#referenceModal').show();
+        }
 
-            // 3. Initialize Quran DataTable
-            $('#quranTable').DataTable({
-                pageLength: 10,
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('cms.lessons.quran-references.dataTable', $lesson->id) }}",
-                columns: [
-                    { data: 'id', name: 'id', className: 'text-center' },
-                    { 
-                        data: 'reference.title', 
-                        name: 'reference.title',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            return data ? `<strong>${data}</strong>` : `<span class="text-muted">Ref #${row.lesson_reference_id}</span>`;
-                        }
-                    },
-                    { 
-                        data: 'surah', 
-                        name: 'surah_id',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            if (!data) return `Surah #${row.surah_id}`;
-                            const transl = (data.translations && data.translations[0]) ? data.translations[0].name : '';
-                            return `<strong>${data.name}</strong> ${transl ? '(' + transl + ')' : ''}`;
-                        }
-                    },
-                    { 
-                        data: 'surah_id', 
-                        name: 'surah_id',
-                        className: 'text-center',
-                        render: function(data) {
-                            return `<span class="badge bg-light-success text-success">Surah ${data}</span>`;
-                        }
-                    },
-                    { 
-                        data: 'verse_no', 
-                        name: 'verse_no',
-                        className: 'text-center',
-                        render: function(data) {
-                            return `<span class="badge bg-secondary">Ayah ${data}</span>`;
-                        }
-                    },
-                    { 
-                        data: 'status', 
-                        name: 'status',
-                        className: 'text-center',
-                        render: function(data, type, row) {
-                            const label = data ? 'Active' : 'Inactive';
-                            const text = data ? 'text-success' : 'text-danger';
-                            const url = "{{ route('cms.lessons.quran-references.status', [$lesson->id, ':id']) }}".replace(':id', row.id);
-                            return `<button onclick="updateStatus('${url}', '${csrfToken}', 'quranTable')" class="${text} btn btn-link p-0">${label}</button>`;
-                        }
-                    },
-                    { 
-                        data: null, 
-                        name: 'actions',
-                        className: 'text-center',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            window['quranRow' + row.id] = row;
-                            const delUrl = "{{ route('cms.lessons.quran-references.destroy', [$lesson->id, ':id']) }}".replace(':id', row.id);
-                            return `<button onclick="openQuranModal(${row.id})" class="btn btn-sm btn-link">Edit</button> |
-                                    <button onclick="deleteQuranItem('${delUrl}')" class="btn btn-sm btn-link text-danger">Delete</button>`;
-                        }
-                    }
-                ]
+        $('#referenceForm').on('submit', (event) => {
+            event.preventDefault();
+
+            const translations = {};
+            $('[data-language]').each((_, column) => {
+                translations[column.dataset.language] = {
+                    title: $('[data-part=title]', column).val(),
+                    text: $('[data-part=text]', column).val(),
+                };
             });
-
-            // 4. Initialize Hadith DataTable
-            $('#hadithTable').DataTable({
-                pageLength: 10,
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('cms.lessons.hadith-references.dataTable', $lesson->id) }}",
-                columns: [
-                    { data: 'id', name: 'id', className: 'text-center' },
-                    { 
-                        data: 'reference.title', 
-                        name: 'reference.title',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            return data ? `<strong>${data}</strong>` : `<span class="text-muted">Ref #${row.lesson_reference_id}</span>`;
-                        }
-                    },
-                    { 
-                        data: 'hadith_verse.book', 
-                        name: 'hadith_verse_id',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            if (!data) return '-';
-                            const trans = (data.translations && data.translations[0]) ? data.translations[0].title : data.slug;
-                            return `<strong>${trans}</strong>`;
-                        }
-                    },
-                    { 
-                        data: 'hadith_verse', 
-                        name: 'hadith_verse_id',
-                        className: 'text-center',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data) {
-                            if (!data) return '-';
-                            return `<span class="badge bg-light-warning text-dark">Hadith #${data.hadith_number || data.id}</span>`;
-                        }
-                    },
-                    { 
-                        data: 'verse_no', 
-                        name: 'verse_no',
-                        className: 'text-center',
-                        render: function(data) {
-                            return `<span class="badge bg-secondary">Verse ${data}</span>`;
-                        }
-                    },
-                    { 
-                        data: 'hadith_verse.heading', 
-                        name: 'hadith_verse_id',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            const text = data || (row.hadith_verse ? row.hadith_verse.text : '');
-                            if (!text) return '<span class="text-muted">-</span>';
-                            return text.length > 50 ? text.substring(0, 50) + '...' : text;
-                        }
-                    },
-                    { 
-                        data: 'status', 
-                        name: 'status',
-                        className: 'text-center',
-                        render: function(data, type, row) {
-                            const label = data ? 'Active' : 'Inactive';
-                            const text = data ? 'text-success' : 'text-danger';
-                            const url = "{{ route('cms.lessons.hadith-references.status', [$lesson->id, ':id']) }}".replace(':id', row.id);
-                            return `<button onclick="updateStatus('${url}', '${csrfToken}', 'hadithTable')" class="${text} btn btn-link p-0">${label}</button>`;
-                        }
-                    },
-                    { 
-                        data: null, 
-                        name: 'actions',
-                        className: 'text-center',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            window['hadithRow' + row.id] = row;
-                            const delUrl = "{{ route('cms.lessons.hadith-references.destroy', [$lesson->id, ':id']) }}".replace(':id', row.id);
-                            return `<button onclick="openHadithModal(${row.id})" class="btn btn-sm btn-link">Edit</button> |
-                                    <button onclick="deleteHadithItem('${delUrl}')" class="btn btn-sm btn-link text-danger">Delete</button>`;
-                        }
-                    }
-                ]
+            saveChange(referenceTarget ? referenceTarget.url : '{{ route('cms.lessons.references.store', $lesson) }}', referenceTarget ? 'PUT' : 'POST', {
+                translations,
+                source_url: $('#ref_source').val().trim() || null,
             });
         });
 
-        // Helper to refresh reference dropdowns in modals dynamically
-        function refreshReferenceDropdowns(selectedId = null) {
-            $.ajax({
-                url: "{{ route('cms.lessons.references.list', $lesson->id) }}",
-                type: "GET",
-                success: function(refs) {
-                    const dropdowns = $('.reference-select-dropdown');
-                    dropdowns.empty().append('<option value="">-- Select Lesson Reference --</option>');
-                    refs.forEach(r => {
-                        dropdowns.append(`<option value="${r.id}">${escapeHtml(r.title)}</option>`);
-                    });
-                    if (selectedId) {
-                        dropdowns.val(selectedId);
-                    }
-                }
-            });
+        // ---------- Search ----------
+        const searchUrls = { quran: '{{ route('cms.lessons.search.quran') }}', hadith: '{{ route('cms.lessons.search.hadith') }}' };
+        const searchHints = { quran: 'Such as 2:255, 2:255-257 or patience', hadith: 'Such as bukhari 8 or intention' };
+        let addUrls = {};
+
+        const searchPlace = () => $('[name=search_in]:checked').val();
+
+        function openSearch(button) {
+            addUrls = { quran: button.dataset.quran, hadith: button.dataset.hadith };
+            $('#searchResults').empty();
+            $('#searchText').val('').attr('placeholder', searchHints[searchPlace()]);
+            bootstrap.Modal.getOrCreateInstance('#searchModal').show();
         }
 
-        // =========================================================================
-        // 1. LESSON CONTENT (NOTES & KEY POINTS) FUNCTIONS
-        // =========================================================================
-        function openContentModal(id) {
-            toastr.clear();
-            const isCreate = id === 0;
-            $('#content_edit_id').val(isCreate ? '' : id);
-            $('#contentModalTitle').text(isCreate ? 'Add Lesson Content' : 'Edit Lesson Content');
-            $('#key_notes_container').empty();
+        $('[name=search_in]').on('change', () => {
+            $('#searchResults').empty();
+            $('#searchText').attr('placeholder', searchHints[searchPlace()]);
+        });
 
-            if (isCreate) {
-                $('#content_lang').val('en');
-                if (contentNotesEditor) contentNotesEditor.setData('');
-            } else {
-                const row = window['contentRow' + id];
-                if (row) {
-                    $('#content_lang').val(row.lang);
-                    const decodedNotes = decodeHtml(row.notes || '');
-                    if (contentNotesEditor) {
-                        contentNotesEditor.setData(decodedNotes);
-                    } else {
-                        $('#content_notes').val(decodedNotes);
+        $('#searchForm').on('submit', (event) => {
+            event.preventDefault();
+
+            const place = searchPlace();
+            const text = $('#searchText').val().trim();
+            const results = $('#searchResults').html('<p class="text-muted mt-3">Searching...</p>');
+
+            $.get(searchUrls[place], { text })
+                .done((found) => {
+                    results.empty();
+                    if (!found.length) results.html('<p class="text-muted mt-3">Nothing found.</p>');
+
+                    // "2:255-257" can be added as one reference
+                    const [first, last] = [found[0], found[found.length - 1]];
+                    if (place === 'quran' && /\d\s*-\s*\d+$/.test(text) && found.length > 1) {
+                        $('<button type="button" class="btn btn-primary btn-sm mt-3">')
+                            .text(`Add all ${found.length} verses together`)
+                            .on('click', () => saveChange(addUrls.quran, 'POST', { surah_id: first.surah_id, verse_no: first.verse_no, verse_to: last.verse_no }))
+                            .appendTo(results);
                     }
+                    found.forEach((item) => results.append(resultCard(item, place)));
+                })
+                .fail((xhr) => {
+                    results.empty();
+                    toastr.error(ajaxError(xhr, 'The search did not work. Please try again.'));
+                });
+        });
 
-                    let keyNotes = row.key_notes;
-                    if (typeof keyNotes === 'string') {
-                        try { keyNotes = JSON.parse(keyNotes); } catch(e) { keyNotes = []; }
-                    }
-                    if (Array.isArray(keyNotes) && keyNotes.length > 0) {
-                        keyNotes.forEach(kn => addKeyNoteRow(kn.title || '', kn.desc || ''));
-                    }
-                }
-            }
-
-            $('#contentModal').modal('show');
-        }
-
-        function addKeyNoteRow(title = '', desc = '') {
-            const index = $('#key_notes_container .repeater-card').length;
-            const safeTitle = decodeHtml(title);
-            const safeDesc = decodeHtml(desc);
-            const html = `
-                <div class="repeater-card" id="key_note_row_${index}">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="badge bg-light-primary text-primary">Key Point #${index + 1}</span>
-                        <button type="button" class="btn btn-sm btn-link text-danger p-0" onclick="$('#key_note_row_${index}').remove()">
-                            <i class="fa fa-trash"></i> Remove
-                        </button>
+        function resultCard(item, place) {
+            const card = $(`
+                <div class="source-text">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span><strong data-label></strong> <span class="badge bg-light text-muted" data-grading></span></span>
+                        <button type="button" class="btn btn-sm btn-outline-primary">Add</button>
                     </div>
-                    <div class="row">
-                        <div class="col-md-5 mb-2">
-                            <input type="text" class="form-control form-control-sm kn-title" placeholder="Topic / Key Point Title" value="${escapeHtml(safeTitle)}">
-                        </div>
-                        <div class="col-md-7 mb-2">
-                            <textarea class="form-control form-control-sm kn-desc" rows="2" placeholder="Key Point Description / Note">${escapeHtml(safeDesc)}</textarea>
-                        </div>
-                    </div>
-                </div>
-            `;
-            $('#key_notes_container').append(html);
+                    <div class="long-text"><p class="arabic" dir="rtl" lang="ar"></p><p data-text></p></div>
+                </div>`);
+            card.find('[data-label]').text(item.label);
+            card.find('.arabic').text(item.arabic);
+            card.find('[data-text]').text(item.text || '');
+            card.find('[data-grading]').text(place === 'hadith' ? item.grading || 'No grading' : '');
+            card.find('button').on('click', () => saveChange(addUrls[place], 'POST',
+                place === 'hadith' ? { hadith_verse_id: item.hadith_verse_id } : { surah_id: item.surah_id, verse_no: item.verse_no }));
+            return card;
         }
 
-        function saveContentPost() {
-            const id = $('#content_edit_id').val();
-            const notes = contentNotesEditor ? contentNotesEditor.getData() : $('#content_notes').val();
-            const keyNotes = [];
+        // ---------- Quiz ----------
+        let questionTarget = null;
 
-            $('#key_notes_container .repeater-card').each(function() {
-                const t = $(this).find('.kn-title').val();
-                const d = $(this).find('.kn-desc').val();
-                if (t.trim() || d.trim()) {
-                    keyNotes.push({ title: t, desc: d });
-                }
+        function openQuestion(question = null) {
+            questionTarget = question;
+            document.getElementById('questionForm').reset();
+            $('#questionHeading').text(question ? 'Edit question' : 'Add question');
+            if (question) $(`[name=correct][value=${question.correct}]`).prop('checked', true);
+            languages.forEach((lang) => {
+                const text = question?.texts[lang] || {};
+                $(`#question_${lang}`).val(text.question || '');
+                $(`#explanation_${lang}`).val(text.explanation || '');
+                $(`[data-option=${lang}]`).each((i, input) => (input.value = (text.options || [])[i] || ''));
             });
+            bootstrap.Modal.getOrCreateInstance('#questionModal').show();
+        }
 
-            const data = {
-                _token: csrfToken,
-                lesson_id: lessonId,
-                lang: $('#content_lang').val(),
-                notes: notes,
-                key_notes: keyNotes
-            };
+        $('#questionForm').on('submit', (event) => {
+            event.preventDefault();
 
-            let url = "{{ route('cms.lessons.contents.store', $lesson->id) }}";
-            let method = "POST";
+            const options = (lang) => $(`[data-option=${lang}]`).map((_, input) => input.value.trim()).get();
+            // A row that is empty in every language is no answer
+            const rows = [0, 1, 2, 3].filter((i) => languages.some((lang) => options(lang)[i]));
+            const correct = rows.indexOf(Number($('[name=correct]:checked').val() ?? -1));
 
-            if (id) {
-                url = "{{ route('cms.lessons.contents.update', [$lesson->id, ':id']) }}".replace(':id', id);
-                method = "PUT";
-            }
-
-            toastr.clear();
-            showLoader();
-
-            $.ajax({
-                url: url,
-                type: method,
-                data: data,
-                success: function(res) {
-                    toastr.success(res.message);
-                    $('#contentModal').modal('hide');
-                    $('#contentsTable').DataTable().ajax.reload(null, false);
-                },
-                error: function(xhr) {
-                    toastr.error(ajaxError(xhr));
-                },
-                complete: function() {
-                    hideLoader();
-                }
+            const translations = {};
+            languages.forEach((lang) => {
+                translations[lang] = {
+                    question: $(`#question_${lang}`).val().trim(),
+                    options: rows.map((i) => options(lang)[i]),
+                    explanation: $(`#explanation_${lang}`).val().trim(),
+                };
             });
-        }
-
-        // =========================================================================
-        // 2. LESSON REFERENCES FUNCTIONS
-        // =========================================================================
-        function openReferenceModal(id) {
-            toastr.clear();
-            const isCreate = id === 0;
-            $('#reference_edit_id').val(isCreate ? '' : id);
-            $('#referenceModalTitle').text(isCreate ? 'Add Lesson Reference' : 'Edit Lesson Reference');
-            $('#ref_translations_container').empty();
-
-            if (isCreate) {
-                $('#reference_title').val('');
-                $('#reference_simplified').val('');
-            } else {
-                const row = window['refRow' + id];
-                if (row) {
-                    $('#reference_title').val(decodeHtml(row.title || ''));
-                    $('#reference_simplified').val(decodeHtml(row.simplified || ''));
-
-                    let translations = row.translations;
-                    if (typeof translations === 'string') {
-                        try { translations = JSON.parse(translations); } catch(e) { translations = []; }
-                    }
-                    if (Array.isArray(translations) && translations.length > 0) {
-                        translations.forEach(tr => addRefTranslationRow(tr.lang || 'en', decodeHtml(tr.text || '')));
-                    }
-                }
-            }
-
-            $('#referenceModal').modal('show');
-        }
-
-        function addRefTranslationRow(lang = 'en', text = '') {
-            const index = $('#ref_translations_container .repeater-card').length;
-            const html = `
-                <div class="repeater-card" id="ref_tr_row_${index}">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="badge bg-light-info text-info">Translation #${index + 1}</span>
-                        <button type="button" class="btn btn-sm btn-link text-danger p-0" onclick="$('#ref_tr_row_${index}').remove()">
-                            <i class="fa fa-trash"></i> Remove
-                        </button>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-3 mb-2">
-                            <select class="form-select form-select-sm ref-tr-lang">
-                                <option value="en" ${lang === 'en' ? 'selected' : ''}>English (en)</option>
-                                <option value="ml" ${lang === 'ml' ? 'selected' : ''}>Malayalam (ml)</option>
-                                <option value="ar" ${lang === 'ar' ? 'selected' : ''}>Arabic (ar)</option>
-                                <option value="ur" ${lang === 'ur' ? 'selected' : ''}>Urdu (ur)</option>
-                            </select>
-                        </div>
-                        <div class="col-md-9 mb-2">
-                            <textarea class="form-control form-control-sm ref-tr-text" rows="2" placeholder="Translated Reference Text">${escapeHtml(text)}</textarea>
-                        </div>
-                    </div>
-                </div>
-            `;
-            $('#ref_translations_container').append(html);
-        }
-
-        function saveReferencePost() {
-            const id = $('#reference_edit_id').val();
-            const title = $('#reference_title').val();
-
-            if (!title.trim()) {
-                toastr.error('Please enter Reference Title / Citation');
-                return;
-            }
-
-            const translations = [];
-            $('#ref_translations_container .repeater-card').each(function() {
-                const l = $(this).find('.ref-tr-lang').val();
-                const t = $(this).find('.ref-tr-text').val();
-                if (t.trim()) {
-                    translations.push({ lang: l, text: t });
-                }
+            saveChange(questionTarget ? questionTarget.url : '{{ route('cms.lessons.questions.store', $lesson) }}', questionTarget ? 'PUT' : 'POST', {
+                correct_option: correct < 0 ? null : correct,
+                translations,
             });
-
-            const data = {
-                _token: csrfToken,
-                lesson_id: lessonId,
-                title: title,
-                simplified: $('#reference_simplified').val(),
-                translations: translations
-            };
-
-            let url = "{{ route('cms.lessons.references.store', $lesson->id) }}";
-            let method = "POST";
-
-            if (id) {
-                url = "{{ route('cms.lessons.references.update', [$lesson->id, ':id']) }}".replace(':id', id);
-                method = "PUT";
-            }
-
-            toastr.clear();
-            showLoader();
-
-            $.ajax({
-                url: url,
-                type: method,
-                data: data,
-                success: function(res) {
-                    toastr.success(res.message);
-                    $('#referenceModal').modal('hide');
-                    $('#referencesTable').DataTable().ajax.reload(null, false);
-                    refreshReferenceDropdowns();
-                },
-                error: function(xhr) {
-                    toastr.error(ajaxError(xhr));
-                },
-                complete: function() {
-                    hideLoader();
-                }
-            });
-        }
-
-        function deleteReferenceItem(url) {
-            deleteItem(url, csrfToken, 'referencesTable');
-            setTimeout(() => refreshReferenceDropdowns(), 1000);
-        }
-
-        // =========================================================================
-        // 3. QURAN REFERENCE FUNCTIONS
-        // =========================================================================
-        function openQuranModal(id) {
-            toastr.clear();
-            const isCreate = id === 0;
-            $('#quran_edit_id').val(isCreate ? '' : id);
-            $('#quranModalTitle').text(isCreate ? 'Add Quran Reference' : 'Edit Quran Reference');
-
-            if (isCreate) {
-                $('#quran_reference_id').val('');
-                $('#quran_surah_id').val('');
-                $('#quran_verse_no').val('');
-                $('#surah_verse_hint').text('');
-                $('#quran_preview_badge').hide();
-            } else {
-                const row = window['quranRow' + id];
-                if (row) {
-                    $('#quran_reference_id').val(row.lesson_reference_id);
-                    $('#quran_surah_id').val(row.surah_id);
-                    $('#quran_verse_no').val(row.verse_no);
-                    updateSurahHint();
-                }
-            }
-
-            $('#quranModal').modal('show');
-        }
-
-        function updateSurahHint() {
-            const sel = $('#quran_surah_id option:selected');
-            const verses = sel.data('verses');
-            const name = sel.data('name');
-            const title = sel.data('title');
-            const verseNo = $('#quran_verse_no').val();
-
-            if (verses) {
-                $('#surah_verse_hint').text(`Surah has ${verses} total verses.`);
-                $('#quran_verse_no').attr('max', verses);
-
-                if (verseNo) {
-                    $('#quran_preview_text').html(`<strong>Surah ${name} (${title})</strong> [Ayah ${verseNo}]`);
-                    $('#quran_preview_badge').show();
-                } else {
-                    $('#quran_preview_badge').hide();
-                }
-            } else {
-                $('#surah_verse_hint').text('');
-                $('#quran_preview_badge').hide();
-            }
-        }
-
-        $('#quran_verse_no').on('input', updateSurahHint);
-
-        function saveQuranPost() {
-            const id = $('#quran_edit_id').val();
-            const refId = $('#quran_reference_id').val();
-            const surahId = $('#quran_surah_id').val();
-            const verseNo = $('#quran_verse_no').val();
-
-            if (!refId) {
-                toastr.error('Please select a Lesson Reference');
-                return;
-            }
-            if (!surahId) {
-                toastr.error('Please select a Surah');
-                return;
-            }
-            if (!verseNo || parseInt(verseNo) < 1) {
-                toastr.error('Please enter a valid Verse / Ayah number');
-                return;
-            }
-
-            const data = {
-                _token: csrfToken,
-                lesson_reference_id: refId,
-                surah_id: surahId,
-                verse_no: verseNo
-            };
-
-            let url = "{{ route('cms.lessons.quran-references.store', $lesson->id) }}";
-            let method = "POST";
-
-            if (id) {
-                url = "{{ route('cms.lessons.quran-references.update', [$lesson->id, ':id']) }}".replace(':id', id);
-                method = "PUT";
-            }
-
-            toastr.clear();
-            showLoader();
-
-            $.ajax({
-                url: url,
-                type: method,
-                data: data,
-                success: function(res) {
-                    toastr.success(res.message);
-                    $('#quranModal').modal('hide');
-                    $('#quranTable').DataTable().ajax.reload(null, false);
-                    $('#referencesTable').DataTable().ajax.reload(null, false);
-                },
-                error: function(xhr) {
-                    toastr.error(ajaxError(xhr));
-                },
-                complete: function() {
-                    hideLoader();
-                }
-            });
-        }
-
-        function deleteQuranItem(url) {
-            deleteItem(url, csrfToken, 'quranTable');
-            setTimeout(() => $('#referencesTable').DataTable().ajax.reload(null, false), 1000);
-        }
-
-        // =========================================================================
-        // 4. HADITH REFERENCE FUNCTIONS
-        // =========================================================================
-        function openHadithModal(id) {
-            toastr.clear();
-            const isCreate = id === 0;
-            $('#hadith_edit_id').val(isCreate ? '' : id);
-            $('#hadithModalTitle').text(isCreate ? 'Add Hadith Reference' : 'Edit Hadith Reference');
-            $('#hadith_preview_box').hide();
-
-            if (isCreate) {
-                $('#hadith_reference_id').val('');
-                $('#hadith_book_filter').val('');
-                $('#hadith_verse_search').val('');
-                $('#hadith_verse_no').val('1');
-                fetchHadithVerses();
-            } else {
-                const row = window['hadithRow' + id];
-                if (row) {
-                    $('#hadith_reference_id').val(row.lesson_reference_id);
-                    $('#hadith_verse_no').val(row.verse_no);
-                    if (row.hadith_verse) {
-                        $('#hadith_book_filter').val(row.hadith_verse.hadith_book_id || '');
-                    }
-                    fetchHadithVerses(row.hadith_verse_id);
-                }
-            }
-
-            $('#hadithModal').modal('show');
-        }
-
-        function debounceFetchHadith() {
-            clearTimeout(debounceTimer);
-            debounceTimer = setTimeout(() => {
-                fetchHadithVerses();
-            }, 300);
-        }
-
-        function fetchHadithVerses(selectedId = null) {
-            const bookId = $('#hadith_book_filter').val();
-            const query = $('#hadith_verse_search').val();
-
-            $.ajax({
-                url: "{{ route('cms.lessons.hadith-verses.search') }}",
-                type: "GET",
-                data: { book_id: bookId, query: query },
-                success: function(verses) {
-                    const sel = $('#hadith_verse_id');
-                    sel.empty().append('<option value="">-- Select Hadith Record --</option>');
-
-                    window.hadithVersesCache = {};
-
-                    verses.forEach(v => {
-                        window.hadithVersesCache[v.id] = v;
-                        const bookName = (v.book && v.book.translations && v.book.translations[0]) ? v.book.translations[0].title : (v.book ? v.book.slug : 'Hadith');
-                        const isSelected = selectedId && parseInt(selectedId) === v.id ? 'selected' : '';
-                        const heading = v.heading ? ` - ${v.heading.substring(0, 40)}...` : '';
-                        sel.append(`<option value="${v.id}" ${isSelected}>[${bookName}] Hadith #${v.hadith_number || v.id}${heading}</option>`);
-                    });
-
-                    onHadithSelectChange();
-                }
-            });
-        }
-
-        function onHadithSelectChange() {
-            const id = $('#hadith_verse_id').val();
-            if (id && window.hadithVersesCache && window.hadithVersesCache[id]) {
-                const v = window.hadithVersesCache[id];
-                const bookName = (v.book && v.book.translations && v.book.translations[0]) ? v.book.translations[0].title : 'Hadith';
-                $('#hadith_preview_heading').text(`${bookName} - Hadith #${v.hadith_number || v.id}`);
-                $('#hadith_preview_text').text(v.heading || v.text || '');
-                $('#hadith_preview_box').show();
-            } else {
-                $('#hadith_preview_box').hide();
-            }
-        }
-
-        function saveHadithPost() {
-            const id = $('#hadith_edit_id').val();
-            const refId = $('#hadith_reference_id').val();
-            const verseId = $('#hadith_verse_id').val();
-            const verseNo = $('#hadith_verse_no').val();
-
-            if (!refId) {
-                toastr.error('Please select a Lesson Reference');
-                return;
-            }
-            if (!verseId) {
-                toastr.error('Please select a Hadith Record');
-                return;
-            }
-            if (!verseNo || parseInt(verseNo) < 1) {
-                toastr.error('Please enter a valid Verse / Reference number');
-                return;
-            }
-
-            const data = {
-                _token: csrfToken,
-                lesson_reference_id: refId,
-                hadith_verse_id: verseId,
-                verse_no: verseNo
-            };
-
-            let url = "{{ route('cms.lessons.hadith-references.store', $lesson->id) }}";
-            let method = "POST";
-
-            if (id) {
-                url = "{{ route('cms.lessons.hadith-references.update', [$lesson->id, ':id']) }}".replace(':id', id);
-                method = "PUT";
-            }
-
-            toastr.clear();
-            showLoader();
-
-            $.ajax({
-                url: url,
-                type: method,
-                data: data,
-                success: function(res) {
-                    toastr.success(res.message);
-                    $('#hadithModal').modal('hide');
-                    $('#hadithTable').DataTable().ajax.reload(null, false);
-                    $('#referencesTable').DataTable().ajax.reload(null, false);
-                },
-                error: function(xhr) {
-                    toastr.error(ajaxError(xhr));
-                },
-                complete: function() {
-                    hideLoader();
-                }
-            });
-        }
-
-        function deleteHadithItem(url) {
-            deleteItem(url, csrfToken, 'hadithTable');
-            setTimeout(() => $('#referencesTable').DataTable().ajax.reload(null, false), 1000);
-        }
-
-        function decodeHtml(html) {
-            if (!html) return '';
-            const txt = document.createElement('textarea');
-            txt.innerHTML = html;
-            let decoded = txt.value;
-            if (decoded.includes('&lt;') && decoded.includes('&gt;')) {
-                txt.innerHTML = decoded;
-                decoded = txt.value;
-            }
-            return decoded;
-        }
-
-        function escapeHtml(text) {
-            if (!text) return '';
-            return text.toString()
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
+        });
     </script>
 @endpush

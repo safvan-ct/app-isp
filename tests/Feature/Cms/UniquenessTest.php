@@ -50,8 +50,6 @@ it('rejects a second translation in the same language', function (string $route,
     'hadith chapter' => ['hadith-chapter-translations', fn($t) => ['hadith_chapter_id' => $t->hadithChapter->id, 'lang' => 'en', 'name' => 'N']],
     'hadith verse'   => ['hadith-verse-translations', fn($t) => ['hadith_verse_id' => $t->verse->id, 'lang' => 'en', 'text' => 'T']],
     'course'         => ['course-translations', fn($t) => ['course_id' => $t->course->id, 'lang' => 'en', 'title' => 'T']],
-    'chapter'        => ['chapter-translations', fn($t) => ['chapter_id' => $t->chapter->id, 'lang' => 'en', 'title' => 'T']],
-    'lesson'         => ['lesson-translations', fn($t) => ['lesson_id' => $t->lesson->id, 'lang' => 'en', 'title' => 'T']],
 ]);
 
 it('rejects duplicate quran and hadith identifiers but accepts an unchanged record', function () {
@@ -68,13 +66,12 @@ it('rejects duplicate course, chapter and lesson slugs, also when an id is poste
     $this->postJson(route('cms.lessons.store'), ['id' => $this->lesson->id, 'chapter_id' => $this->chapter->id, 'slug' => 'lesson'])->assertJsonValidationErrors('slug');
 });
 
-it('allows one lesson content per language', function () {
-    $url  = route('cms.lessons.contents.store', $this->lesson->id);
-    $data = ['lesson_id' => $this->lesson->id, 'lang' => 'en', 'notes' => 'n'];
+it('keeps one lesson text per language', function () {
+    foreach (['en', 'en', 'ml'] as $lang) {
+        $this->putJson(route('cms.lessons.languages.update', [$this->lesson->id, $lang]), ['title' => 'T', 'notes' => 'n'])->assertOk();
+    }
 
-    $this->postJson($url, $data)->assertOk();
-    $this->postJson($url, $data)->assertJsonValidationErrors('lang');
-    $this->postJson($url, ['lang' => 'ml'] + $data)->assertOk();
+    expect($this->lesson->allContents()->count())->toBe(2)->and($this->lesson->allTranslations()->count())->toBe(2);
 });
 
 it('compares setting keys and permission names in lowercase', function () {

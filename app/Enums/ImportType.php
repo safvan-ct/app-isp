@@ -9,6 +9,7 @@ enum ImportType: string {
     case BOOKS          = 'books';
     case CHAPTERS       = 'chapters';
     case VERSES         = 'verses';
+    case LESSONS        = 'lessons';
 
     public function label(): string
     {
@@ -19,6 +20,7 @@ enum ImportType: string {
             self::BOOKS          => 'Hadith books',
             self::CHAPTERS       => 'Hadith chapters',
             self::VERSES         => 'Hadiths',
+            self::LESSONS        => 'Lessons',
         };
     }
 
@@ -29,6 +31,7 @@ enum ImportType: string {
             self::QURAN_VERSES, self::VERSES     => 'ti-notes',
             self::COLLECTIONS                    => 'ti-folders',
             self::BOOKS                          => 'ti-book',
+            self::LESSONS                        => 'ti-school',
         };
     }
 
@@ -37,7 +40,7 @@ enum ImportType: string {
     {
         return match ($this) {
             self::QURAN_CHAPTERS, self::COLLECTIONS => null,
-            self::QURAN_VERSES                      => 'chapters',
+            self::QURAN_VERSES, self::LESSONS       => 'chapters',
             self::BOOKS                             => 'collections',
             self::CHAPTERS, self::VERSES            => 'books',
         };

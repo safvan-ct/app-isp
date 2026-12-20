@@ -1,0 +1,88 @@
+{
+    "title": {
+        "en": "Thafseer"
+    },
+    "desc": {
+        "en": "Study the meanings and explanations of selected Quranic passages while learning the fundamentals, sources, and principles of Tafsir."
+    },
+    "type": "intermediate",
+    "sort": 5,
+    "duration": 16,
+    "coming_soon": false,
+    "author": "Al-Athar Academy",
+    "chapters": [
+        {
+            "slug": "introduction-to-tafsir",
+            "title": {
+                "en": "Introduction to Tafsir"
+            },
+            "lessons": [
+                { "slug": "meaning-of-tafsir", "title": { "en": "Meaning of Tafsir" } },
+                { "slug": "importance-of-tafsir", "title": { "en": "Importance of Tafsir" } },
+                { "slug": "sources-of-tafsir", "title": { "en": "Sources of Tafsir" } },
+                { "slug": "quran-and-sunnah", "title": { "en": "Quran and Sunnah" } },
+                { "slug": "tafsir-by-quran", "title": { "en": "Tafsir by Quran" } },
+                { "slug": "tafsir-by-hadith", "title": { "en": "Tafsir by Hadith" } },
+                { "slug": "role-of-arabic-language", "title": { "en": "Role of Arabic Language" } }
+            ]
+        },
+        {
+            "slug": "surah-al-fatihah",
+            "title": {
+                "en": "Surah Al-Fatihah"
+            },
+            "lessons": [
+                { "slug": "introduction-to-surah-al-fatihah", "title": { "en": "Introduction to Surah Al-Fatihah" } },
+                { "slug": "bismillah", "title": { "en": "Bismillah" } },
+                { "slug": "al-hamdulillahi-rabbil-alamin", "title": { "en": "Al-Hamdulillahi Rabbil Alamin" } },
+                { "slug": "ar-rahmanir-raheem", "title": { "en": "Ar-Rahmanir-Raheem" } },
+                { "slug": "maliki-yawmid-deen", "title": { "en": "Maliki Yawmid-Deen" } },
+                { "slug": "iyyaka-nabudu", "title": { "en": "Iyyaka Na'budu" } },
+                { "slug": "ihdinas-sirat-al-mustaqim", "title": { "en": "Ihdinas-Sirat al-Mustaqim" } },
+                { "slug": "amin", "title": { "en": "Amin" } }
+            ]
+        },
+        {
+            "slug": "short-surahs",
+            "title": {
+                "en": "Short Surahs"
+            },
+            "lessons": [
+                { "slug": "surah-al-ikhlas", "title": { "en": "Surah Al-Ikhlas" } },
+                { "slug": "surah-al-falaq", "title": { "en": "Surah Al-Falaq" } },
+                { "slug": "surah-an-nas", "title": { "en": "Surah An-Nas" } },
+                { "slug": "surah-al-kawthar", "title": { "en": "Surah Al-Kawthar" } },
+                { "slug": "surah-al-asr", "title": { "en": "Surah Al-Asr" } },
+                { "slug": "surah-al-maun", "title": { "en": "Surah Al-Ma'un" } },
+                { "slug": "surah-al-kafirun", "title": { "en": "Surah Al-Kafirun" } },
+                { "slug": "surah-an-nasr", "title": { "en": "Surah An-Nasr" } }
+            ]
+        },
+        {
+            "slug": "selected-makki-surahs",
+            "title": {
+                "en": "Selected Makki Surahs"
+            },
+            "lessons": [
+                { "slug": "surah-ad-duha", "title": { "en": "Surah Ad-Duha" } },
+                { "slug": "surah-ash-sharh", "title": { "en": "Surah Ash-Sharh" } },
+                { "slug": "surah-at-tin", "title": { "en": "Surah At-Tin" } },
+                { "slug": "surah-al-alaq", "title": { "en": "Surah Al-Alaq" } },
+                { "slug": "surah-al-qadr", "title": { "en": "Surah Al-Qadr" } }
+            ]
+        },
+        {
+            "slug": "selected-madani-surahs",
+            "title": {
+                "en": "Selected Madani Surahs"
+            },
+            "lessons": [
+                { "slug": "surah-al-baqarah-introduction", "title": { "en": "Surah Al-Baqarah — Introduction" } },
+                { "slug": "ayat-al-kursi", "title": { "en": "Ayat al-Kursi" } },
+                { "slug": "selected-verses-from-al-baqarah", "title": { "en": "Selected Verses from Al-Baqarah" } },
+                { "slug": "surah-al-hujurat", "title": { "en": "Surah Al-Hujurat" } },
+                { "slug": "surah-al-hujurat-social-etiquette", "title": { "en": "Surah Al-Hujurat — Social Etiquette" } }
+            ]
+        }
+    ]
+}

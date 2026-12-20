@@ -12,7 +12,6 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
-use Yajra\DataTables\Facades\DataTables;
 
 class LessonController extends Controller implements HasMiddleware
 {
@@ -23,28 +22,21 @@ class LessonController extends Controller implements HasMiddleware
     public static function middleware(): array
     {
         return [
-            new Middleware(PermissionMiddleware::using('view lessons'), only: ['index', 'dataTable']),
+            new Middleware(PermissionMiddleware::using('view lessons'), only: ['index']),
             new Middleware(PermissionMiddleware::using('store lessons'), only: ['store']),
             new Middleware(PermissionMiddleware::using('update lessons'), only: ['update']),
             new Middleware(PermissionMiddleware::using('active lessons'), only: ['status']),
             new Middleware(PermissionMiddleware::using('sort lessons'), only: ['sort']),
+            new Middleware(PermissionMiddleware::using('delete lessons'), only: ['destroy']),
         ];
     }
 
-    public function index(?string $chapter_id = null): View
+    public function index(): View
     {
-        $chapters = $this->lessonRepository->getChapters();
-        $chapter  = $chapter_id ? $this->lessonRepository->getChapter($chapter_id) : null;
+        $lessons   = $this->lessonRepository->getList();
+        $languages = config('app.lesson_languages');
 
-        return view('cms.course.lesson.index', compact('chapters', 'chapter'));
-    }
-
-    public function dataTable(Request $request): JsonResponse
-    {
-        $chapterId = $request->filled('chapter_id') ? (int) $request->chapter_id : null;
-        $query     = $this->lessonRepository->dataTable($chapterId);
-
-        return DataTables::of($query)->make(true);
+        return view('cms.course.lesson.index', compact('lessons', 'languages'));
     }
 
     public function store(StoreRequest $request): JsonResponse
@@ -82,6 +74,20 @@ class LessonController extends Controller implements HasMiddleware
         try {
             $this->lessonRepository->sort($request->all());
             return response()->json(['message' => 'Lesson sort updated successfully']);
+        } catch (Exception $e) {
+            return response()->json(['message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function destroy(Lesson $lesson): JsonResponse
+    {
+        if ($lesson->isOnline()) {
+            return response()->json(['message' => 'This lesson is online. Take it offline first.'], 422);
+        }
+
+        try {
+            $this->lessonRepository->destroy($lesson);
+            return response()->json(['message' => 'Lesson deleted successfully']);
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }

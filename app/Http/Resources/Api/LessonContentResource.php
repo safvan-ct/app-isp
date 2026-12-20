@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Resources\Api;
 
+use App\Support\CleanHtml;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -16,7 +17,7 @@ class LessonContentResource extends JsonResource
         return [
             'id'        => $this->id,
             'lang'      => $this->lang,
-            'notes'     => $this->notes,
+            'notes'     => CleanHtml::clean($this->notes),
             'key_notes' => $this->key_notes,
         ];
     }

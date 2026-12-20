@@ -50,6 +50,12 @@ class Chapter extends Model
         return $this->hasMany(ChapterTranslation::class);
     }
 
+    /** For the CMS: the English title, or the first one there is. Needs allTranslations. */
+    public function displayTitle(): string
+    {
+        return ($this->allTranslations->firstWhere('lang', 'en') ?? $this->allTranslations->first())?->title ?? $this->slug;
+    }
+
     public function currentTranslation(): HasOne
     {
         return $this->hasOne(ChapterTranslation::class)->active();

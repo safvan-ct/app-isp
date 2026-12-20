@@ -1,0 +1,248 @@
+<?php
+namespace App\Services\Lesson;
+
+use App\Enums\ImportSource;
+use App\Enums\ImportType;
+use App\Models\Chapter;
+use App\Models\Course;
+use App\Models\ImportLog;
+use App\Models\Instructor;
+use App\Models\Lesson;
+use App\Models\LessonContent;
+use App\Models\LessonReference;
+use App\Services\ImportLogService;
+use App\Support\CleanHtml;
+use Illuminate\Support\Facades\DB;
+use Throwable;
+
+/**
+ * Brings the lesson files of one course into the database, as texts that visitors do not see until staff publish them.
+ *
+ * Importing again only changes texts that nobody edited or published. Titles, order and switches belong to staff.
+ */
+class LessonImportService
+{
+    public function __construct(
+        protected LessonFiles $files,
+        protected LessonFileChecker $checker,
+        protected LessonSources $sources,
+        protected ImportLogService $importLogService,
+    ) {}
+
+    /** @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, skipped_count:int, log_id:int} */
+    public function import(string $slug): array
+    {
+        set_time_limit(0);
+
+        $course = $this->files->course($slug);
+
+        return $this->importLogService->run(
+            ImportType::LESSONS,
+            ImportSource::FILES,
+            $course['title']['en'],
+            fn(ImportLog $log) => $this->importCourse($slug, $course, $log),
+            ['total_parts' => count($course['chapters'])]
+        );
+    }
+
+    private function importCourse(string $slug, array $file, ImportLog $log): array
+    {
+        if ($problems = $this->checker->courseProblems($file)) {
+            return ['status' => false, 'message' => 'The outline of this course has errors.', 'warnings' => $problems];
+        }
+
+        $course   = $this->saveCourse($slug, $file);
+        $total    = ['new' => 0, 'updated' => 0, 'skipped' => 0];
+        $results  = [];
+        $warnings = [];
+        $failed   = 0;
+
+        foreach ($file['chapters'] as $index => $chapterFile) {
+            $counts = ['new' => 0, 'updated' => 0, 'skipped' => 0];
+
+            try {
+                $chapter  = $this->saveChapter($course, $chapterFile, $index + 1);
+                $written  = $this->files->lessons($slug, $chapterFile['slug']);
+                $problems = [];
+
+                foreach ($chapterFile['lessons'] as $position => $outline) {
+                    $lesson = $this->saveOutline($chapter, $outline, $position + 1);
+                    $text   = $written[$outline['slug']] ?? null;
+
+                    if (! $text) {
+                        continue;
+                    }
+
+                    if ($found = $this->checker->lessonProblems($text, $outline)) {
+                        array_push($problems, ...array_map(fn($problem) => "Lesson \"{$outline['title']['en']}\": {$problem}", $found));
+                        continue;
+                    }
+
+                    $counts[DB::transaction(fn() => $this->saveLesson($lesson, $text))]++;
+
+                    foreach ($text['check'] ?? [] as $note) {
+                        $warnings[] = "Lesson \"{$outline['title']['en']}\": Please check: {$note}";
+                    }
+                }
+
+                array_push($warnings, ...$problems);
+                $results[] = ['name' => $chapterFile['title']['en'], 'new' => $counts['new'], 'updated' => $counts['updated']];
+                $problems
+                    ? $this->importLogService->partFailed($log, $chapterFile['title']['en'])
+                    : $this->importLogService->partDone($log, $chapterFile['title']['en']);
+                $failed += $problems ? 1 : 0;
+            } catch (Throwable $e) {
+                $failed++;
+                $warnings[] = "Chapter \"{$chapterFile['title']['en']}\": " . $this->importLogService->explain($e);
+                $this->importLogService->partFailed($log, $chapterFile['title']['en']);
+            }
+
+            foreach ($counts as $name => $count) {
+                $total[$name] += $count;
+            }
+        }
+
+        return [
+            'status'        => $failed === 0,
+            'message'       => ($failed ? "{$failed} chapter(s) have lessons that could not be imported." : 'Lessons import completed.')
+                . " New: {$total['new']}, Updated: {$total['updated']}, Left as they are: {$total['skipped']}",
+            'warnings'      => $warnings,
+            'results'       => $results,
+            'new_count'     => $total['new'],
+            'updated_count' => $total['updated'],
+            'skipped_count' => $total['skipped'],
+        ];
+    }
+
+    // ==========================================
+    // Outline: only what is missing is added
+    // ==========================================
+    private function saveCourse(string $slug, array $file): Course
+    {
+        $course = Course::firstOrCreate(['slug' => $slug], [
+            'type'        => $file['type'],
+            'sort'        => $file['sort'],
+            'coming_soon' => $file['coming_soon'] ?? false,
+            'status'      => false,
+        ]);
+
+        foreach ($file['title'] as $lang => $title) {
+            $course->allTranslations()->firstOrCreate(['lang' => $lang], [
+                'title'     => $title,
+                'desc'      => $file['desc'][$lang] ?? null,
+                'duration'  => $file['duration'] ?? null,
+                'author_id' => isset($file['author']) ? Instructor::firstOrCreate(['name' => $file['author']])->id : null,
+                'status'    => true,
+            ]);
+        }
+
+        return $course;
+    }
+
+    private function saveChapter(Course $course, array $file, int $sort): Chapter
+    {
+        $chapter = Chapter::firstOrCreate(['course_id' => $course->id, 'slug' => $file['slug']], ['sort' => $sort, 'status' => true]);
+
+        foreach ($file['title'] as $lang => $title) {
+            $chapter->allTranslations()->firstOrCreate(['lang' => $lang], ['title' => $title, 'status' => true]);
+        }
+
+        return $chapter;
+    }
+
+    private function saveOutline(Chapter $chapter, array $file, int $sort): Lesson
+    {
+        // Staff can have moved the lesson to another chapter.
+        $lesson = Lesson::where('slug', $file['slug'])->whereRelation('chapter', 'course_id', $chapter->course_id)->first()
+            ?? Lesson::create(['chapter_id' => $chapter->id, 'slug' => $file['slug'], 'sort' => $sort, 'status' => true]);
+
+        foreach ($file['title'] as $lang => $title) {
+            $lesson->allTranslations()->firstOrCreate(['lang' => $lang], ['title' => $title, 'status' => false]);
+        }
+
+        return $lesson;
+    }
+
+    // ==========================================
+    // Lesson
+    // ==========================================
+    /** @return string new, updated or skipped */
+    private function saveLesson(Lesson $lesson, array $file): string
+    {
+        $contents  = $lesson->allContents()->get()->keyBy('lang');
+        $isDraft   = fn(LessonContent $content) => $content->origin === LessonContent::ORIGIN_CLAUDE && ! $content->reviewed_at && ! $content->status;
+        $hasShared = $lesson->allReferences()->exists() || $lesson->allQuestions()->exists();
+        $changed   = false;
+
+        foreach (config('app.lesson_languages') as $lang) {
+            $content = $contents->get($lang);
+
+            if ($content && ! $isDraft($content)) {
+                continue;
+            }
+
+            $lesson->allContents()->updateOrCreate(['lang' => $lang], [
+                'notes'     => CleanHtml::clean(LessonFiles::text($file[$lang]['notes'])),
+                'key_notes' => array_map(fn(string $point) => ['title' => $point, 'desc' => ''], $file[$lang]['key_notes']),
+                'origin'    => LessonContent::ORIGIN_CLAUDE,
+                'status'    => false,
+            ]);
+            $lesson->allTranslations()->where('lang', $lang)->update(['desc' => $file[$lang]['desc'] ?? null]);
+            $changed = true;
+        }
+
+        // References and quiz have no switch of their own: added to a lesson that is online, visitors would see them at once.
+        if ($contents->every($isDraft) && ($contents->isNotEmpty() || ! $hasShared)) {
+            $this->saveReferences($lesson, $file['references']);
+            $this->saveQuestions($lesson, $file['questions']);
+            $changed = true;
+        }
+
+        return match (true) {
+            ! $changed             => 'skipped',
+            $contents->isEmpty()   => 'new',
+            default                => 'updated',
+        };
+    }
+
+    private function saveReferences(Lesson $lesson, array $references): void
+    {
+        $lesson->allReferences()->get()->each->delete();
+
+        foreach ($references as $index => $file) {
+            $reference = LessonReference::create([
+                'lesson_id'    => $lesson->id,
+                'title'        => $file['title']['en'],
+                'translations' => collect($file['title'])
+                    ->map(fn($title, $lang) => ['lang' => $lang, 'title' => $title, 'text' => $file['text'][$lang] ?? ''])
+                    ->values()
+                    ->all(),
+                'sort'         => $index + 1,
+                'status'       => true,
+            ]);
+
+            foreach ($file['quran'] ?? [] as $source) {
+                [$chapter, $from, $to] = $this->sources->range($source['at']);
+                $reference->allQuranReferences()->create(['surah_id' => $chapter, 'verse_no' => $from, 'verse_to' => $to, 'status' => true]);
+            }
+
+            foreach ($file['hadith'] ?? [] as $source) {
+                $hadith = $this->sources->hadith($source['at']);
+                $reference->allHadithReferences()->create(['hadith_verse_id' => $hadith->id, 'verse_no' => (int) $hadith->hadith_number, 'status' => true]);
+            }
+        }
+    }
+
+    private function saveQuestions(Lesson $lesson, array $questions): void
+    {
+        $lesson->allQuestions()->get()->each->delete();
+
+        foreach ($questions as $index => $file) {
+            $question = $lesson->allQuestions()->create(['correct_option' => $file['correct'], 'sort' => $index + 1, 'status' => true]);
+
+            foreach (config('app.lesson_languages') as $lang) {
+                $question->translations()->create(['lang' => $lang] + $file[$lang]);
+            }
+        }
+    }
+}

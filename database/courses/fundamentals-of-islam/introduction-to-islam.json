@@ -1,0 +1,743 @@
+{
+    "lessons": {
+        "meaning-of-islam": {
+            "en": {
+                "desc": "What the word Islam means, and what it asks of a person.",
+                "notes": [
+                    "<h3>The word</h3>",
+                    "<p>Islam is an Arabic word. It comes from the root <em>s-l-m</em>, a family of words about surrender, safety and peace. As the name of the religion, Islam means surrendering oneself to Allah. A person who does this is called a <strong>Muslim</strong>.</p>",
+                    "<h3>Surrender by choice</h3>",
+                    "<p>This surrender is not the defeat of a weak person before a strong one. It is a choice: a person comes to know their Creator, trusts Him and follows His guidance. The Quran joins two things here: giving one's whole self to Allah, and doing good.</p>",
+                    "<h3>The way of all prophets</h3>",
+                    "<p>The religion is not named after a person, a people or a place. In the Quran, Prophet Ibrahim (peace be upon him) is told to surrender to his Lord, and he does so at once. In this wide meaning, all prophets called people to Islam: to worship Allah alone.</p>",
+                    "<h3>Peace with others</h3>",
+                    "<p>Surrender to Allah shows in how we treat people. The Prophet (peace and blessings be upon him) described the Muslim as someone whose tongue and hand do not hurt others. Lying, insults and injustice do not fit with the meaning of Islam.</p>"
+                ],
+                "key_notes": [
+                    "Islam means surrendering oneself to Allah.",
+                    "The root of the word is also linked to safety and peace.",
+                    "Real surrender is a free choice and comes together with doing good.",
+                    "All prophets called people to worship Allah alone.",
+                    "A Muslim does not hurt others by word or deed."
+                ]
+            },
+            "ml": {
+                "desc": "ഇസ്‌ലാം എന്ന വാക്കിന്റെ അർത്ഥവും അത് മനുഷ്യനോട് ആവശ്യപ്പെടുന്നതും.",
+                "notes": [
+                    "<h3>വാക്കിന്റെ അർത്ഥം</h3>",
+                    "<p>ഇസ്‌ലാം ഒരു അറബി വാക്കാണ്. കീഴ്‌പ്പെടൽ, സുരക്ഷ, സമാധാനം എന്നീ ആശയങ്ങളുമായി ബന്ധപ്പെട്ട <em>സ-ല-മ</em> എന്ന മൂലത്തിൽ നിന്നാണ് അത് വന്നത്. മതത്തിന്റെ പേര് എന്ന നിലയിൽ, അല്ലാഹുവിന് സ്വയം സമർപ്പിക്കുക എന്നാണ് ഇസ്‌ലാമിന്റെ അർത്ഥം. അങ്ങനെ സമർപ്പിക്കുന്നയാളാണ് <strong>മുസ്‌ലിം</strong>.</p>",
+                    "<h3>സ്വന്തം ഇഷ്ടപ്രകാരമുള്ള സമർപ്പണം</h3>",
+                    "<p>ശക്തന്റെ മുന്നിൽ ദുർബലൻ തോൽക്കുന്നതു പോലെയല്ല ഈ സമർപ്പണം. അത് ഒരു തിരഞ്ഞെടുപ്പാണ്: മനുഷ്യൻ തന്റെ സ്രഷ്ടാവിനെ അറിയുന്നു, അവനിൽ വിശ്വാസമർപ്പിക്കുന്നു, അവന്റെ മാർഗദർശനം പിന്തുടരുന്നു. അല്ലാഹുവിന് സ്വയം സമർപ്പിക്കുന്നതും നന്മ ചെയ്യുന്നതും ഖുർആൻ ഒരുമിച്ചാണ് പറയുന്നത്.</p>",
+                    "<h3>എല്ലാ പ്രവാചകന്മാരുടെയും മാർഗം</h3>",
+                    "<p>ഒരു വ്യക്തിയുടെയോ ജനതയുടെയോ സ്ഥലത്തിന്റെയോ പേരിലല്ല ഈ മതം അറിയപ്പെടുന്നത്. തന്റെ രക്ഷിതാവിന് കീഴ്‌പ്പെടാൻ ഇബ്‌റാഹീം നബി(അ)യോട് കൽപ്പിച്ചതും അദ്ദേഹം ഉടൻ അനുസരിച്ചതും ഖുർആൻ പറയുന്നു. ഈ വിശാലമായ അർത്ഥത്തിൽ എല്ലാ പ്രവാചകന്മാരും ക്ഷണിച്ചത് ഇസ്‌ലാമിലേക്കാണ്: അല്ലാഹുവിനെ മാത്രം ആരാധിക്കുന്നതിലേക്ക്.</p>",
+                    "<h3>മറ്റുള്ളവരോടുള്ള സമാധാനം</h3>",
+                    "<p>അല്ലാഹുവിനോടുള്ള സമർപ്പണം മനുഷ്യരോടുള്ള പെരുമാറ്റത്തിലും കാണണം. നാവുകൊണ്ടും കൈകൊണ്ടും മറ്റുള്ളവരെ ഉപദ്രവിക്കാത്തവനായാണ് നബി(സ) മുസ്‌ലിമിനെ വിശേഷിപ്പിച്ചത്. കള്ളവും അധിക്ഷേപവും അനീതിയും ഇസ്‌ലാമിന്റെ അർത്ഥത്തോട് ചേരില്ല.</p>"
+                ],
+                "key_notes": [
+                    "അല്ലാഹുവിന് സ്വയം സമർപ്പിക്കുക എന്നാണ് ഇസ്‌ലാമിന്റെ അർത്ഥം.",
+                    "സുരക്ഷ, സമാധാനം എന്നീ ആശയങ്ങളും ഈ വാക്കിന്റെ മൂലവുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു.",
+                    "യഥാർത്ഥ സമർപ്പണം സ്വന്തം തിരഞ്ഞെടുപ്പാണ്; അത് നന്മയോടൊപ്പമാണ്.",
+                    "എല്ലാ പ്രവാചകന്മാരും അല്ലാഹുവിനെ മാത്രം ആരാധിക്കാൻ ക്ഷണിച്ചു.",
+                    "മുസ്‌ലിം വാക്കുകൊണ്ടോ പ്രവൃത്തികൊണ്ടോ മറ്റുള്ളവരെ ഉപദ്രവിക്കുന്നില്ല."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Surrender together with doing good", "ml": "സമർപ്പണവും നന്മയും ഒരുമിച്ച്" },
+                    "text": {
+                        "en": "The reward is promised to the person who gives their whole self to Allah and also does good.",
+                        "ml": "അല്ലാഹുവിന് സ്വയം പൂർണമായി സമർപ്പിക്കുകയും നന്മ ചെയ്യുകയും ചെയ്യുന്നയാൾക്കാണ് പ്രതിഫലം വാഗ്ദാനം ചെയ്യുന്നത്."
+                    },
+                    "quran": [{ "at": "2:112", "words": "surrenders his whole being unto God" }]
+                },
+                {
+                    "title": { "en": "The surrender of Ibrahim", "ml": "ഇബ്‌റാഹീം നബി(അ)യുടെ സമർപ്പണം" },
+                    "text": {
+                        "en": "Ibrahim (peace be upon him) is asked to surrender and answers without delay.",
+                        "ml": "കീഴ്‌പ്പെടാനുള്ള കൽപ്പനയ്ക്ക് ഇബ്‌റാഹീം നബി(അ) ഉടൻ ഉത്തരം നൽകുന്നു."
+                    },
+                    "quran": [{ "at": "2:131", "words": "I have surrendered myself" }]
+                },
+                {
+                    "title": { "en": "The Muslim and other people", "ml": "മുസ്‌ലിമും മറ്റുള്ളവരും" },
+                    "text": {
+                        "en": "The Prophet (peace and blessings be upon him) explains who a Muslim is by how that person treats others.",
+                        "ml": "മറ്റുള്ളവരോടുള്ള പെരുമാറ്റം കൊണ്ടാണ് നബി(സ) ഇവിടെ മുസ്‌ലിമിനെ വിശദീകരിക്കുന്നത്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/2/100100", "words": "avoids harming Muslims with his tongue and hands" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What does Islam mean as the name of the religion?",
+                        "options": ["Belonging to a nation", "Surrendering oneself to Allah", "Following one's own wishes", "Leaving all worldly work"],
+                        "explanation": "Islam means surrendering oneself to Allah and following His guidance."
+                    },
+                    "ml": {
+                        "question": "മതത്തിന്റെ പേര് എന്ന നിലയിൽ ഇസ്‌ലാമിന്റെ അർത്ഥം എന്ത്?",
+                        "options": ["ഒരു രാഷ്ട്രത്തിന്റെ ഭാഗമാകുക", "അല്ലാഹുവിന് സ്വയം സമർപ്പിക്കുക", "സ്വന്തം ഇച്ഛ പിന്തുടരുക", "എല്ലാ ലൗകിക ജോലിയും ഉപേക്ഷിക്കുക"],
+                        "explanation": "അല്ലാഹുവിന് സ്വയം സമർപ്പിച്ച് അവന്റെ മാർഗദർശനം പിന്തുടരുക എന്നാണ് ഇസ്‌ലാമിന്റെ അർത്ഥം."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which ideas belong to the root of the word Islam?",
+                        "options": ["Surrender, safety and peace", "Wealth and power", "Travel and trade", "Writing and reading"],
+                        "explanation": "The root s-l-m forms words about surrender, safety and peace."
+                    },
+                    "ml": {
+                        "question": "ഇസ്‌ലാം എന്ന വാക്കിന്റെ മൂലവുമായി ബന്ധപ്പെട്ട ആശയങ്ങൾ ഏവ?",
+                        "options": ["കീഴ്‌പ്പെടൽ, സുരക്ഷ, സമാധാനം", "സമ്പത്തും അധികാരവും", "യാത്രയും കച്ചവടവും", "എഴുത്തും വായനയും"],
+                        "explanation": "കീഴ്‌പ്പെടൽ, സുരക്ഷ, സമാധാനം എന്നിവയുമായി ബന്ധപ്പെട്ട വാക്കുകളാണ് സ-ല-മ എന്ന മൂലത്തിൽ നിന്നുള്ളത്."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What does verse 2:112 join with surrender to Allah?",
+                        "options": ["Being rich", "Being well known", "Doing good", "Living alone"],
+                        "explanation": "The verse speaks of the person who surrenders to Allah and does good."
+                    },
+                    "ml": {
+                        "question": "2:112 എന്ന വചനം അല്ലാഹുവിനോടുള്ള സമർപ്പണത്തോടൊപ്പം പറയുന്നത് എന്ത്?",
+                        "options": ["സമ്പന്നനാകുക", "പ്രശസ്തനാകുക", "നന്മ ചെയ്യുക", "ഒറ്റയ്ക്ക് ജീവിക്കുക"],
+                        "explanation": "അല്ലാഹുവിന് സമർപ്പിക്കുകയും നന്മ ചെയ്യുകയും ചെയ്യുന്നയാളെക്കുറിച്ചാണ് ഈ വചനം."
+                    }
+                },
+                {
+                    "correct": 3,
+                    "en": {
+                        "question": "How does the hadith in this lesson describe the Muslim?",
+                        "options": ["As someone who never travels", "As someone who speaks Arabic", "As someone who owns much", "As someone who does not harm others with tongue and hands"],
+                        "explanation": "The Prophet (peace and blessings be upon him) named safety from a person's tongue and hands."
+                    },
+                    "ml": {
+                        "question": "ഈ പാഠത്തിലെ ഹദീസ് മുസ്‌ലിമിനെ എങ്ങനെ വിശേഷിപ്പിക്കുന്നു?",
+                        "options": ["ഒരിക്കലും യാത്ര ചെയ്യാത്തയാൾ", "അറബി സംസാരിക്കുന്നയാൾ", "ധാരാളം സ്വത്തുള്ളയാൾ", "നാവുകൊണ്ടും കൈകൊണ്ടും മറ്റുള്ളവരെ ഉപദ്രവിക്കാത്തയാൾ"],
+                        "explanation": "ഒരാളുടെ നാവിൽ നിന്നും കൈയിൽ നിന്നുമുള്ള സുരക്ഷയാണ് നബി(സ) എടുത്തുപറഞ്ഞത്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What did Ibrahim (peace be upon him) do when he was told to surrender?",
+                        "options": ["He asked for a sign", "He surrendered at once", "He asked for more time", "He left without an answer"],
+                        "explanation": "Verse 2:131 gives his direct answer: he surrendered to the Lord of all worlds."
+                    },
+                    "ml": {
+                        "question": "കീഴ്‌പ്പെടാൻ പറഞ്ഞപ്പോൾ ഇബ്‌റാഹീം നബി(അ) എന്തു ചെയ്തു?",
+                        "options": ["ഒരു അടയാളം ആവശ്യപ്പെട്ടു", "ഉടൻ കീഴ്‌പ്പെട്ടു", "കൂടുതൽ സമയം ചോദിച്ചു", "മറുപടി പറയാതെ പോയി"],
+                        "explanation": "ലോകരക്ഷിതാവിന് കീഴ്‌പ്പെട്ടു എന്ന അദ്ദേഹത്തിന്റെ ഉടനടിയുള്ള മറുപടി 2:131 ൽ കാണാം."
+                    }
+                }
+            ],
+            "check": ["The meaning of the root s-l-m was only checked in an encyclopedia. Compare it with an Arabic dictionary."]
+        },
+        "definition-of-islam": {
+            "en": {
+                "desc": "How the Prophet defined Islam, and its five pillars.",
+                "notes": [
+                    "<h3>The definition of the Prophet</h3>",
+                    "<p>The angel Jibril once came in the form of a man and asked the Prophet (peace and blessings be upon him) what Islam is. He answered with five acts. Another hadith describes Islam as something built on the same five. They are called the <strong>five pillars</strong>.</p>",
+                    "<ol>",
+                    "<li><strong>Shahada:</strong> to testify that there is no god but Allah and that Muhammad is His messenger.</li>",
+                    "<li><strong>Salah:</strong> to keep up the prayer.</li>",
+                    "<li><strong>Zakat:</strong> to give the due share of one's wealth.</li>",
+                    "<li><strong>Sawm:</strong> to fast in Ramadan.</li>",
+                    "<li><strong>Hajj:</strong> the pilgrimage to the House in Makkah, for those who are able.</li>",
+                    "</ol>",
+                    "<h3>Why they are called pillars</h3>",
+                    "<p>A building stands on its pillars, but it is more than pillars. In the same way Islam also covers honesty, family life, trade and good manners. The five acts carry all of this.</p>",
+                    "<h3>A wide and a special meaning</h3>",
+                    "<p>In the wide meaning, Islam is surrender to Allah, the message of every prophet. In the special meaning, it is the religion that Allah completed with the last Prophet, Muhammad (peace and blessings be upon him). The Quran says that no other religion than this surrender is accepted by Allah.</p>"
+                ],
+                "key_notes": [
+                    "The Prophet defined Islam by five acts.",
+                    "The five pillars are shahada, salah, zakat, fasting in Ramadan and hajj.",
+                    "Hajj is a duty for those who are able.",
+                    "Pillars carry the building, but Islam covers the whole of life."
+                ]
+            },
+            "ml": {
+                "desc": "നബി(സ) ഇസ്‌ലാമിനെ നിർവചിച്ചത് എങ്ങനെ, അഞ്ച് സ്തംഭങ്ങൾ ഏതെല്ലാം.",
+                "notes": [
+                    "<h3>നബി(സ) നൽകിയ നിർവചനം</h3>",
+                    "<p>ജിബ്‌രീൽ(അ) ഒരിക്കൽ മനുഷ്യരൂപത്തിൽ വന്ന് ഇസ്‌ലാം എന്താണെന്ന് നബി(സ)യോട് ചോദിച്ചു. അഞ്ച് കർമങ്ങൾ പറഞ്ഞാണ് അവിടുന്ന് മറുപടി നൽകിയത്. ഇതേ അഞ്ചു കാര്യങ്ങളിന്മേൽ പടുത്തുയർത്തിയതാണ് ഇസ്‌ലാം എന്ന് മറ്റൊരു ഹദീസും പഠിപ്പിക്കുന്നു. ഇവയാണ് <strong>അഞ്ച് സ്തംഭങ്ങൾ</strong>.</p>",
+                    "<ol>",
+                    "<li><strong>ശഹാദത്ത്:</strong> അല്ലാഹുവല്ലാതെ ആരാധനയ്ക്ക് അർഹനില്ലെന്നും മുഹമ്മദ് നബി(സ) അവന്റെ ദൂതനാണെന്നും സാക്ഷ്യം വഹിക്കുക.</li>",
+                    "<li><strong>നമസ്കാരം:</strong> നമസ്കാരം നിലനിർത്തുക.</li>",
+                    "<li><strong>സകാത്ത്:</strong> സമ്പത്തിൽ നിന്ന് നിർബന്ധ വിഹിതം നൽകുക.</li>",
+                    "<li><strong>നോമ്പ്:</strong> റമദാനിൽ നോമ്പെടുക്കുക.</li>",
+                    "<li><strong>ഹജ്ജ്:</strong> കഴിവുള്ളവർ മക്കയിലെ കഅ്ബയിലേക്ക് തീർത്ഥാടനം ചെയ്യുക.</li>",
+                    "</ol>",
+                    "<h3>എന്തുകൊണ്ട് സ്തംഭങ്ങൾ</h3>",
+                    "<p>കെട്ടിടം നിൽക്കുന്നത് തൂണുകളിലാണ്; എന്നാൽ തൂണുകൾ മാത്രമല്ല കെട്ടിടം. അതുപോലെ സത്യസന്ധത, കുടുംബജീവിതം, കച്ചവടം, നല്ല പെരുമാറ്റം എന്നിവയെല്ലാം ഇസ്‌ലാമിൽ ഉൾപ്പെടുന്നു. ഇവയെ താങ്ങിനിർത്തുന്നത് ഈ അഞ്ച് കർമങ്ങളാണ്.</p>",
+                    "<h3>വിശാലമായ അർത്ഥവും പ്രത്യേക അർത്ഥവും</h3>",
+                    "<p>വിശാലമായ അർത്ഥത്തിൽ, എല്ലാ പ്രവാചകന്മാരുടെയും സന്ദേശമായ അല്ലാഹുവിനോടുള്ള സമർപ്പണമാണ് ഇസ്‌ലാം. പ്രത്യേക അർത്ഥത്തിൽ, അന്ത്യപ്രവാചകനായ മുഹമ്മദ് നബി(സ)യിലൂടെ അല്ലാഹു പൂർത്തിയാക്കിയ മതമാണത്. ഈ സമർപ്പണമല്ലാത്ത മറ്റൊരു മതവും അല്ലാഹു സ്വീകരിക്കില്ലെന്ന് ഖുർആൻ പഠിപ്പിക്കുന്നു.</p>"
+                ],
+                "key_notes": [
+                    "അഞ്ച് കർമങ്ങൾ കൊണ്ടാണ് നബി(സ) ഇസ്‌ലാമിനെ നിർവചിച്ചത്.",
+                    "ശഹാദത്ത്, നമസ്കാരം, സകാത്ത്, റമദാനിലെ നോമ്പ്, ഹജ്ജ് എന്നിവയാണ് അഞ്ച് സ്തംഭങ്ങൾ.",
+                    "കഴിവുള്ളവർക്കാണ് ഹജ്ജ് നിർബന്ധം.",
+                    "സ്തംഭങ്ങൾ കെട്ടിടത്തെ താങ്ങുന്നു; എന്നാൽ ഇസ്‌ലാം ജീവിതം മുഴുവൻ ഉൾക്കൊള്ളുന്നു."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Islam is built on five", "ml": "അഞ്ച് കാര്യങ്ങളിന്മേൽ പടുത്ത ഇസ്‌ലാം" },
+                    "text": {
+                        "en": "The hadith of Ibn Umar names the five pillars. This narration mentions hajj before fasting.",
+                        "ml": "ഇബ്നു ഉമർ(റ) റിപ്പോർട്ട് ചെയ്ത ഈ ഹദീസ് അഞ്ച് സ്തംഭങ്ങൾ എണ്ണിപ്പറയുന്നു. ഈ റിപ്പോർട്ടിൽ നോമ്പിനു മുമ്പാണ് ഹജ്ജ് പറയുന്നത്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/2/100080", "words": "Islam is based on (the following) five" }]
+                },
+                {
+                    "title": { "en": "The question of Jibril", "ml": "ജിബ്‌രീൽ(അ)ന്റെ ചോദ്യം" },
+                    "text": {
+                        "en": "In this long hadith the Prophet (peace and blessings be upon him) answers what Islam is, and adds that hajj is for those who are able.",
+                        "ml": "ഇസ്‌ലാം എന്താണെന്ന ചോദ്യത്തിന് നബി(സ) ഈ ദീർഘമായ ഹദീസിൽ ഉത്തരം നൽകുന്നു. കഴിവുള്ളവർക്കാണ് ഹജ്ജ് എന്നും ഇതിലുണ്ട്."
+                    },
+                    "hadith": [{ "at": "sunnah/muslim/1/301020", "words": "inform me about al-Islam" }]
+                },
+                {
+                    "title": { "en": "The religion with Allah", "ml": "അല്ലാഹുവിന്റെ അടുക്കലുള്ള മതം" },
+                    "text": {
+                        "en": "Two verses that call surrender to Allah the true religion. The Arabic text uses the word Islam in both.",
+                        "ml": "അല്ലാഹുവിനോടുള്ള സമർപ്പണമാണ് യഥാർത്ഥ മതമെന്ന് പഠിപ്പിക്കുന്ന രണ്ട് വചനങ്ങൾ. രണ്ടിലും അറബി മൂലത്തിൽ ഇസ്‌ലാം എന്ന വാക്കുണ്ട്."
+                    },
+                    "quran": [
+                        { "at": "3:19", "words": "self-surrender unto Him" },
+                        { "at": "3:85", "words": "it will never be accepted from him" }
+                    ]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "How many pillars does Islam have?",
+                        "options": ["Three", "Four", "Five", "Six"],
+                        "explanation": "The hadith of Ibn Umar names five."
+                    },
+                    "ml": {
+                        "question": "ഇസ്‌ലാമിന് എത്ര സ്തംഭങ്ങളുണ്ട്?",
+                        "options": ["മൂന്ന്", "നാല്", "അഞ്ച്", "ആറ്"],
+                        "explanation": "ഇബ്നു ഉമർ(റ)ന്റെ ഹദീസ് അഞ്ച് സ്തംഭങ്ങൾ പറയുന്നു."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which pillar is named first?",
+                        "options": ["The shahada", "Hajj", "Zakat", "Fasting"],
+                        "explanation": "The testimony of faith comes first in both hadiths."
+                    },
+                    "ml": {
+                        "question": "ആദ്യം പറയുന്ന സ്തംഭം ഏത്?",
+                        "options": ["ശഹാദത്ത്", "ഹജ്ജ്", "സകാത്ത്", "നോമ്പ്"],
+                        "explanation": "രണ്ട് ഹദീസുകളിലും സാക്ഷ്യവചനമാണ് ആദ്യം."
+                    }
+                },
+                {
+                    "correct": 3,
+                    "en": {
+                        "question": "For whom is hajj a duty?",
+                        "options": ["Only for people in Makkah", "Only for scholars", "For every person every year", "For those who are able"],
+                        "explanation": "The hadith of Jibril limits the duty to those who have the means for the journey."
+                    },
+                    "ml": {
+                        "question": "ഹജ്ജ് ആർക്കാണ് നിർബന്ധം?",
+                        "options": ["മക്കയിലുള്ളവർക്ക് മാത്രം", "പണ്ഡിതന്മാർക്ക് മാത്രം", "എല്ലാവർക്കും എല്ലാ വർഷവും", "കഴിവുള്ളവർക്ക്"],
+                        "explanation": "യാത്രയ്ക്ക് കഴിവുള്ളവർക്കാണ് ഹജ്ജ് എന്ന് ജിബ്‌രീൽ(അ)ന്റെ ഹദീസിൽ പറയുന്നു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Who asked the Prophet what Islam is, in the hadith in Sahih Muslim?",
+                        "options": ["A trader from Yemen", "The angel Jibril in the form of a man", "A king", "A poet"],
+                        "explanation": "The visitor in white clothes was the angel Jibril."
+                    },
+                    "ml": {
+                        "question": "സ്വഹീഹ് മുസ്‌ലിമിലെ ഹദീസിൽ, ഇസ്‌ലാം എന്താണെന്ന് നബി(സ)യോട് ചോദിച്ചത് ആര്?",
+                        "options": ["യമനിലെ ഒരു കച്ചവടക്കാരൻ", "മനുഷ്യരൂപത്തിൽ വന്ന ജിബ്‌രീൽ(അ)", "ഒരു രാജാവ്", "ഒരു കവി"],
+                        "explanation": "വെള്ളവസ്ത്രം ധരിച്ചു വന്ന സന്ദർശകൻ ജിബ്‌രീൽ(അ) ആയിരുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What does the picture of pillars teach?",
+                        "options": ["Islam is only these five acts", "The pillars can be left out", "The five acts carry a whole way of life", "Only buildings matter"],
+                        "explanation": "Pillars carry a building. Manners, family and trade are parts of Islam as well."
+                    },
+                    "ml": {
+                        "question": "സ്തംഭങ്ങൾ എന്ന ഉപമ പഠിപ്പിക്കുന്നത് എന്ത്?",
+                        "options": ["ഈ അഞ്ച് കർമങ്ങൾ മാത്രമാണ് ഇസ്‌ലാം", "സ്തംഭങ്ങൾ ഒഴിവാക്കാം", "ഈ അഞ്ച് കർമങ്ങൾ ഒരു ജീവിതരീതിയെ മുഴുവൻ താങ്ങുന്നു", "കെട്ടിടങ്ങൾ മാത്രമാണ് പ്രധാനം"],
+                        "explanation": "തൂണുകൾ കെട്ടിടത്തെ താങ്ങുന്നു. പെരുമാറ്റവും കുടുംബവും കച്ചവടവും ഇസ്‌ലാമിന്റെ ഭാഗമാണ്."
+                    }
+                }
+            ]
+        },
+        "islam-iman-and-ihsan": {
+            "en": {
+                "desc": "Three levels of the religion: acts, faith and excellence.",
+                "notes": [
+                    "<h3>One hadith, three questions</h3>",
+                    "<p>In the hadith of Jibril, the angel asks about Islam, Iman and Ihsan. At the end, the Prophet (peace and blessings be upon him) tells his companions that Jibril came to teach them their religion. So the religion includes all three.</p>",
+                    "<ul>",
+                    "<li><strong>Islam</strong> is what we do: the five pillars.</li>",
+                    "<li><strong>Iman</strong> is what the heart believes: Allah, His angels, His books, His messengers, the Last Day and the divine decree (<em>qadar</em>).</li>",
+                    "<li><strong>Ihsan</strong> is how we do it: to worship Allah as if we see Him, knowing that He sees us.</li>",
+                    "</ul>",
+                    "<h3>How Islam and Iman belong together</h3>",
+                    "<p>The scholar Ibn Rajab al-Hanbali explains that when the two words stand together, Islam points to the surrender shown in deeds and Iman to the belief of the heart. When only one of them is used, it includes the other. Scholars have discussed this question in detail, and not all describe it in the same way.</p>",
+                    "<p>The Quran shows the difference. Some desert Arabs said that they believed. They were told to say that they had surrendered, because faith had not yet entered their hearts.</p>",
+                    "<h3>Ihsan in daily life</h3>",
+                    "<p>Ihsan is more than long worship. It is to pray with attention, to work honestly when nobody is watching, and to be good to people. The Quran commands justice and the doing of good together.</p>"
+                ],
+                "key_notes": [
+                    "Islam is shown in deeds, Iman is in the heart, Ihsan is doing both in the best way.",
+                    "Iman has six parts: Allah, angels, books, messengers, the Last Day and qadar.",
+                    "Ihsan is to worship Allah as if you see Him, knowing that He sees you.",
+                    "Used alone, the word Islam or Iman can include the other."
+                ]
+            },
+            "ml": {
+                "desc": "മതത്തിന്റെ മൂന്ന് തലങ്ങൾ: കർമം, വിശ്വാസം, ഇഹ്‌സാൻ.",
+                "notes": [
+                    "<h3>ഒരു ഹദീസ്, മൂന്ന് ചോദ്യങ്ങൾ</h3>",
+                    "<p>ജിബ്‌രീൽ(അ)ന്റെ ഹദീസിൽ ഇസ്‌ലാം, ഈമാൻ, ഇഹ്‌സാൻ എന്നിവയെക്കുറിച്ചാണ് ചോദ്യം. നിങ്ങളുടെ മതം പഠിപ്പിക്കാനാണ് ജിബ്‌രീൽ വന്നതെന്ന് അവസാനം നബി(സ) സ്വഹാബികളോട് പറയുന്നു. അതിനാൽ മതം ഇവ മൂന്നും ഉൾക്കൊള്ളുന്നു.</p>",
+                    "<ul>",
+                    "<li><strong>ഇസ്‌ലാം</strong> നാം ചെയ്യുന്ന കർമങ്ങളാണ്: അഞ്ച് സ്തംഭങ്ങൾ.</li>",
+                    "<li><strong>ഈമാൻ</strong> ഹൃദയത്തിലെ വിശ്വാസമാണ്: അല്ലാഹു, മലക്കുകൾ, വേദഗ്രന്ഥങ്ങൾ, ദൂതന്മാർ, അന്ത്യദിനം, ദൈവിക വിധി (<em>ഖദ്ർ</em>) എന്നിവയിലുള്ള വിശ്വാസം.</li>",
+                    "<li><strong>ഇഹ്‌സാൻ</strong> അത് എങ്ങനെ ചെയ്യുന്നു എന്നതാണ്: അല്ലാഹുവിനെ കാണുന്നതുപോലെ, അവൻ നമ്മെ കാണുന്നു എന്ന ബോധത്തോടെ അവനെ ആരാധിക്കുക.</li>",
+                    "</ul>",
+                    "<h3>ഇസ്‌ലാമും ഈമാനും തമ്മിലുള്ള ബന്ധം</h3>",
+                    "<p>രണ്ട് വാക്കുകളും ഒരുമിച്ച് വരുമ്പോൾ ഇസ്‌ലാം കർമങ്ങളിലൂടെയുള്ള സമർപ്പണത്തെയും ഈമാൻ ഹൃദയത്തിലെ വിശ്വാസത്തെയും സൂചിപ്പിക്കുന്നു എന്ന് ഇബ്നു റജബ് അൽ ഹമ്പലി വിശദീകരിക്കുന്നു. ഒന്നു മാത്രം പറയുമ്പോൾ മറ്റേതും അതിൽ ഉൾപ്പെടും. പണ്ഡിതന്മാർ ഇത് വിശദമായി ചർച്ച ചെയ്തിട്ടുണ്ട്; എല്ലാവരും ഒരേ രീതിയിലല്ല വിശദീകരിക്കുന്നത്.</p>",
+                    "<p>ഖുർആൻ ഈ വ്യത്യാസം കാണിച്ചുതരുന്നു. ഗ്രാമീണരായ ചില അറബികൾ തങ്ങൾ വിശ്വസിച്ചു എന്ന് പറഞ്ഞു. കീഴ്‌പ്പെട്ടു എന്നു പറയാനാണ് അവരോട് നിർദേശിച്ചത്; കാരണം വിശ്വാസം അവരുടെ ഹൃദയങ്ങളിൽ അപ്പോഴും പ്രവേശിച്ചിരുന്നില്ല.</p>",
+                    "<h3>ഇഹ്‌സാൻ നിത്യജീവിതത്തിൽ</h3>",
+                    "<p>ദീർഘമായ ആരാധന മാത്രമല്ല ഇഹ്‌സാൻ. മനസ്സാന്നിധ്യത്തോടെ നമസ്കരിക്കുക, ആരും കാണാത്തപ്പോഴും സത്യസന്ധമായി ജോലി ചെയ്യുക, മനുഷ്യരോട് നന്നായി പെരുമാറുക എന്നിവയും ഇഹ്‌സാനാണ്. നീതിയും നന്മയും ഖുർആൻ ഒരുമിച്ചാണ് കൽപ്പിക്കുന്നത്.</p>"
+                ],
+                "key_notes": [
+                    "ഇസ്‌ലാം കർമങ്ങളിൽ, ഈമാൻ ഹൃദയത്തിൽ; രണ്ടും ഏറ്റവും നന്നായി ചെയ്യുന്നതാണ് ഇഹ്‌സാൻ.",
+                    "ഈമാനിന് ആറ് ഘടകങ്ങളുണ്ട്: അല്ലാഹു, മലക്കുകൾ, ഗ്രന്ഥങ്ങൾ, ദൂതന്മാർ, അന്ത്യദിനം, ഖദ്ർ.",
+                    "അല്ലാഹുവിനെ കാണുന്നതുപോലെ, അവൻ കാണുന്നു എന്ന ബോധത്തോടെ ആരാധിക്കുന്നതാണ് ഇഹ്‌സാൻ.",
+                    "ഒറ്റയ്ക്ക് പറയുമ്പോൾ ഇസ്‌ലാം എന്ന വാക്കിൽ ഈമാനും, ഈമാൻ എന്നതിൽ ഇസ്‌ലാമും ഉൾപ്പെടാം."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "The hadith of Jibril", "ml": "ജിബ്‌രീൽ(അ)ന്റെ ഹദീസ്" },
+                    "text": {
+                        "en": "The main text of this lesson: the definitions of Islam, Iman and Ihsan in one conversation.",
+                        "ml": "ഈ പാഠത്തിന്റെ അടിസ്ഥാനം: ഇസ്‌ലാം, ഈമാൻ, ഇഹ്‌സാൻ എന്നിവയുടെ നിർവചനങ്ങൾ ഒരൊറ്റ സംഭാഷണത്തിൽ."
+                    },
+                    "hadith": [{ "at": "sunnah/muslim/1/301020", "words": "worship Allah as if you are seeing Him" }]
+                },
+                {
+                    "title": { "en": "Surrender and faith", "ml": "കീഴ്‌പ്പെടലും വിശ്വാസവും" },
+                    "text": {
+                        "en": "The verse separates outward surrender from the faith that enters the heart.",
+                        "ml": "ബാഹ്യമായ കീഴ്‌പ്പെടലിനെയും ഹൃദയത്തിൽ പ്രവേശിക്കുന്ന വിശ്വാസത്തെയും ഈ വചനം വേർതിരിക്കുന്നു."
+                    },
+                    "quran": [{ "at": "49:14", "words": "faith has not yet entered your hearts" }]
+                },
+                {
+                    "title": { "en": "Justice and ihsan", "ml": "നീതിയും ഇഹ്‌സാനും" },
+                    "text": {
+                        "en": "Allah commands justice and the doing of good. The Arabic word used here is ihsan.",
+                        "ml": "അല്ലാഹു നീതിയും നന്മയും കൽപ്പിക്കുന്നു. ഇവിടെ അറബിയിൽ ഉപയോഗിച്ച വാക്ക് ഇഹ്‌സാൻ എന്നാണ്."
+                    },
+                    "quran": [{ "at": "16:90", "words": "enjoins justice, and the doing of good" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What is Ihsan according to the hadith of Jibril?",
+                        "options": ["To give all one's wealth away", "To worship Allah as if you see Him", "To fast every day", "To travel for knowledge"],
+                        "explanation": "And if you do not see Him, He sees you: this awareness is Ihsan."
+                    },
+                    "ml": {
+                        "question": "ജിബ്‌രീൽ(അ)ന്റെ ഹദീസ് അനുസരിച്ച് ഇഹ്‌സാൻ എന്താണ്?",
+                        "options": ["സമ്പത്ത് മുഴുവൻ ദാനം ചെയ്യുക", "അല്ലാഹുവിനെ കാണുന്നതുപോലെ ആരാധിക്കുക", "എല്ലാ ദിവസവും നോമ്പെടുക്കുക", "വിജ്ഞാനത്തിനായി യാത്ര ചെയ്യുക"],
+                        "explanation": "നാം അവനെ കാണുന്നില്ലെങ്കിലും അവൻ നമ്മെ കാണുന്നു എന്ന ബോധമാണ് ഇഹ്‌സാൻ."
+                    }
+                },
+                {
+                    "correct": 3,
+                    "en": {
+                        "question": "Which of these belongs to Iman, as the hadith lists it?",
+                        "options": ["Paying zakat", "Performing hajj", "Fasting in Ramadan", "Belief in the angels"],
+                        "explanation": "Belief in the angels is a part of Iman. The other three are acts of Islam."
+                    },
+                    "ml": {
+                        "question": "ഹദീസ് അനുസരിച്ച് ഇവയിൽ ഈമാനിൽ പെടുന്നത് ഏത്?",
+                        "options": ["സകാത്ത് നൽകുക", "ഹജ്ജ് ചെയ്യുക", "റമദാനിൽ നോമ്പെടുക്കുക", "മലക്കുകളിൽ വിശ്വസിക്കുക"],
+                        "explanation": "മലക്കുകളിലുള്ള വിശ്വാസം ഈമാനിന്റെ ഭാഗമാണ്. മറ്റു മൂന്നും ഇസ്‌ലാമിന്റെ കർമങ്ങളാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What do Islam and Iman point to when they are mentioned together?",
+                        "options": ["Islam to deeds, Iman to the belief of the heart", "Both to fasting", "Islam to the heart, Iman to trade", "Both to the same five acts"],
+                        "explanation": "This is the explanation of Ibn Rajab. Used alone, each word includes the other."
+                    },
+                    "ml": {
+                        "question": "ഇസ്‌ലാമും ഈമാനും ഒരുമിച്ച് പറയുമ്പോൾ അവ സൂചിപ്പിക്കുന്നത് എന്ത്?",
+                        "options": ["ഇസ്‌ലാം കർമങ്ങളെ, ഈമാൻ ഹൃദയത്തിലെ വിശ്വാസത്തെ", "രണ്ടും നോമ്പിനെ", "ഇസ്‌ലാം ഹൃദയത്തെ, ഈമാൻ കച്ചവടത്തെ", "രണ്ടും ഒരേ അഞ്ച് കർമങ്ങളെ"],
+                        "explanation": "ഇബ്നു റജബിന്റെ വിശദീകരണമാണിത്. ഒറ്റയ്ക്ക് പറയുമ്പോൾ ഓരോ വാക്കും മറ്റേതിനെ ഉൾക്കൊള്ളുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What were the desert Arabs in verse 49:14 told to say?",
+                        "options": ["That they were angels", "That they knew everything", "That they had surrendered", "That they were leaving"],
+                        "explanation": "Faith had not yet entered their hearts, so they were to speak of surrender only."
+                    },
+                    "ml": {
+                        "question": "49:14 ലെ ഗ്രാമീണ അറബികളോട് എന്തു പറയാനാണ് നിർദേശിച്ചത്?",
+                        "options": ["തങ്ങൾ മലക്കുകളാണെന്ന്", "തങ്ങൾക്ക് എല്ലാം അറിയാമെന്ന്", "തങ്ങൾ കീഴ്‌പ്പെട്ടു എന്ന്", "തങ്ങൾ പോകുകയാണെന്ന്"],
+                        "explanation": "വിശ്വാസം അവരുടെ ഹൃദയങ്ങളിൽ അപ്പോഴും പ്രവേശിച്ചിരുന്നില്ല; അതിനാൽ കീഴ്‌പ്പെടലിനെക്കുറിച്ച് മാത്രം പറയാൻ കൽപ്പിച്ചു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Which is an example of Ihsan in daily life?",
+                        "options": ["Working well only when the manager is there", "Being honest when nobody is watching", "Praying quickly to be finished", "Helping only to be praised"],
+                        "explanation": "Who knows that Allah sees them does good without an audience."
+                    },
+                    "ml": {
+                        "question": "നിത്യജീവിതത്തിലെ ഇഹ്‌സാനിന് ഉദാഹരണം ഏത്?",
+                        "options": ["മേലുദ്യോഗസ്ഥൻ ഉള്ളപ്പോൾ മാത്രം നന്നായി ജോലി ചെയ്യുക", "ആരും കാണാത്തപ്പോഴും സത്യസന്ധത പാലിക്കുക", "വേഗം തീർക്കാൻ ധൃതിയിൽ നമസ്കരിക്കുക", "പ്രശംസയ്ക്കു വേണ്ടി മാത്രം സഹായിക്കുക"],
+                        "explanation": "അല്ലാഹു കാണുന്നു എന്നറിയുന്നയാൾ കാഴ്ചക്കാരില്ലാതെയും നന്മ ചെയ്യുന്നു."
+                    }
+                }
+            ],
+            "check": ["Scholars describe the relation of Islam and Iman in different ways. Is the short explanation after Ibn Rajab right for our readers? It was read here: https://seekersguidance.org/answers/general-counsel/ibn-rajab-al-hanbalis-commentary-on-the-hadith-of-gibril/"]
+        },
+        "sources-of-islam": {
+            "en": {
+                "desc": "Where the teachings of Islam come from: Quran, Sunnah, consensus and analogy.",
+                "notes": [
+                    "<h3>Two foundations</h3>",
+                    "<p><strong>The Quran</strong> is the word of Allah, revealed to Prophet Muhammad (peace and blessings be upon him). It is the first source.</p>",
+                    "<p><strong>The Sunnah</strong> is what the Prophet said, did and approved. It reaches us through hadiths. The Quran gives the Prophet the task of making the revelation clear to people. For example, the Quran commands prayer, and the Sunnah shows how to pray.</p>",
+                    "<h3>Two sources built on them</h3>",
+                    "<p><strong>Ijma</strong> (consensus) is the agreement of the scholars of the Muslim community, at a certain time, on a ruling.</p>",
+                    "<p><strong>Qiyas</strong> (analogy) gives a new case the ruling of a known case, because both share the same reason. A common example is a drug that takes away the mind: it is compared with wine.</p>",
+                    "<p>The majority of Sunni scholars accept these four sources.</p>",
+                    "<h3>Further sources</h3>",
+                    "<p>Scholars differ about some other sources. Examples are <em>istihsan</em> (choosing the stronger solution over a plain analogy), <em>masalih mursala</em> (public interest) and <em>urf</em> (custom). They all go back to the Quran and the Sunnah and never stand against them.</p>",
+                    "<h3>What this means for us</h3>",
+                    "<p>Not every reader of a verse or a hadith can derive a ruling from it. This needs knowledge of Arabic, of all texts on the subject and of the work of earlier scholars. For a question about your own life, ask a scholar you trust.</p>"
+                ],
+                "key_notes": [
+                    "The Quran and the Sunnah are the two foundations.",
+                    "The Sunnah explains the Quran and shows how to practise it.",
+                    "Ijma is the agreement of the scholars on a ruling.",
+                    "Qiyas carries a known ruling over to a new case with the same reason.",
+                    "Deriving rulings is the work of qualified scholars."
+                ]
+            },
+            "ml": {
+                "desc": "ഇസ്‌ലാമിക അധ്യാപനങ്ങളുടെ ഉറവിടങ്ങൾ: ഖുർആൻ, സുന്നത്ത്, ഇജ്‌മാഅ്, ഖിയാസ്.",
+                "notes": [
+                    "<h3>രണ്ട് അടിത്തറകൾ</h3>",
+                    "<p><strong>ഖുർആൻ</strong> മുഹമ്മദ് നബി(സ)ക്ക് അവതരിച്ച അല്ലാഹുവിന്റെ വചനമാണ്. ഇതാണ് ഒന്നാമത്തെ ഉറവിടം.</p>",
+                    "<p><strong>സുന്നത്ത്</strong> നബി(സ)യുടെ വാക്കുകളും പ്രവൃത്തികളും അംഗീകാരങ്ങളുമാണ്. ഹദീസുകളിലൂടെയാണ് അത് നമ്മിലെത്തുന്നത്. അവതരിച്ച സന്ദേശം ജനങ്ങൾക്ക് വ്യക്തമാക്കിക്കൊടുക്കാൻ ഖുർആൻ നബി(സ)യെ ചുമതലപ്പെടുത്തുന്നു. ഉദാഹരണത്തിന്, നമസ്കരിക്കാൻ ഖുർആൻ കൽപ്പിക്കുന്നു; എങ്ങനെ നമസ്കരിക്കണമെന്ന് സുന്നത്ത് കാണിച്ചുതരുന്നു.</p>",
+                    "<h3>അവയിൽ നിന്നുള്ള രണ്ട് ഉറവിടങ്ങൾ</h3>",
+                    "<p><strong>ഇജ്‌മാഅ്</strong> (ഏകാഭിപ്രായം) എന്നാൽ ഒരു കാലഘട്ടത്തിലെ മുസ്‌ലിം പണ്ഡിതന്മാർ ഒരു വിധിയിൽ യോജിക്കുന്നതാണ്.</p>",
+                    "<p><strong>ഖിയാസ്</strong> (താരതമ്യം) എന്നാൽ, കാരണം ഒന്നായതിനാൽ അറിയപ്പെട്ട ഒരു കാര്യത്തിന്റെ വിധി പുതിയ കാര്യത്തിനും നൽകുന്നതാണ്. ബുദ്ധിയെ മറയ്ക്കുന്ന മയക്കുമരുന്നിനെ മദ്യത്തോട് താരതമ്യം ചെയ്യുന്നത് സാധാരണ പറയാറുള്ള ഉദാഹരണമാണ്.</p>",
+                    "<p>സുന്നി പണ്ഡിതന്മാരിൽ ഭൂരിപക്ഷവും ഈ നാല് ഉറവിടങ്ങളും അംഗീകരിക്കുന്നു.</p>",
+                    "<h3>മറ്റ് ഉറവിടങ്ങൾ</h3>",
+                    "<p>മറ്റു ചില ഉറവിടങ്ങളുടെ കാര്യത്തിൽ പണ്ഡിതന്മാർക്ക് അഭിപ്രായവ്യത്യാസമുണ്ട്. <em>ഇസ്തിഹ്‌സാൻ</em> (സാധാരണ താരതമ്യത്തേക്കാൾ ശക്തമായ പരിഹാരം തിരഞ്ഞെടുക്കൽ), <em>മസ്വാലിഹ് മുർസല</em> (പൊതുനന്മ), <em>ഉർഫ്</em> (നാട്ടുനടപ്പ്) എന്നിവ ഉദാഹരണങ്ങളാണ്. ഇവയെല്ലാം ഖുർആനിലേക്കും സുന്നത്തിലേക്കും മടങ്ങുന്നു; അവയ്ക്ക് എതിരാകാൻ പാടില്ല.</p>",
+                    "<h3>നമുക്കുള്ള പാഠം</h3>",
+                    "<p>ഒരു വചനമോ ഹദീസോ വായിക്കുന്ന എല്ലാവർക്കും അതിൽ നിന്ന് വിധി കണ്ടെത്താനാവില്ല. അറബി ഭാഷയും ആ വിഷയത്തിലെ എല്ലാ പ്രമാണങ്ങളും മുൻഗാമികളായ പണ്ഡിതരുടെ പഠനങ്ങളും അറിയേണ്ടതുണ്ട്. സ്വന്തം ജീവിതത്തിലെ പ്രശ്നങ്ങൾക്ക് വിശ്വസ്തനായ ഒരു പണ്ഡിതനോട് ചോദിക്കുക.</p>"
+                ],
+                "key_notes": [
+                    "ഖുർആനും സുന്നത്തുമാണ് രണ്ട് അടിത്തറകൾ.",
+                    "സുന്നത്ത് ഖുർആനിനെ വിശദീകരിക്കുകയും പ്രയോഗരീതി കാണിക്കുകയും ചെയ്യുന്നു.",
+                    "ഒരു വിധിയിൽ പണ്ഡിതന്മാർ യോജിക്കുന്നതാണ് ഇജ്‌മാഅ്.",
+                    "ഒരേ കാരണമുള്ള പുതിയ കാര്യത്തിന് അറിയപ്പെട്ട വിധി നൽകുന്നതാണ് ഖിയാസ്.",
+                    "വിധികൾ കണ്ടെത്തുന്നത് യോഗ്യരായ പണ്ഡിതരുടെ ജോലിയാണ്."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Back to Allah and the Messenger", "ml": "അല്ലാഹുവിലേക്കും ദൂതനിലേക്കും മടങ്ങുക" },
+                    "text": {
+                        "en": "Believers are told to obey Allah and the Messenger and to bring their disagreements back to them.",
+                        "ml": "അല്ലാഹുവിനെയും ദൂതനെയും അനുസരിക്കാനും ഭിന്നതകൾ അവരിലേക്ക് മടക്കാനും വിശ്വാസികളോട് കൽപ്പിക്കുന്നു."
+                    },
+                    "quran": [{ "at": "4:59", "words": "refer it unto God and the Apostle" }]
+                },
+                {
+                    "title": { "en": "The Prophet explains the revelation", "ml": "നബി(സ) ഖുർആൻ വിശദീകരിക്കുന്നു" },
+                    "text": {
+                        "en": "The verse gives the Prophet (peace and blessings be upon him) the task of making the revelation clear.",
+                        "ml": "അവതരിച്ചത് ജനങ്ങൾക്ക് വ്യക്തമാക്കിക്കൊടുക്കാനുള്ള ചുമതല ഈ വചനം നബി(സ)ക്ക് നൽകുന്നു."
+                    },
+                    "quran": [{ "at": "16:44", "words": "make clear unto mankind" }]
+                },
+                {
+                    "title": { "en": "The Sunnah shows how to pray", "ml": "നമസ്കാരരീതി സുന്നത്തിൽ നിന്ന്" },
+                    "text": {
+                        "en": "The Prophet told his visitors to pray in the way they had seen him pray.",
+                        "ml": "താൻ നമസ്കരിക്കുന്നത് കണ്ടതുപോലെ നമസ്കരിക്കാൻ നബി(സ) തന്റെ അടുക്കൽ വന്നവരോട് പറഞ്ഞു."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/10/184300", "words": "Pray as you have seen me praying" }]
+                },
+                {
+                    "title": { "en": "The effort of a qualified judge", "ml": "യോഗ്യനായ വിധികർത്താവിന്റെ പരിശ്രമം" },
+                    "text": {
+                        "en": "A judge who uses his best knowledge is rewarded, even when he is wrong. The hadith shows the value of careful study.",
+                        "ml": "തന്റെ അറിവ് പൂർണമായി ഉപയോഗിച്ച് വിധിക്കുന്നയാൾക്ക് തെറ്റിയാലും പ്രതിഫലമുണ്ട്. സൂക്ഷ്മമായ പഠനത്തിന്റെ വില ഈ ഹദീസ് കാണിക്കുന്നു."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/96/164691", "words": "according to the best of his knowledge" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which are the two foundations of Islamic teaching?",
+                        "options": ["The Quran and the Sunnah", "Custom and opinion", "Analogy and custom", "History and poetry"],
+                        "explanation": "All other sources go back to the Quran and the Sunnah."
+                    },
+                    "ml": {
+                        "question": "ഇസ്‌ലാമിക അധ്യാപനങ്ങളുടെ രണ്ട് അടിത്തറകൾ ഏവ?",
+                        "options": ["ഖുർആനും സുന്നത്തും", "നാട്ടുനടപ്പും അഭിപ്രായവും", "താരതമ്യവും നാട്ടുനടപ്പും", "ചരിത്രവും കവിതയും"],
+                        "explanation": "മറ്റെല്ലാ ഉറവിടങ്ങളും ഖുർആനിലേക്കും സുന്നത്തിലേക്കും മടങ്ങുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What is the Sunnah?",
+                        "options": ["A chapter of the Quran", "The history of Makkah", "What the Prophet said, did and approved", "The opinion of a judge"],
+                        "explanation": "The Sunnah reaches us through hadiths."
+                    },
+                    "ml": {
+                        "question": "സുന്നത്ത് എന്നാൽ എന്ത്?",
+                        "options": ["ഖുർആനിലെ ഒരു അധ്യായം", "മക്കയുടെ ചരിത്രം", "നബി(സ)യുടെ വാക്കും പ്രവൃത്തിയും അംഗീകാരവും", "ഒരു ന്യായാധിപന്റെ അഭിപ്രായം"],
+                        "explanation": "ഹദീസുകളിലൂടെയാണ് സുന്നത്ത് നമ്മിലെത്തുന്നത്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What is qiyas?",
+                        "options": ["A vote of all Muslims", "Giving a new case the ruling of a known case with the same reason", "A kind of prayer", "A collection of hadiths"],
+                        "explanation": "The shared reason connects the new case with the known one."
+                    },
+                    "ml": {
+                        "question": "ഖിയാസ് എന്നാൽ എന്ത്?",
+                        "options": ["എല്ലാ മുസ്‌ലിംകളുടെയും വോട്ടെടുപ്പ്", "ഒരേ കാരണമുള്ള അറിയപ്പെട്ട കാര്യത്തിന്റെ വിധി പുതിയതിന് നൽകൽ", "ഒരു തരം നമസ്കാരം", "ഒരു ഹദീസ് സമാഹാരം"],
+                        "explanation": "പൊതുവായ കാരണമാണ് പുതിയ കാര്യത്തെ അറിയപ്പെട്ടതുമായി ബന്ധിപ്പിക്കുന്നത്."
+                    }
+                },
+                {
+                    "correct": 3,
+                    "en": {
+                        "question": "What does ijma mean?",
+                        "options": ["A long journey", "A single scholar's view", "A translation of the Quran", "The agreement of the scholars on a ruling"],
+                        "explanation": "Ijma is the consensus of the scholars of the community at a certain time."
+                    },
+                    "ml": {
+                        "question": "ഇജ്‌മാഅ് എന്നതിന്റെ അർത്ഥം എന്ത്?",
+                        "options": ["ഒരു ദീർഘയാത്ര", "ഒരു പണ്ഡിതന്റെ മാത്രം അഭിപ്രായം", "ഖുർആനിന്റെ ഒരു പരിഭാഷ", "ഒരു വിധിയിൽ പണ്ഡിതന്മാരുടെ യോജിപ്പ്"],
+                        "explanation": "ഒരു കാലഘട്ടത്തിലെ പണ്ഡിതന്മാരുടെ ഏകാഭിപ്രായമാണ് ഇജ്‌മാഅ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What should you do with a question about a ruling in your own life?",
+                        "options": ["Ask a scholar you trust", "Decide from one hadith alone", "Follow the most popular post online", "Leave the question aside"],
+                        "explanation": "Deriving rulings needs knowledge of the texts, the language and the work of earlier scholars."
+                    },
+                    "ml": {
+                        "question": "സ്വന്തം ജീവിതത്തിലെ ഒരു മതവിധിയെക്കുറിച്ച് സംശയമുണ്ടെങ്കിൽ എന്തു ചെയ്യണം?",
+                        "options": ["വിശ്വസ്തനായ പണ്ഡിതനോട് ചോദിക്കുക", "ഒരൊറ്റ ഹദീസ് മാത്രം നോക്കി തീരുമാനിക്കുക", "ഓൺലൈനിൽ ഏറ്റവും പ്രചാരമുള്ള പോസ്റ്റ് പിന്തുടരുക", "ചോദ്യം ഉപേക്ഷിക്കുക"],
+                        "explanation": "വിധികൾ കണ്ടെത്താൻ പ്രമാണങ്ങളും ഭാഷയും മുൻഗാമികളുടെ പഠനങ്ങളും അറിയണം."
+                    }
+                }
+            ],
+            "check": ["The four sources and the further ones were read here: https://seekersguidance.org/answers/general-answers-feeds/what-are-the-sources-of-islamic-legislation-and-their-interconnection/", "The short explanations of istihsan, masalih mursala and urf, and the example of drugs and wine for qiyas, were not checked in a source."]
+        },
+        "importance-of-seeking-knowledge": {
+            "en": {
+                "desc": "Why learning is worship, and which knowledge every Muslim needs.",
+                "notes": [
+                    "<h3>The first word</h3>",
+                    "<p>The revelation of the Quran began with a command to read, and with the reminder that Allah taught man what he did not know. The Quran also asks whether those who know and those who do not know can be equal.</p>",
+                    "<h3>What the Prophet said about it</h3>",
+                    "<ul>",
+                    "<li>When Allah wants good for a person, He gives them understanding of the religion.</li>",
+                    "<li>Allah makes the way to Paradise easy for a person who walks a path to seek knowledge.</li>",
+                    "<li>Useful knowledge that someone leaves behind still brings reward after death.</li>",
+                    "</ul>",
+                    "<h3>Two kinds of duty</h3>",
+                    "<p><strong>Fard ayn</strong> is the knowledge that every Muslim, man or woman, must have: what we believe about Allah and the Prophet, and how to purify ourselves, pray and fast. The rules of zakat and hajj become necessary for those who have to fulfil them.</p>",
+                    "<p><strong>Fard kifaya</strong> is knowledge that the community as a whole must have. When enough people learn it, the others are free of the duty. Examples are the deeper study of Quran and hadith, and also medicine and engineering.</p>",
+                    "<h3>Manners of a learner</h3>",
+                    "<p>Learn for the sake of Allah, not to win arguments. Check where a statement comes from. Put into practice what you learn, and teach it with kindness. The Quran teaches us a short prayer for this: to ask our Lord for more knowledge.</p>"
+                ],
+                "key_notes": [
+                    "The first revealed verses speak of reading and teaching.",
+                    "Seeking knowledge is a path to Paradise.",
+                    "Some knowledge is a duty for every Muslim: fard ayn.",
+                    "Some knowledge is a duty for the community: fard kifaya.",
+                    "Knowledge should lead to good deeds and good manners."
+                ]
+            },
+            "ml": {
+                "desc": "പഠനം ഇബാദത്താകുന്നത് എങ്ങനെ, ഓരോ മുസ്‌ലിമും അറിയേണ്ടത് എന്ത്.",
+                "notes": [
+                    "<h3>ആദ്യത്തെ വാക്ക്</h3>",
+                    "<p>വായിക്കാനുള്ള കൽപ്പനയോടെയാണ് ഖുർആനിന്റെ അവതരണം തുടങ്ങിയത്. മനുഷ്യന് അറിയാത്തത് അല്ലാഹു അവനെ പഠിപ്പിച്ചു എന്നും ആ വചനങ്ങൾ ഓർമിപ്പിക്കുന്നു. അറിവുള്ളവരും അറിവില്ലാത്തവരും തുല്യരാകുമോ എന്നും ഖുർആൻ ചോദിക്കുന്നു.</p>",
+                    "<h3>നബി(സ) പഠിപ്പിച്ചത്</h3>",
+                    "<ul>",
+                    "<li>അല്ലാഹു ഒരാൾക്ക് നന്മ ഉദ്ദേശിച്ചാൽ മതത്തിൽ അയാൾക്ക് അവഗാഹം നൽകും.</li>",
+                    "<li>വിജ്ഞാനം തേടി ഒരു വഴിയിൽ പ്രവേശിക്കുന്നയാൾക്ക് അല്ലാഹു സ്വർഗത്തിലേക്കുള്ള വഴി എളുപ്പമാക്കും.</li>",
+                    "<li>ഒരാൾ വിട്ടേച്ചുപോകുന്ന ഉപകാരപ്രദമായ അറിവിന് മരണശേഷവും പ്രതിഫലം ലഭിക്കും.</li>",
+                    "</ul>",
+                    "<h3>രണ്ട് തരം ബാധ്യത</h3>",
+                    "<p><strong>ഫർള് ഐൻ</strong> ഓരോ മുസ്‌ലിം പുരുഷനും സ്ത്രീയും നേടേണ്ട അറിവാണ്: അല്ലാഹുവിനെയും നബി(സ)യെയും കുറിച്ചുള്ള വിശ്വാസം, ശുദ്ധീകരണം, നമസ്കാരം, നോമ്പ് എന്നിവയുടെ രീതി. സകാത്തിന്റെയും ഹജ്ജിന്റെയും നിയമങ്ങൾ അവ നിർവഹിക്കേണ്ടവർ പഠിക്കണം.</p>",
+                    "<p><strong>ഫർള് കിഫായ</strong> സമൂഹം മൊത്തത്തിൽ നേടേണ്ട അറിവാണ്. ആവശ്യമായത്ര ആളുകൾ അത് പഠിച്ചാൽ മറ്റുള്ളവർ ബാധ്യതയിൽ നിന്ന് ഒഴിവാകും. ഖുർആനിലും ഹദീസിലുമുള്ള ആഴത്തിലുള്ള പഠനവും വൈദ്യശാസ്ത്രവും എഞ്ചിനീയറിംഗും ഉദാഹരണങ്ങളാണ്.</p>",
+                    "<h3>പഠിതാവിന്റെ മര്യാദകൾ</h3>",
+                    "<p>തർക്കിച്ച് ജയിക്കാനല്ല, അല്ലാഹുവിന്റെ പ്രീതിക്കായി പഠിക്കുക. കേൾക്കുന്ന കാര്യത്തിന്റെ ഉറവിടം പരിശോധിക്കുക. പഠിച്ചത് പ്രാവർത്തികമാക്കുക, സൗമ്യമായി മറ്റുള്ളവരെ പഠിപ്പിക്കുക. കൂടുതൽ അറിവ് നൽകാൻ രക്ഷിതാവിനോട് ചോദിക്കുന്ന ഒരു ചെറിയ പ്രാർത്ഥന ഖുർആൻ നമ്മെ പഠിപ്പിക്കുന്നു.</p>"
+                ],
+                "key_notes": [
+                    "ആദ്യം അവതരിച്ച വചനങ്ങൾ വായനയെയും പഠിപ്പിക്കലിനെയും കുറിച്ചാണ്.",
+                    "വിജ്ഞാനം തേടൽ സ്വർഗത്തിലേക്കുള്ള വഴിയാണ്.",
+                    "ചില അറിവുകൾ ഓരോ മുസ്‌ലിമിനും ബാധ്യതയാണ്: ഫർള് ഐൻ.",
+                    "ചില അറിവുകൾ സമൂഹത്തിന്റെ ബാധ്യതയാണ്: ഫർള് കിഫായ.",
+                    "അറിവ് സൽകർമങ്ങളിലേക്കും നല്ല പെരുമാറ്റത്തിലേക്കും നയിക്കണം."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "The first revelation", "ml": "ആദ്യത്തെ വഹ്‌യ്" },
+                    "text": {
+                        "en": "The opening verses of this chapter call to reading and speak of the pen.",
+                        "ml": "ഈ അധ്യായത്തിലെ ആദ്യ വചനങ്ങൾ വായിക്കാൻ കൽപ്പിക്കുകയും പേനയെക്കുറിച്ച് പറയുകയും ചെയ്യുന്നു."
+                    },
+                    "quran": [{ "at": "96:1-5", "words": "taught man what he did not know" }]
+                },
+                {
+                    "title": { "en": "The rank of those who know", "ml": "അറിവുള്ളവരുടെ പദവി" },
+                    "text": {
+                        "en": "The first verse asks if the two groups are equal. The second teaches the prayer for more knowledge.",
+                        "ml": "രണ്ട് കൂട്ടരും തുല്യരാണോ എന്ന് ആദ്യ വചനം ചോദിക്കുന്നു. കൂടുതൽ അറിവിനായുള്ള പ്രാർത്ഥന രണ്ടാമത്തേത് പഠിപ്പിക്കുന്നു."
+                    },
+                    "quran": [
+                        { "at": "39:9", "words": "they who know and they who do not know" },
+                        { "at": "20:114", "words": "cause me to grow in knowledge" }
+                    ]
+                },
+                {
+                    "title": { "en": "Understanding is a sign of good", "ml": "മതത്തിലെ അവഗാഹം നന്മയുടെ അടയാളം" },
+                    "text": {
+                        "en": "Understanding of the religion is a gift to a person for whom Allah wants good.",
+                        "ml": "അല്ലാഹു നന്മ ഉദ്ദേശിക്കുന്നയാൾക്കുള്ള സമ്മാനമാണ് മതത്തിലെ അവഗാഹം."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/3/100710", "words": "He makes him comprehend the religion" }]
+                },
+                {
+                    "title": { "en": "A path to Paradise", "ml": "സ്വർഗത്തിലേക്കുള്ള വഴി" },
+                    "text": {
+                        "en": "The same hadith praises helping people in need, and groups that study the Quran together.",
+                        "ml": "ആവശ്യക്കാരെ സഹായിക്കുന്നതിനെയും ഒരുമിച്ചിരുന്ന് ഖുർആൻ പഠിക്കുന്നതിനെയും ഇതേ ഹദീസ് പ്രശംസിക്കുന്നു."
+                    },
+                    "hadith": [{ "at": "sunnah/muslim/48/370660", "words": "treads the path in search of knowledge" }]
+                },
+                {
+                    "title": { "en": "Reward that continues", "ml": "തുടരുന്ന പ്രതിഫലം" },
+                    "text": {
+                        "en": "Useful knowledge is one of three things that continue after death.",
+                        "ml": "മരണശേഷവും തുടരുന്ന മൂന്ന് കാര്യങ്ങളിൽ ഒന്നാണ് ഉപകാരപ്രദമായ അറിവ്."
+                    },
+                    "hadith": [{ "at": "sunnah/muslim/25/343430", "words": "his acts come to an end, but three" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 3,
+                    "en": {
+                        "question": "With which command do the first revealed verses begin?",
+                        "options": ["Travel", "Fast", "Build", "Read"],
+                        "explanation": "Verses 96:1-5 begin with the command to read."
+                    },
+                    "ml": {
+                        "question": "ആദ്യം അവതരിച്ച വചനങ്ങൾ തുടങ്ങുന്നത് ഏത് കൽപ്പനയോടെ?",
+                        "options": ["യാത്ര ചെയ്യുക", "നോമ്പെടുക്കുക", "പണിയുക", "വായിക്കുക"],
+                        "explanation": "വായിക്കാനുള്ള കൽപ്പനയോടെയാണ് 96:1-5 തുടങ്ങുന്നത്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What is fard ayn in learning?",
+                        "options": ["Knowledge that every Muslim must have", "Knowledge only for judges", "Knowledge that nobody needs", "Knowledge of one trade"],
+                        "explanation": "It covers basic belief and the worship that a person has to perform."
+                    },
+                    "ml": {
+                        "question": "പഠനത്തിൽ ഫർള് ഐൻ എന്നാൽ എന്ത്?",
+                        "options": ["ഓരോ മുസ്‌ലിമും നേടേണ്ട അറിവ്", "ന്യായാധിപന്മാർക്ക് മാത്രമുള്ള അറിവ്", "ആർക്കും ആവശ്യമില്ലാത്ത അറിവ്", "ഒരു തൊഴിലിനെക്കുറിച്ചുള്ള അറിവ്"],
+                        "explanation": "അടിസ്ഥാന വിശ്വാസവും ഒരാൾ നിർവഹിക്കേണ്ട ആരാധനകളും ഇതിൽ ഉൾപ്പെടുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Which is an example of fard kifaya?",
+                        "options": ["Knowing how to pray", "Knowing that Allah is one", "Studying medicine", "Knowing who the Prophet is"],
+                        "explanation": "The community needs doctors, but not every person has to become one."
+                    },
+                    "ml": {
+                        "question": "ഫർള് കിഫായക്ക് ഉദാഹരണം ഏത്?",
+                        "options": ["നമസ്കരിക്കേണ്ട രീതി അറിയുക", "അല്ലാഹു ഏകനാണെന്ന് അറിയുക", "വൈദ്യശാസ്ത്രം പഠിക്കുക", "നബി(സ) ആരാണെന്ന് അറിയുക"],
+                        "explanation": "സമൂഹത്തിന് ഡോക്ടർമാർ വേണം; എന്നാൽ എല്ലാവരും ഡോക്ടറാകേണ്ടതില്ല."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What happens for a person who walks a path to seek knowledge?",
+                        "options": ["They need not pray any more", "Allah makes the path to Paradise easy for them", "They become rich", "They are free of mistakes"],
+                        "explanation": "This is the promise in the hadith in Sahih Muslim."
+                    },
+                    "ml": {
+                        "question": "വിജ്ഞാനം തേടി വഴിയിൽ പ്രവേശിക്കുന്നയാൾക്ക് എന്ത് ലഭിക്കും?",
+                        "options": ["പിന്നെ നമസ്കരിക്കേണ്ടതില്ല", "അല്ലാഹു സ്വർഗത്തിലേക്കുള്ള വഴി എളുപ്പമാക്കും", "അയാൾ സമ്പന്നനാകും", "അയാൾക്ക് തെറ്റുകൾ സംഭവിക്കില്ല"],
+                        "explanation": "സ്വഹീഹ് മുസ്‌ലിമിലെ ഹദീസിലുള്ള വാഗ്ദാനമാണിത്."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Which prayer does verse 20:114 teach?",
+                        "options": ["For long life", "For rain", "For more knowledge", "For wealth"],
+                        "explanation": "The verse teaches us to ask our Lord to increase us in knowledge."
+                    },
+                    "ml": {
+                        "question": "20:114 പഠിപ്പിക്കുന്ന പ്രാർത്ഥന എന്തിനുവേണ്ടി?",
+                        "options": ["ദീർഘായുസ്സിന്", "മഴയ്ക്ക്", "കൂടുതൽ അറിവിന്", "സമ്പത്തിന്"],
+                        "explanation": "അറിവ് വർധിപ്പിച്ചുതരാൻ രക്ഷിതാവിനോട് ചോദിക്കാനാണ് ഈ വചനം പഠിപ്പിക്കുന്നത്."
+                    }
+                }
+            ],
+            "check": ["Fard ayn and fard kifaya were read here: https://seekersguidance.org/answers/living-religion/is-seeking-knowledge-an-individual-or-a-communal-obligation/"]
+        }
+    }
+}

@@ -2,9 +2,12 @@
 namespace App\Http\Controllers\Cms;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Course\ImportRequest;
 use App\Http\Requests\Course\StoreRequest;
 use App\Models\Course;
 use App\Repository\Course\CourseInterface;
+use App\Services\Lesson\LessonFiles;
+use App\Services\Lesson\LessonImportService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -12,36 +15,43 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\View\View;
 use Spatie\Permission\Middleware\PermissionMiddleware;
-use Yajra\DataTables\Facades\DataTables;
 
 class CourseController extends Controller implements HasMiddleware
 {
     public function __construct(
         protected CourseInterface $courseRepository,
+        protected LessonFiles $lessonFiles,
+        protected LessonImportService $importService,
     ) {}
 
     public static function middleware(): array
     {
         return [
-            new Middleware(PermissionMiddleware::using('view courses'), only: ['index', 'dataTable']),
+            new Middleware(PermissionMiddleware::using('view courses'), only: ['index', 'show']),
             new Middleware(PermissionMiddleware::using('store courses'), only: ['store']),
             new Middleware(PermissionMiddleware::using('update courses'), only: ['update']),
             new Middleware(PermissionMiddleware::using('active courses'), only: ['status']),
             new Middleware(PermissionMiddleware::using('sort courses'), only: ['sort']),
+            new Middleware(PermissionMiddleware::using('store lessons'), only: ['import']),
         ];
     }
 
     public function index(): View
     {
-        $types = $this->courseRepository->getTypes();
-        return view('cms.course.index', compact('types'));
+        $types   = $this->courseRepository->getTypes();
+        $courses = $this->courseRepository->getList();
+
+        $files   = $this->lessonFiles->summary();
+
+        return view('cms.course.index', compact('types', 'courses', 'files'));
     }
 
-    public function dataTable(): JsonResponse
+    /** The outline: chapters and lessons of one course */
+    public function show(Course $course): View
     {
-        $query = $this->courseRepository->dataTable();
+        $course = $this->courseRepository->getOutline($course);
 
-        return DataTables::of($query)->make(true);
+        return view('cms.course.show', compact('course'));
     }
 
     public function store(StoreRequest $request): JsonResponse
@@ -62,6 +72,14 @@ class CourseController extends Controller implements HasMiddleware
         } catch (Exception $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
+    }
+
+    /** Lessons from the files of one course, as texts to review */
+    public function import(ImportRequest $request): JsonResponse
+    {
+        $result = $this->importService->import($request->validated('course'));
+
+        return response()->json($result, $result['status'] ? 200 : 500);
     }
 
     public function status(Course $course): JsonResponse

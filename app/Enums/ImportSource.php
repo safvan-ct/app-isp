@@ -7,6 +7,7 @@ enum ImportSource: string {
     case HADITH  = 'hadith';
     case OTHER   = 'other';
     case ALQURAN = 'alquran';
+    case FILES   = 'files'; // database/courses
 
     public static function ofCollections(HadithCollectionType $type): self
     {
@@ -21,6 +22,10 @@ enum ImportSource: string {
 
     public function label(): string
     {
-        return $this === self::ALQURAN ? 'alquran.cloud' : $this->collectionType()->label();
+        return match ($this) {
+            self::ALQURAN => 'alquran.cloud',
+            self::FILES   => 'Lesson files',
+            default       => $this->collectionType()->label(),
+        };
     }
 }
