@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\ApiRefusalReason;
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -18,6 +19,7 @@ class LimitApiTexts
         $key   = 'api-texts:' . $request->ip();
 
         if ($limit > 0 && RateLimiter::tooManyAttempts($key, $limit)) {
+            WatchApi::note($request, ApiRefusalReason::TEXTS);
             throw new TooManyRequestsHttpException(RateLimiter::availableIn($key), 'Too Many Attempts.');
         }
 

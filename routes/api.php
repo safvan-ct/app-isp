@@ -10,10 +10,11 @@ use App\Http\Controllers\Api\QuranChapterController;
 use App\Http\Controllers\Api\QuranVerseController;
 use App\Http\Middleware\LimitApiTexts;
 use App\Http\Middleware\OnlyFromWebsite;
+use App\Http\Middleware\WatchApi;
 use Illuminate\Support\Facades\Route;
 
 // The browser keeps an answer for 5 minutes. "private": a cache of the server must not, it would skip the checks.
-Route::middleware([OnlyFromWebsite::class, 'throttle:api', 'cache.headers:private;max_age=300'])->prefix('v1')->group(function () {
+Route::middleware([WatchApi::class, OnlyFromWebsite::class, 'throttle:api', 'cache.headers:private;max_age=300'])->prefix('v1')->group(function () {
     // Quran API Routes
     Route::get('/quran/chapters', [QuranChapterController::class, 'index']);
     Route::get('/quran/chapters/{chapter_slug}/verses', [QuranVerseController::class, 'index'])->middleware(LimitApiTexts::class);

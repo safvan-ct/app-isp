@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\ApiRefusalReason;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,6 +18,7 @@ class OnlyFromWebsite
         $websites = config('cors.allowed_origins');
 
         if (! in_array('*', $websites, true) && ! in_array($this->origin($request), $websites, true)) {
+            WatchApi::note($request, ApiRefusalReason::WEBSITE);
             abort(403, 'This API is only for its website.');
         }
 

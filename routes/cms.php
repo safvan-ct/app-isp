@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\Cms\ApiSecurityController;
 use App\Http\Controllers\Cms\CourseController;
 use App\Http\Controllers\Cms\CourseTranslationController;
 use App\Http\Controllers\Cms\ChapterController;
@@ -107,6 +108,9 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
 
     Route::get('import-logs', [ImportLogController::class, 'index'])->name('import-logs.index');
     // End Hadith
+
+    // API Security
+    Route::resource('api-security', ApiSecurityController::class)->only('index', 'store', 'destroy')->parameters(['api-security' => 'api_blocked_ip']);
 
     // Courses
     Route::get('courses/dataTable', [CourseController::class, 'dataTable'])->name('courses.dataTable');

@@ -69,6 +69,7 @@ class CmsMenu
                 $this->user->can('view roles') ? $this->page('Roles', 'ti-shield', 'roles') : null,
                 $isDeveloper ? $this->page('Permissions', 'ti-lock', 'permissions') : null,
             ] : []),
+            $this->user->can('view api-security') ? $this->item('API Security', 'ti-shield-lock', 'api-security') : null,
             $this->user->can('view settings') ? $this->item('General Settings', 'ti-settings', 'settings') : null,
         ]));
     }

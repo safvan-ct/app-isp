@@ -200,6 +200,7 @@ Base `/api/v1`. GET only, no login.
 
 - `OnlyFromWebsite`: only a website in `WEBSITE_URLS` (`Origin`, else `Referer`) may call, others get 403. Empty: everybody may. A script can imitate a website, so this is a first filter, not a lock. Never treat API data as private.
 - Limits per IP: `API_PER_MINUTE` (60), `API_PER_DAY` (1500) and `API_TEXTS_PER_DAY` (10000 hadiths and verses, `LimitApiTexts`). 0 switches one off. Over a limit: 429 with `Retry-After`. Put `LimitApiTexts` on every new route that returns hadiths or verses.
+- `WatchApi` comes first on the route group. It refuses the addresses in `api_blocked_ips` and counts every refused call in `api_refusals` (one row per IP, day and reason), shown in `/cms/api-security`. Code that refuses a call for a new reason adds a case to `ApiRefusalReason` and calls `WatchApi::note()` first. Normal calls are never saved. Rows are deleted after 30 days (`ApiRefusal::KEEP_DAYS`), without a cron job. When these tables fail, the API still answers.
 - Browsers keep an answer for 5 minutes, so a change in the CMS can show that much later.
 - Do not block `/api` in `robots.txt`: Google must read it to see the pages of `isp-web`.
 - Behind a proxy or CDN, set the trusted proxies first. Otherwise all visitors share one IP and one limit.
@@ -282,6 +283,7 @@ hadith_books ─┬─ hadith_book_translations
               ├─ hadith_chapters ─┬─ hadith_chapter_translations
               │                   └─ hadith_verses ── hadith_verse_translations
 import_logs → hadith_collections, hadith_books, hadith_chapters, quran_chapters   (one row per run of any Quran or hadith import; links set null on delete)
+api_refusals, api_blocked_ips   (section 8; api_blocked_ips.created_by → users, set null)
 courses ─┬─ course_translations ── author_id → instructors (set null)
          └─ chapters ─┬─ chapter_translations
                       └─ lessons ─┬─ lesson_translations
@@ -319,6 +321,7 @@ Permission names are `{action} {entity}`, with actions `view store update active
 | Their translations | `view lessons-translations` | `update lessons-translation` |
 | Import log (Quran and hadith) | `view import-logs` | none |
 | Deleting a hadith collection | – | `delete hadith-collection`, given to no role: Developer and Owner pass anyway |
+| API Security (IP addresses) | `view api-security` | `update api-security` (block, unblock), both given to no role: Developer and Owner pass anyway |
 | Settings | `view settings` | `update settings` |
 
 The seeder runs only on an empty database. A new permission goes into the seeder only, not into a migration. For a database that is not going to be reset, give the user the SQL, followed by `php artisan permission:cache-reset`.

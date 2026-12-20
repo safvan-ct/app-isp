@@ -1,12 +1,15 @@
 <?php
 
+use App\Http\Middleware\OnlyFromWebsite;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\WatchApi;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -23,6 +26,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // The CMS login is the only login page.
         $middleware->redirectGuestsTo(fn() => route('cms.login'));
+
+        // Laravel moves the limiter to the front. The API checks must run before it, or its refusals are not counted.
+        foreach ([WatchApi::class, OnlyFromWebsite::class] as $check) {
+            $middleware->prependToPriorityList(before: ThrottleRequests::class, prepend: $check);
+        }
 
         $middleware->alias([
             'role'                   => \Spatie\Permission\Middleware\RoleMiddleware::class,

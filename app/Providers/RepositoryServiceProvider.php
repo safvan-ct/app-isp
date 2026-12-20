@@ -1,6 +1,8 @@
 <?php
 namespace App\Providers;
 
+use App\Repository\ApiSecurity\ApiSecurityInterface;
+use App\Repository\ApiSecurity\ApiSecurityRepository;
 use App\Repository\Course\ChapterInterface;
 use App\Repository\Course\ChapterRepository;
 use App\Repository\Course\ChapterTranslationInterface;
@@ -62,6 +64,7 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(UserInterface::class, UserRepository::class);
         $this->app->bind(RoleInterface::class, RoleRepository::class);
         $this->app->bind(PermissionInterface::class, PermissionRepository::class);
+        $this->app->bind(ApiSecurityInterface::class, ApiSecurityRepository::class);
 
         $this->app->bind(QuranChapterInterface::class, QuranChapterRepository::class);
         $this->app->bind(QuranChapterTranslationInterface::class, QuranChapterTranslationRepository::class);

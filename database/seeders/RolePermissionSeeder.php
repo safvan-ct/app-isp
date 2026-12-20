@@ -52,6 +52,9 @@ class RolePermissionSeeder extends Seeder
         // The log shows the imports of both areas.
         $importPermission = ['view import-logs'];
 
+        // Given to no role: the page shows IP addresses. Developer and Owner pass anyway.
+        $apiPermission = ['view api-security', 'update api-security'];
+
         $menuPermission = [
             'view courses', 'store courses', 'update courses', 'active courses', 'sort courses', 'delete courses',
             'view courses-translations', 'store courses-translation', 'update courses-translation', 'active courses-translation', 'delete courses-translation',
@@ -68,7 +71,7 @@ class RolePermissionSeeder extends Seeder
             'view lessons-translations', 'store lessons-translation', 'update lessons-translation', 'active lessons-translation', 'delete lessons-translation',
         ];
 
-        $permissions = array_merge($generalPermissions, $quranPermission, $hadithPermission, $importPermission, $menuPermission, $modulePermission, $questionPermission);
+        $permissions = array_merge($generalPermissions, $quranPermission, $hadithPermission, $importPermission, $apiPermission, $menuPermission, $modulePermission, $questionPermission);
 
         foreach ($permissions as $permission) {
             Permission::create(['name' => $permission]);
