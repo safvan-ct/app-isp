@@ -67,8 +67,7 @@ class QuranVerseRepository implements QuranVerseInterface
             ->select('id', 'quran_chapter_id', 'number_in_chapter', 'text', 'juz', 'manzil', 'ruku', 'hizb_quarter', 'sajda', 'is_active')
             ->where('quran_chapter_id', $chapter->id);
 
-        $active = isset($filters['active']) ? filter_var($filters['active'], FILTER_VALIDATE_BOOLEAN) : true;
-        $query->where('is_active', $active);
+        $query->where('is_active', true);
 
         // Eager load translations
         $query->with(['translations' => function ($q) use ($filters) {

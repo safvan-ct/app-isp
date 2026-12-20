@@ -102,9 +102,8 @@ class HadithChapterRepository implements HadithChapterInterface
             ->select('id', 'hadith_book_id', 'chapter_number', 'slug', 'name', 'hadith_count', 'sort', 'is_active')
             ->where('hadith_book_id', $book->id);
 
-        // Filter by active status (defaults to true)
-        $active = isset($filters['active']) ? filter_var($filters['active'], FILTER_VALIDATE_BOOLEAN) : true;
-        $query->where('is_active', $active);
+        // Only active ones, whatever the request says
+        $query->where('is_active', true);
 
         // Filter by chapter name (matches chapter name, translation name, name_romanized, or chapter number)
         if (! empty($filters['chapter_name'])) {

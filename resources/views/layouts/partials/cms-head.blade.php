@@ -7,6 +7,7 @@
 <link rel="icon" href="{{ $icon('favicon-16x16.png') }}" type="image/png" sizes="16x16" />
 <link rel="icon" href="{{ $icon('favicon-32x32.png') }}" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="{{ $icon('apple-touch-icon.png') }}" />
+<meta name="robots" content="noindex" />
 <meta name="theme-color" content="#FFFFFF" />
 <meta name="apple-mobile-web-app-title" content="Athar CMS" />
 <meta name="mobile-web-app-capable" content="yes" />

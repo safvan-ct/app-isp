@@ -74,11 +74,10 @@ class CourseRepository implements CourseInterface
     public function getPaginatedCoursesWithFilters(array $filters, int $perPage = 15)
     {
         $lang   = $filters['translation'] ?? app()->getLocale();
-        $active = isset($filters['active']) ? filter_var($filters['active'], FILTER_VALIDATE_BOOLEAN) : true;
 
         $query = Course::query()
             ->select(['id', 'slug', 'type', 'sort', 'status', 'coming_soon'])
-            ->where('status', $active)
+            ->where('status', true)
             ->whereHas('translations', function ($q) use ($lang) {
                 $q->where('lang', $lang)->where('status', true);
             });

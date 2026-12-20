@@ -26,7 +26,12 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         RateLimiter::for('api', function ($request) {
-            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+            $visitor = $request->user()?->id ?: $request->ip();
+
+            return array_values(array_filter([
+                config('api.per_minute') > 0 ? Limit::perMinute(config('api.per_minute'))->by("minute:$visitor") : null,
+                config('api.per_day') > 0 ? Limit::perDay(config('api.per_day'))->by("day:$visitor") : null,
+            ]));
         });
     }
 }

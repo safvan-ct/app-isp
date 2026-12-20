@@ -77,9 +77,8 @@ class HadithBookRepository implements HadithBookInterface
         $query = HadithBook::query()
             ->select('id', 'hadith_collection_id', 'number', 'name', 'slug', 'hadith_start', 'hadith_end', 'chapter_count', 'hadith_count', 'imported_hadith_count', 'priority', 'is_active');
 
-        // Filter by active status (defaults to true)
-        $active = isset($filters['active']) ? filter_var($filters['active'], FILTER_VALIDATE_BOOLEAN) : true;
-        $query->where('is_active', $active);
+        // Only active ones, whatever the request says
+        $query->where('is_active', true);
 
         // Filter by book name (matches book name, translation name, or name_romanized)
         if (! empty($filters['book_name'])) {

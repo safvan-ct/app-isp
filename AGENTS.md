@@ -194,7 +194,15 @@ Never pass request input to `ignore()`: that lets a client skip the check and is
 
 ## 8. API reference
 
-Base `/api/v1`. GET only, no login, 60 requests per minute per IP (per user when signed in).
+Base `/api/v1`. GET only, no login.
+
+**Protection.** Everything is set in `.env`; the code is in `routes/api.php`, `config/cors.php`, `config/api.php` and two middleware.
+
+- `OnlyFromWebsite`: only a website in `WEBSITE_URLS` (`Origin`, else `Referer`) may call, others get 403. Empty: everybody may. A script can imitate a website, so this is a first filter, not a lock. Never treat API data as private.
+- Limits per IP: `API_PER_MINUTE` (60), `API_PER_DAY` (1500) and `API_TEXTS_PER_DAY` (10000 hadiths and verses, `LimitApiTexts`). 0 switches one off. Over a limit: 429 with `Retry-After`. Put `LimitApiTexts` on every new route that returns hadiths or verses.
+- Browsers keep an answer for 5 minutes, so a change in the CMS can show that much later.
+- Do not block `/api` in `robots.txt`: Google must read it to see the pages of `isp-web`.
+- Behind a proxy or CDN, set the trusted proxies first. Otherwise all visitors share one IP and one limit.
 
 | Endpoint | Query parameters | Default `per_page` |
 |---|---|---|
@@ -212,7 +220,7 @@ Base `/api/v1`. GET only, no login, 60 requests per minute per IP (per user when
 | `/courses/{slug}` | **`translation` required** | – |
 | `/lessons/{slug}` | **`translation` required** | – |
 
-Common: `translation` (language code), `active` (default true), `per_page` (1–100), `cursor`.
+Common: `translation` (language code), `active` (accepted but ignored: hidden records are never returned), `per_page` (1–100), `cursor`.
 
 - Lists use **cursor pagination**: follow `links.next` or `meta.next_cursor`. `page` is accepted but ignored, and there is no total.
 - `all=1` returns everything, without `links` and `meta`.
@@ -426,7 +434,6 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 
 **API and data**
 - **Lesson slugs** are unique per chapter, but `/lessons/{slug}` searches all lessons and returns the first match. Live data already has repeats (`meaning-of-fiqh`, `sources-of-islamic-law`).
-- `?active=0` lets anyone list inactive Quran, Hadith and course records.
 - Some older rules allow `max:255` on 191-character columns. A longer value gives a 500.
 
 **CMS**

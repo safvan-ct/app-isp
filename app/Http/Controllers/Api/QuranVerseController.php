@@ -19,7 +19,7 @@ class QuranVerseController extends Controller
         $perPage = (int) ($validated['per_page'] ?? 15);
 
         // Filter keys only for query parameters
-        $filters = array_intersect_key($validated, array_flip(['translation', 'active']));
+        $filters = array_intersect_key($validated, array_flip(['translation']));
 
         return $this->quranVerseService->getVerses($chapterSlug, $filters, $perPage);
     }
@@ -29,7 +29,7 @@ class QuranVerseController extends Controller
         $validated = $request->validated();
 
         // Filter keys only for query parameters
-        $filters = array_intersect_key($validated, array_flip(['translation', 'active']));
+        $filters = array_intersect_key($validated, array_flip(['translation']));
 
         return $this->quranVerseService->getVerse($chapterSlug, $verseNumber, $filters);
     }

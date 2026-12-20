@@ -17,7 +17,7 @@ class CourseController extends Controller
     {
         $validated = $request->validated();
         $perPage   = (int) ($validated['per_page'] ?? 15);
-        $filters   = array_intersect_key($validated, array_flip(['translation', 'type', 'search', 'all', 'active']));
+        $filters   = array_intersect_key($validated, array_flip(['translation', 'type', 'search', 'all']));
 
         return $this->courseService->getCourses($filters, $perPage);
     }

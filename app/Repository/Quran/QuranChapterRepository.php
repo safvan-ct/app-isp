@@ -76,9 +76,8 @@ class QuranChapterRepository implements QuranChapterInterface
         $query = QuranChapter::query()
             ->select('id', 'slug', 'name', 'revelation', 'no_of_verses', 'juz', 'is_active');
 
-        // Filter by active status (defaults to true)
-        $active = isset($filters['active']) ? filter_var($filters['active'], FILTER_VALIDATE_BOOLEAN) : true;
-        $query->where('is_active', $active);
+        // Only active ones, whatever the request says
+        $query->where('is_active', true);
 
         // Filter by chapter name (matches name, name_tr, or translation name)
         if (! empty($filters['chapter_name'])) {

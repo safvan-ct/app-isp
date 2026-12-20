@@ -70,7 +70,7 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($request->is('api/*') || $request->expectsJson()) {
                 return response()->json([
                     'message' => $e->getMessage() ?: 'Too many requests.',
-                ], $e->getStatusCode());
+                ], $e->getStatusCode(), $e->getHeaders()); // such as Retry-After
             }
         });
 

@@ -20,7 +20,7 @@ class HadithVerseController extends Controller
         $perPage = (int) ($validated['per_page'] ?? 3);
 
         // Filter keys only for query parameters
-        $filters = array_intersect_key($validated, array_flip(['translation', 'active']));
+        $filters = array_intersect_key($validated, array_flip(['translation']));
 
         return $this->hadithVerseService->getVerses($bookSlug, $chapterSlug, $filters, $perPage);
     }
@@ -31,7 +31,7 @@ class HadithVerseController extends Controller
 
         return $this->hadithVerseService->getBookVerses(
             $bookSlug,
-            array_intersect_key($validated, array_flip(['translation', 'active'])),
+            array_intersect_key($validated, array_flip(['translation'])),
             (int) ($validated['per_page'] ?? 15)
         );
     }
@@ -41,7 +41,7 @@ class HadithVerseController extends Controller
         $validated = $request->validated();
 
         // Filter keys only for query parameters
-        $filters = array_intersect_key($validated, array_flip(['translation', 'active']));
+        $filters = array_intersect_key($validated, array_flip(['translation']));
 
         return $this->hadithVerseService->getVerse($bookSlug, $hadithNumber, $filters);
     }
