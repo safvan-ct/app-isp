@@ -7,7 +7,6 @@ use App\Models\HadithVerse;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
 
 interface HadithVerseInterface
 {
@@ -24,11 +23,6 @@ interface HadithVerseInterface
 
     /** Takes the filters of getStats(). */
     public function paginateForCms(array $filters, int $perPage): LengthAwarePaginator;
-
-    /** Visible hadiths of a book for the public pages, also when the book has no chapters. "8" finds "8 a" too. */
-    public function paginateForWeb(int $bookId, int $perPage, ?int $chapterId = null, ?string $number = null): LengthAwarePaginator;
-    public function getReference(int $bookId, string $hadithNumber): Collection;
-    public function getVersesByChapter(int | string | null $chapterId, ?string $search = null): Collection;
 
     /** Null chapter = every hadith of the book. */
     public function getPaginatedVersesWithFilters(HadithBook $book, ?HadithChapter $chapter, array $filters, int $perPage): CursorPaginator;

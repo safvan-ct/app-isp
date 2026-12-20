@@ -27,9 +27,6 @@ interface HadithBookInterface
     /** Id, name and collection of every book, for CMS book pickers (see HadithBook::displayName). */
     public function getOptions(): Collection;
 
-    /** For the public site: active books that have hadiths. */
-    public function getWithTranslations(): Collection;
-    public function getWithChapters(int | string $id): ?HadithBook;
     public function getPaginatedWithFilters(array $filters, int $perPage): CursorPaginator;
     public function getBySlugWithActiveTranslation(string $slug, ?string $lang = null): HadithBook;
 }

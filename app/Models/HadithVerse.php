@@ -4,7 +4,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Lang;
 
 class HadithVerse extends Model
 {
@@ -38,14 +37,6 @@ class HadithVerse extends Model
     public function scopeInVisibleChapter($query)
     {
         return $query->where(fn($q) => $q->whereNull('hadith_chapter_id')->orWhereHas('chapter', fn($q) => $q->active()));
-    }
-
-    /** The grading in the language of the page, or as the source writes it. */
-    public function gradingLabel(): string
-    {
-        $key = 'app.' . strtolower((string) $this->status);
-
-        return Lang::has($key) ? __($key) : (string) $this->status;
     }
 
     // --------------------

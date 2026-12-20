@@ -3,7 +3,6 @@ namespace App\Repository\Quran;
 
 use App\Models\QuranChapterTranslation;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
 
 class QuranChapterTranslationRepository implements QuranChapterTranslationInterface
 {
@@ -34,14 +33,5 @@ class QuranChapterTranslationRepository implements QuranChapterTranslationInterf
         }
 
         return $translation->update(['is_active' => ! $translation->is_active]);
-    }
-
-    public function getChapters(?int $chapterId, string $lang = 'en'): Collection
-    {
-        return QuranChapterTranslation::select(['quran_chapter_id', 'name'])
-            ->lang($lang)
-            ->when($chapterId, fn($q) => $q->where('quran_chapter_id', $chapterId))
-            ->active()
-            ->get();
     }
 }

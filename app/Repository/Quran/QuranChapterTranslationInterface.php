@@ -3,7 +3,6 @@ namespace App\Repository\Quran;
 
 use App\Models\QuranChapterTranslation;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
 
 interface QuranChapterTranslationInterface
 {
@@ -12,5 +11,4 @@ interface QuranChapterTranslationInterface
     public function store(array $data): QuranChapterTranslation;
     public function update(array $data, QuranChapterTranslation $translation): bool;
     public function status(QuranChapterTranslation | string $translation): bool;
-    public function getChapters(?int $chapterId, string $lang = 'en'): Collection;
 }

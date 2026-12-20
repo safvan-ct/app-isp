@@ -72,35 +72,6 @@ class HadithBookRepository implements HadithBookInterface
             ->get();
     }
 
-    public function getWithTranslations(): Collection
-    {
-        return HadithBook::select('id', 'hadith_collection_id', 'name', 'slug', 'chapter_count', 'hadith_count', 'imported_hadith_count')
-            ->with(['translations', 'collection:id,name'])
-            ->whereHas('verses', fn($q) => $q->active())
-            ->active()
-            ->orderBy('hadith_collection_id')
-            ->orderBy('priority')
-            ->orderBy('id')
-            ->get();
-    }
-
-    public function getWithChapters(int | string $id): ?HadithBook
-    {
-        return HadithBook::select('id', 'hadith_collection_id', 'name', 'slug', 'chapter_count', 'hadith_count', 'imported_hadith_count')
-            ->with([
-                'translations',
-                'collection:id,name',
-                'chapters' => fn($q) => $q
-                    ->select('id', 'hadith_book_id', 'chapter_number', 'name')
-                    ->with('translations')
-                    ->active()
-                    ->orderBy('sort')
-                    ->orderBy('id'),
-            ])
-            ->active()
-            ->find($id);
-    }
-
     public function getPaginatedWithFilters(array $filters, int $perPage): CursorPaginator
     {
         $query = HadithBook::query()

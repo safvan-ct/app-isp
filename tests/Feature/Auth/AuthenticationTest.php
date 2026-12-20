@@ -7,35 +7,17 @@ test('login redirects to the cms login screen', function () {
     $this->get('/cms/login')->assertOk();
 });
 
-test('users can authenticate using the login screen', function () {
-    $user = User::factory()->create(['role' => 'Customer']);
+test('staff can sign in, customers cannot', function () {
+    $customer = User::factory()->create(['role' => 'Customer']);
+    $this->post('/cms/login', ['email' => $customer->email, 'password' => 'password'])->assertRedirect(route('cms.login'));
+    $this->assertGuest();
 
-    $response = $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'password',
-    ]);
-
-    $this->assertAuthenticated();
-    $response->assertRedirect(route('home', absolute: false));
-});
-
-test('staff cannot sign in through the customer login', function () {
     $staff = User::factory()->create(['role' => 'Admin']);
-
-    $this->post('/login', ['email' => $staff->email, 'password' => 'password'])->assertRedirect(route('login'));
-
+    $this->post('/cms/login', ['email' => $staff->email, 'password' => 'wrong-password'])->assertRedirect(route('cms.login'));
     $this->assertGuest();
-});
 
-test('users can not authenticate with invalid password', function () {
-    $user = User::factory()->create();
-
-    $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'wrong-password',
-    ]);
-
-    $this->assertGuest();
+    $this->post('/cms/login', ['email' => $staff->email, 'password' => 'password'])->assertRedirect(route('cms.dashboard'));
+    $this->assertAuthenticated();
 });
 
 test('users can logout', function () {
@@ -44,7 +26,7 @@ test('users can logout', function () {
     $response = $this->actingAs($user)->post('/logout');
 
     $this->assertGuest();
-    $response->assertRedirect('/');
+    $response->assertRedirect(route('cms.login'));
 });
 
 test('guests are sent to the cms login by default', function () {

@@ -6,13 +6,12 @@ Read this before changing code. It describes the one pattern every module follow
 
 ## 1. What this is
 
-A Laravel 12 app (PHP 8.2+, MySQL) with three faces:
+A Laravel 12 app (PHP 8.2+, MySQL) with two faces. The public website is a separate project, `isp-web`, and reads the API:
 
 | Face | URL | Output | Used by |
 |---|---|---|---|
 | Public API | `/api/v1/*` | JSON, read-only, no login | Frontend and mobile clients |
 | CMS (staff panel) | `/cms/*` | Blade pages + AJAX JSON | Staff |
-| Public site | `/`, `/quran`, `/hadith`, `/contact` | Blade | Visitors |
 
 It serves three content areas, each translated into `ar`, `en`, `hi`, `ml` (`config('app.languages')`):
 
@@ -44,8 +43,6 @@ php artisan queue:work --timeout=0 --memory=512                   # runs the imp
 ```
 app/Http/Controllers/Cms/        staff panel, one controller per entity
 app/Http/Controllers/Api/        public API
-app/Http/Controllers/Web/        public Blade pages
-app/Http/Controllers/{Quran,Hadith}FetchController.php   AJAX endpoints of the public site (/fetch/*)
 app/Http/Requests/{Entity}/StoreRequest.php              validation for create AND update
 app/Http/Requests/{Entity}/ImportRequest.php             validation of an import (Quran verses; hadith collections, books, chapters and hadiths)
 app/Http/Requests/Api/Get*Request.php                    validation of API query parameters
@@ -58,10 +55,10 @@ app/Providers/RepositoryServiceProvider.php              binds each interface to
 app/Providers/AuthServiceProvider.php                    Developer/Owner bypass
 bootstrap/app.php                middleware aliases and JSON error format
 routes/{api,cms,web,auth}.php    web.php includes cms.php and auth.php
-resources/views/{cms,app}/       CMS and public views
+resources/views/cms/             CMS views
 public/cms/js/custom.js          shared CMS AJAX helpers
 database/{courses,hadees}/       JSON source data
-tests/Feature/{Cms,Api,Web}/     feature tests
+tests/Feature/{Cms,Api,Auth}/    feature tests
 tests/Pest.php                   test helpers: actingAsDeveloper(), createHadithBook([...])
 ```
 
@@ -75,8 +72,6 @@ CMS:    route → Cms\XController → XInterface → XRepository → Model
 
 API:    route → Api\XController → XService → XInterface → XRepository → Model
                      ↑ GetX(s)Request          ↓ XResource (JSON shape)
-
-Web:    route → Web\XController → XInterface → XRepository → Model → Blade view
 ```
 
 **Copy from these files** when you add something:
@@ -153,7 +148,7 @@ Only for API composition, imports, files and outgoing HTTP. CMS CRUD goes from c
 
 ### Models
 - `$fillable`, `$casts` (booleans always cast), typed relations, `scopeActive()`.
-- **`translations()` returns active rows only.** On some Quran and Hadith models it also has a fixed `select()`: a new translation column stays null on web pages until you add it there. Course models and `QuranVerse` also offer `allTranslations()`.
+- **`translations()` returns active rows only.** On some Quran and Hadith models it also has a fixed `select()`: a new translation column stays null until you add it there. Course models and `QuranVerse` also offer `allTranslations()`.
 
 ## 6. Uniqueness
 
@@ -300,7 +295,7 @@ courses ─┬─ course_translations ── author_id → instructors (set null
 
 ## 10. Login, roles and permissions
 
-- `/cms/login` is the only login page and refuses customers. `GET /login` redirects there (`routes/auth.php`), and so does a protected page for a signed-out visitor (`redirectGuestsTo` in `bootstrap/app.php`). Customers have no sign-in page: `POST /login` still accepts them, but no screen uses it.
+- `/cms/login` is the only login page and refuses customers. `GET /login` redirects there (`routes/auth.php`), and so does a protected page for a signed-out visitor (`redirectGuestsTo` in `bootstrap/app.php`). `/` goes there too. Customers cannot sign in anywhere: their accounts are only rows on the Users screen.
 - `users.role` (text) and the spatie role must match. `UserRepository` sets both; always go through it.
 - Roles: Developer, Owner, Admin, Customer, Quran Staff, Hadith Admin. "Admin" here is a person's role stored in the database; the panel itself is always called CMS.
 - The panel used to live under `/admin`. `routes/web.php` forwards old GET links to `/cms`.
@@ -332,10 +327,10 @@ The seeder runs only on an empty database. A new permission goes into the seeder
 - Menu: `app/Support/CmsMenu.php` is the only list of menu items, with the roles and permissions that show them. The sidebar and, up to 1024px, the tabs (`tab`), the page buttons and the "More" sheet come from it. A new screen gets one line there, and in `ROUTES` when it has extra route names.
 - Phones: `public/cms/css/mobile.css` makes the CMS an app (top bar with the page name and a back arrow from the last link in the breadcrumb of `<x-cms.page-header>`, tabs, dialogs from the bottom). `labelCells()` in `custom.js` puts the column names on the cells of every DataTable, so rows show as blocks: give each column a heading. `public/cms/manifest.json` makes it installable; there is no service worker, so nothing works offline.
 - Colours: `public/cms/css/theme.css` holds the desert palette of the website (`--desert-*`, same names and values as `isp-web/src/styles/global.css`) and puts it over the purchased `style.css` and `style-preset.css`, which stay unchanged. It belongs to `<body data-pc-preset="desert">` in both CMS layouts. In views use the variables (`var(--desert-dune)`, `var(--desert-banner)` for a dark banner) or the Bootstrap classes, no own hex colours. No white text on `--desert-gold` (contrast too low): use `--desert-gold-dark` or `--desert-terracotta`. If the palette of the website changes, change this file too.
-- Assets in `public/cms` are plain files with no build step. Vite and Tailwind are installed, but the CMS does not use them.
+- Assets in `public/cms` are plain files with no build step. The project has no Vite, Tailwind or npm.
 - The imports of Quran chapters, hadith collections and books run at once and answer with `status`, `message`, `warnings`. The imports of Quran verses, hadith chapters and hadiths run in the background and answer 202 with `message` and `log_id`; the dialog then opens Import Logs, where staff click Reload to see the progress. `runImport(button)` in `custom.js` starts any import from a button (`data-import`, `data-choice`, `data-after`, `data-confirm`). `importOne(button)` does it for one collection from the details in Import Logs and shows the answer in its place. `resetCounts(button)` is behind "Reset Counts" beside the Hadith title of the dashboard: it posts to `hadith-books/reset-counts`. The Quran has no stored counts, so it has no such button.
 
-**Language:** `SetLocale` uses `session('lang')`, default `ml`, on web and CMS pages. The API ignores it and uses `?translation=`.
+**Language:** `SetLocale` uses `session('lang')`, default `ml`, on CMS pages. No screen changes it; `users.lang` does. The API ignores it and uses `?translation=`.
 
 ## 12. Data sources
 
@@ -432,7 +427,6 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 **API and data**
 - **Lesson slugs** are unique per chapter, but `/lessons/{slug}` searches all lessons and returns the first match. Live data already has repeats (`meaning-of-fiqh`, `sources-of-islamic-law`).
 - `?active=0` lets anyone list inactive Quran, Hadith and course records.
-- Public Quran and Hadith **pages** show the first active translation, not the visitor's language.
 - Some older rules allow `max:255` on 191-character columns. A longer value gives a 500.
 
 **CMS**
@@ -443,6 +437,5 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 - `SetLocale` and the sidebar mention roles that are never seeded (`topic staff`, `hadith staff`, `quran staff`).
 
 **Leftovers**
-- Missing file: `public/assets/css/style-ml.css` (404 on page load).
 - Unused: `database/topics`, `database/topic-json`, parts of `app/Helper.php`, the `razorpay` package.
 - `UserSeeder` creates accounts with a shared default password. Change them on any public server.

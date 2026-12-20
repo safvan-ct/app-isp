@@ -6,7 +6,6 @@ use App\Models\QuranVerse;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
 
 class QuranVerseRepository implements QuranVerseInterface
 {
@@ -60,28 +59,6 @@ class QuranVerseRepository implements QuranVerseInterface
                 : $q->where(fn($q) => $q
                     ->where('text', 'like', "%{$search}%")
                     ->orWhereHas('allTranslations', fn($q) => $q->where('lang', $filters['lang'])->where('text', 'like', "%{$search}%"))));
-    }
-
-    public function getVerses(int $chapterId, ?int $ayahNumber = null): Collection
-    {
-        return QuranVerse::select(['id', 'number_in_chapter', 'text'])
-            ->where('quran_chapter_id', $chapterId)
-            ->when($ayahNumber, fn($q) => $q->where('number_in_chapter', $ayahNumber))
-            ->active()
-            ->get();
-    }
-
-    public function getByNumberRange(int $chapterId, int $from, int $to): Collection
-    {
-        return QuranVerse::select('id', 'quran_chapter_id', 'number_in_chapter', 'text')
-            ->with([
-                'translations',
-                'chapter' => fn($q) => $q->select('id', 'name')->with('translations'),
-            ])
-            ->where('quran_chapter_id', $chapterId)
-            ->whereBetween('number_in_chapter', [$from, $to])
-            ->active()
-            ->get();
     }
 
     public function getPaginatedVersesWithFilters(QuranChapter $chapter, array $filters, int $perPage): CursorPaginator

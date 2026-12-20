@@ -7,7 +7,6 @@ use App\Models\HadithVerse;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
 
 class HadithVerseRepository implements HadithVerseInterface
 {
@@ -81,48 +80,6 @@ class HadithVerseRepository implements HadithVerseInterface
         return $query->where(fn($q) => $q
             ->where('hadith_number', $number)
             ->when(ctype_digit($number), fn($q) => $q->orWhere('hadith_number', 'like', "{$number} %")));
-    }
-
-    public function paginateForWeb(int $bookId, int $perPage, ?int $chapterId = null, ?string $number = null): LengthAwarePaginator
-    {
-        return HadithVerse::select('id', 'hadith_book_id', 'hadith_chapter_id', 'chapter_number', 'hadith_number', 'heading', 'text', 'volume', 'status')
-            ->with(['translations', 'chapter:id,name', 'chapter.translations'])
-            ->where('hadith_book_id', $bookId)
-            ->when($chapterId, fn($q) => $q->where('hadith_chapter_id', $chapterId))
-            ->when($number !== null, fn($q) => $this->whereNumber($q, $number))
-            ->active()
-            ->inVisibleChapter()
-            ->orderBy('sort')
-            ->orderBy('id')
-            ->paginate($perPage);
-    }
-
-    public function getReference(int $bookId, string $hadithNumber): Collection
-    {
-        return HadithVerse::select('id', 'hadith_book_id', 'hadith_chapter_id', 'chapter_number', 'hadith_number', 'heading', 'text', 'volume', 'status')
-            ->with([
-                'translations',
-                'chapter' => fn($q) => $q->select('id', 'hadith_book_id', 'chapter_number', 'name')->with('translations'),
-                'book'    => fn($q) => $q->select('id', 'name', 'slug', 'hadith_count', 'imported_hadith_count', 'chapter_count')->with('translations'),
-            ])
-            ->where('hadith_book_id', $bookId)
-            ->where('hadith_number', $hadithNumber)
-            ->active()
-            ->inVisibleChapter()
-            ->orderBy('sort')
-            ->orderBy('id')
-            ->get();
-    }
-
-    public function getVersesByChapter(int | string | null $chapterId, ?string $search = null): Collection
-    {
-        return HadithVerse::select(['id', 'hadith_number', 'text'])
-            ->when(filled($search), fn($q) => $this->whereNumber($q, trim($search)))
-            ->where('hadith_chapter_id', $chapterId)
-            ->active()
-            ->orderBy('sort')
-            ->orderBy('id')
-            ->get();
     }
 
     public function getPaginatedVersesWithFilters(HadithBook $book, ?HadithChapter $chapter, array $filters, int $perPage): CursorPaginator

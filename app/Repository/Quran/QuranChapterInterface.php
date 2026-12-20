@@ -20,8 +20,6 @@ interface QuranChapterInterface
     /** @return array{total:int, active:int, verses:int, incomplete:int} Of the filtered chapters, whatever their visibility */
     public function getStats(array $filters = []): array;
 
-    public function getWithTranslations(): Collection;
-    public function getWithVerses(int | string $id): ?QuranChapter;
     public function getPaginatedChaptersWithFilters(array $filters, int $perPage): array;
     public function getBySlug(string $slug, ?string $lang = null): QuranChapter;
 }

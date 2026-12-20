@@ -71,29 +71,6 @@ class QuranChapterRepository implements QuranChapterInterface
                         ->where(fn($q) => $q->where('name', 'like', "%{$search}%")->orWhere('name_tr', 'like', "%{$search}%")))));
     }
 
-    public function getWithTranslations(): Collection
-    {
-        return QuranChapter::select('id', 'name', 'no_of_verses', 'revelation')
-            ->with('translations')
-            ->active()
-            ->get();
-    }
-
-    public function getWithVerses(int | string $id): ?QuranChapter
-    {
-        return QuranChapter::select('id', 'name', 'no_of_verses', 'revelation')
-            ->with([
-                'translations',
-                'verses' => fn($q) => $q
-                    ->select('id', 'quran_chapter_id', 'number_in_chapter', 'text')
-                    ->with('translations')
-                    ->active(),
-            ])
-            ->whereHas('verses', fn($q) => $q->active())
-            ->active()
-            ->find($id);
-    }
-
     public function getPaginatedChaptersWithFilters(array $filters, int $perPage): array
     {
         $query = QuranChapter::query()

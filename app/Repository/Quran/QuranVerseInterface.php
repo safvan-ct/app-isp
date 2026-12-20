@@ -5,7 +5,6 @@ use App\Models\QuranChapter;
 use App\Models\QuranVerse;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Collection;
 
 interface QuranVerseInterface
 {
@@ -23,8 +22,6 @@ interface QuranVerseInterface
     /** @return array{total:int, active:int, untranslated:int} Of the filtered verses, whatever their visibility */
     public function getStats(array $filters): array;
 
-    public function getVerses(int $chapterId, ?int $ayahNumber = null): Collection;
-    public function getByNumberRange(int $chapterId, int $from, int $to): Collection;
     public function getPaginatedVersesWithFilters(QuranChapter $chapter, array $filters, int $perPage): CursorPaginator;
     public function getByChapterAndNumber(int $verseNumber, QuranChapter $chapter, ?string $lang = null): QuranVerse;
 }

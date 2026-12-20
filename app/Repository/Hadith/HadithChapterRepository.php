@@ -96,48 +96,6 @@ class HadithChapterRepository implements HadithChapterInterface
             ->get();
     }
 
-    public function getWithAll(int | string $id): ?HadithChapter
-    {
-        return HadithChapter::select('id', 'hadith_book_id', 'name', 'chapter_number')
-            ->with([
-                'translations',
-                'book' => fn($q) => $q
-                    ->select('id', 'name', 'slug', 'hadith_collection_id', 'hadith_count', 'imported_hadith_count', 'chapter_count')
-                    ->with(['translations', 'collection:id,name'])
-                    ->active(),
-            ])
-            ->whereHas('verses', fn($q) => $q->active())
-            ->whereHas('book', fn($q) => $q->active())
-            ->active()
-            ->find($id);
-    }
-
-    public function getChapters(int | string | null $bookId, ?string $name = null): Collection
-    {
-        return HadithChapter::select(['id', 'chapter_number', 'name'])
-            ->with([
-                'translations' => fn($q) => $q
-                    ->select(['id', 'hadith_chapter_id', 'name'])
-                    ->when(! empty($name) && ! is_numeric($name), fn($q) => $q->where('name', 'like', '%' . $name . '%'))
-                    ->active()
-                    ->lang('en'),
-            ])
-            ->when(! empty($name), function ($q) use ($name) {
-                $q->where(function ($query) use ($name) {
-                    $query->whereHas('translations', fn($q) => $q->where('name', 'like', '%' . $name . '%'));
-
-                    if (is_numeric($name)) {
-                        $query->orWhere('chapter_number', $name);
-                    }
-                });
-            })
-            ->where('hadith_book_id', $bookId)
-            ->active()
-            ->orderBy('sort')
-            ->orderBy('id')
-            ->get();
-    }
-
     public function getPaginatedChaptersWithFilters(HadithBook $book, array $filters, int $perPage): CursorPaginator | Collection
     {
         $query = HadithChapter::query()

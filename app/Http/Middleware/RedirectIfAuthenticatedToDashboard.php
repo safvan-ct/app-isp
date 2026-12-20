@@ -19,8 +19,10 @@ class RedirectIfAuthenticatedToDashboard
             return redirect()->route('cms.dashboard');
         }
 
-        if (Auth::check() && Auth::user()->role == 'Customer') {
-            return redirect()->route('home');
+        // A customer has no page here. Sending them on would end in a loop between "/" and the login.
+        if (Auth::check()) {
+            Auth::guard('web')->logout();
+            $request->session()->regenerateToken();
         }
 
         return $next($request);
