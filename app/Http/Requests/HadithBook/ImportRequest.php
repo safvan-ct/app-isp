@@ -23,6 +23,8 @@ class ImportRequest extends FormRequest
                 'nullable', 'integer',
                 Rule::exists('hadith_collections', 'id')->where(fn($q) => $q->where('type', $this->string('type'))),
             ],
+            // "Check again" in Import Logs: no log when the source still has nothing.
+            'check'         => ['nullable', 'boolean'],
         ];
     }
 

@@ -1,6 +1,7 @@
 @extends('layouts.cms')
 
 @php
+    use App\Enums\ImportSource;
     use App\Enums\ImportStatus;
     use App\Enums\ImportType;
 
@@ -60,7 +61,7 @@
         ['Last Import', 'ti-clock', 'info', $stats['last']?->created_at->locale('en')->diffForHumans() ?? 'Never'],
     ];
     // What the table and the details of a log both show
-    $rows = $logs->map(function ($log) use ($latestIds, $nextStep) {
+    $rows = $logs->map(function ($log) use ($latestIds, $nextStep, $collections) {
         $status = $log->displayStatus();
         $isLatest = in_array($log->id, $latestIds);
         $unit = $log->type->unit();
@@ -74,7 +75,22 @@
             . ($log->completed_at ? ', took ' . $log->started_at->locale('en')->diffForHumans($log->completed_at, ['syntax' => \Carbon\CarbonInterface::DIFF_ABSOLUTE, 'parts' => 2]) : '') . '.';
         $step = $isLatest && !in_array($status, [ImportStatus::QUEUED, ImportStatus::RUNNING]) ? $nextStep($log) : null;
 
-        return compact('log', 'status', 'isLatest', 'unit', 'done', 'failed', 'counts', 'timing', 'step');
+
+        // The same import for one collection, by its name. Only sunnah.com has chapters inside a book.
+        $entity = match ($log->type) {
+            ImportType::BOOKS => 'book',
+            ImportType::CHAPTERS => $log->source === ImportSource::SUNNAH ? 'chapter' : null,
+            ImportType::VERSES => 'verse',
+            default => null,
+        };
+        $one = $step && $entity && Auth::user()->can("update hadith-{$entity}") ? [
+            'url' => route("cms.hadith-{$entity}s.import"),
+            // A check that finds nothing leaves no log. The background imports need theirs.
+            'check' => $entity === 'book' ? ['check' => 1] : [],
+            'ids' => $collections->where('type', $log->source->collectionType())->pluck('id', 'name')->all(),
+        ] : null;
+
+        return compact('log', 'status', 'isLatest', 'unit', 'done', 'failed', 'counts', 'timing', 'step', 'one');
     });
 @endphp
 
@@ -218,7 +234,7 @@
         @endif
     </div>
 
-    @foreach ($rows as ['log' => $log, 'status' => $status, 'isLatest' => $isLatest, 'unit' => $unit, 'done' => $done, 'failed' => $failed, 'counts' => $counts, 'timing' => $timing, 'step' => $step])
+    @foreach ($rows as ['log' => $log, 'status' => $status, 'isLatest' => $isLatest, 'unit' => $unit, 'done' => $done, 'failed' => $failed, 'counts' => $counts, 'timing' => $timing, 'step' => $step, 'one' => $one])
         <div class="modal fade log-modal" id="log-{{ $log->id }}" tabindex="-1" aria-labelledby="log-{{ $log->id }}-title" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
                 <div class="modal-content border-0 shadow-lg rounded-4">
@@ -266,46 +282,69 @@
                             </p>
                         @endif
 
-                        @if ($log->results)
-                            <h6 class="fw-bold mt-4 mb-2">{{ $log->type->isQuran() ? 'Chapters' : 'Collections' }}</h6>
-                            <div class="table-responsive" style="max-height: 320px;">
-                                <table class="table table-sm mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th class="text-end">New</th>
-                                            <th class="text-end">Updated</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($log->results as $result)
-                                            <tr>
-                                                <td>{{ $result['name'] }}</td>
-                                                <td class="text-end">{{ number_format($result['new']) }}</td>
-                                                <td class="text-end">{{ number_format($result['updated']) }}</td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
-
                         @if ($log->issues)
                             <h6 class="fw-bold mt-4 mb-2">Notes</h6>
                             <ul class="list-unstyled mb-0">
                                 @foreach ($log->issues as $issue)
                                     <li class="mb-2">
                                         <span>{{ rtrim($issue['reason'], '.') }}{{ $issue['refs'] ? ': ' : '' }}</span>
+                                        @php $canCheck = $issue['unit'] === 'collection' && array_intersect_key($one['ids'] ?? [], array_flip($issue['refs'])); @endphp
                                         @if ($issue['refs'])
                                             <strong>{{ number_format($issue['count']) }}
                                                 {{ Str::plural($issue['unit'], $issue['count']) }}</strong>
+                                            @if ($canCheck)
+                                                @foreach ($issue['refs'] as $name)
+                                                    <div class="d-flex justify-content-between align-items-center gap-3 py-1 border-bottom">
+                                                        <span>{{ $name }}</span>
+                                                        @isset($one['ids'][$name])
+                                                            <button type="button" class="btn btn-sm btn-outline-primary rounded-3 text-nowrap" data-import="{{ $one['url'] }}"
+                                                                data-choice="{{ json_encode(['type' => $log->source->value, 'collection_id' => $one['ids'][$name]] + $one['check']) }}" onclick="importOne(this)">Check again</button>
+                                                        @endisset
+                                                    </div>
+                                                @endforeach
+                                            @endif
                                             <div class="text-muted small">
-                                                {{ implode(', ', $issue['refs']) }}{{ $issue['count'] > count($issue['refs']) ? ', and ' . number_format($issue['count'] - count($issue['refs'])) . ' more' : '' }}
+                                                {{ $canCheck ? '' : implode(', ', $issue['refs']) }}{{ $issue['count'] > count($issue['refs']) ? ($canCheck ? 'And ' : ', and ') . number_format($issue['count'] - count($issue['refs'])) . ' more' : '' }}
                                             </div>
                                         @endif
                                     </li>
                                 @endforeach
                             </ul>
+                        @endif
+
+                        @if ($log->results)
+                            <h6 class="fw-bold mt-4 mb-2">{{ $log->type->isQuran() ? 'Chapters' : 'Collections' }}</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th class="text-end">New</th>
+                                            <th class="text-end">Updated</th>
+                                            @if ($one)
+                                                <th><span class="visually-hidden">Import again</span></th>
+                                            @endif
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($log->results as $result)
+                                            <tr class="align-middle">
+                                                <td>{{ $result['name'] }}</td>
+                                                <td class="text-end">{{ number_format($result['new']) }}</td>
+                                                <td class="text-end">{{ number_format($result['updated']) }}</td>
+                                                @if ($one)
+                                                    <td class="text-end">
+                                                        @isset($one['ids'][$result['name']])
+                                                            <button type="button" class="btn btn-sm btn-outline-primary rounded-3 text-nowrap" data-import="{{ $one['url'] }}"
+                                                                data-choice="{{ json_encode(['type' => $log->source->value, 'collection_id' => $one['ids'][$result['name']]]) }}" onclick="importOne(this)">Import again</button>
+                                                        @endisset
+                                                    </td>
+                                                @endif
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
                         @endif
 
                         @if (!$isLatest)

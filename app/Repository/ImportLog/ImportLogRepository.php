@@ -16,9 +16,19 @@ class ImportLogRepository implements ImportLogInterface
         return ImportLog::create($data);
     }
 
+    public function find(int $id): ?ImportLog
+    {
+        return ImportLog::find($id);
+    }
+
     public function update(array $data, ImportLog $log): bool
     {
         return $log->update($data);
+    }
+
+    public function destroy(ImportLog $log): bool
+    {
+        return (bool) $log->delete();
     }
 
     public function findBusy(ImportType $type, ImportSource $source): ?ImportLog

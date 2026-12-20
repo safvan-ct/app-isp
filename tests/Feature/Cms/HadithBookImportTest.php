@@ -137,3 +137,15 @@ it('checks the source, the collection and the permission', function () {
     importBooks('hadith')->assertForbidden();
     expect(ImportLog::count())->toBe(0);
 });
+
+it('keeps no log of a check that finds nothing', function () {
+    $byHand = HadithCollection::where('slug', 'by-hand')->value('id');
+    $import = fn(int $id, array $more = []) => $this->postJson(route('cms.hadith-books.import'), ['type' => 'other', 'collection_id' => $id] + $more)->assertOk();
+
+    $import($byHand, ['check' => 1])->assertJson(['new_count' => 0, 'log_id' => null]);
+    expect(App\Models\ImportLog::count())->toBe(0);
+
+    $import($byHand);
+    $import($this->darimi->id, ['check' => 1])->assertJson(['new_count' => 24]);
+    expect(App\Models\ImportLog::count())->toBe(2);
+});

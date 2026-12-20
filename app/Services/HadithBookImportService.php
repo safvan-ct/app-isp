@@ -30,9 +30,10 @@ class HadithBookImportService
     ) {}
 
     /**
-     * @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, log_id:int}
+     * @param  bool  $isCheck  Keep no log when nothing was found and nothing went wrong
+     * @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, log_id:?int}
      */
-    public function importBooks(HadithCollectionType $type, ?int $collectionId, int $userId): array
+    public function importBooks(HadithCollectionType $type, ?int $collectionId, int $userId, bool $isCheck = false): array
     {
         set_time_limit(0);
 
@@ -42,13 +43,20 @@ class HadithBookImportService
             ->orderBy('id')
             ->get();
 
-        return $this->importLogService->run(
+        $result = $this->importLogService->run(
             ImportType::BOOKS,
             ImportSource::ofCollections($type),
             $collectionId ? $collections->sole()->name : 'All collections',
             fn(ImportLog $log) => $this->import($type, $collections, $userId, $log),
             ['hadith_collection_id' => $collectionId, 'total_parts' => $collections->count()]
         );
+
+        if ($isCheck && $result['status'] && ! $result['new_count'] && ! $result['updated_count']) {
+            $this->importLogService->discard($result['log_id']);
+            $result['log_id'] = null;
+        }
+
+        return $result;
     }
 
     /** @param Collection<int, HadithCollection> $collections */

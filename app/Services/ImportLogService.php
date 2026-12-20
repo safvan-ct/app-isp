@@ -115,6 +115,14 @@ class ImportLogService
         return $result + ['log_id' => $log->id];
     }
 
+    /** For a check that found nothing: its log would only fill the list. */
+    public function discard(int $logId): void
+    {
+        if ($log = $this->importLogRepository->find($logId)) {
+            $this->importLogRepository->destroy($log);
+        }
+    }
+
     /** When the step of a background import that starts now should end. */
     public function stepDeadline(): Carbon
     {

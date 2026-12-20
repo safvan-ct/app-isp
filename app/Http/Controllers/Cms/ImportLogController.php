@@ -6,6 +6,7 @@ use App\Enums\ImportStatus;
 use App\Enums\ImportType;
 use App\Http\Controllers\Controller;
 use App\Jobs\RunImport;
+use App\Repository\Hadith\HadithCollectionInterface;
 use App\Repository\ImportLog\ImportLogInterface;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
@@ -16,7 +17,8 @@ use Spatie\Permission\Middleware\PermissionMiddleware;
 class ImportLogController extends Controller implements HasMiddleware
 {
     public function __construct(
-        protected ImportLogInterface $importLogRepository
+        protected ImportLogInterface $importLogRepository,
+        protected HadithCollectionInterface $hadithCollectionRepository,
     ) {}
 
     public static function middleware(): array
@@ -33,6 +35,7 @@ class ImportLogController extends Controller implements HasMiddleware
         return view('cms.import-log', [
             'logs'      => $this->importLogRepository->paginateForCms($filters),
             'stats'     => $this->importLogRepository->getStats(),
+            'collections' => $this->hadithCollectionRepository->getOptions(),
             'latestIds' => $this->importLogRepository->latestIds(),
             'filters'   => $filters,
             'workerCommand' => $this->importLogRepository->isWorkerMissing() ? RunImport::WORKER_COMMAND : null,

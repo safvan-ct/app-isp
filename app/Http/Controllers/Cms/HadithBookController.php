@@ -113,7 +113,8 @@ class HadithBookController extends Controller implements HasMiddleware
         $result = $this->importService->importBooks(
             HadithCollectionType::from($request->validated('type')),
             $request->validated('collection_id'),
-            Auth::id()
+            Auth::id(),
+            $request->boolean('check')
         );
 
         return response()->json($result, $result['status'] ? 200 : 500);

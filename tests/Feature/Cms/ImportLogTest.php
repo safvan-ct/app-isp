@@ -60,3 +60,24 @@ it('starts the import again from the details, with the choice of the log', funct
     $collection->delete();
     $this->actingAs($developer)->get($url)->assertOk()->assertSee('Sahih Bukhari')->assertDontSee('data-import=', false);
 });
+
+it('shows the notes first, with an import for each collection that is still here', function () {
+    $developer = actingAsDeveloper();
+    $malik     = HadithCollection::create(['type' => 'sunnah', 'slug' => 'malik', 'name' => 'Muwatta Malik']);
+    HadithCollection::create(['type' => 'other', 'slug' => 'gone', 'name' => 'Gone']);
+    ImportLog::create([
+        'type'    => 'books', 'source'    => 'sunnah', 'title' => 'All collections', 'status' => 'completed', 'started_at' => now(),
+        'results' => [['name' => 'Gone', 'new' => 5, 'updated' => 0]],
+        'issues'  => [['reason' => 'The source has no books.', 'unit' => 'collection', 'count' => 2, 'refs' => ['Muwatta Malik', 'Gone']]],
+    ]);
+    $url = route('cms.import-logs.index');
+
+    $page = $this->get($url)->assertOk()->assertSeeInOrder(['The source has no books', 'Muwatta Malik', 'Check again', 'Updated'])
+        ->assertSee('data-choice="' . e(json_encode(['type' => 'sunnah', 'collection_id' => $malik->id])) . '"', false);
+    // "Gone" exists only in another source.
+    expect(substr_count($page->getContent(), 'onclick="importOne(this)"'))->toBe(1);
+
+    $reader = User::factory()->create(['role' => 'Quran Staff']);
+    $reader->assignRole('Quran Staff');
+    $this->actingAs($reader)->get($url)->assertOk()->assertSee('Muwatta Malik')->assertDontSee('importOne(this)', false);
+});

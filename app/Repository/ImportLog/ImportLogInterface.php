@@ -9,7 +9,9 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 interface ImportLogInterface
 {
     public function store(array $data): ImportLog;
+    public function find(int $id): ?ImportLog;
     public function update(array $data, ImportLog $log): bool;
+    public function destroy(ImportLog $log): bool;
 
     /** The import of this kind and source that is waiting or running now. */
     public function findBusy(ImportType $type, ImportSource $source): ?ImportLog;

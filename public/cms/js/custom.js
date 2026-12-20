@@ -331,6 +331,49 @@ function runImport(button) {
         });
 }
 
+/**
+ * Import one collection from the details of a log (data-import, data-choice as in runImport()).
+ * Books are imported at once: the answer replaces the button. Chapters and hadiths go on in the background: the log opens again.
+ */
+function importOne(button) {
+    const text = button.textContent;
+    // The list behind the window has a new row when the answer names a log. A check that found nothing has none.
+    const reloadLater = (response) => {
+        if (response && response.log_id) {
+            $(button).closest(".modal").off("hidden.bs.modal.log").on("hidden.bs.modal.log", () => location.reload());
+        }
+    };
+
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Checking...';
+
+    $.post(button.dataset.import, {
+        ...JSON.parse(button.dataset.choice),
+        _token: $('meta[name="csrf-token"]').attr("content"),
+    })
+        .done(function (response, status, xhr) {
+            if (xhr.status === 202) {
+                toastr.success(response.message);
+                setTimeout(() => location.reload(), 1000);
+                return;
+            }
+
+            const found = response.new_count + response.updated_count;
+            reloadLater(response);
+            $(button).replaceWith(
+                $('<span class="small text-nowrap">')
+                    .addClass(found ? "text-success" : "text-muted")
+                    .text(found ? `${response.new_count} new, ${response.updated_count} updated` : "Still nothing at the source"),
+            );
+        })
+        .fail(function (xhr) {
+            toastr.error(ajaxError(xhr, "The import could not be started."));
+            reloadLater(xhr.responseJSON);
+            button.disabled = false;
+            button.textContent = text;
+        });
+}
+
 // Count the imported hadiths again, and show the page with the new numbers
 function resetCounts(button) {
     const content = button.innerHTML;
