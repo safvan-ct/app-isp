@@ -4,13 +4,13 @@
  * Every unique key an admin can hit must fail validation (422), never reach the database (500).
  */
 
-use App\Models\Chapter;
-use App\Models\Course;
+use App\Models\LmsChapter;
+use App\Models\LmsCourse;
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use App\Models\HadithVerse;
-use App\Models\Lesson;
+use App\Models\LmsLesson;
 use App\Models\QuranChapter;
 use App\Models\QuranVerse;
 use App\Models\Settings;
@@ -28,9 +28,9 @@ beforeEach(function () {
     $this->hadithChapter2 = HadithChapter::create(['hadith_book_id' => $this->book->id, 'chapter_number' => 2, 'slug' => 'c2', 'name' => 'C2']);
     $this->verse   = HadithVerse::create(['hadith_book_id' => $this->book->id, 'hadith_chapter_id' => $this->hadithChapter->id, 'hadith_number' => 1, 'text' => 'a']);
     $this->verse2  = HadithVerse::create(['hadith_book_id' => $this->book->id, 'hadith_chapter_id' => $this->hadithChapter->id, 'hadith_number' => 2, 'text' => 'b']);
-    $this->course  = Course::create(['slug' => 'course', 'type' => 'beginner']);
-    $this->chapter = Chapter::create(['course_id' => $this->course->id, 'slug' => 'chapter']);
-    $this->lesson  = Lesson::create(['chapter_id' => $this->chapter->id, 'slug' => 'lesson']);
+    $this->course  = LmsCourse::create(['slug' => 'course', 'type' => 'beginner']);
+    $this->chapter = LmsChapter::create(['course_id' => $this->course->id, 'slug' => 'chapter']);
+    $this->lesson  = LmsLesson::create(['chapter_id' => $this->chapter->id, 'slug' => 'lesson']);
 });
 
 it('rejects a second translation in the same language', function (string $route, Closure $payload) {

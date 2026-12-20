@@ -8,7 +8,7 @@ use App\Models\HadithCollection;
 use App\Models\HadithCollectionTranslation;
 use App\Models\HadithVerse;
 use App\Models\ImportLog;
-use App\Models\LessonReferenceHadith;
+use App\Models\LmsLessonReferenceHadith;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Support\Facades\Http;
@@ -317,9 +317,9 @@ it('deletes a collection with its books and hadiths, unless an import or a lesso
     $this->deleteJson($url)->assertUnprocessable()->assertSee('waiting or running');
     $log->update(['status' => 'completed']);
 
-    $course    = App\Models\Course::create(['slug' => 'c', 'type' => 'beginner']);
+    $course    = App\Models\LmsCourse::create(['slug' => 'c', 'type' => 'beginner']);
     $lesson    = $course->chapters()->create(['slug' => 'c'])->lessons()->create(['slug' => 'l']);
-    $reference = LessonReferenceHadith::create(['lesson_reference_id' => App\Models\LessonReference::create(['lesson_id' => $lesson->id, 'title' => 'T'])->id, 'hadith_verse_id' => $book->verses()->value('id'), 'verse_no' => 1]);
+    $reference = LmsLessonReferenceHadith::create(['lesson_reference_id' => App\Models\LmsLessonReference::create(['lesson_id' => $lesson->id, 'title' => 'T'])->id, 'hadith_verse_id' => $book->verses()->value('id'), 'verse_no' => 1]);
     $this->deleteJson($url)->assertUnprocessable()->assertSee('1 reference(s)');
     $reference->delete();
 

@@ -5,7 +5,7 @@ use App\Enums\HadithCollectionType;
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
 use App\Models\HadithCollection;
-use App\Models\LessonReferenceHadith;
+use App\Models\LmsLessonReferenceHadith;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -54,7 +54,7 @@ class HadithCollectionRepository implements HadithCollectionInterface
 
     public function countLessonReferences(HadithCollection $collection): int
     {
-        return LessonReferenceHadith::whereHas('hadithVerse.book', fn($q) => $q->where('hadith_collection_id', $collection->id))->count();
+        return LmsLessonReferenceHadith::whereHas('hadithVerse.book', fn($q) => $q->where('hadith_collection_id', $collection->id))->count();
     }
 
     public function refreshStats(int $collectionId, array $bookIds = []): void

@@ -1,10 +1,10 @@
 <?php
 use App\Http\Controllers\Cms\ApiSecurityController;
-use App\Http\Controllers\Cms\CourseController;
-use App\Http\Controllers\Cms\CourseTranslationController;
-use App\Http\Controllers\Cms\ChapterController;
-use App\Http\Controllers\Cms\LessonController;
-use App\Http\Controllers\Cms\LessonDetailController;
+use App\Http\Controllers\Cms\LmsCourseController;
+use App\Http\Controllers\Cms\LmsCourseTranslationController;
+use App\Http\Controllers\Cms\LmsChapterController;
+use App\Http\Controllers\Cms\LmsLessonController;
+use App\Http\Controllers\Cms\LmsLessonDetailController;
 use App\Http\Controllers\Cms\CmsAuthController;
 use App\Http\Controllers\Cms\DashboardController;
 use App\Http\Controllers\Cms\HadithBookController;
@@ -111,30 +111,30 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     Route::resource('api-security', ApiSecurityController::class)->only('index', 'store', 'destroy')->parameters(['api-security' => 'api_blocked_ip']);
 
     // Courses (show = the outline with chapters and lessons)
-    Route::patch('courses/status/{course}', [CourseController::class, 'status'])->name('courses.status');
-    Route::post('courses/import', [CourseController::class, 'import'])->name('courses.import');
-    Route::post('courses/sort', [CourseController::class, 'sort'])->name('courses.sort');
-    Route::resource('courses', CourseController::class)->only('index', 'show', 'store', 'update');
+    Route::patch('courses/status/{course}', [LmsCourseController::class, 'status'])->name('courses.status');
+    Route::post('courses/import', [LmsCourseController::class, 'import'])->name('courses.import');
+    Route::post('courses/sort', [LmsCourseController::class, 'sort'])->name('courses.sort');
+    Route::resource('courses', LmsCourseController::class)->only('index', 'show', 'store', 'update');
 
     // Course Translations
-    Route::get('course-translations/dataTable', [CourseTranslationController::class, 'dataTable'])->name('course-translations.dataTable');
-    Route::get('course-translations/{course_id}/{translation?}', [CourseTranslationController::class, 'index'])->name('course-translations.index');
-    Route::patch('course-translations/status/{course_translation}', [CourseTranslationController::class, 'status'])->name('course-translations.status');
-    Route::resource('course-translations', CourseTranslationController::class)->only('store', 'update');
+    Route::get('course-translations/dataTable', [LmsCourseTranslationController::class, 'dataTable'])->name('course-translations.dataTable');
+    Route::get('course-translations/{course_id}/{translation?}', [LmsCourseTranslationController::class, 'index'])->name('course-translations.index');
+    Route::patch('course-translations/status/{course_translation}', [LmsCourseTranslationController::class, 'status'])->name('course-translations.status');
+    Route::resource('course-translations', LmsCourseTranslationController::class)->only('store', 'update');
 
     // Chapters
-    Route::get('chapters/{course_id?}', [ChapterController::class, 'index'])->name('chapters.index');
-    Route::patch('chapters/status/{chapter}', [ChapterController::class, 'status'])->name('chapters.status');
-    Route::post('chapters/sort', [ChapterController::class, 'sort'])->name('chapters.sort');
-    Route::resource('chapters', ChapterController::class)->only('store', 'update', 'destroy');
+    Route::get('chapters/{course_id?}', [LmsChapterController::class, 'index'])->name('chapters.index');
+    Route::patch('chapters/status/{chapter}', [LmsChapterController::class, 'status'])->name('chapters.status');
+    Route::post('chapters/sort', [LmsChapterController::class, 'sort'])->name('chapters.sort');
+    Route::resource('chapters', LmsChapterController::class)->only('store', 'update', 'destroy');
 
     // Lessons
-    Route::patch('lessons/status/{lesson}', [LessonController::class, 'status'])->name('lessons.status');
-    Route::post('lessons/sort', [LessonController::class, 'sort'])->name('lessons.sort');
-    Route::resource('lessons', LessonController::class)->only('index', 'store', 'update', 'destroy');
+    Route::patch('lessons/status/{lesson}', [LmsLessonController::class, 'status'])->name('lessons.status');
+    Route::post('lessons/sort', [LmsLessonController::class, 'sort'])->name('lessons.sort');
+    Route::resource('lessons', LmsLessonController::class)->only('index', 'store', 'update', 'destroy');
 
     // Lesson editor
-    Route::controller(LessonDetailController::class)->name('lessons.')->group(function () {
+    Route::controller(LmsLessonDetailController::class)->name('lessons.')->group(function () {
         Route::get('lessons/search/quran', 'searchQuran')->name('search.quran');
         Route::get('lessons/search/hadith', 'searchHadith')->name('search.hadith');
         Route::get('lessons/{lesson}/manage', 'manage')->name('manage');

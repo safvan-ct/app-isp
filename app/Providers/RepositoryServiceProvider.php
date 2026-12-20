@@ -3,16 +3,16 @@ namespace App\Providers;
 
 use App\Repository\ApiSecurity\ApiSecurityInterface;
 use App\Repository\ApiSecurity\ApiSecurityRepository;
-use App\Repository\Course\ChapterInterface;
-use App\Repository\Course\ChapterRepository;
-use App\Repository\Course\CourseInterface;
-use App\Repository\Course\CourseRepository;
-use App\Repository\Course\CourseTranslationInterface;
-use App\Repository\Course\CourseTranslationRepository;
-use App\Repository\Course\LessonDetailInterface;
-use App\Repository\Course\LessonDetailRepository;
-use App\Repository\Course\LessonInterface;
-use App\Repository\Course\LessonRepository;
+use App\Repository\Lms\LmsChapterInterface;
+use App\Repository\Lms\LmsChapterRepository;
+use App\Repository\Lms\LmsCourseInterface;
+use App\Repository\Lms\LmsCourseRepository;
+use App\Repository\Lms\LmsCourseTranslationInterface;
+use App\Repository\Lms\LmsCourseTranslationRepository;
+use App\Repository\Lms\LmsLessonDetailInterface;
+use App\Repository\Lms\LmsLessonDetailRepository;
+use App\Repository\Lms\LmsLessonInterface;
+use App\Repository\Lms\LmsLessonRepository;
 use App\Repository\Hadith\HadithBookInterface;
 use App\Repository\Hadith\HadithBookRepository;
 use App\Repository\Hadith\HadithBookTranslationInterface;
@@ -77,11 +77,11 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(HadithVerseInterface::class, HadithVerseRepository::class);
         $this->app->bind(HadithVerseTranslationInterface::class, HadithVerseTranslationRepository::class);
 
-        $this->app->bind(CourseInterface::class, CourseRepository::class);
-        $this->app->bind(CourseTranslationInterface::class, CourseTranslationRepository::class);
-        $this->app->bind(ChapterInterface::class, ChapterRepository::class);
-        $this->app->bind(LessonInterface::class, LessonRepository::class);
-        $this->app->bind(LessonDetailInterface::class, LessonDetailRepository::class);
+        $this->app->bind(LmsCourseInterface::class, LmsCourseRepository::class);
+        $this->app->bind(LmsCourseTranslationInterface::class, LmsCourseTranslationRepository::class);
+        $this->app->bind(LmsChapterInterface::class, LmsChapterRepository::class);
+        $this->app->bind(LmsLessonInterface::class, LmsLessonRepository::class);
+        $this->app->bind(LmsLessonDetailInterface::class, LmsLessonDetailRepository::class);
     }
 
     /**

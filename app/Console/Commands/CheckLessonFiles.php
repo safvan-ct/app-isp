@@ -1,8 +1,8 @@
 <?php
 namespace App\Console\Commands;
 
-use App\Services\Lesson\LessonFileChecker;
-use App\Services\Lesson\LessonFiles;
+use App\Services\Lms\LmsLessonFileChecker;
+use App\Services\Lms\LmsLessonFiles;
 use Illuminate\Console\Command;
 
 /** Only reads the files and the database. */
@@ -12,7 +12,7 @@ class CheckLessonFiles extends Command
 
     protected $description = 'Check the lesson files: verses, hadiths, gradings, languages and quiz';
 
-    public function handle(LessonFiles $files, LessonFileChecker $checker): int
+    public function handle(LmsLessonFiles $files, LmsLessonFileChecker $checker): int
     {
         $found = 0;
 

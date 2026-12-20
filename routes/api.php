@@ -1,11 +1,11 @@
 <?php
 
-use App\Http\Controllers\Api\CourseController;
+use App\Http\Controllers\Api\LmsCourseController;
 use App\Http\Controllers\Api\HadithBookController;
 use App\Http\Controllers\Api\HadithChapterController;
 use App\Http\Controllers\Api\HadithCollectionController;
 use App\Http\Controllers\Api\HadithVerseController;
-use App\Http\Controllers\Api\LessonController;
+use App\Http\Controllers\Api\LmsLessonController;
 use App\Http\Controllers\Api\QuranChapterController;
 use App\Http\Controllers\Api\QuranVerseController;
 use App\Http\Middleware\LimitApiTexts;
@@ -30,9 +30,9 @@ Route::middleware([WatchApi::class, OnlyFromWebsite::class, 'throttle:api', 'cac
     Route::get('/hadith/books/{book_slug}/hadiths/{hadees_number}', [HadithVerseController::class, 'show'])->middleware(LimitApiTexts::class);
 
     // Course API Routes
-    Route::get('/courses', [CourseController::class, 'index']);
-    Route::get('/courses/{slug}', [CourseController::class, 'show']);
+    Route::get('/courses', [LmsCourseController::class, 'index']);
+    Route::get('/courses/{slug}', [LmsCourseController::class, 'show']);
 
     // Lesson API Routes
-    Route::get('/lessons/{slug}', [LessonController::class, 'show']);
+    Route::get('/lessons/{slug}', [LmsLessonController::class, 'show']);
 });

@@ -3,13 +3,13 @@ namespace App\Http\Controllers\Cms;
 
 use App\Enums\ImportStatus;
 use App\Http\Controllers\Controller;
-use App\Models\Chapter;
-use App\Models\Course;
+use App\Models\LmsChapter;
+use App\Models\LmsCourse;
 use App\Models\HadithBook;
 use App\Models\HadithChapter;
 use App\Models\HadithCollection;
 use App\Models\HadithVerse;
-use App\Models\Lesson;
+use App\Models\LmsLesson;
 use App\Models\QuranChapter;
 use App\Models\QuranVerse;
 use App\Models\QuranVerseTranslation;
@@ -96,16 +96,16 @@ class DashboardController extends Controller
         $cards = [];
 
         if (Gate::allows('view courses')) {
-            $cards[] = $this->visibleCard('Courses', 'ti-school', 'primary', Course::class, 'status', route('cms.courses.index'));
+            $cards[] = $this->visibleCard('Courses', 'ti-school', 'primary', LmsCourse::class, 'status', route('cms.courses.index'));
         }
 
         if (Gate::allows('view chapters')) {
-            $cards[] = $this->visibleCard('Chapters', 'ti-layout-list', 'info', Chapter::class, 'status', route('cms.courses.index'));
+            $cards[] = $this->visibleCard('Chapters', 'ti-layout-list', 'info', LmsChapter::class, 'status', route('cms.courses.index'));
         }
 
         if (Gate::allows('view lessons')) {
-            $cards[] = $this->visibleCard('Lessons', 'ti-notes', 'secondary', Lesson::class, 'status', route('cms.lessons.index'));
-            $cards[] = $this->todoCard('Lessons Without Content', Lesson::whereDoesntHave('allContents')->count(), 'lesson', route('cms.lessons.index'));
+            $cards[] = $this->visibleCard('Lessons', 'ti-notes', 'secondary', LmsLesson::class, 'status', route('cms.lessons.index'));
+            $cards[] = $this->todoCard('Lessons Without Content', LmsLesson::whereDoesntHave('allContents')->count(), 'lesson', route('cms.lessons.index'));
         }
 
         return $cards;

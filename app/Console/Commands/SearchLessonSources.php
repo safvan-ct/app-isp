@@ -1,8 +1,8 @@
 <?php
 namespace App\Console\Commands;
 
-use App\Repository\Course\LessonDetailInterface;
-use App\Services\Lesson\LessonSources;
+use App\Repository\Lms\LmsLessonDetailInterface;
+use App\Services\Lms\LmsLessonSources;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 
@@ -14,7 +14,7 @@ class SearchLessonSources extends Command
 
     protected $description = 'Find verses and hadiths for a lesson, with the address that a lesson file needs';
 
-    public function handle(LessonDetailInterface $lessonDetails): int
+    public function handle(LmsLessonDetailInterface $lessonDetails): int
     {
         foreach ($this->argument('text') as $text) {
             $this->line("=== {$text}");
@@ -26,7 +26,7 @@ class SearchLessonSources extends Command
             }
             if ($this->option('in') !== 'quran') {
                 foreach ($lessonDetails->searchHadith($text, (int) $this->option('limit')) as $hadith) {
-                    $this->show(LessonSources::addressOf($hadith), $hadith->displayName() . ', ' . ($hadith->status ?: 'no grading'), $hadith);
+                    $this->show(LmsLessonSources::addressOf($hadith), $hadith->displayName() . ', ' . ($hadith->status ?: 'no grading'), $hadith);
                 }
             }
         }
