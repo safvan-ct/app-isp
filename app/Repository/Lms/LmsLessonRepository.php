@@ -128,8 +128,9 @@ class LmsLessonRepository implements LmsLessonInterface
                         ->where('status', true)
                         ->with([
                             'quranReferences'  => function ($qq) {
-                                $qq->select(['id', 'lesson_reference_id', 'surah_id', 'verse_no', 'status'])
-                                    ->where('status', true);
+                                $qq->select(['id', 'lesson_reference_id', 'surah_id', 'verse_no', 'verse_to', 'status'])
+                                    ->where('status', true)
+                                    ->with(['surah' => fn($sq) => $sq->select(['id', 'slug'])->where('is_active', 1)]);
                             },
                             'hadithReferences' => function ($hq) use ($lang) {
                                 $hq->select(['id', 'lesson_reference_id', 'hadith_verse_id', 'verse_no', 'status'])
@@ -140,7 +141,7 @@ class LmsLessonRepository implements LmsLessonInterface
                                                 ->where('is_active', 1)
                                                 ->with([
                                                     'book' => function ($bq) use ($lang) {
-                                                        $bq->select(['id', 'slug', 'name', 'is_active'])
+                                                        $bq->select(['id', 'hadith_collection_id', 'slug', 'name', 'is_active'])
                                                             ->where('is_active', 1)
                                                             ->with([
                                                                 'translations' => function ($btq) use ($lang) {
@@ -148,6 +149,8 @@ class LmsLessonRepository implements LmsLessonInterface
                                                                         ->where('lang', $lang)
                                                                         ->where('is_active', true);
                                                                 },
+                                                                'collection:id,name',
+                                                                'collection.translations' => fn($ctq) => $ctq->where('lang', $lang),
                                                             ]);
                                                     },
                                                 ]);
@@ -155,6 +158,10 @@ class LmsLessonRepository implements LmsLessonInterface
                                     ]);
                             },
                         ]);
+                },
+                'questions'    => function ($q) use ($lang) {
+                    $q->whereHas('translations', fn($tq) => $tq->where('lang', $lang))
+                        ->with(['translations' => fn($tq) => $tq->where('lang', $lang)]);
                 },
             ])
             ->firstOrFail();

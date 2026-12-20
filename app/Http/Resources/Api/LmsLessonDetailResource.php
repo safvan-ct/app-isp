@@ -50,6 +50,7 @@ class LmsLessonDetailResource extends JsonResource
             ] : null,
             'content'     => $content ? new LmsLessonContentResource($content) : null,
             'references'  => LmsLessonReferenceResource::collection($this->whenLoaded('references')),
+            'questions'   => LmsLessonQuestionResource::collection($this->whenLoaded('questions')),
         ];
     }
 }

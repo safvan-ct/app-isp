@@ -250,7 +250,7 @@ Common: `translation` (language code), `active` (accepted but ignored: hidden re
 /hadith/books/{b}/hadiths/{n}   {book, chapter, verses: {data: [hadith]}}   ← chapter is null when there is none
 /courses                        {data: [course], links, meta}
 /courses/{slug}                 {data: {…course, modules: [{id, slug, title, lessons: []}]}}
-/lessons/{slug}                 {data: {id, slug, course, module, translation, content, references: []}}
+/lessons/{slug}                 {data: {id, slug, course, module, translation, content, references: [], questions: []}}
 ```
 
 - `minimal=1` items: `id, slug, title, translation, name` (Hadith chapters add `hadith_book_id, chapter_number, hadith_count`).
@@ -262,6 +262,7 @@ Common: `translation` (language code), `active` (accepted but ignored: hidden re
 - A collection has `type, has_books, has_chapters, total_hadith, available_hadith` (from its source) and `book_count` (active books linked here). The same slug can exist in two types.
 - A hadith book has `number` (text: `1`, `35b`, `introduction`), `hadith_start`, `hadith_end` and `hadith_count` (the number of the source, or what is imported here when the source does not say) and `collection: {id, type, slug, name}`. The writer is on the collection.
 - Switching a collection off hides it from `/hadith/collections` and empties `?collection=`. Its books stay in every other response.
+- `questions` of a lesson: only active ones that have the requested language. `correct_option` is the position in `options`, from 0. The references of a lesson bring what the website needs for links: `surah_slug`, `verse_no`, `verse_to`, and `book_slug`, `hadith_id`.
 - **A "module" in the API is a row of the `lms_chapters` table.** A "surah" is a `quran_chapters` row.
 - Exact fields: `app/Http/Resources/Api/`. Return data through a resource, never a raw model.
 

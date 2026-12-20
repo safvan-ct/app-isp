@@ -17,7 +17,9 @@ class LmsLessonQuranReferenceResource extends JsonResource
             'id'           => $this->id,
             'surah_id'     => $this->surah_id,
             'surah_number' => $this->surah_id,
+            'surah_slug'   => $this->surah?->slug,
             'verse_no'     => $this->verse_no,
+            'verse_to'     => $this->verse_to,
         ];
     }
 }
