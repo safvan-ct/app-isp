@@ -112,7 +112,8 @@
                 { "slug": "islamic-scholarship", "title": { "en": "Islamic Scholarship", "ml": "ഇസ്‌ലാമിക വൈജ്ഞാനിക പാരമ്പര്യം", "hi": "इस्लामी विद्या" } },
                 { "slug": "development-of-science", "title": { "en": "Development of Science", "ml": "ശാസ്ത്രത്തിന്റെ വളർച്ച", "hi": "विज्ञान का विकास" } },
                 { "slug": "islamic-literature", "title": { "en": "Islamic Literature", "ml": "ഇസ്‌ലാമിക സാഹിത്യം", "hi": "इस्लामी साहित्य" } },
-                { "slug": "major-muslim-scholars", "title": { "en": "Major Muslim Scholars", "ml": "പ്രമുഖ മുസ്‌ലിം പണ്ഡിതർ", "hi": "प्रमुख मुस्लिम विद्वान" } }
+                { "slug": "major-muslim-scholars", "title": { "en": "Major Muslim Scholars", "ml": "പ്രമുഖ മുസ്‌ലിം പണ്ഡിതർ", "hi": "प्रमुख मुस्लिम विद्वान" } },
+                { "slug": "history-of-mawlid", "title": { "en": "History of Mawlid and the Views About It", "ml": "മൗലിദിന്റെ ചരിത്രവും അഭിപ്രായങ്ങളും", "hi": "मौलिद का इतिहास और उसके बारे में राय" } }
             ]
         }
     ]

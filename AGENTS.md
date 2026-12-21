@@ -467,5 +467,5 @@ Do not fix these silently. Each changes behaviour someone may rely on, so ask th
 - `SetLocale` and the sidebar mention roles that are never seeded (`topic staff`, `hadith staff`, `quran staff`).
 
 **Leftovers**
-- Unused: `database/topics`, `database/topic-json`, parts of `app/Helper.php`, the `razorpay` package.
+- Unused: parts of `app/Helper.php`, the `razorpay` package.
 - `UserSeeder` creates accounts with a shared default password. Change them on any public server.

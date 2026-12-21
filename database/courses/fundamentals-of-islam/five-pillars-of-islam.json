@@ -1,0 +1,899 @@
+{
+    "lessons": {
+        "shahadah": {
+            "en": {
+                "desc": "The two sentences with which a person enters Islam, their meaning, and what they ask of us.",
+                "notes": [
+                    "<h3>The first pillar</h3>",
+                    "<p>The <strong>shahadah</strong> is the testimony of faith. It carries the other four pillars:</p>",
+                    "<p><em>Ashhadu an la ilaha illallah, wa ashhadu anna Muhammadan rasulullah.</em></p>",
+                    "<p>I bear witness that there is no god but Allah, and I bear witness that Muhammad is the Messenger of Allah.</p>",
+                    "<h3>The first half: no god but Allah</h3>",
+                    "<ul><li><strong>It denies:</strong> nothing and no one else is worthy of worship, no idol, no human being, no star, not our own desires.</li><li><strong>It confirms:</strong> Allah alone is worshipped, with love, hope and reverence.</li></ul>",
+                    "<h3>The second half: Muhammad is His Messenger</h3>",
+                    "<p>We believe what he told us, do what he asked, leave what he forbade, and worship Allah in the way he showed. We love him, and we do not worship him. He is a servant and a messenger.</p>",
+                    "<h3>How it counts</h3>",
+                    "<ul><li>You know what you are saying.</li><li>You are sure of it.</li><li>You say it sincerely and freely. Faith cannot be forced.</li><li>You try to live by it.</li></ul>",
+                    "<h3>Entering Islam</h3>",
+                    "<p>Someone who wants to become a Muslim believes this in the heart and says both sentences. It needs no ceremony and no special place. Many do it in a mosque, so that others can help them. Someone who cannot speak is excused from saying it.</p>",
+                    "<p>On the bath (<em>ghusl</em>) at this moment the schools differ:</p>",
+                    "<ul><li><strong>Hanafi and Shafi'i:</strong> recommended. It is a duty if the person is in a state of major impurity.</li><li><strong>Maliki and Hanbali:</strong> a duty.</li></ul>",
+                    "<p>Then the new Muslim learns the prayer step by step.</p>",
+                    "<h3>In daily life</h3>",
+                    "<p>We hear the shahadah in the adhan and say it in every prayer. It is good to renew it often with a present heart.</p>"
+                ],
+                "key_notes": [
+                    "The shahadah is the first pillar and the door to Islam.",
+                    "Its first half denies all false gods and confirms Allah alone.",
+                    "Its second half means to follow the Prophet, not to worship him.",
+                    "It needs knowledge, certainty and sincerity.",
+                    "Entering Islam needs no ceremony."
+                ]
+            },
+            "ml": {
+                "desc": "ഇസ്‌ലാമിലേക്ക് പ്രവേശിക്കുന്ന രണ്ട് വാക്യങ്ങൾ, അവയുടെ അർത്ഥം, അവ നമ്മോട് ആവശ്യപ്പെടുന്നത്.",
+                "notes": [
+                    "<h3>ഒന്നാമത്തെ സ്തംഭം</h3>",
+                    "<p>വിശ്വാസത്തിന്റെ സാക്ഷ്യമാണ് <strong>ശഹാദത്ത്</strong>. മറ്റു നാല് സ്തംഭങ്ങളെയും താങ്ങുന്നത് അതാണ്:</p>",
+                    "<p><em>അശ്ഹദു അൻ ലാ ഇലാഹ ഇല്ലല്ലാഹ്, വ അശ്ഹദു അന്ന മുഹമ്മദൻ റസൂലുല്ലാഹ്.</em></p>",
+                    "<p>അല്ലാഹു അല്ലാതെ ആരാധനയ്ക്ക് അർഹനില്ലെന്ന് ഞാൻ സാക്ഷ്യം വഹിക്കുന്നു; മുഹമ്മദ് അല്ലാഹുവിന്റെ ദൂതനാണെന്നും ഞാൻ സാക്ഷ്യം വഹിക്കുന്നു.</p>",
+                    "<h3>ഒന്നാം ഭാഗം: അല്ലാഹു അല്ലാതെ ആരാധ്യനില്ല</h3>",
+                    "<ul><li><strong>നിഷേധിക്കുന്നത്:</strong> വിഗ്രഹമോ മനുഷ്യനോ നക്ഷത്രമോ സ്വന്തം ഇച്ഛയോ, മറ്റൊന്നും ആരാധനയ്ക്ക് അർഹമല്ല.</li><li><strong>സ്ഥിരീകരിക്കുന്നത്:</strong> സ്നേഹത്തോടെയും പ്രതീക്ഷയോടെയും ഭയഭക്തിയോടെയും അല്ലാഹുവിനെ മാത്രം ആരാധിക്കുന്നു.</li></ul>",
+                    "<h3>രണ്ടാം ഭാഗം: മുഹമ്മദ് അവന്റെ ദൂതനാണ്</h3>",
+                    "<p>നബി(സ) പറഞ്ഞുതന്നത് നാം വിശ്വസിക്കുന്നു, ആവശ്യപ്പെട്ടത് ചെയ്യുന്നു, വിലക്കിയത് ഉപേക്ഷിക്കുന്നു, കാണിച്ചുതന്ന രീതിയിൽ അല്ലാഹുവിനെ ആരാധിക്കുന്നു. നബിയെ നാം സ്നേഹിക്കുന്നു, ആരാധിക്കുന്നില്ല. അദ്ദേഹം ദാസനും ദൂതനുമാണ്.</p>",
+                    "<h3>അത് സാധുവാകുന്നത്</h3>",
+                    "<ul><li>പറയുന്നത് എന്താണെന്ന് അറിയണം.</li><li>അതിൽ ഉറപ്പുണ്ടാകണം.</li><li>ആത്മാർഥമായും സ്വതന്ത്രമായും പറയണം. വിശ്വാസം നിർബന്ധിച്ച് ഉണ്ടാക്കാനാവില്ല.</li><li>അതനുസരിച്ച് ജീവിക്കാൻ ശ്രമിക്കണം.</li></ul>",
+                    "<h3>ഇസ്‌ലാമിലേക്കുള്ള പ്രവേശനം</h3>",
+                    "<p>മുസ്‌ലിമാകാൻ ആഗ്രഹിക്കുന്നയാൾ ഹൃദയത്തിൽ ഇത് വിശ്വസിക്കുകയും രണ്ട് വാക്യങ്ങളും പറയുകയും ചെയ്യുന്നു. ചടങ്ങോ പ്രത്യേക സ്ഥലമോ ആവശ്യമില്ല. മറ്റുള്ളവർക്ക് സഹായിക്കാൻ കഴിയുന്നതിനാൽ പലരും പള്ളിയിൽ വെച്ച് ചെയ്യുന്നു. സംസാരിക്കാൻ കഴിയാത്തയാൾക്ക് പറയുന്നതിൽ ഇളവുണ്ട്.</p>",
+                    "<p>ഈ സമയത്തെ കുളിയെക്കുറിച്ച് (<em>ഗുസ്ൽ</em>) മദ്ഹബുകൾക്ക് വ്യത്യസ്ത അഭിപ്രായമുണ്ട്:</p>",
+                    "<ul><li><strong>ഹനഫീ, ശാഫിഈ:</strong> അഭികാമ്യം. വലിയ അശുദ്ധിയുള്ളയാളാണെങ്കിൽ നിർബന്ധം.</li><li><strong>മാലികീ, ഹൻബലീ:</strong> നിർബന്ധം.</li></ul>",
+                    "<p>പിന്നെ പുതിയ മുസ്‌ലിം പടിപടിയായി നമസ്കാരം പഠിക്കുന്നു.</p>",
+                    "<h3>നിത്യജീവിതത്തിൽ</h3>",
+                    "<p>ബാങ്കിൽ നാം ശഹാദത്ത് കേൾക്കുന്നു, എല്ലാ നമസ്കാരത്തിലും പറയുന്നു. മനസ്സാന്നിധ്യത്തോടെ ഇടയ്ക്കിടെ അത് പുതുക്കുന്നത് നല്ലതാണ്.</p>"
+                ],
+                "key_notes": [
+                    "ശഹാദത്ത് ഒന്നാമത്തെ സ്തംഭവും ഇസ്‌ലാമിലേക്കുള്ള വാതിലുമാണ്.",
+                    "ഒന്നാം ഭാഗം വ്യാജദൈവങ്ങളെ നിഷേധിക്കുകയും അല്ലാഹുവിനെ മാത്രം സ്ഥിരീകരിക്കുകയും ചെയ്യുന്നു.",
+                    "രണ്ടാം ഭാഗത്തിന്റെ അർത്ഥം നബിയെ പിന്തുടരുക എന്നാണ്, ആരാധിക്കുക എന്നല്ല.",
+                    "അറിവും ഉറപ്പും ആത്മാർഥതയും വേണം.",
+                    "ഇസ്‌ലാമിലേക്ക് പ്രവേശിക്കാൻ ചടങ്ങ് ആവശ്യമില്ല."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "The first of the five", "ml": "അഞ്ചിൽ ഒന്നാമത്തേത്" },
+                    "text": {
+                        "en": "Islam is built on five, and the shahadah comes first.",
+                        "ml": "ഇസ്‌ലാം അഞ്ചിന്മേൽ പണിതിരിക്കുന്നു; ശഹാദത്താണ് ആദ്യം."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/2/100080", "words": "Islam is based on" }]
+                },
+                {
+                    "title": { "en": "No god but Allah", "ml": "അല്ലാഹു അല്ലാതെ ആരാധ്യനില്ല" },
+                    "text": {
+                        "en": "Know it, as the angels and people of knowledge bear witness to it.",
+                        "ml": "അത് അറിയുക; മലക്കുകളും അറിവുള്ളവരും അതിന് സാക്ഷ്യം വഹിക്കുന്നു."
+                    },
+                    "quran": [
+                        { "at": "47:19", "words": "there is no deity save God" },
+                        { "at": "3:18", "words": "all who are endowed with knowledge" }
+                    ],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "The Messenger of Allah", "ml": "അല്ലാഹുവിന്റെ ദൂതൻ" },
+                    "text": {
+                        "en": "Whoever loves Allah follows His Messenger.",
+                        "ml": "അല്ലാഹുവിനെ സ്നേഹിക്കുന്നയാൾ അവന്റെ ദൂതനെ പിന്തുടരുന്നു."
+                    },
+                    "quran": [
+                        { "at": "48:29", "words": "full of mercy towards one another" },
+                        { "at": "3:31", "words": "follow me" }
+                    ],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "From the heart", "ml": "ഹൃദയത്തിൽ നിന്ന്" },
+                    "text": {
+                        "en": "Knowledge and sincerity, and no force in faith.",
+                        "ml": "അറിവും ആത്മാർഥതയും; വിശ്വാസത്തിൽ നിർബന്ധമില്ല."
+                    },
+                    "quran": [{ "at": "2:256", "words": "no coercion in matters of faith" }],
+                    "hadith": [
+                        { "at": "sunnah/bukhari/3/100990", "words": "sincerely from the bottom of his heart" },
+                        { "at": "sunnah/muslim/1/301450", "words": "entered Paradise" }
+                    ]
+                },
+                {
+                    "title": { "en": "The bath of a new Muslim", "ml": "പുതിയ മുസ്‌ലിമിന്റെ കുളി" },
+                    "text": {
+                        "en": "The Prophet told Qays ibn Asim to take a bath.",
+                        "ml": "ഖൈസ് ഇബ്‌നു ആസിമിനോട്(റ) കുളിക്കാൻ നബി(സ) പറഞ്ഞു."
+                    },
+                    "hadith": [{ "at": "sunnah/abudawud/1/903550", "words": "He commanded me to take a bath" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What does the first half of the shahadah deny?",
+                        "options": ["That there were prophets", "That anyone besides Allah is worthy of worship", "That people make mistakes"],
+                        "explanation": "And it confirms that Allah alone is worshipped."
+                    },
+                    "ml": {
+                        "question": "ശഹാദത്തിന്റെ ഒന്നാം ഭാഗം എന്താണ് നിഷേധിക്കുന്നത്?",
+                        "options": ["നബിമാർ ഉണ്ടായിരുന്നു എന്നത്", "അല്ലാഹു അല്ലാത്തവർ ആരാധനയ്ക്ക് അർഹരാണ് എന്നത്", "മനുഷ്യർ തെറ്റു ചെയ്യുന്നു എന്നത്"],
+                        "explanation": "അല്ലാഹുവിനെ മാത്രം ആരാധിക്കണമെന്ന് അത് സ്ഥിരീകരിക്കുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What does the second half ask of us?",
+                        "options": ["To worship the Prophet", "To travel to his city", "To follow the Prophet"],
+                        "explanation": "He is a servant and messenger of Allah."
+                    },
+                    "ml": {
+                        "question": "രണ്ടാം ഭാഗം നമ്മോട് എന്ത് ആവശ്യപ്പെടുന്നു?",
+                        "options": ["നബിയെ ആരാധിക്കാൻ", "നബിയുടെ നഗരത്തിലേക്ക് യാത്ര ചെയ്യാൻ", "നബിയെ പിന്തുടരാൻ"],
+                        "explanation": "അദ്ദേഹം അല്ലാഹുവിന്റെ ദാസനും ദൂതനുമാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What does a person need to enter Islam?",
+                        "options": ["Belief in the heart and both sentences of the shahadah", "A certificate and a ceremony", "A new family"],
+                        "explanation": "Help from a mosque is good, but not a condition."
+                    },
+                    "ml": {
+                        "question": "ഇസ്‌ലാമിൽ പ്രവേശിക്കാൻ എന്താണ് വേണ്ടത്?",
+                        "options": ["ഹൃദയത്തിലെ വിശ്വാസവും ശഹാദത്തിന്റെ രണ്ട് വാക്യങ്ങളും", "സർട്ടിഫിക്കറ്റും ചടങ്ങും", "പുതിയ കുടുംബം"],
+                        "explanation": "പള്ളിയുടെ സഹായം നല്ലതാണ്, ശർത്തല്ല."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which schools call the bath of every new Muslim a duty?",
+                        "options": ["Maliki and Hanbali", "Hanafi and Shafi'i", "None"],
+                        "explanation": "The other two recommend it, unless there is major impurity."
+                    },
+                    "ml": {
+                        "question": "പുതിയ മുസ്‌ലിം ആരായാലും കുളി നിർബന്ധമെന്ന് പറയുന്ന മദ്ഹബുകൾ ഏവ?",
+                        "options": ["മാലികീ, ഹൻബലീ", "ഹനഫീ, ശാഫിഈ", "ഒന്നുമില്ല"],
+                        "explanation": "മറ്റു രണ്ടും വലിയ അശുദ്ധിയില്ലെങ്കിൽ അഭികാമ്യമെന്ന് പറയുന്നു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "May someone be forced to say the shahadah?",
+                        "options": ["Yes, by the family", "No, faith cannot be forced", "Yes, by a court"],
+                        "explanation": "The Quran says this in 2:256."
+                    },
+                    "ml": {
+                        "question": "ശഹാദത്ത് പറയാൻ ഒരാളെ നിർബന്ധിക്കാമോ?",
+                        "options": ["കുടുംബത്തിന് ആകാം", "പാടില്ല, വിശ്വാസത്തിൽ നിർബന്ധമില്ല", "കോടതിക്ക് ആകാം"],
+                        "explanation": "2:256-ൽ ഖുർആൻ ഇത് പറയുന്നു."
+                    }
+                }
+            ],
+            "check": [
+                "Entering Islam by belief and both testimonies, and the excuse of someone who cannot speak: Kuwaiti encyclopedia of fiqh, volume 4, pages 267 to 270: https://shamela.ws/book/11430/2529 to https://shamela.ws/book/11430/2533.",
+                "The bath on entering Islam: volume 31, page 206: https://shamela.ws/book/11430/19815 and https://shamela.ws/book/11430/19816.",
+                "The old text calls the bath a duty without naming a school. The lesson shows both views.",
+                "The four points under \"How it counts\" are a short form of what is often taught as conditions of the shahadah. No page was read for this list."
+            ]
+        },
+        "salah": {
+            "en": {
+                "desc": "Why the five daily prayers are the second pillar, what they give us, and how to begin.",
+                "notes": [
+                    "<h3>The second pillar</h3>",
+                    "<p><strong>Salah</strong> is the prayer that a Muslim performs five times a day with fixed words and movements: standing, bowing and prostrating. It is the direct link between a person and Allah, without anyone in between.</p>",
+                    "<h3>The gift of a special night</h3>",
+                    "<p>The prayer was made a duty on the night journey, when the Prophet (peace and blessings be upon him) was taken up through the heavens. First there were fifty prayers a day. They were reduced to five, and the reward of fifty remained.</p>",
+                    "<h3>The five prayers</h3>",
+                    "<ul><li><strong>Fajr:</strong> 2 rak'ahs, from dawn until sunrise</li><li><strong>Zuhr:</strong> 4 rak'ahs, after midday</li><li><strong>Asr:</strong> 4 rak'ahs, in the afternoon</li><li><strong>Maghrib:</strong> 3 rak'ahs, after sunset</li><li><strong>Isha:</strong> 4 rak'ahs, at night</li></ul>",
+                    "<p>Every Muslim who is adult and sane must pray. Menstruating women and women with bleeding after birth do not pray during this time and do not make it up. Children learn it step by step.</p>",
+                    "<h3>What it gives</h3>",
+                    "<ul><li>It reminds us of Allah in the middle of the day.</li><li>It keeps us away from shameful and wrong deeds.</li><li>It washes away small sins, like someone who bathes five times a day in a river at the door.</li><li>It gives the day an order and the heart rest.</li></ul>",
+                    "<h3>How serious it is</h3>",
+                    "<p>The prayer is the first deed about which we will be asked. Whoever denies that it is a duty, although they know it, leaves the faith. Someone who believes in it and leaves it out of laziness commits a very great sin. Most scholars do not call such a person an unbeliever. A view in the Hanbali school does.</p>",
+                    "<p>So do not judge others. Help them, and begin again yourself if you stopped. Allah accepts those who return.</p>",
+                    "<h3>How to begin</h3>",
+                    "<p>Learn wudu and Al-Fatihah, pray with others, and start with the prayers at their times. The Fiqh course explains each step in the chapter on Salah.</p>"
+                ],
+                "key_notes": [
+                    "The five daily prayers are the second pillar of Islam.",
+                    "They were given on the night journey: five with the reward of fifty.",
+                    "Prayer reminds us of Allah and keeps us from wrong.",
+                    "It is the first deed we will be asked about.",
+                    "Leaving it is a very great sin, and the way back is open."
+                ]
+            },
+            "ml": {
+                "desc": "അഞ്ചു നേരത്തെ നമസ്കാരം രണ്ടാമത്തെ സ്തംഭമാകുന്നത് എന്തുകൊണ്ട്, അത് നമുക്ക് നൽകുന്നത്, എങ്ങനെ തുടങ്ങാം.",
+                "notes": [
+                    "<h3>രണ്ടാമത്തെ സ്തംഭം</h3>",
+                    "<p>നിശ്ചിത വാക്കുകളും ചലനങ്ങളുമായി (നിൽക്കൽ, കുനിയൽ, സുജൂദ്) മുസ്‌ലിം ദിവസവും അഞ്ചു നേരം നിർവഹിക്കുന്ന ആരാധനയാണ് <strong>നമസ്കാരം</strong>. ഇടയിൽ ആരുമില്ലാതെ മനുഷ്യനും അല്ലാഹുവും തമ്മിലുള്ള നേരിട്ടുള്ള ബന്ധമാണത്.</p>",
+                    "<h3>ഒരു വിശേഷ രാത്രിയുടെ സമ്മാനം</h3>",
+                    "<p>നബി(സ)യെ ആകാശങ്ങളിലൂടെ ഉയർത്തിയ രാത്രിയാത്രയിലാണ് നമസ്കാരം നിർബന്ധമാക്കിയത്. ആദ്യം ദിവസം അമ്പത് നമസ്കാരമായിരുന്നു. അത് അഞ്ചായി കുറച്ചു; അമ്പതിന്റെ പ്രതിഫലം നിലനിന്നു.</p>",
+                    "<h3>അഞ്ചു നമസ്കാരങ്ങൾ</h3>",
+                    "<ul><li><strong>സുബ്ഹ്:</strong> 2 റക്അത്ത്, പ്രഭാതം മുതൽ സൂര്യോദയം വരെ</li><li><strong>ളുഹ്ർ:</strong> 4 റക്അത്ത്, ഉച്ചകഴിഞ്ഞ്</li><li><strong>അസ്വ്‌ർ:</strong> 4 റക്അത്ത്, വൈകുന്നേരം</li><li><strong>മഗ്‌രിബ്:</strong> 3 റക്അത്ത്, സൂര്യാസ്തമയശേഷം</li><li><strong>ഇശാ:</strong> 4 റക്അത്ത്, രാത്രി</li></ul>",
+                    "<p>പ്രായപൂർത്തിയും ബുദ്ധിയുമുള്ള എല്ലാ മുസ്‌ലിമും നമസ്കരിക്കണം. ആർത്തവമുള്ളവരും പ്രസവരക്തമുള്ളവരും ആ കാലത്ത് നമസ്കരിക്കുന്നില്ല, പിന്നീട് വീട്ടുന്നുമില്ല. കുട്ടികൾ പടിപടിയായി പഠിക്കുന്നു.</p>",
+                    "<h3>അത് നൽകുന്നത്</h3>",
+                    "<ul><li>തിരക്കിനിടയിലും അല്ലാഹുവിനെ ഓർമിപ്പിക്കുന്നു.</li><li>നീചവും തെറ്റുമായ പ്രവൃത്തികളിൽ നിന്ന് അകറ്റുന്നു.</li><li>വാതിൽക്കലെ പുഴയിൽ ദിവസവും അഞ്ചു തവണ കുളിക്കുന്നതുപോലെ ചെറുപാപങ്ങൾ കഴുകിക്കളയുന്നു.</li><li>ദിവസത്തിന് ചിട്ടയും ഹൃദയത്തിന് ആശ്വാസവും നൽകുന്നു.</li></ul>",
+                    "<h3>അതിന്റെ ഗൗരവം</h3>",
+                    "<p>നമ്മോട് ആദ്യം ചോദിക്കപ്പെടുന്ന കർമം നമസ്കാരമാണ്. അറിഞ്ഞുകൊണ്ട് അത് നിർബന്ധമല്ലെന്ന് നിഷേധിക്കുന്നയാൾ വിശ്വാസത്തിൽ നിന്ന് പുറത്തുപോകുന്നു. വിശ്വസിച്ചുകൊണ്ടു തന്നെ അലസതയാൽ ഉപേക്ഷിക്കുന്നയാൾ വളരെ വലിയ പാപം ചെയ്യുന്നു. മിക്ക പണ്ഡിതന്മാരും അയാളെ അവിശ്വാസി എന്നു വിളിക്കുന്നില്ല. ഹൻബലീ മദ്ഹബിലെ ഒരു അഭിപ്രായം അങ്ങനെ വിളിക്കുന്നു.</p>",
+                    "<p>അതിനാൽ മറ്റുള്ളവരെ വിധിക്കരുത്. അവരെ സഹായിക്കുക; നിർത്തിപ്പോയെങ്കിൽ സ്വയം വീണ്ടും തുടങ്ങുക. മടങ്ങിവരുന്നവരെ അല്ലാഹു സ്വീകരിക്കുന്നു.</p>",
+                    "<h3>എങ്ങനെ തുടങ്ങാം</h3>",
+                    "<p>വുളൂഉം ഫാത്തിഹയും പഠിക്കുക, മറ്റുള്ളവരോടൊപ്പം നമസ്കരിക്കുക, സമയത്തു തന്നെ നമസ്കരിച്ചു തുടങ്ങുക. ഫിഖ്ഹ് കോഴ്സിലെ നമസ്കാരം എന്ന അധ്യായം ഓരോ പടിയും വിശദീകരിക്കുന്നു.</p>"
+                ],
+                "key_notes": [
+                    "അഞ്ചു നേരത്തെ നമസ്കാരം ഇസ്‌ലാമിന്റെ രണ്ടാമത്തെ സ്തംഭമാണ്.",
+                    "രാത്രിയാത്രയിലാണ് അത് നൽകിയത്: അഞ്ച് നമസ്കാരം, അമ്പതിന്റെ പ്രതിഫലം.",
+                    "നമസ്കാരം അല്ലാഹുവിനെ ഓർമിപ്പിക്കുന്നു, തെറ്റിൽ നിന്ന് അകറ്റുന്നു.",
+                    "ആദ്യം ചോദിക്കപ്പെടുന്ന കർമം അതാണ്.",
+                    "അത് ഉപേക്ഷിക്കൽ വളരെ വലിയ പാപമാണ്; മടങ്ങിവരാനുള്ള വഴി തുറന്നിരിക്കുന്നു."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Prayer at its times", "ml": "സമയബന്ധിതമായ നമസ്കാരം" },
+                    "text": {
+                        "en": "The command to pray, and its purpose.",
+                        "ml": "നമസ്കരിക്കാനുള്ള കൽപനയും അതിന്റെ ലക്ഷ്യവും."
+                    },
+                    "quran": [
+                        { "at": "2:43", "words": "be constant in prayer" },
+                        { "at": "4:103", "words": "linked to particular times" },
+                        { "at": "20:14", "words": "so as to remember Me" }
+                    ],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "Five with the reward of fifty", "ml": "അഞ്ച് നമസ്കാരം, അമ്പതിന്റെ പ്രതിഫലം" },
+                    "text": {
+                        "en": "The hadith of the night journey.",
+                        "ml": "രാത്രിയാത്രയുടെ ഹദീസ്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/8/103500", "words": "fifty prayers" }]
+                },
+                {
+                    "title": { "en": "It keeps from wrong", "ml": "തെറ്റിൽ നിന്ന് അകറ്റുന്നു" },
+                    "text": {
+                        "en": "Prayer protects and washes sins away.",
+                        "ml": "നമസ്കാരം കാത്തുരക്ഷിക്കുന്നു, പാപങ്ങൾ കഴുകിക്കളയുന്നു."
+                    },
+                    "quran": [{ "at": "29:45", "words": "prayer restrains" }],
+                    "hadith": [{ "at": "sunnah/bukhari/9/105270", "words": "a river at the door" }]
+                },
+                {
+                    "title": { "en": "The first question", "ml": "ആദ്യത്തെ ചോദ്യം" },
+                    "text": {
+                        "en": "Prayer comes first in the reckoning.",
+                        "ml": "വിചാരണയിൽ ആദ്യം നമസ്കാരമാണ്."
+                    },
+                    "hadith": [{ "at": "sunnah/tirmidhi/2/704150", "words": "called to account" }]
+                },
+                {
+                    "title": { "en": "A warning", "ml": "ഒരു താക്കീത്" },
+                    "text": {
+                        "en": "Strong words about leaving the prayer. The scholars explain them in different ways.",
+                        "ml": "നമസ്കാരം ഉപേക്ഷിക്കുന്നതിനെക്കുറിച്ചുള്ള ശക്തമായ വാക്കുകൾ. പണ്ഡിതന്മാർ അവയെ വ്യത്യസ്തമായി വിശദീകരിക്കുന്നു."
+                    },
+                    "hadith": [
+                        { "at": "sunnah/muslim/1/302570", "words": "the abandonment of salat" },
+                        { "at": "sunnah/tirmidhi/40/728250", "words": "The covenant between us and them" }
+                    ]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "How many prayers were first commanded on the night journey?",
+                        "options": ["Five", "Ten", "Fifty"],
+                        "explanation": "They became five, with the reward of fifty."
+                    },
+                    "ml": {
+                        "question": "രാത്രിയാത്രയിൽ ആദ്യം എത്ര നമസ്കാരമാണ് കൽപിച്ചത്?",
+                        "options": ["അഞ്ച്", "പത്ത്", "അമ്പത്"],
+                        "explanation": "അത് അഞ്ചായി, അമ്പതിന്റെ പ്രതിഫലത്തോടെ."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Which prayer has three rak'ahs?",
+                        "options": ["Maghrib", "Fajr", "Asr"],
+                        "explanation": "It is prayed after sunset."
+                    },
+                    "ml": {
+                        "question": "മൂന്ന് റക്അത്തുള്ള നമസ്കാരം ഏത്?",
+                        "options": ["മഗ്‌രിബ്", "സുബ്ഹ്", "അസ്വ്‌ർ"],
+                        "explanation": "സൂര്യാസ്തമയശേഷമാണ് അത് നമസ്കരിക്കുന്നത്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "With what did the Prophet compare the five prayers?",
+                        "options": ["With a mountain", "With a river at the door", "With a lamp"],
+                        "explanation": "Whoever bathes in it five times a day stays clean."
+                    },
+                    "ml": {
+                        "question": "നബി(സ) അഞ്ചു നമസ്കാരത്തെ എന്തിനോടാണ് ഉപമിച്ചത്?",
+                        "options": ["പർവതത്തോട്", "വാതിൽക്കലെ പുഴയോട്", "വിളക്കിനോട്"],
+                        "explanation": "ദിവസവും അഞ്ചു തവണ അതിൽ കുളിക്കുന്നയാൾ വൃത്തിയുള്ളവനായിരിക്കും."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What do most scholars say about a believer who leaves the prayer out of laziness?",
+                        "options": ["They did nothing wrong", "It is a very great sin, but they are not an unbeliever", "They may never pray again"],
+                        "explanation": "One view in the Hanbali school is stricter."
+                    },
+                    "ml": {
+                        "question": "വിശ്വസിച്ചുകൊണ്ടുതന്നെ അലസതയാൽ നമസ്കാരം ഉപേക്ഷിക്കുന്നയാളെക്കുറിച്ച് മിക്ക പണ്ഡിതന്മാരും എന്തു പറയുന്നു?",
+                        "options": ["തെറ്റൊന്നും ചെയ്തില്ല", "വളരെ വലിയ പാപമാണ്, എന്നാൽ അവിശ്വാസിയല്ല", "ഇനി ഒരിക്കലും നമസ്കരിക്കാൻ പാടില്ല"],
+                        "explanation": "ഹൻബലീ മദ്ഹബിലെ ഒരു അഭിപ്രായം കൂടുതൽ കർശനമാണ്."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What does 29:45 say about prayer?",
+                        "options": ["It brings wealth", "It is only for men", "It restrains from shameful and wrong deeds"],
+                        "explanation": "That is a sign to look for in our own prayer."
+                    },
+                    "ml": {
+                        "question": "29:45 നമസ്കാരത്തെക്കുറിച്ച് എന്തു പറയുന്നു?",
+                        "options": ["സമ്പത്ത് കൊണ്ടുവരുന്നു", "പുരുഷന്മാർക്കു മാത്രമാണ്", "നീചവും തെറ്റുമായ പ്രവൃത്തികളിൽ നിന്ന് തടയുന്നു"],
+                        "explanation": "സ്വന്തം നമസ്കാരത്തിൽ നാം അന്വേഷിക്കേണ്ട അടയാളമാണത്."
+                    }
+                }
+            ],
+            "check": [
+                "Leaving the prayer: Kuwaiti encyclopedia of fiqh, volume 27, pages 54 and 55: https://shamela.ws/book/11430/16713 and https://shamela.ws/book/11430/16714. The worldly punishments discussed there are left out on purpose.",
+                "The old text calls prayer the sign that separates believer and unbeliever. The hadith is linked, and the lesson adds how the schools understand it.",
+                "Times and the details of each prayer are in the Fiqh course, chapter Salah."
+            ]
+        },
+        "zakah": {
+            "en": {
+                "desc": "What zakah is, who gives and who receives it, and what it does for the giver and for society.",
+                "notes": [
+                    "<h3>The third pillar</h3>",
+                    "<p><strong>Zakah</strong> is a fixed part of one's wealth that a Muslim with enough property gives every year to those who have a right to it. The word means growth and purity: the wealth is purified and so is the heart.</p>",
+                    "<p>The Quran often names it together with the prayer. Prayer is our duty towards Allah, and zakah joins to it the duty towards people.</p>",
+                    "<h3>Who gives</h3>",
+                    "<ul><li>a Muslim who owns at least the minimum amount (<em>nisab</em>)</li><li>when a lunar year has passed over money, gold, silver or trade goods</li></ul>",
+                    "<p>On money, gold, silver and trade goods it is 2.5 percent, that is 25 out of 1,000. For harvests and animals there are other amounts. Whoever owns less than the nisab gives no zakah, and may receive it if they are in need.</p>",
+                    "<h3>Who receives</h3>",
+                    "<p>The Quran names eight groups, among them the poor, the needy, people in debt and travellers who are stranded. Zakah is not a favour from the rich. It is a right of the receivers.</p>",
+                    "<h3>What it does</h3>",
+                    "<ul><li><strong>For the giver:</strong> it frees from greed and teaches thankfulness.</li><li><strong>For the receiver:</strong> it helps with dignity.</li><li><strong>For society:</strong> wealth does not stay only among the rich.</li></ul>",
+                    "<p>The Prophet (peace and blessings be upon him) promised that charity does not make wealth less. And he warned those who hold back the zakah.</p>",
+                    "<h3>Zakah and sadaqah</h3>",
+                    "<p>Zakah is a duty with fixed rules. <em>Sadaqah</em> is voluntary: any amount, at any time, to anyone in need. Even a smile or a kind word is sadaqah.</p>",
+                    "<p>How to calculate zakah is explained in the Fiqh course in the chapter on Zakah.</p>"
+                ],
+                "key_notes": [
+                    "Zakah is the third pillar, a yearly duty on wealth.",
+                    "It purifies the wealth and the heart.",
+                    "On money, gold, silver and trade goods it is 2.5 percent above the nisab.",
+                    "The Quran names eight groups who receive it.",
+                    "Zakah is a duty, sadaqah is voluntary."
+                ]
+            },
+            "ml": {
+                "desc": "എന്താണ് സകാത്ത്, ആര് നൽകുന്നു, ആർക്ക് ലഭിക്കുന്നു, നൽകുന്നയാൾക്കും സമൂഹത്തിനും അത് എന്തു ചെയ്യുന്നു.",
+                "notes": [
+                    "<h3>മൂന്നാമത്തെ സ്തംഭം</h3>",
+                    "<p>മതിയായ സ്വത്തുള്ള മുസ്‌ലിം സമ്പത്തിന്റെ നിശ്ചിത ഭാഗം വർഷംതോറും അവകാശപ്പെട്ടവർക്ക് നൽകുന്നതാണ് <strong>സകാത്ത്</strong>. വളർച്ച, ശുദ്ധി എന്നാണ് വാക്കിന്റെ അർത്ഥം: സമ്പത്തും ഹൃദയവും ശുദ്ധമാകുന്നു.</p>",
+                    "<p>ഖുർആൻ പലപ്പോഴും നമസ്കാരത്തോടൊപ്പം സകാത്ത് പറയുന്നു. നമസ്കാരം അല്ലാഹുവിനോടുള്ള കടമയാണ്; സകാത്ത് അതിനോട് ജനങ്ങളോടുള്ള കടമയും ചേർക്കുന്നു.</p>",
+                    "<h3>ആര് നൽകണം</h3>",
+                    "<ul><li>ഏറ്റവും കുറഞ്ഞ പരിധി (<em>നിസ്വാബ്</em>) ഉള്ള മുസ്‌ലിം</li><li>പണം, സ്വർണം, വെള്ളി, കച്ചവടച്ചരക്ക് എന്നിവയിൽ ഒരു ചാന്ദ്രവർഷം പൂർത്തിയാകുമ്പോൾ</li></ul>",
+                    "<p>പണം, സ്വർണം, വെള്ളി, കച്ചവടച്ചരക്ക് എന്നിവയിൽ 2.5 ശതമാനമാണ്, അതായത് 1,000-ൽ 25. വിളകൾക്കും മൃഗങ്ങൾക്കും മറ്റു കണക്കുകളുണ്ട്. നിസ്വാബിൽ കുറവുള്ളയാൾ സകാത്ത് നൽകേണ്ട; ആവശ്യക്കാരനാണെങ്കിൽ വാങ്ങാം.</p>",
+                    "<h3>ആർക്ക് ലഭിക്കുന്നു</h3>",
+                    "<p>ഖുർആൻ എട്ടു വിഭാഗങ്ങളെ പറയുന്നു; ദരിദ്രർ, അഗതികൾ, കടബാധ്യതയുള്ളവർ, വഴിയിൽ കുടുങ്ങിയ യാത്രക്കാർ എന്നിവർ അതിൽ പെടുന്നു. സകാത്ത് പണക്കാരുടെ ഔദാര്യമല്ല; സ്വീകരിക്കുന്നവരുടെ അവകാശമാണ്.</p>",
+                    "<h3>അത് ചെയ്യുന്നത്</h3>",
+                    "<ul><li><strong>നൽകുന്നയാൾക്ക്:</strong> അത്യാഗ്രഹത്തിൽ നിന്ന് മോചിപ്പിക്കുന്നു, നന്ദി പഠിപ്പിക്കുന്നു.</li><li><strong>സ്വീകരിക്കുന്നയാൾക്ക്:</strong> അന്തസ്സോടെ സഹായം ലഭിക്കുന്നു.</li><li><strong>സമൂഹത്തിന്:</strong> സമ്പത്ത് പണക്കാർക്കിടയിൽ മാത്രം നിൽക്കുന്നില്ല.</li></ul>",
+                    "<p>ദാനം സമ്പത്തിനെ കുറയ്ക്കില്ലെന്ന് നബി(സ) വാഗ്ദാനം ചെയ്തു. സകാത്ത് തടഞ്ഞുവെക്കുന്നവർക്ക് താക്കീതും നൽകി.</p>",
+                    "<h3>സകാത്തും സ്വദഖയും</h3>",
+                    "<p>നിശ്ചിത നിയമങ്ങളുള്ള കടമയാണ് സകാത്ത്. <em>സ്വദഖ</em> ഐച്ഛികമാണ്: എത്രയും, എപ്പോഴും, ആവശ്യമുള്ള ആർക്കും. പുഞ്ചിരിയും നല്ല വാക്കും പോലും സ്വദഖയാണ്.</p>",
+                    "<p>സകാത്ത് കണക്കാക്കുന്ന വിധം ഫിഖ്ഹ് കോഴ്സിലെ സകാത്ത് എന്ന അധ്യായത്തിലുണ്ട്.</p>"
+                ],
+                "key_notes": [
+                    "സകാത്ത് മൂന്നാമത്തെ സ്തംഭമാണ്; സമ്പത്തിലെ വാർഷിക കടമ.",
+                    "അത് സമ്പത്തിനെയും ഹൃദയത്തെയും ശുദ്ധമാക്കുന്നു.",
+                    "നിസ്വാബെത്തിയ പണം, സ്വർണം, വെള്ളി, കച്ചവടച്ചരക്ക് എന്നിവയിൽ 2.5 ശതമാനം.",
+                    "സ്വീകരിക്കുന്ന എട്ടു വിഭാഗങ്ങളെ ഖുർആൻ പറയുന്നു.",
+                    "സകാത്ത് കടമയാണ്, സ്വദഖ ഐച്ഛികമാണ്."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Prayer and zakah", "ml": "നമസ്കാരവും സകാത്തും" },
+                    "text": {
+                        "en": "Two duties named side by side.",
+                        "ml": "ഒരുമിച്ച് പറയുന്ന രണ്ട് കടമകൾ."
+                    },
+                    "quran": [
+                        { "at": "2:110", "words": "render the purifying dues" },
+                        { "at": "2:277", "words": "are constant in prayer" }
+                    ],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "It purifies", "ml": "അത് ശുദ്ധമാക്കുന്നു" },
+                    "text": {
+                        "en": "Purity and growth for those who give.",
+                        "ml": "നൽകുന്നവർക്ക് ശുദ്ധിയും വളർച്ചയും."
+                    },
+                    "quran": [{ "at": "9:103", "words": "cause them to grow in purity" }],
+                    "hadith": [{ "at": "sunnah/muslim/45/367950", "words": "Charity does not" }]
+                },
+                {
+                    "title": { "en": "From the wealthy to the poor", "ml": "സമ്പന്നരിൽ നിന്ന് ദരിദ്രരിലേക്ക്" },
+                    "text": {
+                        "en": "The instruction to Mu'adh when he was sent to Yemen.",
+                        "ml": "യമനിലേക്ക് അയച്ചപ്പോൾ മുആദ്(റ)ന് നൽകിയ നിർദേശം."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/24/112910", "words": "given to the poor" }]
+                },
+                {
+                    "title": { "en": "The eight groups", "ml": "എട്ടു വിഭാഗങ്ങൾ" },
+                    "text": {
+                        "en": "The verse that names those who receive it.",
+                        "ml": "സ്വീകരിക്കുന്നവരെ എണ്ണിപ്പറയുന്ന വചനം."
+                    },
+                    "quran": [{ "at": "9:60", "words": "only for the poor and the needy" }],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "A warning", "ml": "ഒരു താക്കീത്" },
+                    "text": {
+                        "en": "About wealth whose zakah was held back.",
+                        "ml": "സകാത്ത് തടഞ്ഞുവെച്ച സമ്പത്തിനെക്കുറിച്ച്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/24/113010", "words": "does not pay the Zakat" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What does the word zakah mean?",
+                        "options": ["Growth and purity", "Tax and punishment", "Gift and prize"],
+                        "explanation": "The wealth and the heart are purified."
+                    },
+                    "ml": {
+                        "question": "സകാത്ത് എന്ന വാക്കിന്റെ അർത്ഥം എന്ത്?",
+                        "options": ["വളർച്ച, ശുദ്ധി", "നികുതി, ശിക്ഷ", "സമ്മാനം, പുരസ്കാരം"],
+                        "explanation": "സമ്പത്തും ഹൃദയവും ശുദ്ധമാകുന്നു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "How much zakah is due on 1,000 when all conditions are met?",
+                        "options": ["10", "25", "100"],
+                        "explanation": "That is 2.5 percent."
+                    },
+                    "ml": {
+                        "question": "എല്ലാ ശർത്തുകളും ഒത്താൽ 1,000-ന് എത്ര സകാത്ത്?",
+                        "options": ["10", "25", "100"],
+                        "explanation": "അതായത് 2.5 ശതമാനം."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "How many groups of receivers does the Quran name?",
+                        "options": ["Four", "Six", "Eight"],
+                        "explanation": "They are listed in 9:60."
+                    },
+                    "ml": {
+                        "question": "സകാത്ത് സ്വീകരിക്കുന്ന എത്ര വിഭാഗങ്ങളെ ഖുർആൻ പറയുന്നു?",
+                        "options": ["നാല്", "ആറ്", "എട്ട്"],
+                        "explanation": "9:60-ൽ അവ എണ്ണിപ്പറയുന്നു."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What is the difference between zakah and sadaqah?",
+                        "options": ["There is none", "Zakah is a duty, sadaqah is voluntary", "Sadaqah is only for relatives"],
+                        "explanation": "Sadaqah can be any amount at any time."
+                    },
+                    "ml": {
+                        "question": "സകാത്തും സ്വദഖയും തമ്മിലുള്ള വ്യത്യാസം എന്ത്?",
+                        "options": ["വ്യത്യാസമില്ല", "സകാത്ത് കടമയാണ്, സ്വദഖ ഐച്ഛികമാണ്", "സ്വദഖ ബന്ധുക്കൾക്കു മാത്രമാണ്"],
+                        "explanation": "സ്വദഖ എത്രയും എപ്പോഴും ആകാം."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Must someone give zakah who owns less than the nisab?",
+                        "options": ["No", "Yes, half of it", "Yes, but only in Ramadan"],
+                        "explanation": "They may receive it if they are in need."
+                    },
+                    "ml": {
+                        "question": "നിസ്വാബിൽ കുറവുള്ളയാൾ സകാത്ത് നൽകണോ?",
+                        "options": ["വേണ്ട", "പകുതി നൽകണം", "റമദാനിൽ മാത്രം നൽകണം"],
+                        "explanation": "ആവശ്യക്കാരനാണെങ്കിൽ അവർക്ക് വാങ്ങാം."
+                    }
+                }
+            ],
+            "check": [
+                "This is an overview. The sources for nisab, rates and receivers and the differences between the schools are in the Fiqh course, chapter Zakah.",
+                "That kind words are sadaqah: the lesson on voluntary charity in Fiqh has the hadiths."
+            ]
+        },
+        "sawm": {
+            "en": {
+                "desc": "The fast of Ramadan: what it is, who fasts, who is excused, and what it should change in us.",
+                "notes": [
+                    "<h3>The fourth pillar</h3>",
+                    "<p><strong>Sawm</strong> means to hold back. In the month of Ramadan Muslims do not eat, drink or have marital relations from dawn until sunset, with the intention to worship Allah. The aim is <em>taqwa</em>: to be aware of Allah.</p>",
+                    "<h3>Why Ramadan</h3>",
+                    "<p>In this month the revelation of the Quran began. So it is a month of fasting and of the Quran. It moves through the seasons, because the Islamic year follows the moon.</p>",
+                    "<h3>Who fasts</h3>",
+                    "<p>Every Muslim who is adult, sane, healthy and not travelling.</p>",
+                    "<h3>Who is excused</h3>",
+                    "<ul><li><strong>The sick and travellers:</strong> they may break the fast and make up the days later.</li><li><strong>Menstruating women and women with bleeding after birth:</strong> they do not fast and make up the days.</li><li><strong>Pregnant and breastfeeding women:</strong> they may leave the fast if they fear harm for themselves or the child.</li><li><strong>The very old and people with a lasting illness:</strong> they do not fast. Most scholars say that they feed a poor person for each day.</li></ul>",
+                    "<p>Islam does not want you to harm yourself. If you take medicine or have an illness such as diabetes, speak with a doctor before Ramadan.</p>",
+                    "<h3>More than hunger</h3>",
+                    "<p>The tongue fasts too. The Prophet (peace and blessings be upon him) said that Allah has no need of the hunger of someone who does not give up lies. If someone insults you, say: I am fasting.</p>",
+                    "<h3>What it gives</h3>",
+                    "<ul><li>forgiveness of past sins for those who fast with faith and hope</li><li>strength against bad habits</li><li>compassion for people who are hungry</li><li>a gate in Paradise, called Ar-Rayyan, for those who fast</li></ul>",
+                    "<p>The month ends with Eid al-Fitr, a day of joy. The details are in the Fiqh course in the chapter on Fasting.</p>"
+                ],
+                "key_notes": [
+                    "Sawm is the fourth pillar: fasting in Ramadan from dawn to sunset.",
+                    "Its aim is to be aware of Allah.",
+                    "The sick and travellers may make up the days later.",
+                    "The tongue fasts too: no lies and no insults.",
+                    "Those who are ill speak with a doctor first."
+                ]
+            },
+            "ml": {
+                "desc": "റമദാനിലെ നോമ്പ്: എന്താണത്, ആര് നോമ്പെടുക്കണം, ആർക്ക് ഇളവുണ്ട്, നമ്മിൽ അത് എന്തു മാറ്റം വരുത്തണം.",
+                "notes": [
+                    "<h3>നാലാമത്തെ സ്തംഭം</h3>",
+                    "<p>പിടിച്ചുനിൽക്കുക എന്നാണ് <strong>സൗമ്</strong> എന്നതിന്റെ അർത്ഥം. റമദാൻ മാസത്തിൽ അല്ലാഹുവിനെ ആരാധിക്കുന്നു എന്ന നിയ്യത്തോടെ പ്രഭാതം മുതൽ സൂര്യാസ്തമയം വരെ മുസ്‌ലിംകൾ ഭക്ഷണവും പാനീയവും ദാമ്പത്യബന്ധവും ഒഴിവാക്കുന്നു. <em>തഖ്‌വ</em> ആണ് ലക്ഷ്യം: അല്ലാഹുവിനെക്കുറിച്ചുള്ള ബോധം.</p>",
+                    "<h3>എന്തുകൊണ്ട് റമദാൻ</h3>",
+                    "<p>ഖുർആനിന്റെ അവതരണം ആരംഭിച്ചത് ഈ മാസത്തിലാണ്. അതിനാൽ ഇത് നോമ്പിന്റെയും ഖുർആനിന്റെയും മാസമാണ്. ഇസ്‌ലാമിക വർഷം ചന്ദ്രനെ അടിസ്ഥാനമാക്കിയതിനാൽ റമദാൻ എല്ലാ ഋതുക്കളിലൂടെയും കടന്നുപോകുന്നു.</p>",
+                    "<h3>ആര് നോമ്പെടുക്കണം</h3>",
+                    "<p>പ്രായപൂർത്തിയും ബുദ്ധിയും ആരോഗ്യവുമുള്ള, യാത്രയിലല്ലാത്ത എല്ലാ മുസ്‌ലിമും.</p>",
+                    "<h3>ആർക്ക് ഇളവുണ്ട്</h3>",
+                    "<ul><li><strong>രോഗികൾക്കും യാത്രക്കാർക്കും:</strong> നോമ്പ് ഒഴിവാക്കി പിന്നീട് വീട്ടാം.</li><li><strong>ആർത്തവമുള്ളവരും പ്രസവരക്തമുള്ളവരും:</strong> നോമ്പെടുക്കുന്നില്ല, ആ ദിവസങ്ങൾ പിന്നീട് വീട്ടുന്നു.</li><li><strong>ഗർഭിണികൾക്കും മുലയൂട്ടുന്നവർക്കും:</strong> തങ്ങൾക്കോ കുഞ്ഞിനോ ദോഷം ഭയപ്പെട്ടാൽ നോമ്പ് ഒഴിവാക്കാം.</li><li><strong>തീരെ പ്രായമായവരും മാറാത്ത രോഗമുള്ളവരും:</strong> നോമ്പെടുക്കുന്നില്ല. ഓരോ ദിവസത്തിനും ഒരു ദരിദ്രന് ഭക്ഷണം നൽകണമെന്ന് മിക്ക പണ്ഡിതന്മാരും പറയുന്നു.</li></ul>",
+                    "<p>നിങ്ങൾ സ്വയം ദോഷം വരുത്തണമെന്ന് ഇസ്‌ലാം ആഗ്രഹിക്കുന്നില്ല. മരുന്നു കഴിക്കുന്നവരും പ്രമേഹം പോലുള്ള രോഗമുള്ളവരും റമദാനിനു മുമ്പ് ഡോക്ടറോട് സംസാരിക്കുക.</p>",
+                    "<h3>വിശപ്പിനപ്പുറം</h3>",
+                    "<p>നാവിനും നോമ്പുണ്ട്. കള്ളം ഉപേക്ഷിക്കാത്തയാളുടെ വിശപ്പ് അല്ലാഹുവിന് ആവശ്യമില്ലെന്ന് നബി(സ) പറഞ്ഞു. ആരെങ്കിലും അധിക്ഷേപിച്ചാൽ ഞാൻ നോമ്പുകാരനാണ് എന്നു പറയുക.</p>",
+                    "<h3>അത് നൽകുന്നത്</h3>",
+                    "<ul><li>വിശ്വാസത്തോടെയും പ്രതീക്ഷയോടെയും നോമ്പെടുക്കുന്നവർക്ക് കഴിഞ്ഞ പാപങ്ങളുടെ പൊറുക്കൽ</li><li>ദുശ്ശീലങ്ങൾക്കെതിരെ കരുത്ത്</li><li>വിശക്കുന്നവരോടുള്ള അനുകമ്പ</li><li>നോമ്പുകാർക്കായി സ്വർഗത്തിൽ റയ്യാൻ എന്ന കവാടം</li></ul>",
+                    "<p>സന്തോഷത്തിന്റെ ദിനമായ ഈദുൽ ഫിത്റോടെ മാസം അവസാനിക്കുന്നു. വിശദാംശങ്ങൾ ഫിഖ്ഹ് കോഴ്സിലെ നോമ്പ് എന്ന അധ്യായത്തിലുണ്ട്.</p>"
+                ],
+                "key_notes": [
+                    "നോമ്പ് നാലാമത്തെ സ്തംഭമാണ്: റമദാനിൽ പ്രഭാതം മുതൽ സൂര്യാസ്തമയം വരെ.",
+                    "അല്ലാഹുവിനെക്കുറിച്ചുള്ള ബോധമാണ് ലക്ഷ്യം.",
+                    "രോഗികൾക്കും യാത്രക്കാർക്കും പിന്നീട് വീട്ടാം.",
+                    "നാവിനും നോമ്പുണ്ട്: കള്ളവും അധിക്ഷേപവുമില്ല.",
+                    "രോഗമുള്ളവർ ആദ്യം ഡോക്ടറോട് സംസാരിക്കുക."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Fasting is prescribed", "ml": "നോമ്പ് നിർബന്ധമാക്കി" },
+                    "text": {
+                        "en": "The duty, its aim and the relief for the sick and travellers.",
+                        "ml": "കടമയും അതിന്റെ ലക്ഷ്യവും രോഗികൾക്കും യാത്രക്കാർക്കുമുള്ള ഇളവും."
+                    },
+                    "quran": [
+                        { "at": "2:183", "words": "Fasting is ordained for you" },
+                        { "at": "2:184", "words": "ill, or on a journey" },
+                        { "at": "2:185", "words": "as a guidance unto man" }
+                    ],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "Forgiveness", "ml": "പാപമോചനം" },
+                    "text": {
+                        "en": "For those who fast Ramadan with faith.",
+                        "ml": "വിശ്വാസത്തോടെ റമദാനിൽ നോമ്പെടുക്കുന്നവർക്ക്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/30/118130", "words": "fasts in the month of Ramadan out of sincere faith" }]
+                },
+                {
+                    "title": { "en": "A shield", "ml": "ഒരു പരിച" },
+                    "text": {
+                        "en": "What the fasting person says when insulted.",
+                        "ml": "അധിക്ഷേപിക്കപ്പെട്ടാൽ നോമ്പുകാരൻ പറയേണ്ടത്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/30/118160", "words": "I am fasting" }]
+                },
+                {
+                    "title": { "en": "More than hunger", "ml": "വിശപ്പിനപ്പുറം" },
+                    "text": {
+                        "en": "Without truthfulness hunger is empty.",
+                        "ml": "സത്യസന്ധതയില്ലാതെ വിശപ്പ് ശൂന്യമാണ്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/30/118150", "words": "forged speech" }]
+                },
+                {
+                    "title": { "en": "The gate Ar-Rayyan", "ml": "റയ്യാൻ കവാടം" },
+                    "text": {
+                        "en": "A gate of Paradise for those who fast.",
+                        "ml": "നോമ്പുകാർക്കുള്ള സ്വർഗകവാടം."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/30/118080", "words": "Ar-Raiyan" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What is the aim of fasting according to 2:183?",
+                        "options": ["To lose weight", "To be aware of Allah", "To save money"],
+                        "explanation": "This awareness is called taqwa."
+                    },
+                    "ml": {
+                        "question": "2:183 അനുസരിച്ച് നോമ്പിന്റെ ലക്ഷ്യം എന്ത്?",
+                        "options": ["തൂക്കം കുറയ്ക്കൽ", "അല്ലാഹുവിനെക്കുറിച്ചുള്ള ബോധം", "പണം ലാഭിക്കൽ"],
+                        "explanation": "ഈ ബോധത്തെ തഖ്‌വ എന്നു പറയുന്നു."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "From when until when does the fast last?",
+                        "options": ["From dawn until sunset", "From sunrise until midday", "From evening until morning"],
+                        "explanation": "It begins before the sun rises."
+                    },
+                    "ml": {
+                        "question": "നോമ്പ് എപ്പോൾ മുതൽ എപ്പോൾ വരെ?",
+                        "options": ["പ്രഭാതം മുതൽ സൂര്യാസ്തമയം വരെ", "സൂര്യോദയം മുതൽ ഉച്ച വരെ", "വൈകുന്നേരം മുതൽ രാവിലെ വരെ"],
+                        "explanation": "സൂര്യൻ ഉദിക്കുന്നതിനു മുമ്പേ അത് തുടങ്ങുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What does a traveller do who does not fast in Ramadan?",
+                        "options": ["Nothing", "They fast double on the next day", "They make up the days later"],
+                        "explanation": "The Quran says this in 2:184 and 2:185."
+                    },
+                    "ml": {
+                        "question": "റമദാനിൽ നോമ്പെടുക്കാത്ത യാത്രക്കാരൻ എന്തു ചെയ്യണം?",
+                        "options": ["ഒന്നും വേണ്ട", "അടുത്ത ദിവസം ഇരട്ടി നോമ്പ്", "ആ ദിവസങ്ങൾ പിന്നീട് വീട്ടുക"],
+                        "explanation": "2:184-ലും 2:185-ലും ഖുർആൻ ഇത് പറയുന്നു."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "Someone insults you while you are fasting. What do you say?",
+                        "options": ["An insult back", "Nothing is wrong with lying today", "I am fasting"],
+                        "explanation": "Fasting is a shield."
+                    },
+                    "ml": {
+                        "question": "നോമ്പിലിരിക്കെ ആരെങ്കിലും അധിക്ഷേപിച്ചാൽ എന്തു പറയണം?",
+                        "options": ["തിരിച്ച് അധിക്ഷേപിക്കുക", "ഇന്ന് കള്ളം പറഞ്ഞാലും കുഴപ്പമില്ല", "ഞാൻ നോമ്പുകാരനാണ്"],
+                        "explanation": "നോമ്പ് ഒരു പരിചയാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What should someone with diabetes do before Ramadan?",
+                        "options": ["Speak with a doctor", "Stop all medicine", "Tell no one"],
+                        "explanation": "Those who are ill may leave the fast."
+                    },
+                    "ml": {
+                        "question": "പ്രമേഹമുള്ളയാൾ റമദാനിനു മുമ്പ് എന്തു ചെയ്യണം?",
+                        "options": ["ഡോക്ടറോട് സംസാരിക്കുക", "എല്ലാ മരുന്നും നിർത്തുക", "ആരോടും പറയാതിരിക്കുക"],
+                        "explanation": "രോഗികൾക്ക് നോമ്പ് ഒഴിവാക്കാം."
+                    }
+                }
+            ],
+            "check": [
+                "This is an overview. The sources and the differences between the schools (for example on pregnant women and on feeding the poor) are in the Fiqh course, chapter Fasting."
+            ]
+        },
+        "hajj": {
+            "en": {
+                "desc": "The journey to Makkah once in a lifetime: what it is, who must go, and what it teaches.",
+                "notes": [
+                    "<h3>The fifth pillar</h3>",
+                    "<p><strong>Hajj</strong> is the pilgrimage to the Ka'bah in Makkah and the holy places around it, on fixed days in the month of Dhul-Hijjah. It is a duty once in a lifetime for those who are able. Whoever does more does it voluntarily.</p>",
+                    "<h3>Who is able?</h3>",
+                    "<ul><li>adult, sane and healthy enough for the journey</li><li>with enough money for the journey and for the family at home</li><li>with a safe way</li></ul>",
+                    "<p>Whoever cannot go carries no guilt. No one should go into heavy debt for it or leave their family without support.</p>",
+                    "<h3>A journey in the footsteps of Ibrahim</h3>",
+                    "<p>Ibrahim and his son Isma'il (peace be upon them) raised the walls of the Ka'bah. Allah told Ibrahim to call people to the Hajj. To this day they come from every distant place. The walk between Safa and Marwah recalls Hajar, who looked for water for her child.</p>",
+                    "<h3>The days in short</h3>",
+                    "<ol><li><strong>Ihram:</strong> the pilgrim makes the intention. Men wear two simple cloths.</li><li><strong>Arafah:</strong> on the ninth day all stand there in dua. This is the heart of the Hajj.</li><li><strong>Muzdalifah and Mina:</strong> the night under the sky, the stoning, the sacrifice and the cutting of the hair.</li><li><strong>Tawaf and sa'i:</strong> seven rounds around the Ka'bah and seven walks between Safa and Marwah.</li></ol>",
+                    "<p>We do not worship the Ka'bah. It is the direction and the place. We worship only Allah.</p>",
+                    "<h3>What it teaches</h3>",
+                    "<ul><li><strong>Equality:</strong> rich and poor stand side by side in the same simple clothes.</li><li><strong>Patience:</strong> no quarrel and no bad words.</li><li><strong>A new start:</strong> whoever performs the Hajj properly returns as on the day they were born. An accepted Hajj has no reward but Paradise.</li><li><strong>Remembering the Last Day,</strong> when all people will stand before Allah.</li></ul>",
+                    "<p>The small pilgrimage, the <em>Umrah</em>, is possible all year. The Fiqh course explains both in the chapter on Hajj and Umrah.</p>"
+                ],
+                "key_notes": [
+                    "Hajj is the fifth pillar, a duty once in a lifetime for those who are able.",
+                    "Able means health, money and a safe way.",
+                    "Standing at Arafah is the heart of the Hajj.",
+                    "Rich and poor stand side by side before Allah.",
+                    "An accepted Hajj has no reward but Paradise."
+                ]
+            },
+            "ml": {
+                "desc": "ജീവിതത്തിലൊരിക്കൽ മക്കയിലേക്കുള്ള യാത്ര: എന്താണത്, ആർക്കാണ് കടമ, അത് എന്തു പഠിപ്പിക്കുന്നു.",
+                "notes": [
+                    "<h3>അഞ്ചാമത്തെ സ്തംഭം</h3>",
+                    "<p>ദുൽഹിജ്ജ മാസത്തിലെ നിശ്ചിത ദിവസങ്ങളിൽ മക്കയിലെ കഅ്ബയിലേക്കും ചുറ്റുമുള്ള പുണ്യസ്ഥലങ്ങളിലേക്കുമുള്ള തീർഥാടനമാണ് <strong>ഹജ്ജ്</strong>. കഴിവുള്ളവർക്ക് ജീവിതത്തിൽ ഒരിക്കൽ നിർബന്ധമാണ്. അതിൽ കൂടുതൽ ചെയ്യുന്നത് ഐച്ഛികമാണ്.</p>",
+                    "<h3>ആർക്കാണ് കഴിവുള്ളത്?</h3>",
+                    "<ul><li>പ്രായപൂർത്തിയും ബുദ്ധിയും യാത്രയ്ക്കുള്ള ആരോഗ്യവും</li><li>യാത്രയ്ക്കും വീട്ടിലെ കുടുംബത്തിനും മതിയായ പണം</li><li>സുരക്ഷിതമായ വഴി</li></ul>",
+                    "<p>പോകാൻ കഴിയാത്തയാൾക്ക് കുറ്റമില്ല. അതിനുവേണ്ടി വലിയ കടത്തിൽ പെടുകയോ കുടുംബത്തെ ചെലവിനില്ലാതെ വിടുകയോ ചെയ്യരുത്.</p>",
+                    "<h3>ഇബ്‌റാഹീം നബിയുടെ കാൽപ്പാടുകളിലൂടെ</h3>",
+                    "<p>ഇബ്‌റാഹീം നബിയും(അ) മകൻ ഇസ്മാഈൽ നബിയുമാണ്(അ) കഅ്ബയുടെ ചുമരുകൾ ഉയർത്തിയത്. ജനങ്ങളെ ഹജ്ജിന് വിളിക്കാൻ അല്ലാഹു ഇബ്‌റാഹീം നബിയോട് കൽപിച്ചു. ഇന്നും എല്ലാ വിദൂരദേശങ്ങളിൽ നിന്നും അവർ വരുന്നു. കുഞ്ഞിനു വേണ്ടി വെള്ളം തേടിയ ഹാജറിനെ ഓർമിപ്പിക്കുന്നതാണ് സ്വഫാ മർവ നടത്തം.</p>",
+                    "<h3>ദിവസങ്ങൾ ചുരുക്കത്തിൽ</h3>",
+                    "<ol><li><strong>ഇഹ്റാം:</strong> തീർഥാടകൻ നിയ്യത്ത് ചെയ്യുന്നു. പുരുഷന്മാർ ലളിതമായ രണ്ട് തുണി ധരിക്കുന്നു.</li><li><strong>അറഫ:</strong> ഒമ്പതാം ദിവസം എല്ലാവരും അവിടെ ദുആയിൽ നിൽക്കുന്നു. ഹജ്ജിന്റെ ഹൃദയമാണിത്.</li><li><strong>മുസ്ദലിഫയും മിനയും:</strong> ആകാശത്തിനു കീഴിലെ രാത്രി, കല്ലേറ്, ബലി, മുടി മുറിക്കൽ.</li><li><strong>ത്വവാഫും സഅ്‌യും:</strong> കഅ്ബയ്ക്കു ചുറ്റും ഏഴു പ്രദക്ഷിണവും സ്വഫാ മർവയ്ക്കിടയിൽ ഏഴു നടത്തവും.</li></ol>",
+                    "<p>നാം കഅ്ബയെ ആരാധിക്കുന്നില്ല. അത് ദിശയും സ്ഥലവുമാണ്. അല്ലാഹുവിനെ മാത്രമാണ് ആരാധിക്കുന്നത്.</p>",
+                    "<h3>അത് പഠിപ്പിക്കുന്നത്</h3>",
+                    "<ul><li><strong>സമത്വം:</strong> പണക്കാരനും ദരിദ്രനും ഒരേ ലളിത വസ്ത്രത്തിൽ തോളോടുതോൾ നിൽക്കുന്നു.</li><li><strong>ക്ഷമ:</strong> വഴക്കും ചീത്തവാക്കുമില്ല.</li><li><strong>പുതിയ തുടക്കം:</strong> ശരിയായി ഹജ്ജ് ചെയ്യുന്നയാൾ ജനിച്ച ദിവസത്തെപ്പോലെ മടങ്ങുന്നു. സ്വീകാര്യമായ ഹജ്ജിന് സ്വർഗമല്ലാതെ പ്രതിഫലമില്ല.</li><li><strong>അന്ത്യദിനത്തിന്റെ ഓർമ:</strong> അന്ന് എല്ലാ മനുഷ്യരും അല്ലാഹുവിന്റെ മുന്നിൽ നിൽക്കും.</li></ul>",
+                    "<p>ചെറിയ തീർഥാടനമായ <em>ഉംറ</em> വർഷം മുഴുവൻ ചെയ്യാം. ഫിഖ്ഹ് കോഴ്സിലെ ഹജ്ജും ഉംറയും എന്ന അധ്യായം രണ്ടും വിശദീകരിക്കുന്നു.</p>"
+                ],
+                "key_notes": [
+                    "ഹജ്ജ് അഞ്ചാമത്തെ സ്തംഭമാണ്; കഴിവുള്ളവർക്ക് ജീവിതത്തിൽ ഒരിക്കൽ നിർബന്ധം.",
+                    "ആരോഗ്യവും പണവും സുരക്ഷിതമായ വഴിയുമാണ് കഴിവ്.",
+                    "അറഫയിലെ നിൽപ്പാണ് ഹജ്ജിന്റെ ഹൃദയം.",
+                    "പണക്കാരനും ദരിദ്രനും അല്ലാഹുവിന്റെ മുന്നിൽ ഒരുമിച്ച് നിൽക്കുന്നു.",
+                    "സ്വീകാര്യമായ ഹജ്ജിന് സ്വർഗമല്ലാതെ പ്രതിഫലമില്ല."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "A duty for those who are able", "ml": "കഴിവുള്ളവർക്കുള്ള കടമ" },
+                    "text": {
+                        "en": "The verse of the duty, and the answer that once is enough.",
+                        "ml": "കടമയുടെ വചനവും ഒരിക്കൽ മതിയെന്ന മറുപടിയും."
+                    },
+                    "quran": [{ "at": "3:97", "words": "all people who are able to undertake it" }],
+                    "hadith": [{ "at": "sunnah/muslim/15/333390", "words": "Allah has made Hajj obligatory for you" }]
+                },
+                {
+                    "title": { "en": "The call of Ibrahim", "ml": "ഇബ്‌റാഹീം നബിയുടെ വിളി" },
+                    "text": {
+                        "en": "He raised the House and called people to it.",
+                        "ml": "അദ്ദേഹം ഭവനം ഉയർത്തി, ജനങ്ങളെ അതിലേക്ക് വിളിച്ചു."
+                    },
+                    "quran": [
+                        { "at": "2:127", "words": "raising the foundations of the Temple" },
+                        { "at": "22:27", "words": "from every far-away point" }
+                    ],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "No quarrel", "ml": "വഴക്കില്ല" },
+                    "text": {
+                        "en": "How a pilgrim behaves.",
+                        "ml": "തീർഥാടകന്റെ പെരുമാറ്റം."
+                    },
+                    "quran": [{ "at": "2:197", "words": "quarrelling" }],
+                    "hadith": [
+
+                    ]
+                },
+                {
+                    "title": { "en": "As on the day of birth", "ml": "ജനിച്ച ദിവസത്തെപ്പോലെ" },
+                    "text": {
+                        "en": "The promise for a Hajj without sin.",
+                        "ml": "പാപമില്ലാത്ത ഹജ്ജിനുള്ള വാഗ്ദാനം."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/25/114240", "words": "as if he were born anew" }]
+                },
+                {
+                    "title": { "en": "The reward", "ml": "പ്രതിഫലം" },
+                    "text": {
+                        "en": "For an accepted Hajj there is nothing less than Paradise.",
+                        "ml": "സ്വീകാര്യമായ ഹജ്ജിന് സ്വർഗത്തിൽ കുറഞ്ഞതൊന്നുമില്ല."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/26/116780", "words": "except Paradise" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "How often is Hajj a duty?",
+                        "options": ["Every year", "Every ten years", "Once in a lifetime for those who are able"],
+                        "explanation": "More than that is voluntary."
+                    },
+                    "ml": {
+                        "question": "ഹജ്ജ് എത്ര തവണയാണ് നിർബന്ധം?",
+                        "options": ["എല്ലാ വർഷവും", "പത്തു വർഷത്തിലൊരിക്കൽ", "കഴിവുള്ളവർക്ക് ജീവിതത്തിൽ ഒരിക്കൽ"],
+                        "explanation": "അതിൽ കൂടുതൽ ഐച്ഛികമാണ്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What is the heart of the Hajj?",
+                        "options": ["Buying gifts", "Standing at Arafah", "Visiting Madinah"],
+                        "explanation": "All pilgrims are there on the ninth day."
+                    },
+                    "ml": {
+                        "question": "ഹജ്ജിന്റെ ഹൃദയം എന്ത്?",
+                        "options": ["സമ്മാനങ്ങൾ വാങ്ങൽ", "അറഫയിലെ നിൽപ്പ്", "മദീന സന്ദർശനം"],
+                        "explanation": "ഒമ്പതാം ദിവസം എല്ലാ തീർഥാടകരും അവിടെയാണ്."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Who raised the walls of the Ka'bah according to 2:127?",
+                        "options": ["Ibrahim and Isma'il", "Musa and Harun", "Dawud and Sulayman"],
+                        "explanation": "Then Ibrahim called people to the Hajj."
+                    },
+                    "ml": {
+                        "question": "2:127 അനുസരിച്ച് കഅ്ബയുടെ ചുമരുകൾ ഉയർത്തിയത് ആര്?",
+                        "options": ["ഇബ്‌റാഹീം, ഇസ്മാഈൽ നബിമാർ", "മൂസാ, ഹാറൂൻ നബിമാർ", "ദാവൂദ്, സുലൈമാൻ നബിമാർ"],
+                        "explanation": "പിന്നെ ഇബ്‌റാഹീം നബി ജനങ്ങളെ ഹജ്ജിന് വിളിച്ചു."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Someone has no money for the journey. What is true?",
+                        "options": ["They carry no guilt", "They must borrow money", "They are not a Muslim"],
+                        "explanation": "Hajj is only for those who are able."
+                    },
+                    "ml": {
+                        "question": "ഒരാൾക്ക് യാത്രയ്ക്ക് പണമില്ല. ശരിയേത്?",
+                        "options": ["അയാൾക്ക് കുറ്റമില്ല", "കടം വാങ്ങിയേ തീരൂ", "അയാൾ മുസ്‌ലിമല്ല"],
+                        "explanation": "കഴിവുള്ളവർക്കു മാത്രമാണ് ഹജ്ജ്."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Do Muslims worship the Ka'bah?",
+                        "options": ["Yes, during the Hajj", "No, they worship only Allah", "Yes, but only in prayer"],
+                        "explanation": "The Ka'bah is the direction and the place."
+                    },
+                    "ml": {
+                        "question": "മുസ്‌ലിംകൾ കഅ്ബയെ ആരാധിക്കുന്നുണ്ടോ?",
+                        "options": ["ഹജ്ജിന്റെ സമയത്ത് ഉണ്ട്", "ഇല്ല, അല്ലാഹുവിനെ മാത്രം", "നമസ്കാരത്തിൽ മാത്രം ഉണ്ട്"],
+                        "explanation": "കഅ്ബ ദിശയും സ്ഥലവുമാണ്."
+                    }
+                }
+            ],
+            "check": [
+                "This is an overview. The sources and the differences between the schools are in the Fiqh course, chapter Hajj and Umrah.",
+                "That the walk between Safa and Marwah recalls Hajar is told in a long hadith in al-Bukhari on the prophets. It is not linked here."
+            ]
+        }
+    }
+}
