@@ -1,6 +1,7 @@
 <?php
 namespace App\Repository\Lms;
 
+use App\Enums\LmsLessonState;
 use App\Models\HadithVerse;
 use App\Models\LmsLesson;
 use App\Models\LmsLessonContent;
@@ -81,6 +82,36 @@ class LmsLessonDetailRepository implements LmsLessonDetailInterface
             $lesson->allTranslations()->where('lang', $lang)->update(['status' => true]);
             $lesson->allContents()->where('lang', $lang)->update(['status' => true, 'reviewed_by' => $userId, 'reviewed_at' => now()]);
         });
+    }
+
+    public function publishMany(array $lessonIds, array $languages, int $userId): array
+    {
+        $count = ['published' => 0, 'left_out' => 0];
+
+        DB::transaction(function () use ($lessonIds, $languages, $userId, &$count) {
+            $lessons = LmsLesson::with(['allTranslations', 'allContents'])->whereIn('id', $lessonIds)->get();
+
+            foreach ($lessons as $lesson) {
+                foreach ($languages as $lang) {
+                    if ($lesson->state($lang) !== LmsLessonState::REVIEW) {
+                        continue;
+                    }
+
+                    // The same rule as missingForPublish(), on the loaded texts
+                    $title = $lesson->allTranslations->firstWhere('lang', $lang)?->title;
+                    $notes = $lesson->allContents->firstWhere('lang', $lang)?->notes;
+                    if (! $title || trim(strip_tags((string) $notes)) === '') {
+                        $count['left_out']++;
+                        continue;
+                    }
+
+                    $this->publish($lesson, $lang, $userId);
+                    $count['published']++;
+                }
+            }
+        });
+
+        return $count;
     }
 
     public function unpublish(LmsLesson $lesson, string $lang): void

@@ -15,7 +15,15 @@
 
 @section('content')
     <div class="list-page">
-        <x-cms.list-head title="Lessons" :stats="$stats" />
+        <x-cms.list-head title="Lessons" :stats="$stats">
+            @if ($lessons->isNotEmpty())
+                @can('active lessons')
+                    <x-slot:actions>
+                        <button type="button" class="btn btn-primary" onclick="openPublishMany()">Publish</button>
+                    </x-slot:actions>
+                @endcan
+            @endif
+        </x-cms.list-head>
 
         <x-cms.list :is-empty="$lessons->isEmpty()">
             @if ($lessons->isNotEmpty())
@@ -63,7 +71,7 @@
 
             @foreach ($lessons as $lesson)
                 @php $chapter = $lesson->chapter; @endphp
-                <tr data-row data-search="{{ Str::lower($lesson->allTranslations->concat($chapter->allTranslations)->pluck('title')->push($lesson->slug)->implode(' ')) }}"
+                <tr data-row data-id="{{ $lesson->id }}" data-search="{{ Str::lower($lesson->allTranslations->concat($chapter->allTranslations)->pluck('title')->push($lesson->slug)->implode(' ')) }}"
                     data-course="{{ $chapter->course_id }}" data-chapter="{{ $chapter->id }}" data-online="{{ $lesson->isOnline() ? 1 : 0 }}" @foreach ($languages as $lang) data-{{ $lang }}="{{ $lesson->state($lang)->value }}" @endforeach>
                     <td class="main">
                         <a class="row-title" href="{{ route('cms.lessons.manage', $lesson) }}">{{ $lesson->displayTitle() }}</a>
@@ -80,4 +88,33 @@
             @endforeach
         </x-cms.list>
     </div>
+
+    @can('active lessons')
+        <div class="modal fade" id="publishModal" tabindex="-1" aria-labelledby="publishHeading" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header border-0 pb-0 pt-4 px-4">
+                        <h4 class="modal-title fw-bold text-dark" id="publishHeading">Publish lessons</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <p class="text-muted mb-2">The languages to review of the <strong data-publish-total>0</strong> lessons that the filters show.</p>
+                        @foreach ($languages as $lang)
+                            <div class="form-check py-2 border-top">
+                                <input class="form-check-input" type="checkbox" id="publish_{{ $lang }}" value="{{ $lang }}" data-publish-lang>
+                                <label class="form-check-label d-flex justify-content-between gap-3" for="publish_{{ $lang }}">
+                                    <span class="fw-semibold text-dark">{{ config("app.languages.{$lang}") }}</span>
+                                    <span class="text-muted small"><span data-publish-count="{{ $lang }}">0</span> to review</span>
+                                </label>
+                            </div>
+                        @endforeach
+                        <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-primary" data-publish="{{ route('cms.lessons.publish') }}" onclick="publishMany(this)">Publish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endcan
 @endsection

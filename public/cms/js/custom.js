@@ -248,18 +248,8 @@ function sortData(url, token) {
  */
 function filterRows(page = 1) {
     followFilters();
-    const filters = $("[data-filter]")
-        .map((_, el) => ({ name: el.dataset.filter, value: el.value.toLowerCase().trim() }))
-        .get()
-        .filter((filter) => filter.value !== "");
-
     const rows = $("tr[data-row]");
-    const matches = rows.filter(function () {
-        return filters.every(({ name, value }) => {
-            const own = this.dataset[name] || "";
-            return name === "search" ? own.includes(value) : own === value;
-        });
-    });
+    const matches = matchingRows();
 
     const perPage = Number($("[data-per-page]").val()) || 10;
     const pages = Math.ceil(matches.length / perPage);
@@ -272,6 +262,21 @@ function filterRows(page = 1) {
     countRows(rows);
     drawPager(page, pages, first, perPage, matches.length);
     rememberFilters(page);
+}
+
+// All rows that match the filters, on every page.
+function matchingRows() {
+    const filters = $("[data-filter]")
+        .map((_, el) => ({ name: el.dataset.filter, value: el.value.toLowerCase().trim() }))
+        .get()
+        .filter((filter) => filter.value !== "");
+
+    return $("tr[data-row]").filter(function () {
+        return filters.every(({ name, value }) => {
+            const own = this.dataset[name] || "";
+            return name === "search" ? own.includes(value) : own === value;
+        });
+    });
 }
 
 // A filter with data-follows="course" hides the options of other courses, and lets go of a choice that is hidden now.
@@ -434,6 +439,50 @@ async function runImport(button) {
                 setTimeout(next, 3000);
                 return;
             }
+            button.disabled = false;
+            button.textContent = text;
+        });
+}
+
+/**
+ * Publish lessons (lesson list): the window counts, per language, the matching rows whose data-{lang} is "review".
+ * The rows need data-id; publishMany() sends their ids and the ticked languages.
+ */
+function openPublishMany() {
+    const rows = matchingRows();
+    $("[data-publish-total]").text(rows.length.toLocaleString("en-US"));
+    $("[data-publish-lang]").each((_, box) => {
+        const count = rows.filter((_, row) => row.dataset[box.value] === "review").length;
+        $(`[data-publish-count=${box.value}]`).text(count.toLocaleString("en-US"));
+        box.checked = false;
+        box.disabled = count === 0;
+    });
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("publishModal")).show();
+}
+
+function publishMany(button) {
+    const languages = $("[data-publish-lang]:checked").map((_, box) => box.value).get();
+    if (!languages.length) return toastr.warning("Please choose at least one language.");
+
+    const text = button.textContent;
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Publishing...';
+
+    $.ajax({
+        url: button.dataset.publish,
+        method: "PATCH",
+        data: {
+            lesson_ids: matchingRows().map((_, row) => row.dataset.id).get(),
+            languages,
+            _token: $('meta[name="csrf-token"]').attr("content"),
+        },
+    })
+        .done((response) => {
+            toastr.success(response.message);
+            setTimeout(() => location.reload(), 1000);
+        })
+        .fail((xhr) => {
+            toastr.error(ajaxError(xhr, "The lessons could not be published."));
             button.disabled = false;
             button.textContent = text;
         });

@@ -130,6 +130,7 @@ Route::prefix('cms')->name('cms.')->middleware(['auth', 'not.customer'])->group(
     // Lessons
     Route::patch('lessons/status/{lesson}', [LmsLessonController::class, 'status'])->name('lessons.status');
     Route::post('lessons/sort', [LmsLessonController::class, 'sort'])->name('lessons.sort');
+    Route::patch('lessons/publish', [LmsLessonController::class, 'publishMany'])->name('lessons.publish');
     Route::resource('lessons', LmsLessonController::class)->only('index', 'store', 'update', 'destroy');
 
     // Lesson editor

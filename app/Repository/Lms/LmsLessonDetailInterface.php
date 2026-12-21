@@ -21,6 +21,13 @@ interface LmsLessonDetailInterface
 
     public function publish(LmsLesson $lesson, string $lang, int $userId): void;
 
+    /**
+     * Publishes the given languages of the lessons where they are to review and have a title and notes.
+     *
+     * @return array{published:int, left_out:int}
+     */
+    public function publishMany(array $lessonIds, array $languages, int $userId): array;
+
     public function unpublish(LmsLesson $lesson, string $lang): void;
 
     // References
