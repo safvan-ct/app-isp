@@ -1,9 +1,11 @@
 <?php
 namespace App\Http\Controllers\Cms;
 
+use App\Enums\ImportType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LmsCourse\ImportRequest;
 use App\Http\Requests\LmsCourse\StoreRequest;
+use App\Models\ImportLog;
 use App\Models\LmsCourse;
 use App\Repository\Lms\LmsCourseInterface;
 use App\Services\Lms\LmsLessonFiles;
@@ -42,8 +44,13 @@ class LmsCourseController extends Controller implements HasMiddleware
         $courses = $this->courseRepository->getList();
 
         $files   = $this->lessonFiles->summary();
+        // A lesson import is logged under the English title of its course
+        $lastImports = ImportLog::where('type', ImportType::LESSONS)
+            ->selectRaw('title, max(started_at) as last')
+            ->groupBy('title')
+            ->pluck('last', 'title');
 
-        return view('cms.lms.index', compact('types', 'courses', 'files'));
+        return view('cms.lms.index', compact('types', 'courses', 'files', 'lastImports'));
     }
 
     /** The outline: chapters and lessons of one course */

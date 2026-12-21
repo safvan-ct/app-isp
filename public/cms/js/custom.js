@@ -240,11 +240,14 @@ function sortData(url, token) {
  *
  * <input data-filter="search"> looks inside data-search of each <tr data-row>;
  * <select data-filter="source"> compares with data-source, and so on for any other name.
- * <button data-set-filter="import" data-value="done"> sets such a filter.
+ * <button data-set-filter="import" data-value="done"> sets such a filter and clears the others, except those marked
+ * data-scope: they also limit the numbers marked data-count above the list, see countRows().
+ * <select data-filter="chapter" data-follows="course"> offers only the options whose data-course is the chosen course.
  * The rows per page come from <select data-per-page>; the pages are drawn in [data-pager].
  * The choice is remembered until the browser tab is closed, see rememberFilters().
  */
 function filterRows(page = 1) {
+    followFilters();
     const filters = $("[data-filter]")
         .map((_, el) => ({ name: el.dataset.filter, value: el.value.toLowerCase().trim() }))
         .get()
@@ -266,8 +269,38 @@ function filterRows(page = 1) {
     matches.slice(first, first + perPage).removeClass("d-none");
 
     $("[data-no-match]").toggleClass("d-none", matches.length > 0);
+    countRows(rows);
     drawPager(page, pages, first, perPage, matches.length);
     rememberFilters(page);
+}
+
+// A filter with data-follows="course" hides the options of other courses, and lets go of a choice that is hidden now.
+function followFilters() {
+    $("[data-filter][data-follows]").each((_, select) => {
+        const name = select.dataset.follows;
+        const chosen = $(`[data-filter=${name}]`).val() || "";
+        for (const option of select.options) {
+            if (option.value !== "") option.hidden = chosen !== "" && option.dataset[name] !== chosen;
+        }
+        if (select.selectedOptions[0]?.hidden) $(select).val("");
+    });
+}
+
+// The numbers marked data-count: rows that match the data-scope filters, and that have data-name="value" if given.
+function countRows(rows) {
+    const scope = $("[data-filter][data-scope]")
+        .map((_, el) => ({ name: el.dataset.filter, value: el.value }))
+        .get()
+        .filter((filter) => filter.value !== "");
+    const scoped = rows.filter(function () {
+        return scope.every(({ name, value }) => (this.dataset[name] || "") === value);
+    });
+
+    $("[data-count]").each((_, el) => {
+        const [name, value] = el.dataset.count.split("=");
+        const count = name ? scoped.filter((_, row) => (row.dataset[name] || "") === value).length : scoped.length;
+        el.textContent = count.toLocaleString("en-US");
+    });
 }
 
 // Each list has its own memory, and so has each collection on the books screen.
@@ -337,7 +370,7 @@ function clearRowFilters() {
 $(() => $("tr[data-row]").length && filterRows(restoreFilters()));
 $(document).on("input change", "[data-filter], [data-per-page]", () => filterRows());
 $(document).on("click", "[data-set-filter]", function () {
-    $("[data-filter]").val("");
+    $("[data-filter]:not([data-scope])").val("");
     $(`[data-filter=${this.dataset.setFilter}]`).val(this.dataset.value);
     filterRows();
 });
@@ -404,6 +437,38 @@ async function runImport(button) {
             button.disabled = false;
             button.textContent = text;
         });
+}
+
+/**
+ * "Import all" in a window of import buttons: runs each data-import button of the window, one after the other,
+ * then opens data-after. A failed course does not stop the others; its log tells what went wrong.
+ */
+async function importAll(button) {
+    const buttons = [...button.closest(".modal").querySelectorAll("[data-import]")];
+    if (!(await ask({ title: "Import all?", text: `All ${buttons.length} courses are imported one after the other. This can take some minutes.`, button: "Import" }))) return;
+
+    const all = [button, ...buttons];
+    all.forEach((el) => (el.disabled = true));
+    let failed = 0;
+
+    for (const [i, el] of buttons.entries()) {
+        button.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> ${i + 1} of ${buttons.length}`;
+        el.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+        try {
+            await $.post(el.dataset.import, {
+                ...JSON.parse(el.dataset.choice || "{}"),
+                _token: $('meta[name="csrf-token"]').attr("content"),
+            });
+            el.textContent = "Done";
+        } catch (xhr) {
+            failed++;
+            el.textContent = "See log";
+        }
+    }
+
+    if (failed) toastr.warning(`${failed} of ${buttons.length} imports need attention.`);
+    else toastr.success("All courses imported.");
+    setTimeout(() => (location.href = button.dataset.after), 1500);
 }
 
 /**

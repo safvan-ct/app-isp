@@ -122,11 +122,20 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body p-4">
+                        <div class="d-flex align-items-center justify-content-between gap-3 pb-3">
+                            <span class="text-muted small">All courses, one after the other</span>
+                            <button type="button" class="btn btn-sm btn-outline-primary text-nowrap" data-after="{{ route('cms.import-logs.index') }}"
+                                onclick="importAll(this)">Import all</button>
+                        </div>
                         @foreach ($files as $file)
-                            <div class="d-flex align-items-center justify-content-between gap-3 py-2 {{ $loop->first ? '' : 'border-top' }}">
+                            @php $last = $lastImports[$file['title']] ?? null; @endphp
+                            <div class="d-flex align-items-center justify-content-between gap-3 py-2 border-top">
                                 <span>
                                     <strong class="d-block text-dark">{{ $file['title'] }}</strong>
-                                    <span class="text-muted small">{{ $file['written'] }} of {{ $file['total'] }} lessons written</span>
+                                    <span class="d-block text-muted small">{{ $file['written'] }} of {{ $file['total'] }} lessons written</span>
+                                    <span class="d-block text-muted small">
+                                        {{ $last ? 'Last imported ' . \Illuminate\Support\Carbon::parse($last)->format('d M Y, H:i') . ' UTC' : 'Never imported' }}
+                                    </span>
                                 </span>
                                 <button type="button" class="btn btn-sm btn-primary text-nowrap" data-import="{{ route('cms.courses.import') }}"
                                     data-choice="{{ json_encode(['course' => $file['slug']]) }}" data-after="{{ route('cms.import-logs.index') }}"

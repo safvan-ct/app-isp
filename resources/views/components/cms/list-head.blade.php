@@ -5,6 +5,8 @@
 
     stats: [[label, number, what a click does (optional)]]. A click is ['filter' => [name, value]] for a list that is
     fully on the page (see filterRows() in custom.js), or ['url' => ...]. "visible" marks the number that follows the switches.
+    "count" makes the number follow the filters marked data-scope: '' counts the rows, 'name=value' the rows whose
+    data-name is value (see countRows() in custom.js).
 --}}
 @props(['title', 'stats' => [], 'path' => []])
 
@@ -116,6 +118,9 @@
             [$label, $number] = $stat;
             $click = $stat[2] ?? [];
             $marker = !empty($click['visible']) ? 'data-visible-count' : '';
+            if (array_key_exists('count', $click)) {
+                $marker = 'data-count="' . e($click['count']) . '"';
+            }
         @endphp
         @if (isset($click['filter']))
             <button type="button" data-set-filter="{{ $click['filter'][0] }}" data-value="{{ $click['filter'][1] }}"><strong {{ $marker }}>{{ number_format($number) }}</strong> {{ $label }}</button>
