@@ -154,7 +154,8 @@
                 { "slug": "funeral-prayer", "title": { "en": "The Funeral Prayer", "ml": "മയ്യിത്ത് നമസ്കാരം", "hi": "जनाज़े की नमाज़" } },
                 { "slug": "burial", "title": { "en": "Burial", "ml": "മറമാടൽ", "hi": "दफ़न" } },
                 { "slug": "visiting-graves", "title": { "en": "Visiting Graves", "ml": "ഖബർ സിയാറത്ത്", "hi": "क़ब्रों की ज़ियारत" } },
-                { "slug": "mourning-and-debts", "title": { "en": "Mourning and Debts", "ml": "ദുഃഖാചരണവും കടങ്ങളും", "hi": "शोक और क़र्ज़" } }
+                { "slug": "mourning-and-debts", "title": { "en": "Mourning and Debts", "ml": "ദുഃഖാചരണവും കടങ്ങളും", "hi": "शोक और क़र्ज़" } },
+                { "slug": "days-after-death", "title": { "en": "Days after Death", "ml": "മരണാനന്തര ദിനങ്ങൾ", "hi": "मृत्यु के बाद के दिन" } }
             ]
         },
         {

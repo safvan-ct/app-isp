@@ -19,6 +19,8 @@ use Throwable;
  * Brings the lesson files of one course into the database, as texts that visitors do not see until staff publish them.
  *
  * Importing again only changes texts that nobody edited or published. Titles, order and switches belong to staff.
+ * With "replace", a published or reviewed lesson that nobody on staff edited is replaced too when its file changed,
+ * and goes back to review.
  */
 class LmsLessonImportService
 {
@@ -30,7 +32,7 @@ class LmsLessonImportService
     ) {}
 
     /** @return array{status:bool, message:string, warnings:string[], new_count:int, updated_count:int, skipped_count:int, log_id:int} */
-    public function import(string $slug): array
+    public function import(string $slug, bool $replace = false): array
     {
         set_time_limit(0);
 
@@ -40,12 +42,12 @@ class LmsLessonImportService
             ImportType::LESSONS,
             ImportSource::FILES,
             $course['title']['en'],
-            fn(ImportLog $log) => $this->importCourse($slug, $course, $log),
+            fn(ImportLog $log) => $this->importCourse($slug, $course, $log, $replace),
             ['total_parts' => count($course['chapters'])]
         );
     }
 
-    private function importCourse(string $slug, array $file, ImportLog $log): array
+    private function importCourse(string $slug, array $file, ImportLog $log, bool $replace = false): array
     {
         if ($problems = $this->checker->courseProblems($file)) {
             return ['status' => false, 'message' => 'The outline of this course has errors.', 'warnings' => $problems];
@@ -78,7 +80,7 @@ class LmsLessonImportService
                         continue;
                     }
 
-                    $counts[DB::transaction(fn() => $this->saveLesson($lesson, $text))]++;
+                    $counts[DB::transaction(fn() => $this->saveLesson($lesson, $text, $replace))]++;
 
                     foreach ($text['check'] ?? [] as $note) {
                         $warnings[] = "Lesson \"{$outline['title']['en']}\": Please check: {$note}";
@@ -167,9 +169,15 @@ class LmsLessonImportService
     // Lesson
     // ==========================================
     /** @return string new, updated or skipped */
-    private function saveLesson(LmsLesson $lesson, array $file): string
+    private function saveLesson(LmsLesson $lesson, array $file, bool $replace = false): string
     {
-        $contents  = $lesson->allContents()->get()->keyBy('lang');
+        $contents = $lesson->allContents()->get()->keyBy('lang');
+
+        if ($replace && $this->isReplaceable($contents, $file)) {
+            $this->backToReview($lesson);
+            $contents = $lesson->allContents()->get()->keyBy('lang');
+        }
+
         $isDraft   = fn(LmsLessonContent $content) => $content->origin === LmsLessonContent::ORIGIN_CLAUDE && ! $content->reviewed_at && ! $content->status;
         $hasShared = $lesson->allReferences()->exists() || $lesson->allQuestions()->exists();
         $changed   = false;
@@ -206,6 +214,33 @@ class LmsLessonImportService
             $contents->isEmpty()   => 'new',
             default                => 'updated',
         };
+    }
+
+    /**
+     * A lesson that only this import ever wrote, in languages that the file still has, and whose file text changed.
+     *
+     * @param  \Illuminate\Support\Collection<string, LmsLessonContent>  $contents
+     */
+    private function isReplaceable($contents, array $file): bool
+    {
+        $languages = LmsLessonFiles::languages($file);
+
+        if ($contents->isEmpty()
+            || $contents->contains(fn(LmsLessonContent $content) => $content->origin !== LmsLessonContent::ORIGIN_CLAUDE)
+            || $contents->keys()->diff($languages)->isNotEmpty()) {
+            return false;
+        }
+
+        return collect($languages)->contains(fn(string $lang) => ! $contents->has($lang)
+            || $contents[$lang]->notes !== CleanHtml::clean(LmsLessonFiles::text($file[$lang]['notes']))
+            || array_column($contents[$lang]->key_notes ?? [], 'title') !== $file[$lang]['key_notes']);
+    }
+
+    /** Offline and not reviewed: the texts are drafts again, and the import replaces them with references and quiz */
+    private function backToReview(LmsLesson $lesson): void
+    {
+        $lesson->allTranslations()->update(['status' => false]);
+        $lesson->allContents()->update(['status' => false, 'reviewed_by' => null, 'reviewed_at' => null]);
     }
 
     /**

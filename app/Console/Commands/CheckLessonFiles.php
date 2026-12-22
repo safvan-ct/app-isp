@@ -20,10 +20,12 @@ class CheckLessonFiles extends Command
             $course  = $files->course($slug);
             $written = 0;
             $missing = array_fill_keys(config('app.lesson_languages'), 0);
-            $report  = fn(string $place, array $problems) => array_walk($problems, function ($problem) use ($place, &$found) {
-                $this->error("{$place}: {$problem}");
-                $found++;
-            });
+            $report  = function (string $place, array $problems) use (&$found) {
+                foreach ($problems as $problem) {
+                    $this->error("{$place}: {$problem}");
+                    $found++;
+                }
+            };
 
             $report($slug, $checker->courseProblems($course));
 

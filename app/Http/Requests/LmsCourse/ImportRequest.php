@@ -14,6 +14,9 @@ class ImportRequest extends FormRequest
 
     public function rules(LmsLessonFiles $files): array
     {
-        return ['course' => ['required', 'string', Rule::in($files->courses())]];
+        return [
+            'course'  => ['required', 'string', Rule::in($files->courses())],
+            'replace' => ['sometimes', 'boolean'],
+        ];
     }
 }

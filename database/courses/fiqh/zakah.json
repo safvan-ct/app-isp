@@ -2,908 +2,825 @@
     "lessons": {
         "meaning-of-zakah": {
             "en": {
-                "desc": "What zakah is, why it is a pillar of Islam, and what it does for the giver and for society.",
+                "desc": "What zakah is, what it does, and the warning for those who hold it back.",
                 "notes": [
                     "<h3>The word</h3>",
-                    "<p><strong>Zakah</strong> means purity and growth. In Islam it is a fixed part of certain kinds of wealth, which its owner hands over to people who have a right to it.</p>",
-                    "<h3>A pillar of Islam</h3>",
-                    "<p>Zakah is the third of the five pillars. It became a duty in the second year after the Hijrah. The Quran often names it together with prayer: one is the worship of the body, the other is worship through wealth. All Muslims agree that it is a duty of everyone who meets its conditions.</p>",
-                    "<h3>Not a favour, but a right</h3>",
-                    "<p>The Quran speaks of a known share in the wealth of the believers for those who ask and those who are in need. Whoever pays zakah does not do the poor a favour. They give them what belongs to them.</p>",
-                    "<h3>What it does</h3>",
-                    "<ul><li>It cleans the heart from greed and the wealth from the share of others.</li><li>It takes from those who have enough and gives to those who do not.</li><li>It is thanks to Allah, who gave the wealth.</li></ul>",
-                    "<h3>Zakah and charity</h3>",
-                    "<ul><li><strong>Zakah</strong> is a duty. Its amount, its time and its recipients are fixed.</li><li><strong>Voluntary charity</strong> (sadaqah) is free. You may give it at any time and in any amount.</li></ul>",
+                    "<p>Zakah means to purify and to grow. Allah told the Prophet (peace and blessings be upon him) to take from their wealth a charity to purify them and make them grow (Quran 9:103).</p>",
+                    "<h3>From the rich to the poor</h3>",
+                    "<p>When he sent Mu'adh to Yemen he said: teach them that Allah has made a charity a duty on them, taken from their rich and given to their poor (al-Bukhari 1395). In the wealth of the believers there is a known share for the one who asks and the one who is deprived (Quran 70:24).</p>",
                     "<h3>A serious warning</h3>",
-                    "<p>The Quran and the hadiths warn strongly those who pile up wealth and do not pay its zakah. On the Day of Judgement this very wealth becomes their punishment. The companion Ibn Umar explained that wealth whose zakah has been paid does not fall under this warning.</p>",
+                    "<ul><li>Those who hoard gold and silver and do not spend it in the way of Allah: give them news of a painful punishment (Quran 9:34).</li><li>Whoever does not pay the zakah of his wealth, it will come to him on the Day of Resurrection as a bald snake (al-Bukhari 1403).</li><li>Ibn Umar said that wealth on which zakah is paid is not the hoard the verse speaks of (al-Bukhari 1404).</li></ul>",
                     "<h3>It needs an intention</h3>",
-                    "<p>Zakah is worship. So you intend in your heart, when you give it or set it aside, that this is your zakah. It should be paid as soon as it is due.</p>"
+                    "<p>Deeds are by intentions (al-Bukhari 1). Scholars have said that zakah is paid with the intention that it is zakah.</p>"
                 ],
                 "key_notes": [
-                    "Zakah means purity and growth.",
-                    "It is the third pillar of Islam.",
-                    "It is a right of the poor and not a favour.",
-                    "Zakah is fixed, voluntary charity is free.",
-                    "Zakah needs an intention and is paid without delay."
+                    "Zakah purifies the giver and makes the wealth grow.",
+                    "It is taken from the rich and given to the poor.",
+                    "It is a known share, not a favour.",
+                    "Holding it back brings a severe punishment.",
+                    "Wealth on which zakah is paid is not a hoard."
                 ]
             },
             "ml": {
-                "desc": "എന്താണ് സകാത്ത്, അത് ഇസ്‌ലാമിന്റെ സ്തംഭമായത് എന്തുകൊണ്ട്, നൽകുന്നയാൾക്കും സമൂഹത്തിനും അതുകൊണ്ടുള്ള ഗുണം എന്ത്.",
+                "desc": "സകാത്ത് എന്താണ്, അത് എന്തു ചെയ്യുന്നു, അത് തടഞ്ഞുവെക്കുന്നവർക്കുള്ള താക്കീത്.",
                 "notes": [
-                    "<h3>വാക്കിന്റെ അർത്ഥം</h3>",
-                    "<p>ശുദ്ധി, വളർച്ച എന്നാണ് <strong>സകാത്ത്</strong> എന്ന വാക്കിന്റെ അർത്ഥം. ചില ഇനം സമ്പത്തിൽ നിന്ന് അതിന്റെ ഉടമ, അവകാശികൾക്ക് കൈമാറുന്ന നിശ്ചിത വിഹിതമാണ് ഇസ്‌ലാമിൽ സകാത്ത്.</p>",
-                    "<h3>ഇസ്‌ലാമിന്റെ സ്തംഭം</h3>",
-                    "<p>അഞ്ച് ഇസ്‌ലാം കാര്യങ്ങളിൽ മൂന്നാമത്തേതാണ് സകാത്ത്. ഹിജ്റയുടെ രണ്ടാം വർഷമാണ് അത് നിർബന്ധമായത്. ഖുർആൻ പലപ്പോഴും നമസ്കാരത്തോടൊപ്പമാണ് അത് പറയുന്നത്: ഒന്ന് ശരീരം കൊണ്ടുള്ള ആരാധന, മറ്റേത് സമ്പത്ത് കൊണ്ടുള്ള ആരാധന. ശർത്തുകൾ ഒത്ത എല്ലാവർക്കും അത് നിർബന്ധമാണെന്നതിൽ മുസ്‌ലിംകൾ ഏകാഭിപ്രായക്കാരാണ്.</p>",
-                    "<h3>ഔദാര്യമല്ല, അവകാശമാണ്</h3>",
-                    "<p>വിശ്വാസികളുടെ സമ്പത്തിൽ ചോദിക്കുന്നവർക്കും ആവശ്യക്കാർക്കും അറിയപ്പെട്ട ഒരു വിഹിതമുണ്ടെന്ന് ഖുർആൻ പറയുന്നു. സകാത്ത് നൽകുന്നയാൾ ദരിദ്രരോട് ഔദാര്യം കാണിക്കുകയല്ല; അവർക്ക് അവകാശപ്പെട്ടത് കൊടുക്കുകയാണ്.</p>",
-                    "<h3>അതുകൊണ്ടുള്ള ഗുണം</h3>",
-                    "<ul><li>ഹൃദയത്തെ അത്യാഗ്രഹത്തിൽ നിന്നും, സമ്പത്തിനെ മറ്റുള്ളവരുടെ അവകാശത്തിൽ നിന്നും അത് ശുദ്ധീകരിക്കുന്നു.</li><li>വേണ്ടത്ര ഉള്ളവരിൽ നിന്ന് എടുത്ത് ഇല്ലാത്തവർക്ക് അത് നൽകുന്നു.</li><li>സമ്പത്ത് നൽകിയ അല്ലാഹുവിനുള്ള നന്ദിയാണത്.</li></ul>",
-                    "<h3>സകാത്തും സദഖയും</h3>",
-                    "<ul><li><strong>സകാത്ത്</strong> നിർബന്ധമാണ്. അതിന്റെ അളവും സമയവും അവകാശികളും നിശ്ചിതമാണ്.</li><li><strong>ഐച്ഛിക ദാനം</strong> (സദഖ) ഇഷ്ടാനുസരണമാണ്. ഏതു സമയത്തും എത്രയും നൽകാം.</li></ul>",
+                    "<h3>വാക്ക്</h3>",
+                    "<p>സകാത്ത് എന്നാൽ ശുദ്ധീകരിക്കലും വളരലുമാണ്. അവരെ ശുദ്ധീകരിക്കാനും വളർത്താനും അവരുടെ സമ്പത്തിൽ നിന്ന് ഒരു ദാനം വാങ്ങാൻ അല്ലാഹു നബി(സ)യോട് പറഞ്ഞു (ഖുർആൻ 9:103).</p>",
+                    "<h3>ധനികരിൽ നിന്ന് ദരിദ്രരിലേക്ക്</h3>",
+                    "<p>മുആദി(റ)നെ യമനിലേക്ക് അയച്ചപ്പോൾ അവിടുന്ന് പറഞ്ഞു: അവരിലെ ധനികരിൽ നിന്ന് വാങ്ങി അവരിലെ ദരിദ്രർക്ക് നൽകുന്ന ഒരു ദാനം അല്ലാഹു അവർക്ക് കടമയാക്കിയിട്ടുണ്ടെന്ന് പഠിപ്പിക്കുക (ബുഖാരി 1395). വിശ്വാസികളുടെ സമ്പത്തിൽ ചോദിക്കുന്നവനും വഞ്ചിതനും ഒരു നിശ്ചിത അവകാശമുണ്ട് (ഖുർആൻ 70:24).</p>",
                     "<h3>ഗൗരവമുള്ള താക്കീത്</h3>",
-                    "<p>സമ്പത്ത് കൂട്ടിവെച്ച് അതിന്റെ സകാത്ത് നൽകാത്തവരെ ഖുർആനും ഹദീസുകളും ശക്തമായി താക്കീത് ചെയ്യുന്നു. അന്ത്യനാളിൽ ആ സമ്പത്തു തന്നെ അവർക്ക് ശിക്ഷയാകും. സകാത്ത് നൽകിയ സമ്പത്ത് ഈ താക്കീതിൽ പെടില്ലെന്ന് സ്വഹാബിയായ ഇബ്‌നു ഉമർ(റ) വിശദീകരിച്ചു.</p>",
-                    "<h3>നിയ്യത്ത് വേണം</h3>",
-                    "<p>സകാത്ത് ആരാധനയാണ്. അതിനാൽ നൽകുമ്പോഴോ മാറ്റിവെക്കുമ്പോഴോ ഇത് എന്റെ സകാത്താണ് എന്ന് ഹൃദയത്തിൽ ഉദ്ദേശിക്കണം. നിർബന്ധമായാൽ വൈകാതെ നൽകണം.</p>"
+                    "<ul><li>സ്വർണവും വെള്ളിയും നിക്ഷേപിച്ചുവെച്ച് അല്ലാഹുവിന്റെ മാർഗത്തിൽ ചെലവഴിക്കാത്തവർക്ക് വേദനയേറിയ ശിക്ഷയെക്കുറിച്ച് സന്തോഷവാർത്ത അറിയിക്കുക (ഖുർആൻ 9:34).</li><li>തന്റെ സമ്പത്തിന്റെ സകാത്ത് നൽകാത്തവന് ഖിയാമത്ത് നാളിൽ അത് ഒരു കഷണ്ടിയുള്ള സർപ്പമായി വരും (ബുഖാരി 1403).</li><li>സകാത്ത് നൽകിയ സമ്പത്ത് ആയത്തിൽ പറഞ്ഞ നിക്ഷേപമല്ലെന്ന് ഇബ്‌നു ഉമർ(റ) പറഞ്ഞു (ബുഖാരി 1404).</li></ul>",
+                    "<h3>അതിന് നിയ്യത്ത് വേണം</h3>",
+                    "<p>കർമങ്ങൾ നിയ്യത്തുകൾ കൊണ്ടാണ് (ബുഖാരി 1). സകാത്ത് എന്ന നിയ്യത്തോടെയാണ് അത് നൽകേണ്ടതെന്ന് പണ്ഡിതന്മാർ പറഞ്ഞിട്ടുണ്ട്.</p>"
                 ],
                 "key_notes": [
-                    "ശുദ്ധി, വളർച്ച എന്നാണ് സകാത്തിന്റെ അർത്ഥം.",
-                    "ഇസ്‌ലാമിന്റെ മൂന്നാമത്തെ സ്തംഭമാണത്.",
-                    "അത് ദരിദ്രരുടെ അവകാശമാണ്, ഔദാര്യമല്ല.",
-                    "സകാത്ത് നിശ്ചിതമാണ്; ഐച്ഛിക ദാനം ഇഷ്ടാനുസരണവും.",
-                    "സകാത്തിന് നിയ്യത്ത് വേണം; വൈകാതെ നൽകണം."
+                    "സകാത്ത് നൽകുന്നവനെ ശുദ്ധീകരിക്കുകയും സമ്പത്ത് വളർത്തുകയും ചെയ്യുന്നു.",
+                    "അത് ധനികരിൽ നിന്ന് വാങ്ങി ദരിദ്രർക്ക് നൽകുന്നു.",
+                    "അത് ഒരു നിശ്ചിത അവകാശമാണ്, ഔദാര്യമല്ല.",
+                    "അത് തടഞ്ഞുവെക്കുന്നത് കഠിന ശിക്ഷ വരുത്തും.",
+                    "സകാത്ത് നൽകിയ സമ്പത്ത് നിക്ഷേപമല്ല."
                 ]
             },
             "references": [
                 {
-                    "title": { "en": "It cleans and makes grow", "ml": "ശുദ്ധീകരിക്കുന്നു, വളർത്തുന്നു" },
+                    "title": { "en": "It purifies and makes grow", "ml": "അത് ശുദ്ധീകരിക്കുകയും വളർത്തുകയും ചെയ്യുന്നു" },
                     "text": {
-                        "en": "The verse from which the meaning of the word becomes clear.",
-                        "ml": "വാക്കിന്റെ അർത്ഥം വ്യക്തമാക്കുന്ന ആയത്ത്."
+                        "en": "Taking a charity from their wealth.",
+                        "ml": "അവരുടെ സമ്പത്തിൽ നിന്ന് ഒരു ദാനം വാങ്ങൽ."
                     },
                     "quran": [{ "at": "9:103", "words": "cause them to grow in purity" }]
                 },
                 {
                     "title": { "en": "From the rich to the poor", "ml": "ധനികരിൽ നിന്ന് ദരിദ്രരിലേക്ക്" },
                     "text": {
-                        "en": "What the Prophet (peace and blessings be upon him) told Muadh when he sent him to Yemen.",
-                        "ml": "മുആദി(റ)നെ യമനിലേക്ക് അയച്ചപ്പോൾ നബി(സ) പറഞ്ഞത്."
+                        "en": "What Mu'adh was told to teach.",
+                        "ml": "മുആദ്(റ) പഠിപ്പിക്കാൻ പറയപ്പെട്ടത്."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/112910", "words": "taken from the wealthy among them and given to the poor" }]
                 },
                 {
-                    "title": { "en": "A known share", "ml": "അറിയപ്പെട്ട വിഹിതം" },
+                    "title": { "en": "A known share", "ml": "ഒരു നിശ്ചിത അവകാശം" },
                     "text": {
-                        "en": "The wealth of the believers holds a right of others.",
-                        "ml": "വിശ്വാസികളുടെ സമ്പത്തിൽ മറ്റുള്ളവർക്ക് അവകാശമുണ്ട്."
+                        "en": "The right of the one who asks and the deprived.",
+                        "ml": "ചോദിക്കുന്നവന്റെയും വഞ്ചിതന്റെയും അവകാശം."
                     },
                     "quran": [{ "at": "70:24", "words": "a due share" }]
                 },
                 {
                     "title": { "en": "The warning", "ml": "താക്കീത്" },
                     "text": {
-                        "en": "The verse on hoarding, and the hadith on wealth whose zakah was not paid.",
-                        "ml": "സമ്പത്ത് പൂഴ്ത്തിവെക്കുന്നതിനെക്കുറിച്ചുള്ള ആയത്തും സകാത്ത് നൽകാത്ത സമ്പത്തിനെക്കുറിച്ചുള്ള ഹദീസും."
+                        "en": "Hoarding, and the snake on the Day of Resurrection.",
+                        "ml": "നിക്ഷേപിക്കലും ഖിയാമത്ത് നാളിലെ സർപ്പവും."
                     },
                     "quran": [{ "at": "9:34", "words": "lay up treasures of gold and silver" }],
                     "hadith": [{ "at": "sunnah/bukhari/24/113010", "words": "does not pay the Zakat of his wealth" }]
                 },
                 {
-                    "title": { "en": "When wealth is no hoard", "ml": "സമ്പത്ത് പൂഴ്ത്തിവെപ്പല്ലാതാകുമ്പോൾ" },
+                    "title": { "en": "When wealth is no hoard", "ml": "സമ്പത്ത് നിക്ഷേപമല്ലാത്തപ്പോൾ" },
                     "text": {
-                        "en": "Ibn Umar (may Allah be pleased with him and his father) explains the verse.",
-                        "ml": "ഇബ്‌നു ഉമർ(റ) ആയത്ത് വിശദീകരിക്കുന്നു."
+                        "en": "Ibn Umar on the verse.",
+                        "ml": "ആയത്തിനെക്കുറിച്ച് ഇബ്‌നു ഉമർ(റ)."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/113020", "words": "Whoever hoarded them and did not pay the Zakat" }]
+                },
+                {
+                    "title": { "en": "Deeds by intentions", "ml": "കർമങ്ങൾ നിയ്യത്തുകളനുസരിച്ച്" },
+                    "text": {
+                        "en": "The intention of every act of worship.",
+                        "ml": "എല്ലാ ആരാധനയുടെയും നിയ്യത്ത്."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/1/100010", "words": "depends upon the intentions" }]
                 }
             ],
             "questions": [
                 {
                     "correct": 1,
                     "en": {
-                        "question": "What does the word zakah mean?",
-                        "options": ["Tax and punishment", "Purity and growth", "Loan and interest"],
-                        "explanation": "It cleans the wealth and the heart."
+                        "question": "What two meanings does the word zakah have?",
+                        "options": ["Tax and fine", "Purifying and growing", "Gift and loan"],
+                        "explanation": "Quran 9:103."
                     },
                     "ml": {
-                        "question": "സകാത്ത് എന്ന വാക്കിന്റെ അർത്ഥം എന്ത്?",
-                        "options": ["നികുതിയും ശിക്ഷയും", "ശുദ്ധിയും വളർച്ചയും", "കടവും പലിശയും"],
-                        "explanation": "അത് സമ്പത്തിനെയും ഹൃദയത്തെയും ശുദ്ധീകരിക്കുന്നു."
+                        "question": "സകാത്ത് എന്ന വാക്കിന് ഏത് രണ്ട് അർഥങ്ങളുണ്ട്?",
+                        "options": ["നികുതിയും പിഴയും", "ശുദ്ധീകരണവും വളർച്ചയും", "സമ്മാനവും കടവും"],
+                        "explanation": "ഖുർആൻ 9:103."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "With which act of worship does the Quran often name zakah?",
-                        "options": ["Prayer", "Hajj", "I'tikaf"],
-                        "explanation": "One is worship of the body, the other is worship through wealth."
+                        "question": "From whom is zakah taken and to whom is it given?",
+                        "options": ["From the rich, to the poor", "From the poor, to the ruler", "From everyone, to the mosque"],
+                        "explanation": "The hadith is in al-Bukhari (1395)."
                     },
                     "ml": {
-                        "question": "ഖുർആൻ പലപ്പോഴും സകാത്തിനോടൊപ്പം പറയുന്ന ആരാധന ഏത്?",
-                        "options": ["നമസ്കാരം", "ഹജ്ജ്", "ഇഅ്തികാഫ്"],
-                        "explanation": "ഒന്ന് ശരീരം കൊണ്ടും മറ്റേത് സമ്പത്ത് കൊണ്ടുമുള്ള ആരാധനയാണ്."
+                        "question": "സകാത്ത് ആരിൽ നിന്ന് വാങ്ങി ആർക്കു നൽകുന്നു?",
+                        "options": ["ധനികരിൽ നിന്ന്, ദരിദ്രർക്ക്", "ദരിദ്രരിൽ നിന്ന്, ഭരണാധികാരിക്ക്", "എല്ലാവരിൽ നിന്നും, പള്ളിക്ക്"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1395)."
                     }
                 },
                 {
                     "correct": 2,
                     "en": {
-                        "question": "How does zakah differ from voluntary charity?",
-                        "options": ["It is only given in Ramadan", "It is given only to relatives", "It is a duty with a fixed amount and fixed recipients"],
-                        "explanation": "Voluntary charity may be given at any time and in any amount."
+                        "question": "How does unpaid zakah come to its owner on the Day of Resurrection?",
+                        "options": ["As a mountain", "As fire only", "As a bald snake"],
+                        "explanation": "The hadith is in al-Bukhari (1403)."
                     },
                     "ml": {
-                        "question": "സകാത്ത് ഐച്ഛിക ദാനത്തിൽ നിന്ന് വ്യത്യസ്തമാകുന്നത് എങ്ങനെ?",
-                        "options": ["റമദാനിൽ മാത്രമേ നൽകൂ", "ബന്ധുക്കൾക്കു മാത്രമേ നൽകൂ", "അത് നിർബന്ധമാണ്; അളവും അവകാശികളും നിശ്ചിതമാണ്"],
-                        "explanation": "ഐച്ഛിക ദാനം ഏതു സമയത്തും എത്രയും നൽകാം."
-                    }
-                },
-                {
-                    "correct": 0,
-                    "en": {
-                        "question": "Someone has paid the zakah of their savings. Does the warning about hoarding concern them?",
-                        "options": ["No", "Yes, all savings are forbidden", "Yes, if it is gold"],
-                        "explanation": "Ibn Umar explained it like this."
-                    },
-                    "ml": {
-                        "question": "ഒരാൾ തന്റെ സമ്പാദ്യത്തിന്റെ സകാത്ത് നൽകി. പൂഴ്ത്തിവെപ്പിനെക്കുറിച്ചുള്ള താക്കീത് അയാൾക്ക് ബാധകമാണോ?",
-                        "options": ["അല്ല", "അതെ, എല്ലാ സമ്പാദ്യവും നിഷിദ്ധമാണ്", "അതെ, സ്വർണമാണെങ്കിൽ"],
-                        "explanation": "ഇബ്‌നു ഉമർ(റ) ഇങ്ങനെയാണ് വിശദീകരിച്ചത്."
+                        "question": "നൽകാത്ത സകാത്ത് ഖിയാമത്ത് നാളിൽ ഉടമയുടെ അടുത്ത് എങ്ങനെ വരും?",
+                        "options": ["ഒരു പർവതമായി", "തീയായി മാത്രം", "കഷണ്ടിയുള്ള സർപ്പമായി"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1403)."
                     }
                 },
                 {
                     "correct": 1,
                     "en": {
-                        "question": "You gave money to a poor person without any thought of zakah. Can you count it as zakah afterwards?",
-                        "options": ["Yes, always", "No, zakah needs an intention", "Yes, if it was a large amount"],
-                        "explanation": "The intention belongs to giving it or setting it aside."
+                        "question": "What did Ibn Umar say about wealth on which zakah is paid?",
+                        "options": ["It is still a hoard", "It is not a hoard", "It must be given away"],
+                        "explanation": "The report is in al-Bukhari (1404)."
                     },
                     "ml": {
-                        "question": "സകാത്ത് എന്ന ഉദ്ദേശ്യമില്ലാതെ നിങ്ങൾ ഒരു ദരിദ്രന് പണം നൽകി. പിന്നീട് അത് സകാത്തായി കണക്കാക്കാമോ?",
-                        "options": ["അതെ, എപ്പോഴും", "ഇല്ല, സകാത്തിന് നിയ്യത്ത് വേണം", "അതെ, വലിയ തുകയാണെങ്കിൽ"],
-                        "explanation": "നൽകുമ്പോഴോ മാറ്റിവെക്കുമ്പോഴോ ആണ് നിയ്യത്ത് വേണ്ടത്."
+                        "question": "സകാത്ത് നൽകിയ സമ്പത്തിനെക്കുറിച്ച് ഇബ്‌നു ഉമർ(റ) എന്തു പറഞ്ഞു?",
+                        "options": ["അത് ഇപ്പോഴും നിക്ഷേപമാണ്", "അത് നിക്ഷേപമല്ല", "അത് മുഴുവൻ നൽകണം"],
+                        "explanation": "റിപ്പോർട്ട് ബുഖാരിയിലുണ്ട് (1404)."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What does Quran 70:24 call the share in the wealth of the believers?",
+                        "options": ["A known share", "A gift", "A loan"],
+                        "explanation": "For the one who asks and the deprived."
+                    },
+                    "ml": {
+                        "question": "വിശ്വാസികളുടെ സമ്പത്തിലെ അവകാശത്തെ ഖുർആൻ 70:24 എന്താണ് വിളിക്കുന്നത്?",
+                        "options": ["ഒരു നിശ്ചിത അവകാശം", "ഒരു സമ്മാനം", "ഒരു കടം"],
+                        "explanation": "ചോദിക്കുന്നവനും വഞ്ചിതനും."
                     }
                 }
             ],
             "check": [
-                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
-                "Meaning, date and proofs: https://shamela.ws/book/9849/534. Intention: https://shamela.ws/book/9849/561, https://shamela.ws/book/9849/562 and https://shamela.ws/book/11430/14324. Paying without delay: https://shamela.ws/book/11430/14329 and https://shamela.ws/book/11430/14330.",
-                "A second opinion in the Hanafi school allows paying zakah later in life. The lesson gives the view of the other schools, which is also the one used for fatwa in the Hanafi school.",
-                "The old text used al-Tirmidhi 631 for the year of possession. It is graded Da'if in our database, so it was not used."
+                "Taken out: the ruling on denying zakah and on fighting those who refuse it, and the school wording of the intention. The intention is given as \"Scholars have said\"."
             ]
         },
         "conditions-of-zakah": {
             "en": {
-                "desc": "Who has to pay zakah, and what must be true of the wealth.",
+                "desc": "When zakah becomes due, from the sunnah.",
                 "notes": [
-                    "<h3>The person</h3>",
-                    "<p>Zakah is a duty of a free Muslim who owns enough wealth. Does this also cover the wealth of a child or of a person without reason?</p>",
-                    "<ul><li><strong>Maliki, Shafi'i and Hanbali:</strong> yes. The guardian pays it from that wealth.</li><li><strong>Hanafi:</strong> no, except on crops, and zakah al-fitr.</li></ul>",
-                    "<h3>The wealth</h3>",
-                    "<ul><li><strong>Full ownership.</strong> It belongs to you and you can use it as you like. Nobody pays zakah on things that others have left in their care.</li><li><strong>The nisab.</strong> This is the least amount on which zakah is due. The next lesson explains it.</li><li><strong>A full year</strong> (hawl). It is a year of the moon, about 354 days. Crops are different: their zakah is due at the harvest.</li></ul>",
-                    "<h3>If the wealth goes up and down in the year</h3>",
-                    "<ul><li><strong>Hanafi:</strong> the beginning and the end of the year count. If it was less in between, zakah is still due.</li><li><strong>Maliki:</strong> profit follows the capital, even if the capital was less than the nisab at the beginning.</li><li><strong>Shafi'i and Hanbali:</strong> the nisab must last for the whole year. If it falls below, a new year begins when it is reached again. For trade goods the Shafi'i school looks only at the end of the year.</li></ul>",
-                    "<h3>If you have debts</h3>",
-                    "<ul><li><strong>Hanafi and Hanbali:</strong> take off what you owe. Pay zakah if the rest still reaches the nisab. In the Hanafi school this does not apply to crops.</li><li><strong>Maliki:</strong> the same for money, gold and silver, if you have nothing else with which to pay the debt. Not for animals and crops.</li><li><strong>Shafi'i:</strong> a debt does not change anything. Zakah is due on all that you have.</li></ul>",
+                    "<h3>A year</h3>",
+                    "<p>There is no zakah on wealth until a year has passed over it (Ibn Majah 1792). When you have two hundred dirhams and a year has passed over them, five dirhams are due (Abu Dawud 1573).</p>",
+                    "<h3>An amount</h3>",
+                    "<p>Zakah is due only when the wealth reaches the nisab, the least amount. The next lesson gives the amounts.</p>",
+                    "<h3>Crops are different</h3>",
+                    "<p>For crops and fruits there is no year: give their due on the day of harvest (Quran 6:141).</p>",
                     "<h3>What is free of zakah</h3>",
-                    "<p>The home you live in, your clothes, furniture, the vehicle you use, and the tools of your work. All schools agree on this, with a small difference in the Hanafi school on some tools.</p>"
+                    "<p>There is no zakah on a Muslim's slave or his horse (al-Bukhari 1464). Scholars have said from this that things for personal use, such as a house, clothes and a car, are free of zakah.</p>",
+                    "<h3>Questions with no direct text</h3>",
+                    "<p>Scholars have said that zakah is due on a Muslim who fully owns the wealth, that what is gained during the year is counted with the rest, and that debts that must be paid now may be taken away first. Ask a scholar you trust about your own case.</p>"
                 ],
                 "key_notes": [
-                    "Zakah is due on wealth that you fully own.",
-                    "The wealth must reach the nisab.",
-                    "A year of the moon must pass, except for crops.",
-                    "The schools differ on debts and on the wealth of children.",
-                    "Your home, clothes and vehicle are free of zakah."
+                    "Zakah is due when a year has passed.",
+                    "It is due when the wealth reaches the nisab.",
+                    "Crops pay on the day of harvest, without a year.",
+                    "Things for personal use are free of zakah.",
+                    "Ask a scholar about debts and wealth gained during the year."
                 ]
             },
             "ml": {
-                "desc": "ആരാണ് സകാത്ത് നൽകേണ്ടത്, സമ്പത്തിന് എന്തെല്ലാം ശർത്തുകൾ വേണം.",
+                "desc": "സകാത്ത് എപ്പോൾ നിർബന്ധമാകുന്നു, സുന്നത്തിൽ നിന്ന്.",
                 "notes": [
-                    "<h3>വ്യക്തി</h3>",
-                    "<p>മതിയായ സമ്പത്തുള്ള സ്വതന്ത്രനായ മുസ്‌ലിമിനാണ് സകാത്ത് നിർബന്ധം. കുട്ടിയുടെയോ ബുദ്ധിയില്ലാത്തയാളുടെയോ സമ്പത്തിനും ഇത് ബാധകമാണോ?</p>",
-                    "<ul><li><strong>മാലികീ, ശാഫിഈ, ഹൻബലീ:</strong> അതെ. ആ സമ്പത്തിൽ നിന്ന് രക്ഷിതാവ് അത് നൽകണം.</li><li><strong>ഹനഫീ:</strong> അല്ല; കൃഷിവിളയുടെ സകാത്തും ഫിത്വ്‌ർ സകാത്തും ഒഴികെ.</li></ul>",
-                    "<h3>സമ്പത്ത്</h3>",
-                    "<ul><li><strong>പൂർണ ഉടമസ്ഥത.</strong> അത് നിങ്ങളുടേതാണ്, ഇഷ്ടംപോലെ ഉപയോഗിക്കാം. മറ്റുള്ളവർ സൂക്ഷിക്കാൻ ഏൽപിച്ചതിന് ആരും സകാത്ത് നൽകേണ്ടതില്ല.</li><li><strong>നിസാബ്.</strong> സകാത്ത് നിർബന്ധമാകുന്ന ഏറ്റവും കുറഞ്ഞ അളവാണിത്. അടുത്ത പാഠം ഇത് വിശദീകരിക്കുന്നു.</li><li><strong>ഒരു പൂർണ വർഷം</strong> (ഹൗൽ). ചാന്ദ്രവർഷമാണിത്, ഏകദേശം 354 ദിവസം. കൃഷിവിളകൾ വ്യത്യസ്തമാണ്: വിളവെടുപ്പു സമയത്താണ് അവയുടെ സകാത്ത്.</li></ul>",
-                    "<h3>വർഷത്തിനിടയിൽ സമ്പത്ത് കൂടുകയും കുറയുകയും ചെയ്താൽ</h3>",
-                    "<ul><li><strong>ഹനഫീ:</strong> വർഷത്തിന്റെ തുടക്കവും ഒടുക്കവുമാണ് നോക്കുക. ഇടയ്ക്ക് കുറഞ്ഞാലും സകാത്ത് നിർബന്ധമാണ്.</li><li><strong>മാലികീ:</strong> തുടക്കത്തിൽ മൂലധനം നിസാബിൽ കുറവാണെങ്കിലും ലാഭം മൂലധനത്തോടൊപ്പം കണക്കാക്കും.</li><li><strong>ശാഫിഈ, ഹൻബലീ:</strong> വർഷം മുഴുവൻ നിസാബ് നിലനിൽക്കണം. കുറഞ്ഞുപോയാൽ വീണ്ടും എത്തുമ്പോൾ പുതിയ വർഷം തുടങ്ങും. കച്ചവടച്ചരക്കിന്റെ കാര്യത്തിൽ ശാഫിഈ മദ്ഹബ് വർഷാവസാനം മാത്രമാണ് നോക്കുന്നത്.</li></ul>",
-                    "<h3>കടമുണ്ടെങ്കിൽ</h3>",
-                    "<ul><li><strong>ഹനഫീ, ഹൻബലീ:</strong> കൊടുക്കാനുള്ള കടം കുറയ്ക്കുക. ബാക്കി നിസാബ് എത്തുന്നുണ്ടെങ്കിൽ സകാത്ത് നൽകുക. ഹനഫീ മദ്ഹബിൽ കൃഷിവിളകൾക്ക് ഇത് ബാധകമല്ല.</li><li><strong>മാലികീ:</strong> കടം വീട്ടാൻ മറ്റൊന്നും ഇല്ലെങ്കിൽ പണത്തിനും സ്വർണത്തിനും വെള്ളിക്കും ഇതുതന്നെ. മൃഗങ്ങൾക്കും വിളകൾക്കും ബാധകമല്ല.</li><li><strong>ശാഫിഈ:</strong> കടം ഒരു മാറ്റവും ഉണ്ടാക്കുന്നില്ല. കൈവശമുള്ള മുഴുവനും സകാത്ത് നൽകണം.</li></ul>",
+                    "<h3>ഒരു വർഷം</h3>",
+                    "<p>ഒരു വർഷം കഴിയുന്നതുവരെ സമ്പത്തിൽ സകാത്തില്ല (ഇബ്‌നുമാജ 1792). ഇരുനൂറ് ദിർഹം ഉണ്ടായി ഒരു വർഷം കഴിഞ്ഞാൽ അഞ്ച് ദിർഹം നൽകണം (അബൂദാവൂദ് 1573).</p>",
+                    "<h3>ഒരു തുക</h3>",
+                    "<p>സമ്പത്ത് നിസ്വാബ്, അതായത് ഏറ്റവും കുറഞ്ഞ തുക, എത്തുമ്പോൾ മാത്രമേ സകാത്ത് നിർബന്ധമാകൂ. അടുത്ത പാഠം തുകകൾ നൽകുന്നു.</p>",
+                    "<h3>വിളകൾ വ്യത്യസ്തമാണ്</h3>",
+                    "<p>വിളകൾക്കും പഴങ്ങൾക്കും വർഷമില്ല: വിളവെടുപ്പ് ദിവസം അതിന്റെ അവകാശം നൽകുക (ഖുർആൻ 6:141).</p>",
                     "<h3>സകാത്തില്ലാത്തവ</h3>",
-                    "<p>താമസിക്കുന്ന വീട്, വസ്ത്രം, വീട്ടുപകരണങ്ങൾ, ഉപയോഗിക്കുന്ന വാഹനം, തൊഴിലുപകരണങ്ങൾ. ഇതിൽ എല്ലാ മദ്ഹബുകളും യോജിക്കുന്നു; ചില തൊഴിലുപകരണങ്ങളിൽ ഹനഫീ മദ്ഹബിന് ചെറിയ വ്യത്യാസമുണ്ട്.</p>"
+                    "<p>മുസ്‌ലിമിന്റെ അടിമയിലും കുതിരയിലും സകാത്തില്ല (ബുഖാരി 1464). വീട്, വസ്ത്രം, വാഹനം പോലുള്ള സ്വന്തം ഉപയോഗത്തിനുള്ളവ സകാത്തിൽ നിന്ന് ഒഴിവാണെന്ന് പണ്ഡിതന്മാർ ഇതിൽ നിന്ന് പറഞ്ഞിട്ടുണ്ട്.</p>",
+                    "<h3>നേരിട്ടുള്ള പ്രമാണമില്ലാത്ത ചോദ്യങ്ങൾ</h3>",
+                    "<p>സമ്പത്ത് പൂർണമായി ഉടമപ്പെടുത്തിയ മുസ്‌ലിമിനാണ് സകാത്ത്, വർഷത്തിനിടയിൽ ലഭിച്ചത് ബാക്കിയോടൊപ്പം കണക്കാക്കുന്നു, ഇപ്പോൾ നൽകേണ്ട കടങ്ങൾ ആദ്യം കുറയ്ക്കാം എന്നിങ്ങനെ പണ്ഡിതന്മാർ പറഞ്ഞിട്ടുണ്ട്. നിങ്ങളുടെ കാര്യത്തെക്കുറിച്ച് വിശ്വസ്തനായ ഒരു പണ്ഡിതനോട് ചോദിക്കുക.</p>"
                 ],
                 "key_notes": [
-                    "നിങ്ങൾക്ക് പൂർണ ഉടമസ്ഥതയുള്ള സമ്പത്തിനാണ് സകാത്ത്.",
-                    "സമ്പത്ത് നിസാബ് എത്തണം.",
-                    "കൃഷിവിളകൾ ഒഴികെ, ഒരു ചാന്ദ്രവർഷം കഴിയണം.",
-                    "കടത്തിന്റെയും കുട്ടികളുടെ സമ്പത്തിന്റെയും കാര്യത്തിൽ മദ്ഹബുകൾ വ്യത്യസ്തമാണ്.",
-                    "വീടിനും വസ്ത്രത്തിനും വാഹനത്തിനും സകാത്തില്ല."
+                    "ഒരു വർഷം കഴിയുമ്പോൾ സകാത്ത് നിർബന്ധമാകുന്നു.",
+                    "സമ്പത്ത് നിസ്വാബ് എത്തുമ്പോൾ നിർബന്ധമാകുന്നു.",
+                    "വിളകൾ വർഷമില്ലാതെ വിളവെടുപ്പ് ദിവസം നൽകുന്നു.",
+                    "സ്വന്തം ഉപയോഗത്തിനുള്ളവ സകാത്തിൽ നിന്ന് ഒഴിവാണ്.",
+                    "കടങ്ങളെക്കുറിച്ചും വർഷത്തിനിടയിൽ ലഭിച്ചതിനെക്കുറിച്ചും പണ്ഡിതനോട് ചോദിക്കുക."
                 ]
             },
             "references": [
                 {
                     "title": { "en": "A whole year", "ml": "ഒരു മുഴുവൻ വർഷം" },
                     "text": {
-                        "en": "No zakah on wealth before a year has passed.",
-                        "ml": "ഒരു വർഷം തികയുന്നതിനു മുമ്പ് സമ്പത്തിന് സകാത്തില്ല."
+                        "en": "No zakah until a year has passed.",
+                        "ml": "ഒരു വർഷം കഴിയുന്നതുവരെ സകാത്തില്ല."
                     },
                     "hadith": [{ "at": "sunnah/ibnmajah/8/1318650", "words": "Zakat on wealth until Hawl" }]
                 },
                 {
-                    "title": { "en": "On the day of harvest", "ml": "വിളവെടുപ്പു ദിവസം" },
+                    "title": { "en": "An amount, and a year", "ml": "ഒരു തുകയും ഒരു വർഷവും" },
                     "text": {
-                        "en": "Crops do not wait for a year.",
-                        "ml": "കൃഷിവിളകൾക്ക് വർഷം കാത്തിരിക്കേണ്ടതില്ല."
+                        "en": "Two hundred dirhams after a year.",
+                        "ml": "ഒരു വർഷത്തിനു ശേഷം ഇരുനൂറ് ദിർഹം."
+                    },
+                    "hadith": [{ "at": "sunnah/abudawud/9/915760", "words": "one year passes on them" }]
+                },
+                {
+                    "title": { "en": "On the day of harvest", "ml": "വിളവെടുപ്പ് ദിവസം" },
+                    "text": {
+                        "en": "Crops and fruits.",
+                        "ml": "വിളകളും പഴങ്ങളും."
                     },
                     "quran": [{ "at": "6:141", "words": "their due on harvest day" }]
                 },
                 {
                     "title": { "en": "Things for personal use", "ml": "സ്വന്തം ഉപയോഗത്തിനുള്ളവ" },
                     "text": {
-                        "en": "The hadith on the horse of a Muslim. Scholars apply it to other things for personal use.",
-                        "ml": "മുസ്‌ലിമിന്റെ കുതിരയെക്കുറിച്ചുള്ള ഹദീസ്. സ്വന്തം ഉപയോഗത്തിനുള്ള മറ്റു വസ്തുക്കൾക്കും പണ്ഡിതർ ഇത് ബാധകമാക്കുന്നു."
+                        "en": "A slave and a horse.",
+                        "ml": "അടിമയും കുതിരയും."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/113650", "words": "on a horse belonging to a Muslim" }]
-                },
-                {
-                    "title": { "en": "An amount, and a year", "ml": "ഒരു അളവും ഒരു വർഷവും" },
-                    "text": {
-                        "en": "The hadith of Ali (may Allah be pleased with him) names both conditions together.",
-                        "ml": "അലി(റ)യുടെ ഹദീസ് രണ്ട് ശർത്തുകളും ഒരുമിച്ച് പറയുന്നു."
-                    },
-                    "hadith": [{ "at": "sunnah/abudawud/9/915760", "words": "one year passes on them" }]
                 }
             ],
             "questions": [
                 {
-                    "correct": 2,
+                    "correct": 0,
                     "en": {
-                        "question": "Which year counts for zakah?",
-                        "options": ["The year of the sun", "The school year", "The year of the moon"],
-                        "explanation": "It has about 354 days."
+                        "question": "How long must wealth be owned before zakah is due?",
+                        "options": ["A year", "A month", "A week"],
+                        "explanation": "The hadith is in Ibn Majah (1792)."
                     },
                     "ml": {
-                        "question": "സകാത്തിന് കണക്കാക്കുന്നത് ഏത് വർഷം?",
-                        "options": ["സൗരവർഷം", "അധ്യയന വർഷം", "ചാന്ദ്രവർഷം"],
-                        "explanation": "അതിന് ഏകദേശം 354 ദിവസമുണ്ട്."
+                        "question": "സകാത്ത് നിർബന്ധമാകാൻ എത്ര കാലം സമ്പത്ത് കൈവശമുണ്ടാകണം?",
+                        "options": ["ഒരു വർഷം", "ഒരു മാസം", "ഒരു ആഴ്ച"],
+                        "explanation": "ഹദീസ് ഇബ്‌നുമാജയിലുണ്ട് (1792)."
                     }
                 },
                 {
                     "correct": 1,
                     "en": {
-                        "question": "For what is no full year needed?",
-                        "options": ["Gold", "Crops", "Money"],
-                        "explanation": "Their zakah is due at the harvest."
+                        "question": "How much is due on two hundred dirhams after a year?",
+                        "options": ["Ten dirhams", "Five dirhams", "Twenty dirhams"],
+                        "explanation": "The hadith is in Abu Dawud (1573)."
                     },
                     "ml": {
-                        "question": "ഒരു വർഷം തികയേണ്ടതില്ലാത്തത് ഏതിന്?",
-                        "options": ["സ്വർണം", "കൃഷിവിളകൾ", "പണം"],
-                        "explanation": "വിളവെടുപ്പു സമയത്താണ് അവയുടെ സകാത്ത്."
+                        "question": "ഒരു വർഷത്തിനു ശേഷം ഇരുനൂറ് ദിർഹമിന് എത്ര നൽകണം?",
+                        "options": ["പത്ത് ദിർഹം", "അഞ്ച് ദിർഹം", "ഇരുപത് ദിർഹം"],
+                        "explanation": "ഹദീസ് അബൂദാവൂദിലുണ്ട് (1573)."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "When is the zakah of crops given?",
+                        "options": ["After a year", "In Ramadan", "On the day of harvest"],
+                        "explanation": "Quran 6:141."
+                    },
+                    "ml": {
+                        "question": "വിളകളുടെ സകാത്ത് എപ്പോൾ നൽകുന്നു?",
+                        "options": ["ഒരു വർഷത്തിനു ശേഷം", "റമദാനിൽ", "വിളവെടുപ്പ് ദിവസം"],
+                        "explanation": "ഖുർആൻ 6:141."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "On what did the Prophet say there is no zakah?",
+                        "options": ["Gold", "A Muslim's slave and horse", "Silver"],
+                        "explanation": "The hadith is in al-Bukhari (1464)."
+                    },
+                    "ml": {
+                        "question": "എന്തിൽ സകാത്തില്ലെന്നാണ് നബി(സ) പറഞ്ഞത്?",
+                        "options": ["സ്വർണം", "മുസ്‌ലിമിന്റെ അടിമയും കുതിരയും", "വെള്ളി"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1464)."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "In which school does a debt not reduce the zakah?",
-                        "options": ["Shafi'i", "Hanafi", "Hanbali"],
-                        "explanation": "There zakah is due on all that you have."
+                        "question": "What is the nisab?",
+                        "options": ["The least amount on which zakah is due", "The rate of zakah", "The month of zakah"],
+                        "explanation": "The next lesson gives the amounts."
                     },
                     "ml": {
-                        "question": "കടം സകാത്ത് കുറയ്ക്കില്ലെന്ന് പറയുന്ന മദ്ഹബ് ഏത്?",
-                        "options": ["ശാഫിഈ", "ഹനഫീ", "ഹൻബലീ"],
-                        "explanation": "അവിടെ കൈവശമുള്ള മുഴുവനും സകാത്ത് നൽകണം."
-                    }
-                },
-                {
-                    "correct": 1,
-                    "en": {
-                        "question": "Do you pay zakah on the house in which you live?",
-                        "options": ["Yes, every year", "No", "Yes, if it is large"],
-                        "explanation": "All schools agree on this."
-                    },
-                    "ml": {
-                        "question": "താമസിക്കുന്ന വീടിന് സകാത്ത് നൽകണോ?",
-                        "options": ["അതെ, എല്ലാ വർഷവും", "വേണ്ട", "അതെ, വലുതാണെങ്കിൽ"],
-                        "explanation": "ഇതിൽ എല്ലാ മദ്ഹബുകളും യോജിക്കുന്നു."
-                    }
-                },
-                {
-                    "correct": 2,
-                    "en": {
-                        "question": "A child has inherited money above the nisab. What does the Hanafi school say?",
-                        "options": ["The guardian pays zakah", "The state pays zakah", "No zakah is due on it"],
-                        "explanation": "In the other three schools the guardian pays it from that money."
-                    },
-                    "ml": {
-                        "question": "ഒരു കുട്ടിക്ക് നിസാബിൽ കൂടുതൽ പണം അനന്തരമായി കിട്ടി. ഹനഫീ മദ്ഹബ് എന്തു പറയുന്നു?",
-                        "options": ["രക്ഷിതാവ് സകാത്ത് നൽകണം", "ഭരണകൂടം സകാത്ത് നൽകണം", "അതിന് സകാത്തില്ല"],
-                        "explanation": "മറ്റു മൂന്ന് മദ്ഹബുകളിൽ ആ പണത്തിൽ നിന്ന് രക്ഷിതാവ് നൽകണം."
+                        "question": "എന്താണ് നിസ്വാബ്?",
+                        "options": ["സകാത്ത് നിർബന്ധമാകുന്ന ഏറ്റവും കുറഞ്ഞ തുക", "സകാത്തിന്റെ നിരക്ക്", "സകാത്തിന്റെ മാസം"],
+                        "explanation": "അടുത്ത പാഠം തുകകൾ നൽകുന്നു."
                     }
                 }
             ],
             "check": [
-                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
-                "Person: https://shamela.ws/book/9849/534 and https://shamela.ws/book/9849/535. Ownership: https://shamela.ws/book/9849/535 and https://shamela.ws/book/9849/536. Nisab and year: https://shamela.ws/book/9849/537 and https://shamela.ws/book/9849/538. Debts: https://shamela.ws/book/9849/538 and https://shamela.ws/book/9849/539. Free of zakah: https://shamela.ws/book/9849/539.",
-                "The Maliki school counts Islam as a condition for zakah to be valid and not for it to be due. This makes no difference for the reader.",
-                "The Hanafi school also counts some debts to Allah, such as unpaid zakah, but not vows and expiations (page 538).",
-                "Money that comes in during the year from a salary, a gift or an inheritance: in the Hanafi school it joins the wealth that already reaches the nisab; in the others it has its own year (page 552). The lesson leaves this out. Decide whether the salary needs a section of its own.",
-                "A bride's unpaid dowry: the schools differ (pages 535 and 536). Left out.",
-                "Nothing was read on long loans such as home loans. The lesson does not speak of them."
+                "Taken out: the school views on wealth gained during the year, debts, and the wealth of children and the insane. Ownership, gains and debts are given as \"Scholars have said\"."
             ]
         },
         "nisab": {
             "en": {
-                "desc": "The least amount on which zakah is due, for each kind of wealth.",
+                "desc": "The least amounts on which zakah is due, as the Prophet named them.",
                 "notes": [
                     "<h3>What the nisab is</h3>",
-                    "<p>The <strong>nisab</strong> is a line. Whoever owns less does not have to pay. Whoever reaches it, and has owned it for a year, pays. So zakah never takes from a person who has little themselves.</p>",
-                    "<h3>The amounts</h3>",
-                    "<ul><li><strong>Gold:</strong> 20 mithqal, about 85 grams. Zakah: a fortieth, which is 2.5 percent.</li><li><strong>Silver:</strong> 200 dirhams, about 595 grams. Zakah: 2.5 percent.</li><li><strong>Money and trade goods:</strong> the value of the nisab of gold or silver. Zakah: 2.5 percent.</li><li><strong>Crops:</strong> five wasq, which is 300 sa'. Zakah: a tenth, or a twentieth if the field has to be watered with effort or cost.</li><li><strong>Camels:</strong> five. <strong>Cattle:</strong> thirty. <strong>Sheep and goats:</strong> forty.</li></ul>",
-                    "<p>On crops the Hanafi school, in the view of Abu Hanifa, knows no least amount: zakah is due on a small harvest too.</p>",
-                    "<h3>Gold or silver for money?</h3>",
-                    "<p>Today 595 grams of silver are worth much less than 85 grams of gold. So it matters which of the two you take as your line.</p>",
-                    "<ul><li>The Islamic Fiqh Council in Makkah decided for the <strong>lower</strong> of the two. More people pay then, and the poor receive more.</li><li>Other scholars and offices go by <strong>gold</strong>, because silver has lost much of its value.</li></ul>",
-                    "<p>Ask which of the two is used where you live. The prices change every day. Look them up on the day on which your year is complete.</p>",
-                    "<h3>An example</h3>",
-                    "<p>Amina has saved 400,000 and her year is complete today. The nisab on this day is, let us say, 100,000. She is above it. She pays 2.5 percent of the whole 400,000, not only of what lies above the nisab. That is 10,000.</p>",
-                    "<h3>Easy to calculate</h3>",
-                    "<p>Divide the amount by 40. The result is the zakah.</p>"
+                    "<p>The nisab is the least amount of wealth on which zakah is due. Below it nothing is due.</p>",
+                    "<h3>The amounts the Prophet named</h3>",
+                    "<ul><li>No zakah on less than five awsuq of dates, less than five awaq of silver, or less than five camels (al-Bukhari 1459).</li><li>Silver: two hundred dirhams, and five dirhams are due. Gold: twenty dinars, and half a dinar is due (Abu Dawud 1573).</li><li>Sheep: from forty to one hundred and twenty, one sheep (al-Bukhari 1454).</li><li>Cattle: for every thirty, a calf a year old; for every forty, a cow in its third year (Abu Dawud 1576).</li></ul>",
+                    "<h3>In today's weights and money</h3>",
+                    "<p>Scholars have said that twenty dinars are about 85 grams of gold and two hundred dirhams about 595 grams of silver. For money, they work out the nisab from the value of gold or silver on the day. Ask a scholar you trust which one to use.</p>"
                 ],
                 "key_notes": [
                     "The nisab is the least amount on which zakah is due.",
-                    "Gold: about 85 grams. Silver: about 595 grams.",
-                    "Money is measured by the value of gold or silver.",
-                    "On money the zakah is 2.5 percent of the whole amount.",
-                    "Look up the price on the day your year is complete."
+                    "Silver: two hundred dirhams. Gold: twenty dinars.",
+                    "Dates and grain: five awsuq. Camels: five.",
+                    "Sheep: forty. Cattle: thirty.",
+                    "Today's weights are given by scholars."
                 ]
             },
             "ml": {
-                "desc": "ഓരോ ഇനം സമ്പത്തിലും സകാത്ത് നിർബന്ധമാകുന്ന ഏറ്റവും കുറഞ്ഞ അളവ്.",
+                "desc": "നബി(സ) പറഞ്ഞതുപോലെ സകാത്ത് നിർബന്ധമാകുന്ന ഏറ്റവും കുറഞ്ഞ തുകകൾ.",
                 "notes": [
-                    "<h3>എന്താണ് നിസാബ്</h3>",
-                    "<p><strong>നിസാബ്</strong> ഒരു അതിർവരമ്പാണ്. അതിൽ കുറവുള്ളയാൾ സകാത്ത് നൽകേണ്ടതില്ല. അതിലെത്തുകയും ഒരു വർഷം കൈവശം വെക്കുകയും ചെയ്തയാൾ നൽകണം. അതിനാൽ, സ്വന്തമായി കുറച്ചു മാത്രമുള്ളയാളിൽ നിന്ന് സകാത്ത് ഒരിക്കലും എടുക്കുന്നില്ല.</p>",
-                    "<h3>അളവുകൾ</h3>",
-                    "<ul><li><strong>സ്വർണം:</strong> 20 മിസ്ഖാൽ, ഏകദേശം 85 ഗ്രാം. സകാത്ത്: നാൽപതിലൊന്ന്, അതായത് 2.5 ശതമാനം.</li><li><strong>വെള്ളി:</strong> 200 ദിർഹം, ഏകദേശം 595 ഗ്രാം. സകാത്ത്: 2.5 ശതമാനം.</li><li><strong>പണവും കച്ചവടച്ചരക്കും:</strong> സ്വർണത്തിന്റെയോ വെള്ളിയുടെയോ നിസാബിന്റെ വില. സകാത്ത്: 2.5 ശതമാനം.</li><li><strong>കൃഷിവിളകൾ:</strong> അഞ്ച് വസ്ഖ്, അതായത് 300 സ്വാഅ്. സകാത്ത്: പത്തിലൊന്ന്; അധ്വാനിച്ചോ പണം മുടക്കിയോ നനയ്ക്കേണ്ടതാണെങ്കിൽ ഇരുപതിലൊന്ന്.</li><li><strong>ഒട്ടകം:</strong> അഞ്ച്. <strong>പശു, പോത്ത്:</strong> മുപ്പത്. <strong>ആട്:</strong> നാൽപത്.</li></ul>",
-                    "<p>ഹനഫീ മദ്ഹബിൽ, അബൂഹനീഫയുടെ അഭിപ്രായത്തിൽ, കൃഷിവിളകൾക്ക് കുറഞ്ഞ അളവില്ല: ചെറിയ വിളവിനും സകാത്ത് നിർബന്ധമാണ്.</p>",
-                    "<h3>പണത്തിന് സ്വർണമോ വെള്ളിയോ?</h3>",
-                    "<p>ഇന്ന് 595 ഗ്രാം വെള്ളിക്ക് 85 ഗ്രാം സ്വർണത്തേക്കാൾ വളരെ കുറഞ്ഞ വിലയേയുള്ളൂ. അതിനാൽ ഏതാണ് അതിർവരമ്പായി എടുക്കുന്നത് എന്നത് പ്രധാനമാണ്.</p>",
-                    "<ul><li>മക്കയിലെ ഇസ്‌ലാമിക് ഫിഖ്ഹ് കൗൺസിൽ രണ്ടിൽ <strong>കുറഞ്ഞത്</strong> എന്നാണ് തീരുമാനിച്ചത്. അപ്പോൾ കൂടുതൽ പേർ സകാത്ത് നൽകും, ദരിദ്രർക്ക് കൂടുതൽ കിട്ടും.</li><li>വെള്ളിയുടെ വില വളരെ കുറഞ്ഞതിനാൽ മറ്റു ചില പണ്ഡിതരും സ്ഥാപനങ്ങളും <strong>സ്വർണം</strong> അടിസ്ഥാനമാക്കുന്നു.</li></ul>",
-                    "<p>നിങ്ങളുടെ നാട്ടിൽ ഏതാണ് സ്വീകരിക്കുന്നതെന്ന് ചോദിക്കുക. വില എല്ലാ ദിവസവും മാറും. നിങ്ങളുടെ വർഷം തികയുന്ന ദിവസത്തെ വില നോക്കുക.</p>",
-                    "<h3>ഒരു ഉദാഹരണം</h3>",
-                    "<p>ആമിനയുടെ കൈവശം 400,000 സമ്പാദ്യമുണ്ട്; ഇന്ന് അവരുടെ വർഷം തികഞ്ഞു. ഇന്നത്തെ നിസാബ് 100,000 ആണെന്ന് കരുതുക. അവർ അതിനു മുകളിലാണ്. നിസാബിനു മുകളിലുള്ളതിനു മാത്രമല്ല, 400,000 മുഴുവന്റെയും 2.5 ശതമാനം അവർ നൽകണം. അത് 10,000 ആണ്.</p>",
-                    "<h3>എളുപ്പത്തിൽ കണക്കാക്കാം</h3>",
-                    "<p>തുകയെ 40 കൊണ്ട് ഹരിക്കുക. കിട്ടുന്നതാണ് സകാത്ത്.</p>"
+                    "<h3>എന്താണ് നിസ്വാബ്</h3>",
+                    "<p>സകാത്ത് നിർബന്ധമാകുന്ന സമ്പത്തിന്റെ ഏറ്റവും കുറഞ്ഞ തുകയാണ് നിസ്വാബ്. അതിനു താഴെ ഒന്നും നൽകേണ്ടതില്ല.</p>",
+                    "<h3>നബി(സ) പറഞ്ഞ തുകകൾ</h3>",
+                    "<ul><li>അഞ്ച് വസ്ഖിൽ കുറഞ്ഞ ഈത്തപ്പഴത്തിനും അഞ്ച് ഊഖിയയിൽ കുറഞ്ഞ വെള്ളിക്കും അഞ്ചിൽ കുറഞ്ഞ ഒട്ടകങ്ങൾക്കും സകാത്തില്ല (ബുഖാരി 1459).</li><li>വെള്ളി: ഇരുനൂറ് ദിർഹം, അഞ്ച് ദിർഹം നൽകണം. സ്വർണം: ഇരുപത് ദീനാർ, അര ദീനാർ നൽകണം (അബൂദാവൂദ് 1573).</li><li>ആടുകൾ: നാൽപത് മുതൽ നൂറ്റിയിരുപത് വരെ, ഒരു ആട് (ബുഖാരി 1454).</li><li>കന്നുകാലികൾ: ഓരോ മുപ്പതിനും ഒരു വയസ്സുള്ള കിടാവ്; ഓരോ നാൽപതിനും മൂന്നാം വയസ്സിലുള്ള പശു (അബൂദാവൂദ് 1576).</li></ul>",
+                    "<h3>ഇന്നത്തെ തൂക്കത്തിലും പണത്തിലും</h3>",
+                    "<p>ഇരുപത് ദീനാർ ഏകദേശം 85 ഗ്രാം സ്വർണവും ഇരുനൂറ് ദിർഹം ഏകദേശം 595 ഗ്രാം വെള്ളിയുമാണെന്ന് പണ്ഡിതന്മാർ പറഞ്ഞിട്ടുണ്ട്. പണത്തിന് അന്നത്തെ സ്വർണത്തിന്റെയോ വെള്ളിയുടെയോ മൂല്യം കൊണ്ടാണ് അവർ നിസ്വാബ് കണക്കാക്കുന്നത്. ഏതാണ് ഉപയോഗിക്കേണ്ടതെന്ന് വിശ്വസ്തനായ ഒരു പണ്ഡിതനോട് ചോദിക്കുക.</p>"
                 ],
                 "key_notes": [
-                    "സകാത്ത് നിർബന്ധമാകുന്ന ഏറ്റവും കുറഞ്ഞ അളവാണ് നിസാബ്.",
-                    "സ്വർണം: ഏകദേശം 85 ഗ്രാം. വെള്ളി: ഏകദേശം 595 ഗ്രാം.",
-                    "പണം സ്വർണത്തിന്റെയോ വെള്ളിയുടെയോ വില വെച്ചാണ് അളക്കുന്നത്.",
-                    "പണത്തിന്റെ സകാത്ത് മുഴുവൻ തുകയുടെ 2.5 ശതമാനമാണ്.",
-                    "വർഷം തികയുന്ന ദിവസത്തെ വില നോക്കുക."
+                    "സകാത്ത് നിർബന്ധമാകുന്ന ഏറ്റവും കുറഞ്ഞ തുകയാണ് നിസ്വാബ്.",
+                    "വെള്ളി: ഇരുനൂറ് ദിർഹം. സ്വർണം: ഇരുപത് ദീനാർ.",
+                    "ഈത്തപ്പഴവും ധാന്യവും: അഞ്ച് വസ്ഖ്. ഒട്ടകം: അഞ്ച്.",
+                    "ആട്: നാൽപത്. കന്നുകാലി: മുപ്പത്.",
+                    "ഇന്നത്തെ തൂക്കങ്ങൾ പണ്ഡിതന്മാർ നൽകുന്നു."
                 ]
             },
             "references": [
                 {
                     "title": { "en": "Three limits in one hadith", "ml": "ഒരു ഹദീസിൽ മൂന്ന് പരിധികൾ" },
                     "text": {
-                        "en": "Silver, camels and crops. Five uqiyyah of silver are 200 dirhams.",
-                        "ml": "വെള്ളി, ഒട്ടകം, കൃഷിവിള. അഞ്ച് ഊഖിയ വെള്ളി 200 ദിർഹമാണ്."
+                        "en": "Dates, silver and camels.",
+                        "ml": "ഈത്തപ്പഴം, വെള്ളി, ഒട്ടകം."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/113600", "words": "less than five Awaq of silver" }]
                 },
                 {
-                    "title": { "en": "Twenty dinars of gold", "ml": "ഇരുപത് ദീനാർ സ്വർണം" },
+                    "title": { "en": "Two hundred dirhams, twenty dinars", "ml": "ഇരുനൂറ് ദിർഹം, ഇരുപത് ദീനാർ" },
                     "text": {
-                        "en": "Half a dinar of twenty is a fortieth.",
-                        "ml": "ഇരുപതിൽ നിന്ന് അര ദീനാർ എന്നത് നാൽപതിലൊന്നാണ്."
+                        "en": "Silver and gold.",
+                        "ml": "വെള്ളിയും സ്വർണവും."
                     },
                     "hadith": [{ "at": "sunnah/abudawud/9/915760", "words": "When you possess twenty dinars" }]
                 },
                 {
                     "title": { "en": "The letter of Abu Bakr", "ml": "അബൂബക്‌റി(റ)ന്റെ കത്ത്" },
                     "text": {
-                        "en": "Camels, sheep and silver in detail, as Abu Bakr (may Allah be pleased with him) wrote them down.",
-                        "ml": "ഒട്ടകം, ആട്, വെള്ളി എന്നിവയുടെ വിശദവിവരം, അബൂബക്‌ർ(റ) എഴുതിയത്."
+                        "en": "Sheep.",
+                        "ml": "ആടുകൾ."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/113550", "words": "if they are between forty and one-hundred-and-twenty sheep" }]
                 },
                 {
-                    "title": { "en": "Thirty cattle", "ml": "മുപ്പത് മാടുകൾ" },
+                    "title": { "en": "Thirty cattle", "ml": "മുപ്പത് കന്നുകാലികൾ" },
                     "text": {
-                        "en": "What Muadh (may Allah be pleased with him) was told to collect in Yemen.",
-                        "ml": "യമനിൽ ശേഖരിക്കാൻ മുആദി(റ)നോട് കൽപിച്ചത്."
+                        "en": "What Mu'adh was told to take.",
+                        "ml": "മുആദ്(റ) വാങ്ങാൻ പറയപ്പെട്ടത്."
                     },
                     "hadith": [{ "at": "sunnah/abudawud/9/915790", "words": "for every thirty cattle" }]
                 }
             ],
             "questions": [
                 {
-                    "correct": 0,
+                    "correct": 1,
                     "en": {
-                        "question": "How much gold makes the nisab?",
-                        "options": ["About 85 grams", "About 595 grams", "About 8 grams"],
-                        "explanation": "This is 20 mithqal."
+                        "question": "What is the nisab of silver?",
+                        "options": ["One hundred dirhams", "Two hundred dirhams", "Five hundred dirhams"],
+                        "explanation": "The hadith is in Abu Dawud (1573)."
                     },
                     "ml": {
-                        "question": "സ്വർണത്തിന്റെ നിസാബ് എത്ര?",
-                        "options": ["ഏകദേശം 85 ഗ്രാം", "ഏകദേശം 595 ഗ്രാം", "ഏകദേശം 8 ഗ്രാം"],
-                        "explanation": "ഇത് 20 മിസ്ഖാലാണ്."
+                        "question": "വെള്ളിയുടെ നിസ്വാബ് എത്ര?",
+                        "options": ["നൂറ് ദിർഹം", "ഇരുനൂറ് ദിർഹം", "അഞ്ഞൂറ് ദിർഹം"],
+                        "explanation": "ഹദീസ് അബൂദാവൂദിലുണ്ട് (1573)."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What is the nisab of gold?",
+                        "options": ["Twenty dinars", "Ten dinars", "Forty dinars"],
+                        "explanation": "Half a dinar is due (Abu Dawud 1573)."
+                    },
+                    "ml": {
+                        "question": "സ്വർണത്തിന്റെ നിസ്വാബ് എത്ര?",
+                        "options": ["ഇരുപത് ദീനാർ", "പത്ത് ദീനാർ", "നാൽപത് ദീനാർ"],
+                        "explanation": "അര ദീനാർ നൽകണം (അബൂദാവൂദ് 1573)."
                     }
                 },
                 {
                     "correct": 2,
                     "en": {
-                        "question": "You have 80,000 above the nisab after a year. The whole amount is 200,000. How much is the zakah?",
-                        "options": ["2,000", "8,000", "5,000"],
-                        "explanation": "A fortieth of the whole amount is due: 200,000 divided by 40."
+                        "question": "Below how many camels is there no zakah?",
+                        "options": ["Ten", "Thirty", "Five"],
+                        "explanation": "The hadith is in al-Bukhari (1459)."
                     },
                     "ml": {
-                        "question": "ഒരു വർഷത്തിനു ശേഷം നിസാബിനേക്കാൾ 80,000 കൂടുതലുണ്ട്. ആകെ തുക 200,000. സകാത്ത് എത്ര?",
-                        "options": ["2,000", "8,000", "5,000"],
-                        "explanation": "മുഴുവൻ തുകയുടെ നാൽപതിലൊന്നാണ് വേണ്ടത്: 200,000 നെ 40 കൊണ്ട് ഹരിക്കുക."
+                        "question": "എത്ര ഒട്ടകങ്ങൾക്ക് താഴെ സകാത്തില്ല?",
+                        "options": ["പത്ത്", "മുപ്പത്", "അഞ്ച്"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1459)."
                     }
                 },
                 {
                     "correct": 1,
                     "en": {
-                        "question": "Somebody owns less than the nisab. What do they pay?",
-                        "options": ["Half the zakah", "No zakah", "Zakah every second year"],
-                        "explanation": "They may still give voluntary charity."
+                        "question": "How much is due on forty to one hundred and twenty sheep?",
+                        "options": ["Two sheep", "One sheep", "Nothing"],
+                        "explanation": "The hadith is in al-Bukhari (1454)."
                     },
                     "ml": {
-                        "question": "നിസാബിൽ കുറവ് സമ്പത്തുള്ളയാൾ എത്ര നൽകണം?",
-                        "options": ["പകുതി സകാത്ത്", "സകാത്തില്ല", "ഒന്നിടവിട്ട വർഷങ്ങളിൽ സകാത്ത്"],
-                        "explanation": "ഐച്ഛിക ദാനം അയാൾക്ക് നൽകാം."
+                        "question": "നാൽപത് മുതൽ നൂറ്റിയിരുപത് വരെ ആടുകൾക്ക് എത്ര നൽകണം?",
+                        "options": ["രണ്ട് ആട്", "ഒരു ആട്", "ഒന്നുമില്ല"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1454)."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "Why is the silver line often recommended for money?",
-                        "options": ["More people pay and the poor receive more", "Silver is heavier", "Gold is forbidden"],
-                        "explanation": "Its value is lower today than that of the gold line."
+                        "question": "Who gives the nisab in today's grams?",
+                        "options": ["Scholars, from the old weights", "The Quran directly", "Nobody"],
+                        "explanation": "Scholars have said about 85 g of gold and 595 g of silver."
                     },
                     "ml": {
-                        "question": "പണത്തിന് വെള്ളിയുടെ പരിധി പലപ്പോഴും ശുപാർശ ചെയ്യുന്നത് എന്തുകൊണ്ട്?",
-                        "options": ["കൂടുതൽ പേർ നൽകുകയും ദരിദ്രർക്ക് കൂടുതൽ കിട്ടുകയും ചെയ്യും", "വെള്ളിക്ക് ഭാരം കൂടുതലാണ്", "സ്വർണം നിഷിദ്ധമാണ്"],
-                        "explanation": "ഇന്ന് അതിന്റെ മൂല്യം സ്വർണത്തിന്റെ പരിധിയേക്കാൾ കുറവാണ്."
-                    }
-                },
-                {
-                    "correct": 2,
-                    "en": {
-                        "question": "From how many sheep is zakah due?",
-                        "options": ["Five", "Thirty", "Forty"],
-                        "explanation": "Five is the number for camels, thirty for cattle."
-                    },
-                    "ml": {
-                        "question": "എത്ര ആടുകൾ മുതലാണ് സകാത്ത്?",
-                        "options": ["അഞ്ച്", "മുപ്പത്", "നാൽപത്"],
-                        "explanation": "അഞ്ച് ഒട്ടകത്തിന്റെയും മുപ്പത് മാടുകളുടെയും എണ്ണമാണ്."
+                        "question": "ഇന്നത്തെ ഗ്രാമിൽ നിസ്വാബ് നൽകുന്നത് ആര്?",
+                        "options": ["പഴയ തൂക്കങ്ങളിൽ നിന്ന് പണ്ഡിതന്മാർ", "ഖുർആൻ നേരിട്ട്", "ആരുമില്ല"],
+                        "explanation": "ഏകദേശം 85 ഗ്രാം സ്വർണം, 595 ഗ്രാം വെള്ളി എന്ന് പണ്ഡിതന്മാർ പറഞ്ഞിട്ടുണ്ട്."
                     }
                 }
             ],
             "check": [
-                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
-                "Gold and silver: https://shamela.ws/book/9849/544. Animals: https://shamela.ws/book/9849/541 to https://shamela.ws/book/9849/544. Crops: https://shamela.ws/book/9849/556 to https://shamela.ws/book/9849/559.",
-                "Grams: a mithqal is given as 4.25 grams in https://shamela.ws/book/11430/14266, so 20 make 85 grams. A dirham is 7/10 of it, so 200 make 595 grams. The same numbers stand in https://islamqa.info/ar/answers/193553. The Hanbali school counts the dinar a little lighter (page 544).",
-                "Other weights are in use for the Hanafi school in India (about 87.5 grams of gold and 612 grams of silver). They come from general knowledge and not from a page. Please check whether the lesson should name them.",
-                "The decision of the Islamic Fiqh Council of the Muslim World League in Makkah (fifth session, decision 6) was read here: https://fiqh.islamonline.net/%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%D8%A9-%D9%88%D8%A3%D8%AD%D9%83%D8%A7%D9%85%D9%87%D8%A7-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/. That others go by gold is from a search summary about the Egyptian fatwa office and needs a source.",
-                "Five wasq in kilograms: the old text says 653. The weight depends on the size of the sa' and on the crop, so the lesson gives no number.",
-                "The name of Abu Hanifa for the view on small harvests is from general knowledge. The page (557) only says \"the Hanafis\".",
-                "Abu Dawud 1573 is graded Sahih in our database. The grading of this hadith is disputed. Ibn Majah 1791 (Hasan) supports it."
+                "Taken out: the school views on whether gold or silver sets the nisab for paper money, and on adding gold and silver together. The gram weights and paper money are given as \"Scholars have said\"."
             ]
         },
         "zakah-on-wealth": {
             "en": {
-                "desc": "On which kinds of wealth zakah is due, and how to work it out for money, trade, crops and animals.",
+                "desc": "The kinds of wealth on which zakah is paid, and how much, from the Quran and the sunnah.",
                 "notes": [
-                    "<h3>Five kinds of wealth</h3>",
-                    "<ol><li>gold and silver, and today money,</li><li>goods for trade,</li><li>crops and fruits,</li><li>camels, cattle, sheep and goats,</li><li>what is taken from mines, and treasure found in the ground. They have rules of their own.</li></ol>",
+                    "<h3>What you earn and what the earth gives</h3>",
+                    "<p>Spend from the good things you have earned and from what Allah brings out of the earth for you (Quran 2:267).</p>",
                     "<h3>Money</h3>",
-                    "<p>Cash and money in the bank have taken the place of gold and silver. So zakah is due on them: 2.5 percent, when the nisab is reached and a year has passed.</p>",
-                    "<h3>Goods for trade</h3>",
-                    "<p>These are things that you bought in order to sell them. On the day your year is complete:</p>",
-                    "<ol><li>Value your stock at today's price.</li><li>Add your cash and your profit.</li><li>Pay 2.5 percent if the nisab is reached.</li></ol>",
-                    "<p>In the Maliki school a dealer who holds goods back and waits for better prices pays only when they are sold, and then for one year. A shopkeeper who buys and sells all the time values the stock every year, as in the other schools.</p>",
-                    "<p>Shelves, machines and the shop itself are not goods for trade.</p>",
+                    "<p>On silver the zakah is one fortieth (al-Bukhari 1454), that is two and a half per cent. Five dirhams are due on two hundred (Abu Dawud 1573). Scholars have said that money today is counted in the same way.</p>",
                     "<h3>Crops and fruits</h3>",
-                    "<p>The zakah is due at the harvest. If rain or a river waters the field, it is a tenth. If it is watered with effort or cost, it is a twentieth. On which crops?</p>",
-                    "<ul><li><strong>Hanafi:</strong> on almost everything that is grown, vegetables and fruit too, whether much or little.</li><li><strong>Maliki:</strong> on twenty kinds, among them grain, rice, pulses, oil seeds, dates and raisins.</li><li><strong>Shafi'i:</strong> on staple food that can be stored, such as grain, rice and pulses. Of fruits, only on dates and grapes.</li><li><strong>Hanbali:</strong> on what can be stored and measured, such as grain, dates, raisins and almonds.</li></ul>",
+                    "<p>Land watered by rain or springs gives one tenth. Land watered by wells gives one twentieth (al-Bukhari 1483). It is given on the day of harvest (Quran 6:141).</p>",
                     "<h3>Animals</h3>",
-                    "<p>Zakah is due on camels, cattle, sheep and goats in larger numbers. In three schools this is only so if they graze freely for most of the year. In the Maliki school also if they are fed.</p>",
-                    "<h3>Money that others owe you</h3>",
-                    "<p>If you can have it back at any time, the Shafi'i school asks you to pay its zakah each year. The Hanafi and Hanbali schools ask for it when you receive the money, for the past years too. In the Maliki school you then pay for one year only.</p>"
+                    "<p>Sheep, camels and cattle have their own amounts, written in the letter of Abu Bakr (al-Bukhari 1454). The lesson on nisab gives the first of them.</p>",
+                    "<h3>Questions with no direct text</h3>",
+                    "<p>Scholars have said that goods kept for trade are valued each year and give two and a half per cent, and that money others owe you is paid on when it can be collected. Ask a scholar you trust.</p>"
                 ],
                 "key_notes": [
-                    "Zakah is due on money, gold and silver, trade goods, crops and livestock.",
-                    "Stock is valued at today's price on the day your year is complete.",
-                    "Crops: a tenth with rain, a twentieth with watering.",
-                    "Things that you use and do not sell are free of zakah.",
-                    "The schools differ on fruits, vegetables and loans."
+                    "Zakah is paid on what you earn and what the earth gives.",
+                    "Money: one fortieth, two and a half per cent.",
+                    "Crops: a tenth if watered by rain, a twentieth if by wells.",
+                    "Animals have their own amounts.",
+                    "Trade goods and money owed are given by scholars."
                 ]
             },
             "ml": {
-                "desc": "ഏതെല്ലാം സമ്പത്തിനാണ് സകാത്ത്, പണം, കച്ചവടം, കൃഷി, മൃഗങ്ങൾ എന്നിവയ്ക്ക് അത് എങ്ങനെ കണക്കാക്കാം.",
+                "desc": "സകാത്ത് നൽകുന്ന സമ്പത്തിന്റെ ഇനങ്ങളും എത്രയെന്നതും, ഖുർആനിൽ നിന്നും സുന്നത്തിൽ നിന്നും.",
                 "notes": [
-                    "<h3>അഞ്ച് ഇനം സമ്പത്ത്</h3>",
-                    "<ol><li>സ്വർണവും വെള്ളിയും, ഇന്ന് പണവും,</li><li>കച്ചവടച്ചരക്ക്,</li><li>കൃഷിവിളകളും പഴങ്ങളും,</li><li>ഒട്ടകം, പശു, പോത്ത്, ആട്,</li><li>ഖനികളിൽ നിന്ന് എടുക്കുന്നതും മണ്ണിൽ നിന്ന് കിട്ടുന്ന നിധിയും. ഇവയ്ക്ക് പ്രത്യേക നിയമങ്ങളുണ്ട്.</li></ol>",
+                    "<h3>സമ്പാദിച്ചതും ഭൂമി നൽകുന്നതും</h3>",
+                    "<p>നിങ്ങൾ സമ്പാദിച്ച നല്ലതിൽ നിന്നും അല്ലാഹു ഭൂമിയിൽ നിന്ന് നിങ്ങൾക്ക് പുറത്തുകൊണ്ടുവന്നതിൽ നിന്നും ചെലവഴിക്കുക (ഖുർആൻ 2:267).</p>",
                     "<h3>പണം</h3>",
-                    "<p>കൈയിലുള്ള പണവും ബാങ്കിലുള്ള പണവും സ്വർണത്തിന്റെയും വെള്ളിയുടെയും സ്ഥാനം ഏറ്റെടുത്തിരിക്കുന്നു. അതിനാൽ അവയ്ക്കും സകാത്തുണ്ട്: നിസാബ് എത്തുകയും ഒരു വർഷം കഴിയുകയും ചെയ്താൽ 2.5 ശതമാനം.</p>",
-                    "<h3>കച്ചവടച്ചരക്ക്</h3>",
-                    "<p>വിൽക്കാനായി വാങ്ങിയ സാധനങ്ങളാണിവ. നിങ്ങളുടെ വർഷം തികയുന്ന ദിവസം:</p>",
-                    "<ol><li>സ്റ്റോക്കിന്റെ ഇന്നത്തെ വില കണക്കാക്കുക.</li><li>കൈവശമുള്ള പണവും ലാഭവും കൂട്ടുക.</li><li>നിസാബ് എത്തിയെങ്കിൽ 2.5 ശതമാനം നൽകുക.</li></ol>",
-                    "<p>മാലികീ മദ്ഹബിൽ, നല്ല വില കാത്ത് ചരക്ക് പിടിച്ചുവെക്കുന്ന വ്യാപാരി അത് വിൽക്കുമ്പോൾ മാത്രം, ഒരു വർഷത്തെ സകാത്ത് നൽകിയാൽ മതി. നിരന്തരം വാങ്ങുകയും വിൽക്കുകയും ചെയ്യുന്ന കടക്കാരൻ, മറ്റു മദ്ഹബുകളിലെ പോലെ എല്ലാ വർഷവും സ്റ്റോക്കിന്റെ വില കണക്കാക്കണം.</p>",
-                    "<p>അലമാരകളും യന്ത്രങ്ങളും കടയുടെ കെട്ടിടവും കച്ചവടച്ചരക്കല്ല.</p>",
-                    "<h3>കൃഷിവിളകളും പഴങ്ങളും</h3>",
-                    "<p>വിളവെടുപ്പു സമയത്താണ് സകാത്ത്. മഴയോ പുഴയോ കൊണ്ട് നനയുന്നതാണെങ്കിൽ പത്തിലൊന്ന്. അധ്വാനിച്ചോ പണം മുടക്കിയോ നനയ്ക്കുന്നതാണെങ്കിൽ ഇരുപതിലൊന്ന്. ഏതെല്ലാം വിളകൾക്ക്?</p>",
-                    "<ul><li><strong>ഹനഫീ:</strong> പച്ചക്കറിയും പഴവും ഉൾപ്പെടെ കൃഷി ചെയ്യുന്ന മിക്കവാറും എല്ലാറ്റിനും, കുറച്ചായാലും കൂടുതലായാലും.</li><li><strong>മാലികീ:</strong> ഇരുപത് ഇനങ്ങൾക്ക്; ധാന്യം, അരി, പയറുവർഗങ്ങൾ, എണ്ണക്കുരുക്കൾ, ഈത്തപ്പഴം, ഉണക്കമുന്തിരി എന്നിവ അതിൽ പെടും.</li><li><strong>ശാഫിഈ:</strong> ധാന്യം, അരി, പയറുവർഗങ്ങൾ പോലെ സൂക്ഷിച്ചുവെക്കാവുന്ന മുഖ്യാഹാരത്തിന്. പഴങ്ങളിൽ ഈത്തപ്പഴത്തിനും മുന്തിരിക്കും മാത്രം.</li><li><strong>ഹൻബലീ:</strong> ധാന്യം, ഈത്തപ്പഴം, ഉണക്കമുന്തിരി, ബദാം പോലെ സൂക്ഷിച്ചുവെക്കാനും അളക്കാനും പറ്റുന്നവയ്ക്ക്.</li></ul>",
+                    "<p>വെള്ളിയിൽ സകാത്ത് നാൽപതിലൊന്നാണ് (ബുഖാരി 1454), അതായത് രണ്ടര ശതമാനം. ഇരുനൂറിന് അഞ്ച് ദിർഹം നൽകണം (അബൂദാവൂദ് 1573). ഇന്നത്തെ പണവും ഇതുപോലെയാണ് കണക്കാക്കുന്നതെന്ന് പണ്ഡിതന്മാർ പറഞ്ഞിട്ടുണ്ട്.</p>",
+                    "<h3>വിളകളും പഴങ്ങളും</h3>",
+                    "<p>മഴയോ ഉറവയോ നനയ്ക്കുന്ന ഭൂമിക്ക് പത്തിലൊന്ന്. കിണറുകൊണ്ട് നനയ്ക്കുന്നതിന് ഇരുപതിലൊന്ന് (ബുഖാരി 1483). അത് വിളവെടുപ്പ് ദിവസം നൽകുന്നു (ഖുർആൻ 6:141).</p>",
                     "<h3>മൃഗങ്ങൾ</h3>",
-                    "<p>ഒട്ടകം, പശു, പോത്ത്, ആട് എന്നിവ കൂടുതൽ എണ്ണമുണ്ടെങ്കിൽ സകാത്തുണ്ട്. വർഷത്തിൽ അധിക സമയവും സ്വതന്ത്രമായി മേയുന്നവയാണെങ്കിൽ മാത്രമാണ് മൂന്ന് മദ്ഹബുകളിൽ ഇത്. മാലികീ മദ്ഹബിൽ തീറ്റ കൊടുത്തു വളർത്തുന്നവയ്ക്കും ഉണ്ട്.</p>",
-                    "<h3>മറ്റുള്ളവർ തരാനുള്ള പണം</h3>",
-                    "<p>എപ്പോൾ വേണമെങ്കിലും തിരിച്ചുകിട്ടുമെങ്കിൽ എല്ലാ വർഷവും അതിന്റെ സകാത്ത് നൽകണമെന്ന് ശാഫിഈ മദ്ഹബ് പറയുന്നു. പണം കിട്ടുമ്പോൾ, കഴിഞ്ഞ വർഷങ്ങളിലേതും കൂടി നൽകണമെന്നാണ് ഹനഫീ, ഹൻബലീ മദ്ഹബുകൾ പറയുന്നത്. മാലികീ മദ്ഹബിൽ അപ്പോൾ ഒരു വർഷത്തേതു മാത്രം നൽകിയാൽ മതി.</p>"
+                    "<p>ആട്, ഒട്ടകം, കന്നുകാലി എന്നിവയ്ക്ക് അബൂബക്‌റി(റ)ന്റെ കത്തിൽ എഴുതിയ സ്വന്തം തുകകളുണ്ട് (ബുഖാരി 1454). നിസ്വാബിന്റെ പാഠം അവയിൽ ആദ്യത്തേത് നൽകുന്നു.</p>",
+                    "<h3>നേരിട്ടുള്ള പ്രമാണമില്ലാത്ത ചോദ്യങ്ങൾ</h3>",
+                    "<p>കച്ചവടത്തിനുള്ള സാധനങ്ങൾ എല്ലാ വർഷവും വിലമതിച്ച് രണ്ടര ശതമാനം നൽകണമെന്നും മറ്റുള്ളവർ നൽകാനുള്ള പണത്തിന് അത് പിരിച്ചെടുക്കാൻ കഴിയുമ്പോൾ നൽകണമെന്നും പണ്ഡിതന്മാർ പറഞ്ഞിട്ടുണ്ട്. വിശ്വസ്തനായ ഒരു പണ്ഡിതനോട് ചോദിക്കുക.</p>"
                 ],
                 "key_notes": [
-                    "പണം, സ്വർണം, വെള്ളി, കച്ചവടച്ചരക്ക്, കൃഷിവിള, കന്നുകാലികൾ എന്നിവയ്ക്ക് സകാത്തുണ്ട്.",
-                    "വർഷം തികയുന്ന ദിവസത്തെ വിലയാണ് സ്റ്റോക്കിന് കണക്കാക്കേണ്ടത്.",
-                    "കൃഷിവിളകൾ: മഴ കൊണ്ടാണെങ്കിൽ പത്തിലൊന്ന്, നനച്ചാണെങ്കിൽ ഇരുപതിലൊന്ന്.",
-                    "വിൽക്കാനല്ലാതെ ഉപയോഗിക്കുന്ന വസ്തുക്കൾക്ക് സകാത്തില്ല.",
-                    "പഴങ്ങൾ, പച്ചക്കറികൾ, കൊടുത്ത കടം എന്നിവയിൽ മദ്ഹബുകൾ വ്യത്യസ്തമാണ്."
+                    "സമ്പാദിച്ചതിലും ഭൂമി നൽകുന്നതിലും സകാത്ത് നൽകുന്നു.",
+                    "പണം: നാൽപതിലൊന്ന്, രണ്ടര ശതമാനം.",
+                    "വിളകൾ: മഴ നനച്ചാൽ പത്തിലൊന്ന്, കിണർ കൊണ്ടാണെങ്കിൽ ഇരുപതിലൊന്ന്.",
+                    "മൃഗങ്ങൾക്ക് സ്വന്തം തുകകളുണ്ട്.",
+                    "കച്ചവടച്ചരക്കും കിട്ടാനുള്ള പണവും പണ്ഡിതന്മാർ വിശദീകരിക്കുന്നു."
                 ]
             },
             "references": [
                 {
-                    "title": { "en": "From what you earn and what the earth gives", "ml": "സമ്പാദിച്ചതിൽ നിന്നും ഭൂമി നൽകിയതിൽ നിന്നും" },
+                    "title": { "en": "From what you earn and what the earth gives", "ml": "സമ്പാദിച്ചതിൽ നിന്നും ഭൂമി നൽകുന്നതിൽ നിന്നും" },
                     "text": {
-                        "en": "Trade and crops in one verse, and the call to give what is good.",
-                        "ml": "കച്ചവടവും കൃഷിയും ഒരേ ആയത്തിൽ; നല്ലത് നൽകാനുള്ള ആഹ്വാനവും."
+                        "en": "Spending from the good things.",
+                        "ml": "നല്ലതിൽ നിന്ന് ചെലവഴിക്കൽ."
                     },
                     "quran": [{ "at": "2:267", "words": "that which We bring forth for you from the earth" }]
                 },
                 {
-                    "title": { "en": "A tenth or a twentieth", "ml": "പത്തിലൊന്ന് അല്ലെങ്കിൽ ഇരുപതിലൊന്ന്" },
-                    "text": {
-                        "en": "It depends on how the land gets its water.",
-                        "ml": "ഭൂമിക്ക് വെള്ളം കിട്ടുന്ന രീതിയെ ആശ്രയിച്ചിരിക്കുന്നു ഇത്."
-                    },
-                    "hadith": [{ "at": "sunnah/bukhari/24/113850", "words": "irrigated by rain water" }]
-                },
-                {
-                    "title": { "en": "The due on harvest day", "ml": "വിളവെടുപ്പു ദിവസത്തെ അവകാശം" },
-                    "text": {
-                        "en": "The Quran on the right of the poor in the harvest.",
-                        "ml": "വിളവിൽ ദരിദ്രർക്കുള്ള അവകാശത്തെക്കുറിച്ച് ഖുർആൻ."
-                    },
-                    "quran": [{ "at": "6:141", "words": "their due on harvest day" }]
-                },
-                {
                     "title": { "en": "Silver and livestock", "ml": "വെള്ളിയും കന്നുകാലികളും" },
                     "text": {
-                        "en": "A fortieth of silver, and the table for camels and sheep.",
-                        "ml": "വെള്ളിയുടെ നാൽപതിലൊന്നും ഒട്ടകത്തിന്റെയും ആടിന്റെയും പട്ടികയും."
+                        "en": "The letter of Abu Bakr.",
+                        "ml": "അബൂബക്‌റി(റ)ന്റെ കത്ത്."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/113550", "words": "For silver the Zakat is one-fortieth of the lot" }]
-                }
-            ],
-            "questions": [
-                {
-                    "correct": 1,
-                    "en": {
-                        "question": "A shopkeeper works out the zakah. At which price are the goods valued?",
-                        "options": ["The price at which they were bought", "Today's price", "The lowest price of the year"],
-                        "explanation": "The day on which the year is complete counts."
-                    },
-                    "ml": {
-                        "question": "ഒരു കടക്കാരൻ സകാത്ത് കണക്കാക്കുന്നു. ഏത് വിലയാണ് ചരക്കിന് കണക്കാക്കേണ്ടത്?",
-                        "options": ["വാങ്ങിയ വില", "ഇന്നത്തെ വില", "വർഷത്തിലെ ഏറ്റവും കുറഞ്ഞ വില"],
-                        "explanation": "വർഷം തികയുന്ന ദിവസമാണ് നോക്കേണ്ടത്."
-                    }
                 },
                 {
-                    "correct": 2,
-                    "en": {
-                        "question": "Which of these is free of zakah?",
-                        "options": ["Goods for sale", "Money in the bank", "The shelves in the shop"],
-                        "explanation": "They are used and not sold."
-                    },
-                    "ml": {
-                        "question": "ഇവയിൽ സകാത്തില്ലാത്തത് ഏത്?",
-                        "options": ["വിൽപനയ്ക്കുള്ള സാധനങ്ങൾ", "ബാങ്കിലെ പണം", "കടയിലെ അലമാരകൾ"],
-                        "explanation": "അവ ഉപയോഗിക്കുന്നതാണ്, വിൽക്കുന്നതല്ല."
-                    }
-                },
-                {
-                    "correct": 0,
-                    "en": {
-                        "question": "A rice field is watered only by rain. How much is the zakah?",
-                        "options": ["A tenth", "A twentieth", "A fortieth"],
-                        "explanation": "With watering that costs effort it would be a twentieth."
-                    },
-                    "ml": {
-                        "question": "മഴ കൊണ്ട് മാത്രം നനയുന്ന നെൽവയൽ. സകാത്ത് എത്ര?",
-                        "options": ["പത്തിലൊന്ന്", "ഇരുപതിലൊന്ന്", "നാൽപതിലൊന്ന്"],
-                        "explanation": "അധ്വാനിച്ച് നനയ്ക്കുന്നതാണെങ്കിൽ ഇരുപതിലൊന്നാകുമായിരുന്നു."
-                    }
-                },
-                {
-                    "correct": 1,
-                    "en": {
-                        "question": "Which school asks for zakah on vegetables too?",
-                        "options": ["Shafi'i", "Hanafi", "Maliki"],
-                        "explanation": "The others name storable food."
-                    },
-                    "ml": {
-                        "question": "പച്ചക്കറികൾക്കും സകാത്ത് വേണമെന്ന് പറയുന്ന മദ്ഹബ് ഏത്?",
-                        "options": ["ശാഫിഈ", "ഹനഫീ", "മാലികീ"],
-                        "explanation": "മറ്റുള്ളവർ സൂക്ഷിച്ചുവെക്കാവുന്ന ഭക്ഷ്യവസ്തുക്കളാണ് പറയുന്നത്."
-                    }
-                },
-                {
-                    "correct": 0,
-                    "en": {
-                        "question": "Cattle are fed in a stable all year. Which school still asks for their zakah?",
-                        "options": ["Maliki", "Hanafi", "Shafi'i"],
-                        "explanation": "In the other schools the animals must graze freely."
-                    },
-                    "ml": {
-                        "question": "വർഷം മുഴുവൻ തൊഴുത്തിൽ തീറ്റ കൊടുത്തു വളർത്തുന്ന പശുക്കൾ. അവയ്ക്കും സകാത്ത് വേണമെന്ന് പറയുന്ന മദ്ഹബ് ഏത്?",
-                        "options": ["മാലികീ", "ഹനഫീ", "ശാഫിഈ"],
-                        "explanation": "മറ്റു മദ്ഹബുകളിൽ മൃഗങ്ങൾ സ്വതന്ത്രമായി മേയുന്നവയായിരിക്കണം."
-                    }
-                }
-            ],
-            "check": [
-                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
-                "The five kinds: https://shamela.ws/book/9849/539. Animals: https://shamela.ws/book/9849/540 to https://shamela.ws/book/9849/544. Loans: https://shamela.ws/book/9849/545 to https://shamela.ws/book/9849/547. Money: https://shamela.ws/book/9849/547 and https://shamela.ws/book/9849/548. Trade: https://shamela.ws/book/9849/548 to https://shamela.ws/book/9849/552. Crops: https://shamela.ws/book/9849/556 to https://shamela.ws/book/9849/559. Mines and treasure (https://shamela.ws/book/9849/553 to https://shamela.ws/book/9849/555) were not read.",
-                "The book says that the Hanbali school asks for no zakah on paper money before it is changed into gold or silver (page 548). It comes from a time when gold coins were in use. https://shamela.ws/book/11430/14273 calls zakah on paper money a duty beyond doubt, and so does the decision of the Islamic Fiqh Council in Makkah. The lesson follows these two.",
-                "Zakah on trade goods: Abu Dawud 1562, the hadith that names it, is graded Da'if in our database. The lesson uses the verse 2:267 instead. The four schools agree on the duty.",
-                "Goods that were inherited or received as a gift do not become trade goods by intention alone; the schools set conditions (pages 548 to 551). Left out.",
-                "In the Shafi'i school the animals must graze freely for the whole year, with a small exception, and not only for most of it (page 540).",
-                "Loans: the page has long lists of conditions. The Hanafi school divides loans into three kinds, and the sentence in the lesson is true of a normal loan and of trade debts. Please check whether it is clear enough.",
-                "Coconut, rubber, pepper and bananas are grown in Kerala. The pages name bananas as free in the Hanafi school, and the coconut as free in the Hanbali school. The rest was not found. Decide whether to add a line.",
-                "Shares, provident funds and rent income were not looked up."
-            ]
-        },
-        "zakah-on-gold-and-silver": {
-            "en": {
-                "desc": "Gold, silver and jewellery: when zakah is due, and why the schools differ on the jewellery a woman wears.",
-                "notes": [
-                    "<h3>The rule</h3>",
-                    "<p>Zakah is due on gold from about 85 grams and on silver from about 595 grams, after a year of the moon. It is a fortieth, that is 2.5 percent. It does not matter whether it is a coin, a bar or a lump.</p>",
-                    "<h3>Jewellery that a woman wears</h3>",
-                    "<p>Here the schools differ, and this concerns many families.</p>",
-                    "<ul><li><strong>Hanafi:</strong> zakah is due on all jewellery of gold and silver, whether it is worn or not.</li><li><strong>Maliki, Shafi'i and Hanbali:</strong> no zakah is due on permitted jewellery that is there to be worn.</li></ul>",
-                    "<p>The Hanafi school relies on the hadith of the two bracelets. The others see jewellery in use like clothes and furniture, which are free of zakah.</p>",
-                    "<h3>When all schools ask for zakah on jewellery</h3>",
-                    "<ul><li>It is kept as savings and not for wearing.</li><li>It is meant for trade.</li><li>It is forbidden to its owner, such as gold jewellery for men, or cups and dishes of gold and silver.</li></ul>",
-                    "<p>The Shafi'i school adds jewellery that is far beyond what is usual. Whoever wants to be on the safe side pays zakah on all gold and silver. This is correct in every school.</p>",
-                    "<h3>How to work it out</h3>",
-                    "<ol><li>Weigh the gold. The weight counts, not the price of the finished piece. The cost of making it is not included.</li><li>Take the share of pure gold. In 22 carat gold it is 22 parts of 24.</li><li>If it reaches the nisab, take 2.5 percent of it, or its value at today's price.</li></ol>",
-                    "<p>An example: 120 grams of 22 carat gold contain 110 grams of pure gold. This is above 85 grams. The zakah is 2.75 grams of gold.</p>",
-                    "<h3>Some gold and some silver</h3>",
-                    "<p>Neither of the two reaches its nisab. Are they added together?</p>",
-                    "<ul><li><strong>Hanafi and Maliki:</strong> yes.</li><li><strong>Shafi'i:</strong> no, each counts by itself.</li><li><strong>Hanbali:</strong> both views are handed down.</li></ul>",
-                    "<h3>Pearls and precious stones</h3>",
-                    "<p>No zakah is due on pearls, diamonds and other stones, unless they are for trade.</p>"
-                ],
-                "key_notes": [
-                    "Gold from about 85 grams, silver from about 595 grams: 2.5 percent.",
-                    "Jewellery in use: zakah is due in the Hanafi school, not in the other three.",
-                    "Gold that is kept as savings is subject to zakah in every school.",
-                    "The weight of the pure gold counts.",
-                    "Precious stones are free of zakah, unless they are for trade."
-                ]
-            },
-            "ml": {
-                "desc": "സ്വർണം, വെള്ളി, ആഭരണം: സകാത്ത് എപ്പോൾ, സ്ത്രീകൾ ധരിക്കുന്ന ആഭരണത്തിൽ മദ്ഹബുകൾ വ്യത്യസ്തമാകുന്നത് എന്തുകൊണ്ട്.",
-                "notes": [
-                    "<h3>നിയമം</h3>",
-                    "<p>ഒരു ചാന്ദ്രവർഷം കഴിഞ്ഞാൽ ഏകദേശം 85 ഗ്രാം മുതൽ സ്വർണത്തിനും ഏകദേശം 595 ഗ്രാം മുതൽ വെള്ളിക്കും സകാത്തുണ്ട്. നാൽപതിലൊന്ന്, അതായത് 2.5 ശതമാനം. നാണയമോ ബാറോ കട്ടിയോ എന്നതിൽ വ്യത്യാസമില്ല.</p>",
-                    "<h3>സ്ത്രീകൾ ധരിക്കുന്ന ആഭരണം</h3>",
-                    "<p>ഇവിടെ മദ്ഹബുകൾ വ്യത്യസ്തമാണ്; പല കുടുംബങ്ങളെയും ഇത് ബാധിക്കുന്നു.</p>",
-                    "<ul><li><strong>ഹനഫീ:</strong> ധരിച്ചാലും ഇല്ലെങ്കിലും സ്വർണത്തിന്റെയും വെള്ളിയുടെയും എല്ലാ ആഭരണങ്ങൾക്കും സകാത്തുണ്ട്.</li><li><strong>മാലികീ, ശാഫിഈ, ഹൻബലീ:</strong> ധരിക്കാനുള്ള അനുവദനീയമായ ആഭരണത്തിന് സകാത്തില്ല.</li></ul>",
-                    "<p>രണ്ട് വളകളെക്കുറിച്ചുള്ള ഹദീസാണ് ഹനഫീ മദ്ഹബിന്റെ അവലംബം. ഉപയോഗിക്കുന്ന ആഭരണത്തെ, സകാത്തില്ലാത്ത വസ്ത്രവും വീട്ടുപകരണങ്ങളും പോലെയാണ് മറ്റുള്ളവർ കാണുന്നത്.</p>",
-                    "<h3>എല്ലാ മദ്ഹബുകളും ആഭരണത്തിന് സകാത്ത് ആവശ്യപ്പെടുന്നത്</h3>",
-                    "<ul><li>ധരിക്കാനല്ല, സമ്പാദ്യമായി സൂക്ഷിക്കുന്നതാണെങ്കിൽ.</li><li>കച്ചവടത്തിനുള്ളതാണെങ്കിൽ.</li><li>ഉടമയ്ക്ക് നിഷിദ്ധമായതാണെങ്കിൽ; പുരുഷന്റെ സ്വർണാഭരണം, സ്വർണത്തിന്റെയും വെള്ളിയുടെയും പാത്രങ്ങൾ എന്നിവ പോലെ.</li></ul>",
-                    "<p>പതിവിലും വളരെ അധികമായ ആഭരണം കൂടി ശാഫിഈ മദ്ഹബ് ഇതിൽ ചേർക്കുന്നു. സുരക്ഷിതമായിരിക്കാൻ ആഗ്രഹിക്കുന്നയാൾ എല്ലാ സ്വർണത്തിനും വെള്ളിക്കും സകാത്ത് നൽകുന്നു. എല്ലാ മദ്ഹബിലും അത് ശരിയാണ്.</p>",
-                    "<h3>എങ്ങനെ കണക്കാക്കാം</h3>",
-                    "<ol><li>സ്വർണം തൂക്കുക. തൂക്കമാണ് കണക്ക്, പണിത ആഭരണത്തിന്റെ വിലയല്ല. പണിക്കൂലി കൂട്ടേണ്ടതില്ല.</li><li>അതിലെ തനി സ്വർണം കണക്കാക്കുക. 22 കാരറ്റിൽ അത് 24-ൽ 22 ഭാഗമാണ്.</li><li>നിസാബ് എത്തിയെങ്കിൽ അതിന്റെ 2.5 ശതമാനമോ ഇന്നത്തെ വിലയോ നൽകുക.</li></ol>",
-                    "<p>ഉദാഹരണം: 22 കാരറ്റിന്റെ 120 ഗ്രാം സ്വർണത്തിൽ 110 ഗ്രാം തനി സ്വർണമുണ്ട്. ഇത് 85 ഗ്രാമിനു മുകളിലാണ്. സകാത്ത് 2.75 ഗ്രാം സ്വർണം.</p>",
-                    "<h3>കുറച്ച് സ്വർണവും കുറച്ച് വെള്ളിയും</h3>",
-                    "<p>രണ്ടും വെവ്വേറെ നിസാബ് എത്തുന്നില്ല. അവ കൂട്ടിച്ചേർക്കണോ?</p>",
-                    "<ul><li><strong>ഹനഫീ, മാലികീ:</strong> വേണം.</li><li><strong>ശാഫിഈ:</strong> വേണ്ട, ഓരോന്നും വെവ്വേറെയാണ്.</li><li><strong>ഹൻബലീ:</strong> രണ്ട് അഭിപ്രായവും ഉദ്ധരിക്കപ്പെട്ടിട്ടുണ്ട്.</li></ul>",
-                    "<h3>മുത്തും രത്നങ്ങളും</h3>",
-                    "<p>കച്ചവടത്തിനുള്ളതല്ലെങ്കിൽ മുത്തിനും വജ്രത്തിനും മറ്റു രത്നങ്ങൾക്കും സകാത്തില്ല.</p>"
-                ],
-                "key_notes": [
-                    "ഏകദേശം 85 ഗ്രാം മുതൽ സ്വർണം, 595 ഗ്രാം മുതൽ വെള്ളി: 2.5 ശതമാനം.",
-                    "ധരിക്കുന്ന ആഭരണം: ഹനഫീ മദ്ഹബിൽ സകാത്തുണ്ട്, മറ്റു മൂന്നിലും ഇല്ല.",
-                    "സമ്പാദ്യമായി സൂക്ഷിക്കുന്ന സ്വർണത്തിന് എല്ലാ മദ്ഹബിലും സകാത്തുണ്ട്.",
-                    "തനി സ്വർണത്തിന്റെ തൂക്കമാണ് കണക്കാക്കുന്നത്.",
-                    "കച്ചവടത്തിനല്ലെങ്കിൽ രത്നങ്ങൾക്ക് സകാത്തില്ല."
-                ]
-            },
-            "references": [
-                {
-                    "title": { "en": "Two bracelets of gold", "ml": "രണ്ട് സ്വർണവളകൾ" },
+                    "title": { "en": "Five on two hundred", "ml": "ഇരുനൂറിന് അഞ്ച്" },
                     "text": {
-                        "en": "The hadith on which the Hanafi school relies for jewellery.",
-                        "ml": "ആഭരണത്തിന്റെ കാര്യത്തിൽ ഹനഫീ മദ്ഹബിന്റെ അവലംബമായ ഹദീസ്."
-                    },
-                    "hadith": [{ "at": "sunnah/abudawud/9/915660", "words": "two heavy gold bangles" }]
-                },
-                {
-                    "title": { "en": "Two hundred dirhams, twenty dinars", "ml": "ഇരുനൂറ് ദിർഹം, ഇരുപത് ദീനാർ" },
-                    "text": {
-                        "en": "The amounts for silver and gold, and the year.",
-                        "ml": "വെള്ളിയുടെയും സ്വർണത്തിന്റെയും അളവും വർഷവും."
+                        "en": "Silver after a year.",
+                        "ml": "ഒരു വർഷത്തിനു ശേഷം വെള്ളി."
                     },
                     "hadith": [{ "at": "sunnah/abudawud/9/915760", "words": "When you possess two hundred dirhams" }]
                 },
                 {
-                    "title": { "en": "What is not paid comes back", "ml": "നൽകാത്തത് തിരിച്ചുവരും" },
+                    "title": { "en": "A tenth or a twentieth", "ml": "പത്തിലൊന്നോ ഇരുപതിലൊന്നോ" },
                     "text": {
-                        "en": "Verse and hadith warn those who hold back the due on gold and silver.",
-                        "ml": "സ്വർണത്തിന്റെയും വെള്ളിയുടെയും അവകാശം പിടിച്ചുവെക്കുന്നവരെ ആയത്തും ഹദീസും താക്കീത് ചെയ്യുന്നു."
+                        "en": "Crops by how they are watered.",
+                        "ml": "നനയ്ക്കുന്ന രീതി അനുസരിച്ച് വിളകൾ."
                     },
-                    "quran": [{ "at": "9:35", "words": "the treasures which you have laid up for yourselves" }],
-                    "hadith": [{ "at": "sunnah/muslim/12/323360", "words": "If any owner of gold or silver does not pay what is due on him" }]
+                    "hadith": [{ "at": "sunnah/bukhari/24/113850", "words": "irrigated by rain water" }]
+                },
+                {
+                    "title": { "en": "The due on harvest day", "ml": "വിളവെടുപ്പ് ദിവസത്തെ അവകാശം" },
+                    "text": {
+                        "en": "When crops are paid.",
+                        "ml": "വിളകൾ നൽകുന്ന സമയം."
+                    },
+                    "quran": [{ "at": "6:141", "words": "their due on harvest day" }]
                 }
             ],
             "questions": [
                 {
                     "correct": 1,
                     "en": {
-                        "question": "In which school is zakah due on jewellery that a woman wears?",
-                        "options": ["Shafi'i", "Hanafi", "Maliki"],
-                        "explanation": "The other three free permitted jewellery in use."
+                        "question": "What share is the zakah of silver and money?",
+                        "options": ["One tenth", "One fortieth", "One half"],
+                        "explanation": "The hadith is in al-Bukhari (1454)."
                     },
                     "ml": {
-                        "question": "സ്ത്രീ ധരിക്കുന്ന ആഭരണത്തിന് സകാത്തുണ്ടെന്ന് പറയുന്ന മദ്ഹബ് ഏത്?",
-                        "options": ["ശാഫിഈ", "ഹനഫീ", "മാലികീ"],
-                        "explanation": "ഉപയോഗത്തിലുള്ള അനുവദനീയമായ ആഭരണത്തെ മറ്റു മൂന്നും ഒഴിവാക്കുന്നു."
+                        "question": "വെള്ളിയുടെയും പണത്തിന്റെയും സകാത്ത് എത്ര ഭാഗമാണ്?",
+                        "options": ["പത്തിലൊന്ന്", "നാൽപതിലൊന്ന്", "പകുതി"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1454)."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "Someone keeps 200 grams of pure gold in the bank as savings. What do the schools say?",
-                        "options": ["Zakah is due in all of them", "Zakah is due only in the Hanafi school", "No zakah is due"],
-                        "explanation": "It is not there to be worn."
+                        "question": "What do crops watered by rain give?",
+                        "options": ["One tenth", "One twentieth", "One fortieth"],
+                        "explanation": "The hadith is in al-Bukhari (1483)."
                     },
                     "ml": {
-                        "question": "ഒരാൾ 200 ഗ്രാം തനി സ്വർണം സമ്പാദ്യമായി ബാങ്കിൽ സൂക്ഷിക്കുന്നു. മദ്ഹബുകൾ എന്തു പറയുന്നു?",
-                        "options": ["എല്ലാ മദ്ഹബിലും സകാത്തുണ്ട്", "ഹനഫീ മദ്ഹബിൽ മാത്രം സകാത്തുണ്ട്", "സകാത്തില്ല"],
-                        "explanation": "അത് ധരിക്കാനുള്ളതല്ല."
+                        "question": "മഴ നനയ്ക്കുന്ന വിളകൾ എത്ര നൽകുന്നു?",
+                        "options": ["പത്തിലൊന്ന്", "ഇരുപതിലൊന്ന്", "നാൽപതിലൊന്ന്"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1483)."
                     }
                 },
                 {
                     "correct": 2,
                     "en": {
-                        "question": "What counts when zakah on gold is worked out?",
-                        "options": ["The cost of making the piece", "Its age", "The weight of the pure gold"],
-                        "explanation": "So 22 carat gold is counted as 22 parts of 24."
+                        "question": "What do crops watered by wells give?",
+                        "options": ["One tenth", "Nothing", "One twentieth"],
+                        "explanation": "The hadith is in al-Bukhari (1483)."
                     },
                     "ml": {
-                        "question": "സ്വർണത്തിന്റെ സകാത്ത് കണക്കാക്കുമ്പോൾ നോക്കേണ്ടത് എന്ത്?",
-                        "options": ["പണിക്കൂലി", "അതിന്റെ പഴക്കം", "തനി സ്വർണത്തിന്റെ തൂക്കം"],
-                        "explanation": "അതിനാൽ 22 കാരറ്റ് സ്വർണം 24-ൽ 22 ഭാഗമായി കണക്കാക്കുന്നു."
+                        "question": "കിണർ കൊണ്ട് നനയ്ക്കുന്ന വിളകൾ എത്ര നൽകുന്നു?",
+                        "options": ["പത്തിലൊന്ന്", "ഒന്നുമില്ല", "ഇരുപതിലൊന്ന്"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1483)."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Where are the amounts for animals written?",
+                        "options": ["In a letter of Umar to Syria", "In the letter of Abu Bakr", "Nowhere"],
+                        "explanation": "The hadith is in al-Bukhari (1454)."
+                    },
+                    "ml": {
+                        "question": "മൃഗങ്ങൾക്കുള്ള തുകകൾ എവിടെയാണ് എഴുതിയിരിക്കുന്നത്?",
+                        "options": ["ശാമിലേക്കുള്ള ഉമറി(റ)ന്റെ കത്തിൽ", "അബൂബക്‌റി(റ)ന്റെ കത്തിൽ", "എവിടെയുമില്ല"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1454)."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "A woman owns a diamond ring for herself. Is zakah due on the diamond?",
-                        "options": ["No", "Yes, 2.5 percent", "Yes, 10 percent"],
-                        "explanation": "Only if it is meant for trade."
+                        "question": "From what does Quran 2:267 tell us to spend?",
+                        "options": ["What we earn and what the earth gives", "Only gold", "Only what is left over"],
+                        "explanation": "Spend from the good things."
                     },
                     "ml": {
-                        "question": "ഒരു സ്ത്രീക്ക് സ്വന്തം ഉപയോഗത്തിന് ഒരു വജ്രമോതിരമുണ്ട്. വജ്രത്തിന് സകാത്തുണ്ടോ?",
-                        "options": ["ഇല്ല", "ഉണ്ട്, 2.5 ശതമാനം", "ഉണ്ട്, 10 ശതമാനം"],
-                        "explanation": "കച്ചവടത്തിനുള്ളതാണെങ്കിൽ മാത്രം."
-                    }
-                },
-                {
-                    "correct": 2,
-                    "en": {
-                        "question": "A man owns a heavy gold chain. Why is zakah due on it even in the Shafi'i school?",
-                        "options": ["Because it is heavy", "Because it is new", "Because gold jewellery is forbidden for men"],
-                        "explanation": "Only permitted jewellery is free of zakah."
-                    },
-                    "ml": {
-                        "question": "ഒരു പുരുഷന് ഭാരമുള്ള ഒരു സ്വർണമാലയുണ്ട്. ശാഫിഈ മദ്ഹബിലും അതിന് സകാത്തുള്ളത് എന്തുകൊണ്ട്?",
-                        "options": ["അതിന് ഭാരമുള്ളതിനാൽ", "അത് പുതിയതായതിനാൽ", "സ്വർണാഭരണം പുരുഷന് നിഷിദ്ധമായതിനാൽ"],
-                        "explanation": "അനുവദനീയമായ ആഭരണം മാത്രമാണ് സകാത്തിൽ നിന്ന് ഒഴിവാകുന്നത്."
+                        "question": "ഖുർആൻ 2:267 എന്തിൽ നിന്ന് ചെലവഴിക്കാനാണ് പറയുന്നത്?",
+                        "options": ["സമ്പാദിച്ചതിൽ നിന്നും ഭൂമി നൽകുന്നതിൽ നിന്നും", "സ്വർണത്തിൽ നിന്ന് മാത്രം", "ബാക്കിയുള്ളതിൽ നിന്ന് മാത്രം"],
+                        "explanation": "നല്ലതിൽ നിന്ന് ചെലവഴിക്കുക."
                     }
                 }
             ],
             "check": [
-                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
-                "Amounts and jewellery: https://shamela.ws/book/9849/544 and https://shamela.ws/book/9849/545. Mixed metals: https://shamela.ws/book/9849/553. Gold and silver together: https://shamela.ws/book/11430/14274. Precious stones: https://shamela.ws/book/9849/539 and https://shamela.ws/book/11430/14273.",
-                "Most readers in Kerala follow the Shafi'i school, where jewellery in use is free, and some readers will have heard the other view. Please read this lesson with care.",
-                "The hadith of the two bracelets is Hasan in Abu Dawud 1563, al-Tirmidhi 637 and al-Nasa'i 2479. A similar hadith of Aishah (Abu Dawud 1565) is graded Sahih. The reason why the other three schools do not follow it was not read; the lesson only gives their comparison with clothes.",
-                "The share of pure gold is the rule of the Shafi'i and Hanbali schools. In the Hanafi school a piece that is mostly gold counts as gold with its whole weight (page 553), so there the 120 grams of the example count in full. Decide whether to say this in the lesson.",
-                "Broken jewellery and jewellery kept for a future bride have rules of their own (pages 544 and 545). Left out.",
-                "In the Shafi'i school the page names 200 mithqal (850 grams) for an anklet as an example of excess.",
-                "In the view of Abu Hanifa an amount above the nisab counts only in steps of a fifth of the nisab (encyclopedia, page 14271). Left out."
+                "Taken out: the school views on which crops pay zakah, trade goods and money owed. Abu Dawud 1562 (trade goods) is graded Da'if in our database and is not used; trade goods and money owed are given as \"Scholars have said\"."
+            ]
+        },
+        "zakah-on-gold-and-silver": {
+            "en": {
+                "desc": "Zakah on gold and silver, and on jewellery, from the Quran and the sunnah.",
+                "notes": [
+                    "<h3>The rule</h3>",
+                    "<p>When you have twenty dinars of gold and a year has passed, half a dinar is due. On two hundred dirhams of silver, five dirhams are due (Abu Dawud 1573). Both are one fortieth.</p>",
+                    "<h3>The warning</h3>",
+                    "<p>On the Day of Resurrection the gold and silver that were hoarded will be heated in the fire, and foreheads, sides and backs branded with them (Quran 9:35). Any owner of gold or silver who does not pay its due will have plates of fire made from it (Muslim 987).</p>",
+                    "<h3>Jewellery that a woman wears</h3>",
+                    "<p>A woman came with her daughter, who wore two heavy gold bangles. The Prophet (peace and blessings be upon him) asked: do you pay zakah on them? She said no. He said: would you like Allah to put two bangles of fire on you for them? She took them off and gave them up (Abu Dawud 1563).</p>",
+                    "<p>Scholars have said different things about jewellery that is worn: some take this hadith and ask for zakah on it, and others hold that jewellery for wearing is free of it. Ask a scholar you trust.</p>",
+                    "<h3>How to work it out</h3>",
+                    "<p>Weigh the gold or silver you own. If it reaches the nisab and a year has passed, give one fortieth of it or of its value.</p>"
+                ],
+                "key_notes": [
+                    "Gold: twenty dinars, half a dinar due.",
+                    "Silver: two hundred dirhams, five dirhams due.",
+                    "Hoarded gold and silver become fire for their owner.",
+                    "The Prophet asked about zakah on two gold bangles.",
+                    "On worn jewellery, ask a scholar you trust."
+                ]
+            },
+            "ml": {
+                "desc": "സ്വർണത്തിലും വെള്ളിയിലും ആഭരണങ്ങളിലുമുള്ള സകാത്ത്, ഖുർആനിൽ നിന്നും സുന്നത്തിൽ നിന്നും.",
+                "notes": [
+                    "<h3>നിയമം</h3>",
+                    "<p>ഇരുപത് ദീനാർ സ്വർണമുണ്ടായി ഒരു വർഷം കഴിഞ്ഞാൽ അര ദീനാർ നൽകണം. ഇരുനൂറ് ദിർഹം വെള്ളിക്ക് അഞ്ച് ദിർഹം (അബൂദാവൂദ് 1573). രണ്ടും നാൽപതിലൊന്നാണ്.</p>",
+                    "<h3>താക്കീത്</h3>",
+                    "<p>ഖിയാമത്ത് നാളിൽ നിക്ഷേപിച്ച സ്വർണവും വെള്ളിയും തീയിൽ ചൂടാക്കി അവ കൊണ്ട് നെറ്റികളിലും പാർശ്വങ്ങളിലും മുതുകുകളിലും ചൂടുവെക്കപ്പെടും (ഖുർആൻ 9:35). അതിന്റെ അവകാശം നൽകാത്ത ഏതൊരു സ്വർണ-വെള്ളി ഉടമയ്ക്കും അതിൽ നിന്ന് തീയുടെ പാളികൾ ഉണ്ടാക്കപ്പെടും (മുസ്‌ലിം 987).</p>",
+                    "<h3>സ്ത്രീ അണിയുന്ന ആഭരണം</h3>",
+                    "<p>ഒരു സ്ത്രീ തന്റെ മകളോടൊപ്പം വന്നു; മകൾ രണ്ട് കനത്ത സ്വർണവളകൾ അണിഞ്ഞിരുന്നു. നബി(സ) ചോദിച്ചു: ഇവയുടെ സകാത്ത് നൽകുന്നുണ്ടോ? അവൾ ഇല്ലെന്ന് പറഞ്ഞു. അവിടുന്ന് പറഞ്ഞു: ഇവയ്ക്കു പകരം അല്ലാഹു നിനക്ക് തീയുടെ രണ്ട് വളകൾ അണിയിക്കുന്നത് നിനക്ക് ഇഷ്ടമാണോ? അവൾ അവ ഊരി നൽകി (അബൂദാവൂദ് 1563).</p>",
+                    "<p>അണിയുന്ന ആഭരണത്തെക്കുറിച്ച് പണ്ഡിതന്മാർ വ്യത്യസ്തമായി പറഞ്ഞിട്ടുണ്ട്: ചിലർ ഈ ഹദീസ് എടുത്ത് അതിന് സകാത്ത് വേണമെന്ന് പറയുന്നു; മറ്റു ചിലർ അണിയാനുള്ള ആഭരണം അതിൽ നിന്ന് ഒഴിവാണെന്ന് പറയുന്നു. വിശ്വസ്തനായ ഒരു പണ്ഡിതനോട് ചോദിക്കുക.</p>",
+                    "<h3>എങ്ങനെ കണക്കാക്കാം</h3>",
+                    "<p>നിങ്ങളുടെ സ്വർണമോ വെള്ളിയോ തൂക്കുക. അത് നിസ്വാബ് എത്തുകയും ഒരു വർഷം കഴിയുകയും ചെയ്താൽ അതിന്റെയോ അതിന്റെ മൂല്യത്തിന്റെയോ നാൽപതിലൊന്ന് നൽകുക.</p>"
+                ],
+                "key_notes": [
+                    "സ്വർണം: ഇരുപത് ദീനാർ, അര ദീനാർ നൽകണം.",
+                    "വെള്ളി: ഇരുനൂറ് ദിർഹം, അഞ്ച് ദിർഹം നൽകണം.",
+                    "നിക്ഷേപിച്ച സ്വർണവും വെള്ളിയും ഉടമയ്ക്ക് തീയായി മാറും.",
+                    "രണ്ട് സ്വർണവളകളുടെ സകാത്തിനെക്കുറിച്ച് നബി(സ) ചോദിച്ചു.",
+                    "അണിയുന്ന ആഭരണത്തെക്കുറിച്ച് വിശ്വസ്തനായ പണ്ഡിതനോട് ചോദിക്കുക."
+                ]
+            },
+            "references": [
+                {
+                    "title": { "en": "Two hundred dirhams, twenty dinars", "ml": "ഇരുനൂറ് ദിർഹം, ഇരുപത് ദീനാർ" },
+                    "text": {
+                        "en": "The amounts and what is due.",
+                        "ml": "തുകകളും നൽകേണ്ടതും."
+                    },
+                    "hadith": [{ "at": "sunnah/abudawud/9/915760", "words": "When you possess two hundred dirhams" }]
+                },
+                {
+                    "title": { "en": "What is not paid comes back", "ml": "നൽകാത്തത് തിരിച്ചുവരുന്നു" },
+                    "text": {
+                        "en": "The verse and the hadith of the plates of fire.",
+                        "ml": "ആയത്തും തീപ്പാളികളുടെ ഹദീസും."
+                    },
+                    "quran": [{ "at": "9:35", "words": "the treasures which you have laid up for yourselves" }],
+                    "hadith": [{ "at": "sunnah/muslim/12/323360", "words": "If any owner of gold or silver does not pay what is due on him" }]
+                },
+                {
+                    "title": { "en": "Two bangles of gold", "ml": "രണ്ട് സ്വർണവളകൾ" },
+                    "text": {
+                        "en": "The Prophet's question about jewellery.",
+                        "ml": "ആഭരണത്തെക്കുറിച്ച് നബി(സ)യുടെ ചോദ്യം."
+                    },
+                    "hadith": [{ "at": "sunnah/abudawud/9/915660", "words": "two heavy gold bangles" }]
+                }
+            ],
+            "questions": [
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "How much is due on twenty dinars of gold after a year?",
+                        "options": ["Half a dinar", "One dinar", "Two dinars"],
+                        "explanation": "The hadith is in Abu Dawud (1573)."
+                    },
+                    "ml": {
+                        "question": "ഒരു വർഷത്തിനു ശേഷം ഇരുപത് ദീനാർ സ്വർണത്തിന് എത്ര നൽകണം?",
+                        "options": ["അര ദീനാർ", "ഒരു ദീനാർ", "രണ്ട് ദീനാർ"],
+                        "explanation": "ഹദീസ് അബൂദാവൂദിലുണ്ട് (1573)."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "What did the Prophet ask about the two gold bangles?",
+                        "options": ["Where they were bought", "How heavy they were", "Whether zakah was paid on them"],
+                        "explanation": "The hadith is in Abu Dawud (1563)."
+                    },
+                    "ml": {
+                        "question": "രണ്ട് സ്വർണവളകളെക്കുറിച്ച് നബി(സ) എന്താണ് ചോദിച്ചത്?",
+                        "options": ["എവിടെ നിന്ന് വാങ്ങി", "എത്ര തൂക്കമുണ്ട്", "അവയുടെ സകാത്ത് നൽകുന്നുണ്ടോ"],
+                        "explanation": "ഹദീസ് അബൂദാവൂദിലുണ്ട് (1563)."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What happens to gold and silver whose due is not paid, as Muslim 987 says?",
+                        "options": ["Nothing", "Plates of fire are made from it", "It is forgiven"],
+                        "explanation": "The hadith is in Muslim (987)."
+                    },
+                    "ml": {
+                        "question": "അവകാശം നൽകാത്ത സ്വർണത്തിനും വെള്ളിക്കും എന്തു സംഭവിക്കും, മുസ്‌ലിം 987 പറയുന്നതുപോലെ?",
+                        "options": ["ഒന്നുമില്ല", "അതിൽ നിന്ന് തീപ്പാളികൾ ഉണ്ടാക്കപ്പെടും", "അത് പൊറുക്കപ്പെടും"],
+                        "explanation": "ഹദീസ് മുസ്‌ലിമിലുണ്ട് (987)."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What share of gold and silver is given?",
+                        "options": ["One fortieth", "One tenth", "One fifth"],
+                        "explanation": "Half a dinar of twenty, five dirhams of two hundred."
+                    },
+                    "ml": {
+                        "question": "സ്വർണത്തിന്റെയും വെള്ളിയുടെയും എത്ര ഭാഗമാണ് നൽകുന്നത്?",
+                        "options": ["നാൽപതിലൊന്ന്", "പത്തിലൊന്ന്", "അഞ്ചിലൊന്ന്"],
+                        "explanation": "ഇരുപതിന് അര ദീനാർ, ഇരുനൂറിന് അഞ്ച് ദിർഹം."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What should a person do about zakah on worn jewellery?",
+                        "options": ["Never pay", "Ask a scholar they trust", "Sell the jewellery"],
+                        "explanation": "Scholars have said different things about it."
+                    },
+                    "ml": {
+                        "question": "അണിയുന്ന ആഭരണത്തിന്റെ സകാത്തിനെക്കുറിച്ച് എന്തു ചെയ്യണം?",
+                        "options": ["ഒരിക്കലും നൽകരുത്", "വിശ്വസ്തനായ ഒരു പണ്ഡിതനോട് ചോദിക്കുക", "ആഭരണം വിൽക്കുക"],
+                        "explanation": "അതിനെക്കുറിച്ച് പണ്ഡിതന്മാർ വ്യത്യസ്തമായി പറഞ്ഞിട്ടുണ്ട്."
+                    }
+                }
+            ],
+            "check": [
+                "Taken out: which schools ask for zakah on worn jewellery, when all ask for it, adding gold and silver together, and pearls and stones. The jewellery question is given with Abu Dawud 1563 and \"Scholars have said\"."
             ]
         },
         "eligible-recipients": {
             "en": {
-                "desc": "The eight groups that the Quran names, and those to whom zakah is not given.",
+                "desc": "The eight groups who receive zakah, and those who do not, from the Quran and the sunnah.",
                 "notes": [
-                    "<h3>The Quran names them</h3>",
-                    "<p>No one may choose freely where zakah goes. The Quran itself names eight groups.</p>",
-                    "<ol><li><strong>The poor</strong> and</li><li><strong>the needy:</strong> people who do not have enough to live on.</li><li><strong>Those who collect and share out zakah:</strong> they receive their wage from it.</li><li><strong>Those whose hearts are to be won:</strong> for example people who are new in Islam.</li><li><strong>The freeing of slaves.</strong></li><li><strong>People in debt</strong> who cannot pay.</li><li><strong>In the way of Allah:</strong> in the books of the four schools, those who fight for Islam and receive no pay.</li><li><strong>The traveller</strong> who is stranded and cannot get home.</li></ol>",
-                    "<h3>Who counts as poor?</h3>",
-                    "<p>The schools draw the line in different places.</p>",
-                    "<ul><li><strong>Hanafi:</strong> whoever owns less than the nisab beyond their basic needs.</li><li><strong>Maliki, Shafi'i and Hanbali:</strong> whoever does not have enough for their living, even if they own a house or a nisab.</li></ul>",
-                    "<p>A person may look well and still be in need. The Prophet (peace and blessings be upon him) said that the truly needy one is often the one whom nobody notices, because they do not ask.</p>",
-                    "<h3>One group or all?</h3>",
-                    "<ul><li><strong>Hanafi, Maliki and Hanbali:</strong> you may give it all to one group, even to one person.</li><li><strong>Shafi'i:</strong> it is shared among all groups that are found, and at least three people of each. Some scholars of the school allow giving it to one person.</li></ul>",
-                    "<h3>Who does not receive zakah</h3>",
-                    "<ul><li>a person who has enough,</li><li>those whom you have to support anyway, such as your parents, children and wife,</li><li>the family of the Prophet (peace and blessings be upon him),</li><li>people who are not Muslims; they may be given voluntary charity.</li></ul>",
-                    "<p>Other relatives in need come first: brothers, sisters, uncles and aunts. The reward is double then, for the zakah and for the tie of kinship.</p>",
-                    "<h3>Here or far away?</h3>",
-                    "<p>Zakah goes first to the poor of the place where the wealth is. The Hanafi and Maliki schools allow sending it to places where the need is greater. The Hanafi school also allows sending it to relatives. The Shafi'i school does not allow a private person to send it away as long as there are people in need on the spot. The Hanbali school forbids sending it over a long distance, but the zakah is still valid.</p>",
+                    "<h3>The eight groups</h3>",
+                    "<p>Zakah is only for the poor, the needy, those who collect it, those whose hearts are to be won, freeing slaves, those in debt, the way of Allah, and the traveller: a duty from Allah (Quran 9:60).</p>",
+                    "<h3>The one who does not ask</h3>",
+                    "<p>The poor person is not the one who goes round asking for a date or two, but the one who does not have enough, whose need is not known, and who does not beg (al-Bukhari 1479).</p>",
+                    "<h3>Who does not receive it</h3>",
+                    "<ul><li>Not the rich, and not the one who is strong and able to earn (Abu Dawud 1633).</li><li>A rich man may receive it only in five cases, such as the one who collects it or the one in debt (Abu Dawud 1635).</li><li>Not the family of the Prophet: the offspring of Muhammad do not eat charity (al-Bukhari 1485).</li></ul>",
+                    "<h3>Relatives</h3>",
+                    "<p>Charity to a poor person is charity, and to a relative it is two things: charity and keeping the ties of kinship (an-Nasa'i 2582). Scholars have said that zakah is not given to those you must already support, such as your parents, children and wife.</p>",
                     "<h3>Give with respect</h3>",
-                    "<p>You do not have to tell people that it is zakah. Give it so that nobody feels ashamed.</p>"
+                    "<p>Do not spoil your charity with reminders and hurt (Quran 2:264).</p>"
                 ],
                 "key_notes": [
-                    "The Quran names eight groups.",
-                    "The poor, the needy and those in debt are found everywhere.",
-                    "Zakah is not given to parents, children or the wife.",
-                    "Other relatives in need come first and bring a double reward.",
-                    "Give without shaming anyone."
+                    "Zakah goes to eight groups named in Quran 9:60.",
+                    "The true poor is the one who does not ask.",
+                    "Not for the rich or the strong who can earn.",
+                    "Not for the family of the Prophet.",
+                    "Giving to a poor relative is charity and kinship."
                 ]
             },
             "ml": {
-                "desc": "ഖുർആൻ പറയുന്ന എട്ട് വിഭാഗങ്ങൾ, സകാത്ത് നൽകിക്കൂടാത്തവർ.",
+                "desc": "സകാത്ത് ലഭിക്കുന്ന എട്ട് വിഭാഗങ്ങളും ലഭിക്കാത്തവരും, ഖുർആനിൽ നിന്നും സുന്നത്തിൽ നിന്നും.",
                 "notes": [
-                    "<h3>ഖുർആൻ അവരെ എണ്ണിപ്പറയുന്നു</h3>",
-                    "<p>സകാത്ത് ആർക്ക് നൽകണമെന്ന് ആർക്കും ഇഷ്ടംപോലെ തീരുമാനിക്കാനാവില്ല. ഖുർആൻ തന്നെ എട്ട് വിഭാഗങ്ങളെ പറയുന്നു.</p>",
-                    "<ol><li><strong>ഫഖീർ (ദരിദ്രർ),</strong></li><li><strong>മിസ്കീൻ (അഗതികൾ):</strong> ജീവിക്കാൻ മതിയായത് ഇല്ലാത്തവർ.</li><li><strong>സകാത്ത് ശേഖരിക്കുകയും വിതരണം ചെയ്യുകയും ചെയ്യുന്നവർ:</strong> അവരുടെ കൂലി അതിൽ നിന്ന് കിട്ടുന്നു.</li><li><strong>ഹൃദയം ഇണക്കപ്പെടേണ്ടവർ:</strong> ഉദാഹരണത്തിന് ഇസ്‌ലാമിൽ പുതുതായി വന്നവർ.</li><li><strong>അടിമമോചനം.</strong></li><li><strong>കടക്കാർ:</strong> കടം വീട്ടാൻ കഴിയാത്തവർ.</li><li><strong>അല്ലാഹുവിന്റെ മാർഗത്തിൽ:</strong> നാല് മദ്ഹബുകളുടെ ഗ്രന്ഥങ്ങളിൽ, ശമ്പളമില്ലാതെ ഇസ്‌ലാമിനു വേണ്ടി പോരാടുന്നവർ.</li><li><strong>യാത്രക്കാരൻ:</strong> വഴിയിൽ കുടുങ്ങി നാട്ടിലെത്താൻ കഴിയാത്തയാൾ.</li></ol>",
-                    "<h3>ആരാണ് ദരിദ്രൻ?</h3>",
-                    "<p>മദ്ഹബുകൾ അതിർവരമ്പ് വ്യത്യസ്തമായാണ് വെക്കുന്നത്.</p>",
-                    "<ul><li><strong>ഹനഫീ:</strong> അടിസ്ഥാന ആവശ്യങ്ങൾ കഴിച്ച് നിസാബിൽ കുറവ് മാത്രമുള്ളയാൾ.</li><li><strong>മാലികീ, ശാഫിഈ, ഹൻബലീ:</strong> സ്വന്തമായി വീടോ നിസാബോ ഉണ്ടെങ്കിലും ജീവിതച്ചെലവിന് തികയാത്തയാൾ.</li></ul>",
-                    "<p>പുറമേ നല്ല നിലയിലാണെന്ന് തോന്നുന്നയാളും ആവശ്യക്കാരനാകാം. യഥാർത്ഥ ആവശ്യക്കാരൻ പലപ്പോഴും, ചോദിക്കാത്തതിനാൽ ആരും ശ്രദ്ധിക്കാത്തയാളാണെന്ന് നബി(സ) പറഞ്ഞു.</p>",
-                    "<h3>ഒരു വിഭാഗത്തിനോ എല്ലാവർക്കുമോ?</h3>",
-                    "<ul><li><strong>ഹനഫീ, മാലികീ, ഹൻബലീ:</strong> മുഴുവൻ ഒരു വിഭാഗത്തിന്, ഒരു വ്യക്തിക്കു പോലും നൽകാം.</li><li><strong>ശാഫിഈ:</strong> നിലവിലുള്ള എല്ലാ വിഭാഗങ്ങൾക്കും, ഓരോന്നിലും കുറഞ്ഞത് മൂന്ന് പേർക്ക് വീതിക്കണം. ഒരാൾക്ക് നൽകാമെന്ന് മദ്ഹബിലെ ചില പണ്ഡിതർ പറയുന്നു.</li></ul>",
-                    "<h3>സകാത്ത് കൊടുത്തുകൂടാത്തവർ</h3>",
-                    "<ul><li>മതിയായ വരുമാനമുള്ളയാൾ,</li><li>മാതാപിതാക്കൾ, മക്കൾ, ഭാര്യ പോലെ, എന്തായാലും നിങ്ങൾ ചെലവ് നൽകേണ്ടവർ,</li><li>നബി(സ)യുടെ കുടുംബം,</li><li>മുസ്‌ലിംകളല്ലാത്തവർ; അവർക്ക് ഐച്ഛിക ദാനം നൽകാം.</li></ul>",
-                    "<p>ആവശ്യക്കാരായ മറ്റു ബന്ധുക്കൾക്കാണ് മുൻഗണന: സഹോദരങ്ങൾ, അമ്മാവന്മാർ, അമ്മായിമാർ. അപ്പോൾ പ്രതിഫലം ഇരട്ടിയാണ്: സകാത്തിനും കുടുംബബന്ധത്തിനും.</p>",
-                    "<h3>ഇവിടെയോ ദൂരെയോ?</h3>",
-                    "<p>സമ്പത്തുള്ള നാട്ടിലെ ദരിദ്രർക്കാണ് ആദ്യം സകാത്ത്. ആവശ്യം കൂടുതലുള്ള സ്ഥലത്തേക്ക് അയയ്ക്കാൻ ഹനഫീ, മാലികീ മദ്ഹബുകൾ അനുവദിക്കുന്നു. ബന്ധുക്കൾക്ക് അയയ്ക്കാനും ഹനഫീ മദ്ഹബ് അനുവദിക്കുന്നു. നാട്ടിൽ ആവശ്യക്കാരുള്ളിടത്തോളം വ്യക്തികൾ അത് പുറത്തേക്ക് അയയ്ക്കുന്നത് ശാഫിഈ മദ്ഹബ് അനുവദിക്കുന്നില്ല. ദീർഘദൂരം അയയ്ക്കുന്നത് ഹൻബലീ മദ്ഹബ് വിലക്കുന്നു; എങ്കിലും സകാത്ത് സാധുവാകും.</p>",
+                    "<h3>എട്ട് വിഭാഗങ്ങൾ</h3>",
+                    "<p>സകാത്ത് ദരിദ്രർ, അഗതികൾ, അതിന്റെ ജോലിക്കാർ, മനസ്സ് ഇണക്കപ്പെടേണ്ടവർ, അടിമമോചനം, കടക്കാർ, അല്ലാഹുവിന്റെ മാർഗം, യാത്രക്കാരൻ എന്നിവർക്ക് മാത്രമാണ്; അല്ലാഹുവിൽ നിന്നുള്ള ഒരു കടമ (ഖുർആൻ 9:60).</p>",
+                    "<h3>ചോദിക്കാത്തവൻ</h3>",
+                    "<p>ഒന്നോ രണ്ടോ ഈത്തപ്പഴത്തിനായി ചുറ്റി നടന്ന് ചോദിക്കുന്നവനല്ല ദരിദ്രൻ; മതിയായത് ഇല്ലാത്ത, ആവശ്യം ആരും അറിയാത്ത, യാചിക്കാത്തവനാണ് (ബുഖാരി 1479).</p>",
+                    "<h3>ലഭിക്കാത്തവർ</h3>",
+                    "<ul><li>ധനികനും ആരോഗ്യവാനും സമ്പാദിക്കാൻ കഴിവുള്ളവനുമല്ല (അബൂദാവൂദ് 1633).</li><li>ധനികന് അഞ്ച് സാഹചര്യങ്ങളിൽ മാത്രം ലഭിക്കാം, അത് പിരിക്കുന്നവനും കടക്കാരനും പോലെ (അബൂദാവൂദ് 1635).</li><li>നബി(സ)യുടെ കുടുംബമല്ല: മുഹമ്മദിന്റെ സന്താനങ്ങൾ ദാനം ഭക്ഷിക്കില്ല (ബുഖാരി 1485).</li></ul>",
+                    "<h3>ബന്ധുക്കൾ</h3>",
+                    "<p>ദരിദ്രന് നൽകുന്ന ദാനം ദാനമാണ്; ബന്ധുവിന് നൽകുന്നത് രണ്ടാണ്: ദാനവും കുടുംബബന്ധം ചേർക്കലും (നസാഈ 2582). മാതാപിതാക്കൾ, മക്കൾ, ഭാര്യ എന്നിങ്ങനെ നിങ്ങൾ ചെലവിന് കൊടുക്കേണ്ടവർക്ക് സകാത്ത് നൽകില്ലെന്ന് പണ്ഡിതന്മാർ പറഞ്ഞിട്ടുണ്ട്.</p>",
                     "<h3>ആദരവോടെ നൽകുക</h3>",
-                    "<p>ഇത് സകാത്താണെന്ന് പറയേണ്ടതില്ല. ആർക്കും നാണക്കേട് തോന്നാത്ത വിധം നൽകുക.</p>"
+                    "<p>എടുത്തുപറഞ്ഞും ദ്രോഹിച്ചും നിങ്ങളുടെ ദാനങ്ങൾ പാഴാക്കരുത് (ഖുർആൻ 2:264).</p>"
                 ],
                 "key_notes": [
-                    "ഖുർആൻ എട്ട് വിഭാഗങ്ങളെ പറയുന്നു.",
-                    "ദരിദ്രരും അഗതികളും കടക്കാരും എല്ലായിടത്തുമുണ്ട്.",
-                    "മാതാപിതാക്കൾക്കും മക്കൾക്കും ഭാര്യക്കും സകാത്ത് നൽകില്ല.",
-                    "ആവശ്യക്കാരായ മറ്റു ബന്ധുക്കൾക്കാണ് മുൻഗണന; പ്രതിഫലം ഇരട്ടിയാണ്.",
-                    "ആരെയും നാണം കെടുത്താതെ നൽകുക."
+                    "ഖുർആൻ 9:60 പറഞ്ഞ എട്ട് വിഭാഗങ്ങൾക്കാണ് സകാത്ത്.",
+                    "യഥാർഥ ദരിദ്രൻ ചോദിക്കാത്തവനാണ്.",
+                    "ധനികനും സമ്പാദിക്കാൻ കഴിവുള്ള ആരോഗ്യവാനും അല്ല.",
+                    "നബി(സ)യുടെ കുടുംബത്തിനല്ല.",
+                    "ദരിദ്രനായ ബന്ധുവിന് നൽകുന്നത് ദാനവും കുടുംബബന്ധവുമാണ്."
                 ]
             },
             "references": [
                 {
                     "title": { "en": "The eight groups", "ml": "എട്ട് വിഭാഗങ്ങൾ" },
                     "text": {
-                        "en": "The verse that fixes who receives zakah.",
-                        "ml": "സകാത്തിന്റെ അവകാശികളെ നിശ്ചയിക്കുന്ന ആയത്ത്."
+                        "en": "Who zakah is for.",
+                        "ml": "സകാത്ത് ആർക്കുള്ളതാണ്."
                     },
                     "quran": [{ "at": "9:60", "words": "those who are over burdened with debts" }]
                 },
                 {
-                    "title": { "en": "The one who does not ask", "ml": "ചോദിക്കാത്തയാൾ" },
+                    "title": { "en": "The one who does not ask", "ml": "ചോദിക്കാത്തവൻ" },
                     "text": {
-                        "en": "Who is truly needy.",
-                        "ml": "യഥാർത്ഥ അഗതി ആരാണ്."
+                        "en": "Who the poor person really is.",
+                        "ml": "യഥാർഥ ദരിദ്രൻ ആര്."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/113810", "words": "whose condition is not known to others" }]
                 },
                 {
-                    "title": { "en": "Not for the strong and wealthy", "ml": "ശക്തനും ധനികനുമല്ല" },
+                    "title": { "en": "Not for the strong and wealthy", "ml": "ആരോഗ്യവാനും ധനികനുമല്ല" },
                     "text": {
-                        "en": "Those who can earn their living have no share. The second hadith names exceptions.",
-                        "ml": "സ്വയം സമ്പാദിച്ചു ജീവിക്കാൻ കഴിയുന്നവർക്ക് വിഹിതമില്ല. രണ്ടാമത്തെ ഹദീസ് ഒഴിവുകൾ പറയുന്നു."
+                        "en": "And the five cases of a rich man.",
+                        "ml": "ധനികന്റെ അഞ്ച് സാഹചര്യങ്ങളും."
                     },
                     "hadith": [
                         { "at": "sunnah/abudawud/9/916360", "words": "strong and able to earn a living" },
@@ -913,331 +830,312 @@
                 {
                     "title": { "en": "Relatives", "ml": "ബന്ധുക്കൾ" },
                     "text": {
-                        "en": "Charity to a relative counts twice.",
-                        "ml": "ബന്ധുവിന് നൽകുന്ന ദാനം ഇരട്ടിയായി കണക്കാക്കപ്പെടുന്നു."
+                        "en": "Charity and kinship.",
+                        "ml": "ദാനവും കുടുംബബന്ധവും."
                     },
                     "hadith": [{ "at": "sunnah/nasai/23/1125910", "words": "to a relative is two things" }]
                 },
                 {
                     "title": { "en": "The family of the Prophet", "ml": "നബി(സ)യുടെ കുടുംബം" },
                     "text": {
-                        "en": "Why his grandson had to give a date back.",
-                        "ml": "നബി(സ)യുടെ പേരക്കുട്ടിക്ക് ഒരു ഈത്തപ്പഴം തിരികെ നൽകേണ്ടിവന്നത് എന്തുകൊണ്ട്."
+                        "en": "They do not eat charity.",
+                        "ml": "അവർ ദാനം ഭക്ഷിക്കില്ല."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/113870", "words": "offspring do not eat what is given in charity" }]
+                },
+                {
+                    "title": { "en": "Without reminders", "ml": "എടുത്തുപറയാതെ" },
+                    "text": {
+                        "en": "Giving with respect.",
+                        "ml": "ആദരവോടെ നൽകൽ."
+                    },
+                    "quran": [{ "at": "2:264", "words": "Do not deprive your charitable deeds of all worth" }]
                 }
             ],
             "questions": [
                 {
                     "correct": 1,
                     "en": {
-                        "question": "How many groups does the Quran name?",
+                        "question": "How many groups does Quran 9:60 name for zakah?",
                         "options": ["Five", "Eight", "Ten"],
-                        "explanation": "They stand in one verse of surah al-Tawbah."
+                        "explanation": "The poor, the needy, the collectors, hearts to be won, slaves, debtors, the way of Allah and the traveller."
                     },
                     "ml": {
-                        "question": "ഖുർആൻ എത്ര വിഭാഗങ്ങളെ പറയുന്നു?",
+                        "question": "ഖുർആൻ 9:60 സകാത്തിന് എത്ര വിഭാഗങ്ങളെ പറയുന്നു?",
                         "options": ["അഞ്ച്", "എട്ട്", "പത്ത്"],
-                        "explanation": "സൂറത്തുത്തൗബയിലെ ഒരു ആയത്തിൽ അവ പറയുന്നു."
+                        "explanation": "ദരിദ്രർ, അഗതികൾ, ജോലിക്കാർ, ഇണക്കപ്പെടേണ്ടവർ, അടിമകൾ, കടക്കാർ, അല്ലാഹുവിന്റെ മാർഗം, യാത്രക്കാരൻ."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "To whom may you not give your zakah?",
-                        "options": ["Your own mother", "Your brother in need", "A neighbour in debt"],
-                        "explanation": "You have to support her anyway."
+                        "question": "Who is the true poor person, as al-Bukhari 1479 says?",
+                        "options": ["The one who does not have enough and does not beg", "The one who asks everyone", "The one with no house only"],
+                        "explanation": "The hadith is in al-Bukhari (1479)."
                     },
                     "ml": {
-                        "question": "നിങ്ങളുടെ സകാത്ത് ആർക്ക് നൽകിക്കൂടാ?",
-                        "options": ["സ്വന്തം മാതാവിന്", "ആവശ്യക്കാരനായ സഹോദരന്", "കടത്തിലായ അയൽക്കാരന്"],
-                        "explanation": "എന്തായാലും അവർക്ക് ചെലവ് നൽകേണ്ടത് നിങ്ങളുടെ ബാധ്യതയാണ്."
+                        "question": "ബുഖാരി 1479 പറയുന്നതുപോലെ യഥാർഥ ദരിദ്രൻ ആര്?",
+                        "options": ["മതിയായത് ഇല്ലാത്ത, യാചിക്കാത്തവൻ", "എല്ലാവരോടും ചോദിക്കുന്നവൻ", "വീടില്ലാത്തവൻ മാത്രം"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1479)."
                     }
                 },
                 {
                     "correct": 2,
                     "en": {
-                        "question": "Why does zakah given to a relative in need bring a double reward?",
-                        "options": ["Because it is a larger amount", "Because it is given in secret", "Because it is charity and also keeps the tie of kinship"],
-                        "explanation": "The hadith says so."
+                        "question": "Why did the Prophet take a date from the mouth of his grandson?",
+                        "options": ["It was not ripe", "It was stolen", "His family do not eat charity"],
+                        "explanation": "The hadith is in al-Bukhari (1485)."
                     },
                     "ml": {
-                        "question": "ആവശ്യക്കാരനായ ബന്ധുവിന് നൽകുന്ന സകാത്തിന് ഇരട്ടി പ്രതിഫലം എന്തുകൊണ്ട്?",
-                        "options": ["തുക കൂടുതലായതിനാൽ", "രഹസ്യമായി നൽകുന്നതിനാൽ", "അത് ദാനവും കുടുംബബന്ധം ചേർക്കലുമായതിനാൽ"],
-                        "explanation": "ഹദീസിൽ അങ്ങനെ പറയുന്നു."
-                    }
-                },
-                {
-                    "correct": 0,
-                    "en": {
-                        "question": "Which school asks you to share zakah among all groups that are found?",
-                        "options": ["Shafi'i", "Hanafi", "Hanbali"],
-                        "explanation": "In the others one group is enough."
-                    },
-                    "ml": {
-                        "question": "നിലവിലുള്ള എല്ലാ വിഭാഗങ്ങൾക്കും സകാത്ത് വീതിക്കണമെന്ന് പറയുന്ന മദ്ഹബ് ഏത്?",
-                        "options": ["ശാഫിഈ", "ഹനഫീ", "ഹൻബലീ"],
-                        "explanation": "മറ്റുള്ളവയിൽ ഒരു വിഭാഗത്തിന് നൽകിയാൽ മതി."
+                        "question": "പേരക്കുട്ടിയുടെ വായിൽ നിന്ന് നബി(സ) ഈത്തപ്പഴം എടുത്തത് എന്തിന്?",
+                        "options": ["അത് പഴുത്തിരുന്നില്ല", "അത് മോഷ്ടിച്ചതായിരുന്നു", "അവിടുത്തെ കുടുംബം ദാനം ഭക്ഷിക്കില്ല"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1485)."
                     }
                 },
                 {
                     "correct": 1,
                     "en": {
-                        "question": "Must you tell the person that the money is zakah?",
-                        "options": ["Yes, otherwise it is not valid", "No", "Only if it is a large amount"],
-                        "explanation": "Your own intention is enough, and the person is not put to shame."
+                        "question": "What is charity to a poor relative?",
+                        "options": ["Not allowed", "Charity and keeping ties of kinship", "Only a gift"],
+                        "explanation": "The hadith is in an-Nasa'i (2582)."
                     },
                     "ml": {
-                        "question": "പണം സകാത്താണെന്ന് വാങ്ങുന്നയാളോട് പറയണോ?",
-                        "options": ["വേണം, ഇല്ലെങ്കിൽ സാധുവാകില്ല", "വേണ്ട", "വലിയ തുകയാണെങ്കിൽ മാത്രം"],
-                        "explanation": "നിങ്ങളുടെ നിയ്യത്ത് മതി; വാങ്ങുന്നയാൾക്ക് നാണക്കേടും ഉണ്ടാകില്ല."
+                        "question": "ദരിദ്രനായ ബന്ധുവിന് നൽകുന്ന ദാനം എന്താണ്?",
+                        "options": ["അനുവദനീയമല്ല", "ദാനവും കുടുംബബന്ധം ചേർക്കലും", "ഒരു സമ്മാനം മാത്രം"],
+                        "explanation": "ഹദീസ് നസാഈയിലുണ്ട് (2582)."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "Can a strong man able to earn receive zakah?",
+                        "options": ["No", "Yes, always", "Only on Fridays"],
+                        "explanation": "The hadith is in Abu Dawud (1633)."
+                    },
+                    "ml": {
+                        "question": "സമ്പാദിക്കാൻ കഴിവുള്ള ആരോഗ്യവാന് സകാത്ത് ലഭിക്കുമോ?",
+                        "options": ["ഇല്ല", "ഉവ്വ്, എപ്പോഴും", "വെള്ളിയാഴ്ചകളിൽ മാത്രം"],
+                        "explanation": "ഹദീസ് അബൂദാവൂദിലുണ്ട് (1633)."
                     }
                 }
             ],
             "check": [
-                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
-                "All groups and rules: https://shamela.ws/book/9849/560 to https://shamela.ws/book/9849/565.",
-                "The schools define \"poor\" and \"needy\" in opposite ways, so the lesson describes both together.",
-                "Those whose hearts are to be won: the Hanafi school says that this share ended under Abu Bakr (page 561). The Maliki school gives it when Islam needs it (page 562). Decide whether the lesson should say this.",
-                "\"In the way of Allah\": the Hanafi page says the poor among the fighters. The Hanafi page also says that zakah is not used for mosques, schools, roads and funerals, because it must become the property of a person (page 561). Some scholars of today give this group a wider meaning. This was not looked up, so the lesson does not speak about mosques, schools and relief organisations. Many readers will ask.",
-                "May a wife give her zakah to her poor husband? On the pages the Hanafi (Abu Hanifa) and the Hanbali school say no. In Bukhari 1466 the Prophet allowed it to Zaynab, the wife of Ibn Mas'ud; scholars differ on whether this was zakah. The other two schools were not found on the pages. Left out.",
-                "The family of the Prophet: the Maliki school allows zakah for them if they receive nothing from the treasury (page 562). The Shafi'i school counts the descendants of al-Muttalib as well (page 564).",
-                "The Maliki and Shafi'i pages do not name parents and children one by one, but everyone whom the giver has to support. In the Hanafi school parents, grandparents, children and grandchildren never receive it.",
-                "Giving zakah to people of other faiths: the pages require Islam for the poor and needy. The Maliki and Hanbali schools make an exception for those whose hearts are to be won."
+                "Taken out: the school views on giving all zakah to one group, moving it to another town, and giving it to non-Muslims. Those you must support are given as \"Scholars have said\"."
             ]
         },
         "zakah-al-fitr": {
             "en": {
-                "desc": "The zakah at the end of Ramadan: who gives it, how much, when and what.",
+                "desc": "The charity at the end of Ramadan: who gives it, how much, and when.",
                 "notes": [
                     "<h3>What it is for</h3>",
-                    "<p><strong>Zakah al-fitr</strong> is given at the end of Ramadan. It cleans the fast from idle and bad words, and it feeds the poor, so that they too can celebrate Eid. It became a duty in the same year as the fast of Ramadan.</p>",
-                    "<h3>Who gives it</h3>",
-                    "<ul><li><strong>Maliki, Shafi'i and Hanbali:</strong> every Muslim who has more than the household needs for the day and night of Eid. So it also concerns people who do not pay zakah on wealth.</li><li><strong>Hanafi:</strong> whoever owns the value of a nisab beyond their basic needs. No full year is needed.</li></ul>",
-                    "<h3>For whom you give it</h3>",
-                    "<p>For yourself and for those whom you have to support: in three schools this includes your wife, your young children, and your parents if they are poor. In the Hanafi school you give it for yourself and your young children. A wife gives her own there, but her husband may give it for her.</p>",
-                    "<p>For an unborn child it is recommended in the Hanbali school. It is no duty.</p>",
-                    "<h3>How much</h3>",
-                    "<p>One <strong>sa'</strong> for each person. A sa' is four times what two cupped hands hold, between two and three kilograms, depending on the grain. The Hanafi school asks for half a sa' if it is wheat.</p>",
-                    "<h3>What you give</h3>",
-                    "<ul><li><strong>Maliki and Shafi'i:</strong> the main food of the place, for example rice.</li><li><strong>Hanbali:</strong> wheat, barley, dates, raisins or dried cheese. If these are not found, another staple food such as rice.</li><li><strong>Hanafi:</strong> wheat, barley, dates or raisins, or their value in money. Money is even better, because it helps the poor more.</li></ul>",
-                    "<p>The Shafi'i school does not accept money in place of food.</p>",
+                    "<p>The Prophet (peace and blessings be upon him) made zakat al-fitr a duty to purify the fasting person from idle and indecent talk, and as food for the poor. Given before the Eid prayer, it is accepted as zakat al-fitr. Given after it, it is an ordinary charity (Abu Dawud 1609).</p>",
+                    "<h3>Who gives it, and how much</h3>",
+                    "<p>One sa' of dates or one sa' of barley, on every Muslim, slave or free, male or female, young or old (al-Bukhari 1503).</p>",
+                    "<h3>What is given</h3>",
+                    "<p>The companions gave one sa' of food, of barley, of dates, of dried cheese or of raisins (al-Bukhari 1506). Scholars have said that a sa' is about three kilograms, given from the common food of the land.</p>",
                     "<h3>When</h3>",
-                    "<p>The best time is the morning of Eid, before the prayer. All schools agree on this. How early can it be given?</p>",
-                    "<ul><li><strong>Maliki and Hanbali:</strong> one or two days before Eid.</li><li><strong>Shafi'i:</strong> from the first day of Ramadan.</li><li><strong>Hanafi:</strong> earlier as well.</li></ul>",
-                    "<p>It is not put off beyond the day of Eid. In three schools this is forbidden. Whoever forgot it still has to give it.</p>",
+                    "<ul><li>Before people go out to the Eid prayer (al-Bukhari 1503).</li><li>Ibn Umar gave it a day or two before Eid (al-Bukhari 1511).</li></ul>",
                     "<h3>Who receives it</h3>",
-                    "<p>The poor and needy. In the Maliki school only they receive it; the other schools name the same groups as for zakah.</p>"
+                    "<p>It is food for the poor (Abu Dawud 1609).</p>"
                 ],
                 "key_notes": [
-                    "Zakah al-fitr cleans the fast and feeds the poor.",
-                    "One sa' of staple food for each person.",
-                    "The head of the family gives it for those whom they support.",
-                    "The best time is the morning of Eid, before the prayer.",
-                    "Giving its value in money is the view of the Hanafi school."
+                    "It purifies the fast and feeds the poor.",
+                    "One sa' for every Muslim, young or old.",
+                    "It is given from food.",
+                    "Before the Eid prayer, or a day or two earlier.",
+                    "After the prayer it is only an ordinary charity."
                 ]
             },
             "ml": {
-                "desc": "റമദാന്റെ അവസാനത്തെ സകാത്ത്: ആര്, എത്ര, എപ്പോൾ, എന്ത് നൽകണം.",
+                "desc": "റമദാനിന്റെ അവസാനത്തിലെ ദാനം: ആര് നൽകണം, എത്ര, എപ്പോൾ.",
                 "notes": [
-                    "<h3>എന്തിനാണിത്</h3>",
-                    "<p>റമദാന്റെ അവസാനത്തിലാണ് <strong>ഫിത്വ്‌ർ സകാത്ത്</strong> നൽകുന്നത്. അനാവശ്യവും മോശവുമായ വാക്കുകളിൽ നിന്ന് അത് നോമ്പിനെ ശുദ്ധീകരിക്കുന്നു. ദരിദ്രർക്കും പെരുന്നാൾ ആഘോഷിക്കാനായി അത് അവർക്ക് ഭക്ഷണം നൽകുന്നു. റമദാൻ നോമ്പ് നിർബന്ധമായ അതേ വർഷമാണ് ഇതും നിർബന്ധമായത്.</p>",
-                    "<h3>ആരാണ് നൽകേണ്ടത്</h3>",
-                    "<ul><li><strong>മാലികീ, ശാഫിഈ, ഹൻബലീ:</strong> പെരുന്നാൾ രാവിലും പകലിലും വീട്ടുകാർക്ക് വേണ്ടതിലും കൂടുതലുള്ള എല്ലാ മുസ്‌ലിമും. അതിനാൽ സമ്പത്തിന്റെ സകാത്ത് നൽകേണ്ടതില്ലാത്തവർക്കും ഇത് ബാധകമാണ്.</li><li><strong>ഹനഫീ:</strong> അടിസ്ഥാന ആവശ്യങ്ങൾ കഴിച്ച് നിസാബിന്റെ മൂല്യമുള്ളയാൾ. ഒരു വർഷം തികയേണ്ടതില്ല.</li></ul>",
-                    "<h3>ആർക്കു വേണ്ടി നൽകണം</h3>",
-                    "<p>നിങ്ങൾക്കു വേണ്ടിയും നിങ്ങൾ ചെലവ് നൽകേണ്ടവർക്കു വേണ്ടിയും: മൂന്ന് മദ്ഹബുകളിൽ ഭാര്യയും ചെറിയ മക്കളും ദരിദ്രരായ മാതാപിതാക്കളും ഇതിൽ പെടും. ഹനഫീ മദ്ഹബിൽ നിങ്ങൾക്കും ചെറിയ മക്കൾക്കും വേണ്ടി നൽകണം. അവിടെ ഭാര്യ സ്വന്തമായാണ് നൽകേണ്ടത്; എന്നാൽ ഭർത്താവിന് അവൾക്കു വേണ്ടി നൽകാം.</p>",
-                    "<p>ഗർഭസ്ഥ ശിശുവിനു വേണ്ടി നൽകുന്നത് ഹൻബലീ മദ്ഹബിൽ അഭികാമ്യമാണ്; നിർബന്ധമല്ല.</p>",
-                    "<h3>എത്ര</h3>",
-                    "<p>ഓരോ ആൾക്കും ഒരു <strong>സ്വാഅ്</strong>. രണ്ട് കൈകൾ ചേർത്തു കോരിയാൽ കിട്ടുന്നതിന്റെ നാലിരട്ടിയാണ് ഒരു സ്വാഅ്; ധാന്യത്തിനനുസരിച്ച് രണ്ടിനും മൂന്നിനും ഇടയിൽ കിലോഗ്രാം. ഗോതമ്പാണെങ്കിൽ അര സ്വാഅ് മതിയെന്ന് ഹനഫീ മദ്ഹബ് പറയുന്നു.</p>",
-                    "<h3>എന്ത് നൽകണം</h3>",
-                    "<ul><li><strong>മാലികീ, ശാഫിഈ:</strong> നാട്ടിലെ മുഖ്യാഹാരം, ഉദാഹരണത്തിന് അരി.</li><li><strong>ഹൻബലീ:</strong> ഗോതമ്പ്, ബാർലി, ഈത്തപ്പഴം, ഉണക്കമുന്തിരി, ഉണങ്ങിയ പാൽക്കട്ടി. ഇവ കിട്ടിയില്ലെങ്കിൽ അരി പോലുള്ള മറ്റൊരു മുഖ്യാഹാരം.</li><li><strong>ഹനഫീ:</strong> ഗോതമ്പ്, ബാർലി, ഈത്തപ്പഴം, ഉണക്കമുന്തിരി, അല്ലെങ്കിൽ അവയുടെ വില പണമായി. ദരിദ്രർക്ക് കൂടുതൽ ഉപകാരപ്പെടുന്നതിനാൽ പണമാണ് കൂടുതൽ നല്ലത്.</li></ul>",
-                    "<p>ഭക്ഷണത്തിനു പകരം പണം ശാഫിഈ മദ്ഹബ് സ്വീകരിക്കുന്നില്ല.</p>",
+                    "<h3>അത് എന്തിന്</h3>",
+                    "<p>നോമ്പുകാരനെ അനാവശ്യ സംസാരത്തിൽ നിന്നും അശ്ലീലത്തിൽ നിന്നും ശുദ്ധീകരിക്കാനും ദരിദ്രർക്ക് ഭക്ഷണമായും നബി(സ) ഫിത്ർ സകാത്ത് നിർബന്ധമാക്കി. പെരുന്നാൾ നമസ്കാരത്തിനു മുമ്പ് നൽകിയാൽ അത് ഫിത്ർ സകാത്തായി സ്വീകരിക്കപ്പെടും. ശേഷം നൽകിയാൽ അത് സാധാരണ ദാനമാണ് (അബൂദാവൂദ് 1609).</p>",
+                    "<h3>ആര് നൽകണം, എത്ര</h3>",
+                    "<p>അടിമയോ സ്വതന്ത്രനോ, ആണോ പെണ്ണോ, ചെറിയവനോ വലിയവനോ ആയ എല്ലാ മുസ്‌ലിമിനും ഒരു സ്വാഅ് ഈത്തപ്പഴം അല്ലെങ്കിൽ ഒരു സ്വാഅ് ബാർലി (ബുഖാരി 1503).</p>",
+                    "<h3>എന്തു നൽകണം</h3>",
+                    "<p>സ്വഹാബികൾ ഭക്ഷണം, ബാർലി, ഈത്തപ്പഴം, ഉണക്കിയ പാൽക്കട്ടി, ഉണക്കമുന്തിരി എന്നിവയിൽ നിന്ന് ഒരു സ്വാഅ് നൽകിയിരുന്നു (ബുഖാരി 1506). ഒരു സ്വാഅ് ഏകദേശം മൂന്ന് കിലോഗ്രാമാണെന്നും നാട്ടിലെ സാധാരണ ഭക്ഷണത്തിൽ നിന്നാണ് നൽകേണ്ടതെന്നും പണ്ഡിതന്മാർ പറഞ്ഞിട്ടുണ്ട്.</p>",
                     "<h3>എപ്പോൾ</h3>",
-                    "<p>ഏറ്റവും നല്ല സമയം പെരുന്നാൾ ദിവസം രാവിലെ, നമസ്കാരത്തിനു മുമ്പാണ്. ഇതിൽ എല്ലാ മദ്ഹബുകളും യോജിക്കുന്നു. എത്ര നേരത്തെ നൽകാം?</p>",
-                    "<ul><li><strong>മാലികീ, ഹൻബലീ:</strong> പെരുന്നാളിന് ഒന്നോ രണ്ടോ ദിവസം മുമ്പ്.</li><li><strong>ശാഫിഈ:</strong> റമദാനിലെ ആദ്യ ദിവസം മുതൽ.</li><li><strong>ഹനഫീ:</strong> അതിലും നേരത്തെയും ആകാം.</li></ul>",
-                    "<p>പെരുന്നാൾ ദിവസത്തിനപ്പുറം അത് നീട്ടിവെക്കരുത്. മൂന്ന് മദ്ഹബുകളിൽ ഇത് നിഷിദ്ധമാണ്. മറന്നുപോയയാൾ പിന്നീടും അത് നൽകണം.</p>",
-                    "<h3>ആർക്ക് നൽകണം</h3>",
-                    "<p>ദരിദ്രർക്കും അഗതികൾക്കും. മാലികീ മദ്ഹബിൽ അവർക്കു മാത്രം; മറ്റു മദ്ഹബുകൾ സകാത്തിന്റെ അതേ വിഭാഗങ്ങളെയാണ് പറയുന്നത്.</p>"
+                    "<ul><li>ജനങ്ങൾ പെരുന്നാൾ നമസ്കാരത്തിന് പോകുന്നതിനു മുമ്പ് (ബുഖാരി 1503).</li><li>ഇബ്‌നു ഉമർ(റ) പെരുന്നാളിന് ഒന്നോ രണ്ടോ ദിവസം മുമ്പ് നൽകിയിരുന്നു (ബുഖാരി 1511).</li></ul>",
+                    "<h3>ആർക്കു ലഭിക്കും</h3>",
+                    "<p>അത് ദരിദ്രർക്കുള്ള ഭക്ഷണമാണ് (അബൂദാവൂദ് 1609).</p>"
                 ],
                 "key_notes": [
-                    "ഫിത്വ്‌ർ സകാത്ത് നോമ്പിനെ ശുദ്ധീകരിക്കുകയും ദരിദ്രർക്ക് ഭക്ഷണം നൽകുകയും ചെയ്യുന്നു.",
-                    "ഓരോ ആൾക്കും ഒരു സ്വാഅ് മുഖ്യാഹാരം.",
-                    "കുടുംബനാഥൻ താൻ ചെലവ് നൽകുന്നവർക്കു വേണ്ടി അത് നൽകുന്നു.",
-                    "ഏറ്റവും നല്ല സമയം പെരുന്നാൾ ദിവസം രാവിലെ, നമസ്കാരത്തിനു മുമ്പ്.",
-                    "അതിന്റെ വില പണമായി നൽകാമെന്നത് ഹനഫീ മദ്ഹബിന്റെ അഭിപ്രായമാണ്."
+                    "അത് നോമ്പിനെ ശുദ്ധീകരിക്കുകയും ദരിദ്രരെ ഊട്ടുകയും ചെയ്യുന്നു.",
+                    "ചെറിയവനോ വലിയവനോ ആയ എല്ലാ മുസ്‌ലിമിനും ഒരു സ്വാഅ്.",
+                    "അത് ഭക്ഷണത്തിൽ നിന്നാണ് നൽകുന്നത്.",
+                    "പെരുന്നാൾ നമസ്കാരത്തിനു മുമ്പ്, അല്ലെങ്കിൽ ഒന്നോ രണ്ടോ ദിവസം മുമ്പ്.",
+                    "നമസ്കാരത്തിനു ശേഷം അത് സാധാരണ ദാനം മാത്രം."
                 ]
             },
             "references": [
                 {
                     "title": { "en": "For everyone, before the prayer", "ml": "എല്ലാവർക്കും, നമസ്കാരത്തിനു മുമ്പ്" },
                     "text": {
-                        "en": "The order of the Prophet (peace and blessings be upon him) with amount and time.",
-                        "ml": "അളവും സമയവും പറയുന്ന, നബി(സ)യുടെ കൽപന."
+                        "en": "One sa' for every Muslim.",
+                        "ml": "എല്ലാ മുസ്‌ലിമിനും ഒരു സ്വാഅ്."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/114060", "words": "before the people went out to offer the" }]
                 },
                 {
-                    "title": { "en": "Its two aims", "ml": "രണ്ട് ലക്ഷ്യങ്ങൾ" },
+                    "title": { "en": "Its two aims", "ml": "അതിന്റെ രണ്ട് ലക്ഷ്യങ്ങൾ" },
                     "text": {
-                        "en": "It cleans the fast and feeds the poor.",
-                        "ml": "നോമ്പിനെ ശുദ്ധീകരിക്കുന്നു, ദരിദ്രർക്ക് ഭക്ഷണം നൽകുന്നു."
+                        "en": "Purifying the fast and feeding the poor.",
+                        "ml": "നോമ്പ് ശുദ്ധീകരിക്കലും ദരിദ്രരെ ഊട്ടലും."
                     },
                     "hadith": [{ "at": "sunnah/abudawud/9/916120", "words": "as food for the poor" }]
                 },
                 {
                     "title": { "en": "What the companions gave", "ml": "സ്വഹാബികൾ നൽകിയത്" },
                     "text": {
-                        "en": "Different foods, one sa' of each.",
-                        "ml": "പല ഭക്ഷ്യവസ്തുക്കൾ, ഓരോന്നും ഒരു സ്വാഅ്."
+                        "en": "Kinds of food.",
+                        "ml": "ഭക്ഷണ ഇനങ്ങൾ."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/114090", "words": "We used to give one Sa" }]
                 },
                 {
-                    "title": { "en": "A day or two earlier", "ml": "ഒന്നോ രണ്ടോ ദിവസം നേരത്തെ" },
+                    "title": { "en": "A day or two earlier", "ml": "ഒന്നോ രണ്ടോ ദിവസം മുമ്പ്" },
                     "text": {
-                        "en": "What was done in the time of Ibn Umar (may Allah be pleased with him and his father). It also tells where half a sa' of wheat comes from.",
-                        "ml": "ഇബ്‌നു ഉമറി(റ)ന്റെ കാലത്ത് ചെയ്തിരുന്നത്. അര സ്വാഅ് ഗോതമ്പ് എന്നത് എവിടെ നിന്ന് വന്നുവെന്നും ഇത് പറയുന്നു."
+                        "en": "What Ibn Umar did.",
+                        "ml": "ഇബ്‌നു ഉമർ(റ) ചെയ്തത്."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/24/114140", "words": "a day or two before the" }]
                 }
             ],
             "questions": [
                 {
-                    "correct": 2,
+                    "correct": 0,
                     "en": {
-                        "question": "What is the best time for zakah al-fitr?",
-                        "options": ["After the Eid prayer", "The week after Eid", "The morning of Eid before the prayer"],
-                        "explanation": "So the poor have food on the day of Eid."
+                        "question": "What are the two aims of zakat al-fitr?",
+                        "options": ["Purifying the fast and feeding the poor", "Building mosques and paying debts", "Paying the imam and the caller"],
+                        "explanation": "The hadith is in Abu Dawud (1609)."
                     },
                     "ml": {
-                        "question": "ഫിത്വ്‌ർ സകാത്തിന് ഏറ്റവും നല്ല സമയം ഏത്?",
-                        "options": ["പെരുന്നാൾ നമസ്കാരത്തിനു ശേഷം", "പെരുന്നാളിനു ശേഷമുള്ള ആഴ്ച", "പെരുന്നാൾ ദിവസം രാവിലെ നമസ്കാരത്തിനു മുമ്പ്"],
-                        "explanation": "അങ്ങനെ പെരുന്നാൾ ദിവസം ദരിദ്രർക്ക് ഭക്ഷണമുണ്ടാകും."
+                        "question": "ഫിത്ർ സകാത്തിന്റെ രണ്ട് ലക്ഷ്യങ്ങൾ ഏവ?",
+                        "options": ["നോമ്പ് ശുദ്ധീകരിക്കലും ദരിദ്രരെ ഊട്ടലും", "പള്ളി പണിയലും കടം വീട്ടലും", "ഇമാമിനും മുഅദ്ദിനും നൽകൽ"],
+                        "explanation": "ഹദീസ് അബൂദാവൂദിലുണ്ട് (1609)."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "How much is given for each person?",
+                        "options": ["Half a sa'", "One sa'", "Two sa'"],
+                        "explanation": "The hadith is in al-Bukhari (1503)."
+                    },
+                    "ml": {
+                        "question": "ഓരോരുത്തർക്കും എത്ര നൽകണം?",
+                        "options": ["അര സ്വാഅ്", "ഒരു സ്വാഅ്", "രണ്ട് സ്വാഅ്"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1503)."
+                    }
+                },
+                {
+                    "correct": 2,
+                    "en": {
+                        "question": "If it is given after the Eid prayer, what is it?",
+                        "options": ["Still zakat al-fitr", "Not allowed", "An ordinary charity"],
+                        "explanation": "The hadith is in Abu Dawud (1609)."
+                    },
+                    "ml": {
+                        "question": "പെരുന്നാൾ നമസ്കാരത്തിനു ശേഷം നൽകിയാൽ അത് എന്താണ്?",
+                        "options": ["അപ്പോഴും ഫിത്ർ സകാത്ത്", "അനുവദനീയമല്ല", "സാധാരണ ദാനം"],
+                        "explanation": "ഹദീസ് അബൂദാവൂദിലുണ്ട് (1609)."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "How much is given for each person?",
-                        "options": ["One sa' of food", "A fortieth of the income", "One meal"],
-                        "explanation": "In the Hanafi school half a sa' is enough if it is wheat."
+                        "question": "Who is it given for?",
+                        "options": ["Every Muslim, young or old", "Only adults", "Only men"],
+                        "explanation": "The hadith is in al-Bukhari (1503)."
                     },
                     "ml": {
-                        "question": "ഓരോ ആൾക്കും എത്ര നൽകണം?",
-                        "options": ["ഒരു സ്വാഅ് ഭക്ഷ്യധാന്യം", "വരുമാനത്തിന്റെ നാൽപതിലൊന്ന്", "ഒരു നേരത്തെ ഭക്ഷണം"],
-                        "explanation": "ഹനഫീ മദ്ഹബിൽ ഗോതമ്പാണെങ്കിൽ അര സ്വാഅ് മതി."
+                        "question": "ആർക്കു വേണ്ടിയാണ് നൽകുന്നത്?",
+                        "options": ["ചെറിയവനോ വലിയവനോ ആയ എല്ലാ മുസ്‌ലിമിനും", "മുതിർന്നവർക്ക് മാത്രം", "പുരുഷന്മാർക്ക് മാത്രം"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1503)."
                     }
                 },
                 {
                     "correct": 1,
                     "en": {
-                        "question": "Which school accepts the value in money?",
-                        "options": ["Shafi'i", "Hanafi", "None"],
-                        "explanation": "It even calls it better, because it helps the poor more."
+                        "question": "How early did Ibn Umar give it?",
+                        "options": ["A week before", "A day or two before Eid", "At the start of Ramadan"],
+                        "explanation": "The report is in al-Bukhari (1511)."
                     },
                     "ml": {
-                        "question": "പകരം പണം സ്വീകരിക്കുന്ന മദ്ഹബ് ഏത്?",
-                        "options": ["ശാഫിഈ", "ഹനഫീ", "ഒന്നുമില്ല"],
-                        "explanation": "ദരിദ്രർക്ക് കൂടുതൽ ഉപകാരപ്പെടുന്നതിനാൽ അതാണ് കൂടുതൽ നല്ലതെന്നും അത് പറയുന്നു."
-                    }
-                },
-                {
-                    "correct": 1,
-                    "en": {
-                        "question": "A family has enough food for Eid and a little more, but no savings. Do they give zakah al-fitr?",
-                        "options": ["No, in no school", "Yes, in three schools", "Only if they own gold"],
-                        "explanation": "The Hanafi school asks for the value of a nisab."
-                    },
-                    "ml": {
-                        "question": "ഒരു കുടുംബത്തിന് പെരുന്നാളിന് മതിയായ ഭക്ഷണവും കുറച്ച് അധികവുമുണ്ട്, സമ്പാദ്യമില്ല. അവർ ഫിത്വ്‌ർ സകാത്ത് നൽകണോ?",
-                        "options": ["വേണ്ട, ഒരു മദ്ഹബിലും", "വേണം, മൂന്ന് മദ്ഹബുകളിൽ", "സ്വർണമുണ്ടെങ്കിൽ മാത്രം"],
-                        "explanation": "നിസാബിന്റെ മൂല്യം വേണമെന്നാണ് ഹനഫീ മദ്ഹബ് പറയുന്നത്."
-                    }
-                },
-                {
-                    "correct": 2,
-                    "en": {
-                        "question": "What does zakah al-fitr clean?",
-                        "options": ["The house", "The trade goods", "The fast from idle and bad words"],
-                        "explanation": "The hadith of Ibn Abbas names this aim."
-                    },
-                    "ml": {
-                        "question": "ഫിത്വ്‌ർ സകാത്ത് ശുദ്ധീകരിക്കുന്നത് എന്തിനെ?",
-                        "options": ["വീടിനെ", "കച്ചവടച്ചരക്കിനെ", "അനാവശ്യവും മോശവുമായ വാക്കുകളിൽ നിന്ന് നോമ്പിനെ"],
-                        "explanation": "ഇബ്‌നു അബ്ബാസി(റ)ന്റെ ഹദീസ് ഈ ലക്ഷ്യം പറയുന്നു."
+                        "question": "ഇബ്‌നു ഉമർ(റ) എത്ര നേരത്തെ നൽകിയിരുന്നു?",
+                        "options": ["ഒരാഴ്ച മുമ്പ്", "പെരുന്നാളിന് ഒന്നോ രണ്ടോ ദിവസം മുമ്പ്", "റമദാനിന്റെ തുടക്കത്തിൽ"],
+                        "explanation": "റിപ്പോർട്ട് ബുഖാരിയിലുണ്ട് (1511)."
                     }
                 }
             ],
             "check": [
-                "The views of the schools were read in al-Jaziri, \"al-Fiqh ala al-Madhahib al-Arba'a\", volume 1 (Arabic, shamela.ws/book/9849).",
-                "All rules: https://shamela.ws/book/9849/565 to https://shamela.ws/book/9849/568. Date: https://shamela.ws/book/9849/565.",
-                "The exact moment when it becomes a duty differs: sunset before Eid in the Hanbali school, the end of Ramadan and beginning of Shawwal in the Shafi'i school, dawn of Eid in the Hanafi school (pages 565 and 566). It matters for a child born in this night. Left out.",
-                "The weight of a sa' differs between the schools and with the grain. Two to three kilograms is a rounded number from general knowledge; the note in Bukhari 1503 says about 3 kg. Please fill in the local measure for rice in Kerala.",
-                "That the Maliki and Hanbali schools do not accept money was not found in plain words for zakah al-fitr. For zakah in general the Hanbali page (563) says that the value is not accepted. The lesson only names the Shafi'i school.",
-                "In the Hanafi school it is valid at any later time as well and is not called late, but giving it before the prayer is recommended.",
-                "For grown-up children the schools differ: not in the Hanafi school, and in the others only if they are poor and cannot earn.",
-                "The head of the family is called കുടുംബനാഥൻ in Malayalam. A woman may be in this place as well."
+                "Taken out: the school views on giving money instead of food, on half a sa' of wheat, and on how early it may be given. The weight of a sa' and the food of the land are given as \"Scholars have said\"."
             ]
         },
         "voluntary-charity": {
             "en": {
-                "desc": "Charity beyond zakah: its reward, its manners, and the many forms that cost no money.",
+                "desc": "Sadaqah beyond zakah: its reward, its forms and its manners.",
                 "notes": [
                     "<h3>Giving more than you must</h3>",
-                    "<p>Zakah is the least. Whatever you give beyond it for the sake of Allah is <strong>sadaqah</strong>. It has no nisab, no fixed time and no fixed amount.</p>",
+                    "<p>Every Muslim has to give charity. Whoever has nothing works and gives, or helps someone in need, or does good and keeps from evil, and that is charity for him (al-Bukhari 1445).</p>",
                     "<h3>Its reward</h3>",
-                    "<ul><li>Allah multiplies it, as a single grain brings forth seven ears with a hundred grains each.</li><li>Charity does not make wealth less.</li><li>Even half a date can protect from the Fire.</li><li>Whoever gives in secret belongs to the seven whom Allah will shade on the Day of Judgement.</li></ul>",
+                    "<p>Those who spend in the way of Allah are like a grain that grows seven ears, in every ear a hundred grains (Quran 2:261). Every day two angels come down: one asks Allah to give more to the one who spends, the other asks Him to ruin the miser (al-Bukhari 1442).</p>",
                     "<h3>It is not only money</h3>",
-                    "<p>A poor person can give charity too. A smile, a good word, showing someone the way, taking something harmful off the road, settling a quarrel fairly, helping someone with their load: all this is sadaqah.</p>",
+                    "<p>Your smile in the face of your brother is charity (at-Tirmidhi 1956).</p>",
                     "<h3>Charity that goes on</h3>",
-                    "<p>After death three things still bring reward: an ongoing charity (<strong>sadaqah jariyah</strong>), knowledge from which others benefit, and a good child who prays for its parents. A well, a school or a tree can go on giving when you are no longer there.</p>",
+                    "<p>When a person dies his deeds end, except three: a lasting charity, knowledge that benefits, or a righteous child who prays for him (Muslim 1631).</p>",
                     "<h3>Good manners in giving</h3>",
-                    "<ul><li><strong>Give for Allah alone.</strong> Do not give to be seen. Nobody should be forced to give.</li><li><strong>Give what is lawful and good.</strong> Allah is good and accepts only what is good. Do not give what you would not like to receive.</li><li><strong>Give in secret</strong> where you can. All four schools call this better for voluntary charity. Giving openly is fine if others follow your example.</li><li><strong>Do not remind</strong> people of your gift and do not hurt them. This is forbidden and destroys the reward.</li><li><strong>Do not take it back.</strong></li><li><strong>Give while you are healthy</strong>, not only at the end of your life.</li></ul>",
+                    "<ul><li>Allah accepts only what is good (Muslim 1015). Even one date from honest earnings grows with Allah (al-Bukhari 1410).</li><li>Do not spoil your charity with reminders and hurt (Quran 2:264).</li></ul>",
                     "<h3>First your duties</h3>",
-                    "<p>Begin with those whom you have to support. What you spend on your family is charity as well, if you do it for Allah. What your family needs, or what you need to pay a debt, may not be given away as voluntary charity. Debts weigh heavily: even the martyr is not freed from them.</p>",
-                    "<h3>To whom?</h3>",
-                    "<p>First to relatives and to those in greatest need. Voluntary charity may also be given to people who are not poor, and to people of other faiths.</p>"
+                    "<p>Begin with those you support (al-Bukhari 1426). Everything is forgiven the martyr except debt (Muslim 1886), so pay your debts.</p>"
                 ],
                 "key_notes": [
-                    "Voluntary charity has no nisab and no fixed time.",
-                    "A smile or a good word is charity too.",
-                    "Ongoing charity brings reward even after death.",
-                    "Reminding people of the gift destroys the reward.",
-                    "Your family and your debts come first."
+                    "Every Muslim gives charity in some form.",
+                    "Allah multiplies what is spent in His way.",
+                    "A smile is charity.",
+                    "A lasting charity goes on after death.",
+                    "Begin with your own family, and pay your debts."
                 ]
             },
             "ml": {
-                "desc": "സകാത്തിനപ്പുറമുള്ള ദാനം: പ്രതിഫലം, മര്യാദകൾ, പണം വേണ്ടാത്ത പല രൂപങ്ങൾ.",
+                "desc": "സകാത്തിനപ്പുറമുള്ള സ്വദഖ: അതിന്റെ പ്രതിഫലം, രൂപങ്ങൾ, മര്യാദകൾ.",
                 "notes": [
-                    "<h3>നിർബന്ധമായതിലും കൂടുതൽ നൽകൽ</h3>",
-                    "<p>സകാത്ത് ഏറ്റവും കുറഞ്ഞതാണ്. അതിനപ്പുറം അല്ലാഹുവിനു വേണ്ടി നൽകുന്നതെല്ലാം <strong>സദഖ</strong>യാണ്. അതിന് നിസാബില്ല, നിശ്ചിത സമയമില്ല, നിശ്ചിത അളവുമില്ല.</p>",
-                    "<h3>പ്രതിഫലം</h3>",
-                    "<ul><li>ഒരു ധാന്യമണി നൂറ് മണികൾ വീതമുള്ള ഏഴ് കതിരുകൾ മുളപ്പിക്കുന്നതു പോലെ അല്ലാഹു അതിനെ ഇരട്ടിപ്പിക്കുന്നു.</li><li>ദാനം സമ്പത്ത് കുറയ്ക്കുന്നില്ല.</li><li>ഒരു ഈത്തപ്പഴത്തിന്റെ പകുതി പോലും നരകത്തിൽ നിന്ന് കാക്കും.</li><li>രഹസ്യമായി നൽകുന്നയാൾ, അന്ത്യനാളിൽ അല്ലാഹു തണൽ നൽകുന്ന ഏഴ് കൂട്ടരിൽ പെടും.</li></ul>",
+                    "<h3>നിർബന്ധത്തിനപ്പുറം നൽകൽ</h3>",
+                    "<p>എല്ലാ മുസ്‌ലിമും ദാനം ചെയ്യണം. ഒന്നുമില്ലാത്തവൻ ജോലി ചെയ്ത് നൽകട്ടെ, അല്ലെങ്കിൽ ആവശ്യക്കാരനെ സഹായിക്കട്ടെ, അല്ലെങ്കിൽ നന്മ ചെയ്ത് തിന്മയിൽ നിന്ന് വിട്ടുനിൽക്കട്ടെ; അത് അവന് ദാനമാണ് (ബുഖാരി 1445).</p>",
+                    "<h3>അതിന്റെ പ്രതിഫലം</h3>",
+                    "<p>അല്ലാഹുവിന്റെ മാർഗത്തിൽ ചെലവഴിക്കുന്നവർ ഏഴ് കതിരുകൾ മുളപ്പിക്കുന്ന ഒരു വിത്ത് പോലെയാണ്; ഓരോ കതിരിലും നൂറ് മണികൾ (ഖുർആൻ 2:261). എല്ലാ ദിവസവും രണ്ട് മലക്കുകൾ ഇറങ്ങുന്നു: ഒരാൾ ചെലവഴിക്കുന്നവന് കൂടുതൽ നൽകാൻ അല്ലാഹുവിനോട് പ്രാർഥിക്കുന്നു, മറ്റേയാൾ പിശുക്കനെ നശിപ്പിക്കാൻ (ബുഖാരി 1442).</p>",
                     "<h3>പണം മാത്രമല്ല</h3>",
-                    "<p>ദരിദ്രനും സദഖ ചെയ്യാം. പുഞ്ചിരി, നല്ല വാക്ക്, വഴി കാണിച്ചുകൊടുക്കൽ, വഴിയിലെ ഉപദ്രവം നീക്കൽ, തർക്കം നീതിയോടെ തീർക്കൽ, ചുമടെടുക്കാൻ സഹായിക്കൽ: ഇതെല്ലാം സദഖയാണ്.</p>",
-                    "<h3>നിലയ്ക്കാത്ത ദാനം</h3>",
-                    "<p>മരണശേഷവും മൂന്ന് കാര്യങ്ങൾ പ്രതിഫലം നൽകിക്കൊണ്ടിരിക്കും: നിലയ്ക്കാത്ത ദാനം (<strong>സദഖ ജാരിയ</strong>), മറ്റുള്ളവർക്ക് ഉപകരിക്കുന്ന അറിവ്, മാതാപിതാക്കൾക്കായി പ്രാർത്ഥിക്കുന്ന നല്ല സന്താനം. ഒരു കിണറോ വിദ്യാലയമോ മരമോ നിങ്ങളില്ലാത്തപ്പോഴും നൽകിക്കൊണ്ടിരിക്കാം.</p>",
-                    "<h3>ദാനത്തിന്റെ മര്യാദകൾ</h3>",
-                    "<ul><li><strong>അല്ലാഹുവിനു വേണ്ടി മാത്രം നൽകുക.</strong> മറ്റുള്ളവർ കാണാൻ വേണ്ടി നൽകരുത്. ആരെയും നിർബന്ധിച്ച് നൽകിക്കരുത്.</li><li><strong>അനുവദനീയവും നല്ലതുമായത് നൽകുക.</strong> അല്ലാഹു നല്ലവനാണ്, നല്ലതു മാത്രമേ സ്വീകരിക്കൂ. നിങ്ങൾക്ക് കിട്ടാൻ ഇഷ്ടമില്ലാത്തത് നൽകരുത്.</li><li><strong>രഹസ്യമായി നൽകുക</strong>, കഴിയുന്നിടത്ത്. ഐച്ഛിക ദാനത്തിൽ ഇതാണ് കൂടുതൽ നല്ലതെന്ന് നാല് മദ്ഹബുകളും പറയുന്നു. മറ്റുള്ളവർ മാതൃകയാക്കുമെങ്കിൽ പരസ്യമായും നൽകാം.</li><li><strong>എടുത്തുപറയരുത്</strong>, ഉപദ്രവിക്കുകയുമരുത്. അത് നിഷിദ്ധമാണ്, പ്രതിഫലം നശിപ്പിക്കും.</li><li><strong>തിരിച്ചു വാങ്ങരുത്.</strong></li><li><strong>ആരോഗ്യമുള്ളപ്പോൾ നൽകുക</strong>; ജീവിതാവസാനത്തിൽ മാത്രമല്ല.</li></ul>",
-                    "<h3>ആദ്യം ബാധ്യതകൾ</h3>",
-                    "<p>നിങ്ങൾ ചെലവ് നൽകേണ്ടവരിൽ നിന്ന് തുടങ്ങുക. അല്ലാഹുവിനു വേണ്ടിയാണെങ്കിൽ കുടുംബത്തിനു വേണ്ടി ചെലവഴിക്കുന്നതും ദാനമാണ്. കുടുംബത്തിന് ആവശ്യമുള്ളതോ കടം വീട്ടാൻ വേണ്ടതോ ഐച്ഛിക ദാനമായി നൽകിക്കൂടാ. കടം ഗൗരവമുള്ളതാണ്: രക്തസാക്ഷി പോലും അതിൽ നിന്ന് ഒഴിവാകുന്നില്ല.</p>",
-                    "<h3>ആർക്ക്?</h3>",
-                    "<p>ആദ്യം ബന്ധുക്കൾക്കും ഏറ്റവും ആവശ്യമുള്ളവർക്കും. ദരിദ്രരല്ലാത്തവർക്കും മറ്റു മതക്കാർക്കും ഐച്ഛിക ദാനം നൽകാം.</p>"
+                    "<p>നിന്റെ സഹോദരന്റെ മുഖത്തു നോക്കിയുള്ള പുഞ്ചിരി ദാനമാണ് (തിർമിദി 1956).</p>",
+                    "<h3>തുടരുന്ന ദാനം</h3>",
+                    "<p>മനുഷ്യൻ മരിച്ചാൽ അവന്റെ കർമങ്ങൾ മുറിയുന്നു, മൂന്നെണ്ണമൊഴികെ: നിലനിൽക്കുന്ന ദാനം, ഉപകാരപ്പെടുന്ന അറിവ്, അല്ലെങ്കിൽ അവനു വേണ്ടി പ്രാർഥിക്കുന്ന നല്ല സന്താനം (മുസ്‌ലിം 1631).</p>",
+                    "<h3>നൽകുന്നതിലെ മര്യാദകൾ</h3>",
+                    "<ul><li>അല്ലാഹു നല്ലതു മാത്രമേ സ്വീകരിക്കൂ (മുസ്‌ലിം 1015). സത്യസന്ധമായ സമ്പാദ്യത്തിൽ നിന്നുള്ള ഒരു ഈത്തപ്പഴം പോലും അല്ലാഹുവിങ്കൽ വളരുന്നു (ബുഖാരി 1410).</li><li>എടുത്തുപറഞ്ഞും ദ്രോഹിച്ചും ദാനങ്ങൾ പാഴാക്കരുത് (ഖുർആൻ 2:264).</li></ul>",
+                    "<h3>ആദ്യം കടമകൾ</h3>",
+                    "<p>നിങ്ങൾ ചെലവിന് കൊടുക്കുന്നവരിൽ നിന്ന് തുടങ്ങുക (ബുഖാരി 1426). രക്തസാക്ഷിക്ക് കടമൊഴികെ എല്ലാം പൊറുക്കപ്പെടും (മുസ്‌ലിം 1886); അതിനാൽ കടങ്ങൾ വീട്ടുക.</p>"
                 ],
                 "key_notes": [
-                    "ഐച്ഛിക ദാനത്തിന് നിസാബോ നിശ്ചിത സമയമോ ഇല്ല.",
-                    "പുഞ്ചിരിയും നല്ല വാക്കും ദാനമാണ്.",
-                    "നിലയ്ക്കാത്ത ദാനം മരണശേഷവും പ്രതിഫലം നൽകുന്നു.",
-                    "കൊടുത്തത് എടുത്തുപറയുന്നത് പ്രതിഫലം നശിപ്പിക്കും.",
-                    "കുടുംബവും കടവുമാണ് ആദ്യം."
+                    "എല്ലാ മുസ്‌ലിമും ഏതെങ്കിലും രൂപത്തിൽ ദാനം ചെയ്യുന്നു.",
+                    "അല്ലാഹുവിന്റെ മാർഗത്തിൽ ചെലവഴിക്കുന്നത് അവൻ ഇരട്ടിപ്പിക്കുന്നു.",
+                    "പുഞ്ചിരി ദാനമാണ്.",
+                    "നിലനിൽക്കുന്ന ദാനം മരണശേഷവും തുടരുന്നു.",
+                    "സ്വന്തം കുടുംബത്തിൽ നിന്ന് തുടങ്ങുക, കടങ്ങൾ വീട്ടുക."
                 ]
             },
             "references": [
                 {
-                    "title": { "en": "Seven ears, a hundred grains", "ml": "ഏഴ് കതിരുകൾ, നൂറ് മണികൾ" },
+                    "title": { "en": "Every Muslim gives", "ml": "എല്ലാ മുസ്‌ലിമും നൽകുന്നു" },
                     "text": {
-                        "en": "How the reward grows, and what destroys it.",
-                        "ml": "പ്രതിഫലം വളരുന്നത് എങ്ങനെ, അത് നശിപ്പിക്കുന്നത് എന്ത്."
+                        "en": "Charity in every form.",
+                        "ml": "എല്ലാ രൂപത്തിലുമുള്ള ദാനം."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/24/113450", "words": "Every Muslim has to give in charity" }]
+                },
+                {
+                    "title": { "en": "Seven ears, a hundred grains", "ml": "ഏഴ് കതിർ, നൂറ് മണി" },
+                    "text": {
+                        "en": "The reward, and charity spoiled by reminders.",
+                        "ml": "പ്രതിഫലവും എടുത്തുപറച്ചിൽ കൊണ്ട് പാഴാകുന്ന ദാനവും."
                     },
                     "quran": [
                         { "at": "2:261", "words": "in every ear a hundred grains" },
@@ -1245,26 +1143,34 @@
                     ]
                 },
                 {
+                    "title": { "en": "Two angels", "ml": "രണ്ട് മലക്കുകൾ" },
+                    "text": {
+                        "en": "For the one who spends and for the miser.",
+                        "ml": "ചെലവഴിക്കുന്നവനും പിശുക്കനും."
+                    },
+                    "hadith": [{ "at": "sunnah/bukhari/24/113420", "words": "Compensate every person who spends" }]
+                },
+                {
                     "title": { "en": "A smile is charity", "ml": "പുഞ്ചിരി ദാനമാണ്" },
                     "text": {
-                        "en": "Forms of charity that cost nothing.",
-                        "ml": "ചെലവില്ലാത്ത ദാനരൂപങ്ങൾ."
+                        "en": "Charity without money.",
+                        "ml": "പണമില്ലാത്ത ദാനം."
                     },
                     "hadith": [{ "at": "sunnah/tirmidhi/27/720780", "words": "Your smiling in the face of your brother is charity" }]
                 },
                 {
                     "title": { "en": "Reward after death", "ml": "മരണശേഷമുള്ള പ്രതിഫലം" },
                     "text": {
-                        "en": "Three deeds that do not end.",
-                        "ml": "അവസാനിക്കാത്ത മൂന്ന് കർമങ്ങൾ."
+                        "en": "Three deeds that go on.",
+                        "ml": "തുടരുന്ന മൂന്ന് കർമങ്ങൾ."
                     },
                     "hadith": [{ "at": "sunnah/muslim/25/343430", "words": "recurring charity" }]
                 },
                 {
                     "title": { "en": "Only what is good", "ml": "നല്ലതു മാത്രം" },
                     "text": {
-                        "en": "Allah accepts what comes from lawful earnings, even if it is as small as a date.",
-                        "ml": "ഒരു ഈത്തപ്പഴത്തോളം ചെറുതാണെങ്കിലും അനുവദനീയമായ സമ്പാദ്യത്തിൽ നിന്നുള്ളത് അല്ലാഹു സ്വീകരിക്കുന്നു."
+                        "en": "Charity from honest earnings.",
+                        "ml": "സത്യസന്ധമായ സമ്പാദ്യത്തിൽ നിന്നുള്ള ദാനം."
                     },
                     "hadith": [
                         { "at": "sunnah/muslim/12/323920", "words": "accepts only that which is good" },
@@ -1274,8 +1180,8 @@
                 {
                     "title": { "en": "Begin with your own", "ml": "സ്വന്തക്കാരിൽ നിന്ന് തുടങ്ങുക" },
                     "text": {
-                        "en": "The order in giving, and how serious a debt is.",
-                        "ml": "നൽകുന്നതിലെ ക്രമവും കടത്തിന്റെ ഗൗരവവും."
+                        "en": "Dependents first, and debts.",
+                        "ml": "ആദ്യം ആശ്രിതർ, പിന്നെ കടങ്ങൾ."
                     },
                     "hadith": [
                         { "at": "sunnah/bukhari/24/113250", "words": "start giving first to your dependents" },
@@ -1287,76 +1193,71 @@
                 {
                     "correct": 1,
                     "en": {
-                        "question": "Who can give sadaqah?",
-                        "options": ["Only those who pay zakah", "Everyone, even without money", "Only those who own land"],
-                        "explanation": "A smile or a good word is charity too."
+                        "question": "What is your smile in the face of your brother?",
+                        "options": ["Nothing", "Charity", "A duty"],
+                        "explanation": "The hadith is in at-Tirmidhi (1956)."
                     },
                     "ml": {
-                        "question": "ആർക്കാണ് സദഖ ചെയ്യാൻ കഴിയുക?",
-                        "options": ["സകാത്ത് നൽകുന്നവർക്കു മാത്രം", "എല്ലാവർക്കും, പണമില്ലെങ്കിലും", "ഭൂമിയുള്ളവർക്കു മാത്രം"],
-                        "explanation": "പുഞ്ചിരിയും നല്ല വാക്കും ദാനമാണ്."
+                        "question": "സഹോദരന്റെ മുഖത്തു നോക്കിയുള്ള പുഞ്ചിരി എന്താണ്?",
+                        "options": ["ഒന്നുമല്ല", "ദാനം", "കടമ"],
+                        "explanation": "ഹദീസ് തിർമിദിയിലുണ്ട് (1956)."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "What destroys the reward of charity?",
-                        "options": ["Reminding the person of it and hurting them", "Giving a small amount", "Giving to a relative"],
-                        "explanation": "The Quran warns of this."
+                        "question": "Which three deeds go on after death?",
+                        "options": ["A lasting charity, useful knowledge, a righteous child who prays", "Wealth, house and land", "Fame, power and friends"],
+                        "explanation": "The hadith is in Muslim (1631)."
                     },
                     "ml": {
-                        "question": "ദാനത്തിന്റെ പ്രതിഫലം നശിപ്പിക്കുന്നത് എന്ത്?",
-                        "options": ["അത് എടുത്തുപറഞ്ഞ് വേദനിപ്പിക്കൽ", "കുറഞ്ഞ തുക നൽകൽ", "ബന്ധുവിന് നൽകൽ"],
-                        "explanation": "ഖുർആൻ ഇതിനെതിരെ താക്കീത് ചെയ്യുന്നു."
+                        "question": "മരണശേഷം തുടരുന്ന മൂന്ന് കർമങ്ങൾ ഏവ?",
+                        "options": ["നിലനിൽക്കുന്ന ദാനം, ഉപകാരപ്പെടുന്ന അറിവ്, പ്രാർഥിക്കുന്ന നല്ല സന്താനം", "സമ്പത്ത്, വീട്, ഭൂമി", "പ്രശസ്തി, അധികാരം, സുഹൃത്തുക്കൾ"],
+                        "explanation": "ഹദീസ് മുസ്‌ലിമിലുണ്ട് (1631)."
                     }
                 },
                 {
                     "correct": 2,
                     "en": {
-                        "question": "Which of these is an ongoing charity?",
-                        "options": ["A single meal", "A greeting", "A well from which people drink for years"],
-                        "explanation": "It brings reward even after the death of the giver."
+                        "question": "How many grains in every ear, as Quran 2:261 says?",
+                        "options": ["Seven", "Ten", "A hundred"],
+                        "explanation": "Seven ears, in every ear a hundred grains."
                     },
                     "ml": {
-                        "question": "ഇവയിൽ നിലയ്ക്കാത്ത ദാനം ഏത്?",
-                        "options": ["ഒരു നേരത്തെ ഭക്ഷണം", "ഒരു അഭിവാദ്യം", "വർഷങ്ങളോളം ആളുകൾ വെള്ളമെടുക്കുന്ന കിണർ"],
-                        "explanation": "നൽകിയയാളുടെ മരണശേഷവും അത് പ്രതിഫലം നൽകുന്നു."
+                        "question": "ഖുർആൻ 2:261 പറയുന്നതുപോലെ ഓരോ കതിരിലും എത്ര മണികൾ?",
+                        "options": ["ഏഴ്", "പത്ത്", "നൂറ്"],
+                        "explanation": "ഏഴ് കതിരുകൾ, ഓരോന്നിലും നൂറ് മണികൾ."
                     }
                 },
                 {
                     "correct": 1,
                     "en": {
-                        "question": "You owe money that is due now. What comes first?",
-                        "options": ["A large donation", "Paying the debt", "Both are the same"],
-                        "explanation": "What is needed for a debt may not be given as voluntary charity."
+                        "question": "With whom does one begin giving?",
+                        "options": ["Strangers", "Those one supports", "The rich"],
+                        "explanation": "The hadith is in al-Bukhari (1426)."
                     },
                     "ml": {
-                        "question": "ഇപ്പോൾ വീട്ടേണ്ട ഒരു കടം നിങ്ങൾക്കുണ്ട്. ആദ്യം വേണ്ടത് എന്ത്?",
-                        "options": ["വലിയൊരു സംഭാവന", "കടം വീട്ടൽ", "രണ്ടും ഒരുപോലെ"],
-                        "explanation": "കടം വീട്ടാൻ വേണ്ടത് ഐച്ഛിക ദാനമായി നൽകിക്കൂടാ."
+                        "question": "ആരിൽ നിന്നാണ് നൽകൽ തുടങ്ങേണ്ടത്?",
+                        "options": ["അപരിചിതരിൽ നിന്ന്", "ചെലവിന് കൊടുക്കുന്നവരിൽ നിന്ന്", "ധനികരിൽ നിന്ന്"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (1426)."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "Is money from an unlawful source accepted as charity?",
-                        "options": ["No, Allah accepts only what is good", "Yes, if it is a large amount", "Yes, if it is given in secret"],
-                        "explanation": "The hadith says so clearly."
+                        "question": "What spoils charity, as Quran 2:264 says?",
+                        "options": ["Reminders and hurt", "Giving secretly", "Giving little"],
+                        "explanation": "Do not spoil your charity with reminders and hurt."
                     },
                     "ml": {
-                        "question": "നിഷിദ്ധമായ വഴിയിൽ കിട്ടിയ പണം ദാനമായി സ്വീകരിക്കപ്പെടുമോ?",
-                        "options": ["ഇല്ല, അല്ലാഹു നല്ലതു മാത്രമേ സ്വീകരിക്കൂ", "അതെ, വലിയ തുകയാണെങ്കിൽ", "അതെ, രഹസ്യമായി നൽകിയാൽ"],
-                        "explanation": "ഹദീസ് ഇത് വ്യക്തമായി പറയുന്നു."
+                        "question": "ഖുർആൻ 2:264 പറയുന്നതുപോലെ ദാനം പാഴാക്കുന്നത് എന്ത്?",
+                        "options": ["എടുത്തുപറച്ചിലും ദ്രോഹവും", "രഹസ്യമായി നൽകൽ", "കുറച്ചു നൽകൽ"],
+                        "explanation": "എടുത്തുപറഞ്ഞും ദ്രോഹിച്ചും ദാനങ്ങൾ പാഴാക്കരുത്."
                     }
                 }
             ],
             "check": [
-                "Read in the Kuwaiti encyclopedia of fiqh, article \"sadaqah\": virtues https://shamela.ws/book/11430/16514, relatives https://shamela.ws/book/11430/16528, rich and poor https://shamela.ws/book/11430/16530, people of other faiths https://shamela.ws/book/11430/16532, lawful wealth https://shamela.ws/book/11430/16534, what is needed for family and debts https://shamela.ws/book/11430/16541 to https://shamela.ws/book/11430/16543, giving in secret https://shamela.ws/book/11430/16544 and https://shamela.ws/book/11430/16546, taking back https://shamela.ws/book/11430/16551.",
-                "People of other faiths: the encyclopedia reports a difference among scholars, mainly about those who are at war with Muslims. The hadith of Asma and her mother supports giving to them. Decide whether a sentence should be added.",
-                "Money from an unlawful source: whoever has it must give it back to its owner. If the owner cannot be found, scholars say that it is given away, to be rid of it and not as a good deed. The lesson does not go into this.",
-                "The sentence that nobody should be forced to give comes from the old text. It is a conclusion from the hadith on intentions, not a ruling from a page.",
-                "Giving away all that one owns: the schools set conditions (pages 16540 to 16543). Left out.",
-                "A wife who gives from the wealth of her husband: the schools differ (pages 16520 to 16522). Left out."
+                "Nothing was taken out for schools. Two references were added: al-Bukhari 1445 (every Muslim gives) and al-Bukhari 1442 (the two angels)."
             ]
         }
     }

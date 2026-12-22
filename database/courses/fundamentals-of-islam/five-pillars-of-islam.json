@@ -2,105 +2,87 @@
     "lessons": {
         "shahadah": {
             "en": {
-                "desc": "The two sentences with which a person enters Islam, their meaning, and what they ask of us.",
+                "desc": "The testimony of faith: its meaning, its conditions, and entering Islam.",
                 "notes": [
                     "<h3>The first pillar</h3>",
-                    "<p>The <strong>shahadah</strong> is the testimony of faith. It carries the other four pillars:</p>",
-                    "<p><em>Ashhadu an la ilaha illallah, wa ashhadu anna Muhammadan rasulullah.</em></p>",
-                    "<p>I bear witness that there is no god but Allah, and I bear witness that Muhammad is the Messenger of Allah.</p>",
+                    "<p>Islam is built on five, the first being to bear witness that there is no god but Allah and that Muhammad is the Messenger of Allah (al-Bukhari 8).</p>",
+                    "<p>Ashhadu an la ilaha illallah, wa ashhadu anna Muhammadan rasulullah.</p>",
                     "<h3>The first half: no god but Allah</h3>",
-                    "<ul><li><strong>It denies:</strong> nothing and no one else is worthy of worship, no idol, no human being, no star, not our own desires.</li><li><strong>It confirms:</strong> Allah alone is worshipped, with love, hope and reverence.</li></ul>",
+                    "<p>Know that there is no god but Allah (Quran 47:19). Allah bears witness that there is no god but Him, and so do the angels and those with knowledge (Quran 3:18). It denies that anything else is worthy of worship, and confirms that Allah alone is worshipped.</p>",
                     "<h3>The second half: Muhammad is His Messenger</h3>",
-                    "<p>We believe what he told us, do what he asked, leave what he forbade, and worship Allah in the way he showed. We love him, and we do not worship him. He is a servant and a messenger.</p>",
-                    "<h3>How it counts</h3>",
-                    "<ul><li>You know what you are saying.</li><li>You are sure of it.</li><li>You say it sincerely and freely. Faith cannot be forced.</li><li>You try to live by it.</li></ul>",
+                    "<p>Muhammad is the Messenger of Allah (Quran 48:29). Say: if you love Allah, follow me, and Allah will love you (Quran 3:31). We believe what he told us, do what he asked, leave what he forbade, and worship Allah as he showed.</p>",
+                    "<h3>From the heart</h3>",
+                    "<ul><li>There is no compulsion in religion (Quran 2:256).</li><li>The happiest of people with my intercession is the one who says la ilaha illallah sincerely from his heart (al-Bukhari 99).</li><li>Whoever dies knowing that there is no god but Allah enters Paradise (Muslim 26).</li></ul>",
                     "<h3>Entering Islam</h3>",
-                    "<p>Someone who wants to become a Muslim believes this in the heart and says both sentences. It needs no ceremony and no special place. Many do it in a mosque, so that others can help them. Someone who cannot speak is excused from saying it.</p>",
-                    "<p>On the bath (<em>ghusl</em>) at this moment the schools differ:</p>",
-                    "<ul><li><strong>Hanafi and Shafi'i:</strong> recommended. It is a duty if the person is in a state of major impurity.</li><li><strong>Maliki and Hanbali:</strong> a duty.</li></ul>",
-                    "<p>Then the new Muslim learns the prayer step by step.</p>",
-                    "<h3>In daily life</h3>",
-                    "<p>We hear the shahadah in the adhan and say it in every prayer. It is good to renew it often with a present heart.</p>"
+                    "<p>Someone who wants to become a Muslim believes this in the heart and says both sentences. It needs no ceremony and no special place. When Qays ibn Asim accepted Islam, the Prophet (peace and blessings be upon him) told him to bathe with water and lote leaves (Abu Dawud 355). Scholars differ on whether this bath is a duty or recommended.</p>"
                 ],
                 "key_notes": [
-                    "The shahadah is the first pillar and the door to Islam.",
-                    "Its first half denies all false gods and confirms Allah alone.",
-                    "Its second half means to follow the Prophet, not to worship him.",
-                    "It needs knowledge, certainty and sincerity.",
-                    "Entering Islam needs no ceremony."
+                    "The shahadah is the first of the five pillars.",
+                    "No god but Allah: worship is for Him alone.",
+                    "Muhammad is His Messenger: we follow him.",
+                    "It is said sincerely from the heart, without compulsion.",
+                    "A new Muslim says it, and the Prophet told one to bathe."
                 ]
             },
             "ml": {
-                "desc": "ഇസ്‌ലാമിലേക്ക് പ്രവേശിക്കുന്ന രണ്ട് വാക്യങ്ങൾ, അവയുടെ അർത്ഥം, അവ നമ്മോട് ആവശ്യപ്പെടുന്നത്.",
+                "desc": "വിശ്വാസ സാക്ഷ്യം: അതിന്റെ അർഥം, നിബന്ധനകൾ, ഇസ്‌ലാമിലേക്കുള്ള പ്രവേശനം.",
                 "notes": [
-                    "<h3>ഒന്നാമത്തെ സ്തംഭം</h3>",
-                    "<p>വിശ്വാസത്തിന്റെ സാക്ഷ്യമാണ് <strong>ശഹാദത്ത്</strong>. മറ്റു നാല് സ്തംഭങ്ങളെയും താങ്ങുന്നത് അതാണ്:</p>",
-                    "<p><em>അശ്ഹദു അൻ ലാ ഇലാഹ ഇല്ലല്ലാഹ്, വ അശ്ഹദു അന്ന മുഹമ്മദൻ റസൂലുല്ലാഹ്.</em></p>",
-                    "<p>അല്ലാഹു അല്ലാതെ ആരാധനയ്ക്ക് അർഹനില്ലെന്ന് ഞാൻ സാക്ഷ്യം വഹിക്കുന്നു; മുഹമ്മദ് അല്ലാഹുവിന്റെ ദൂതനാണെന്നും ഞാൻ സാക്ഷ്യം വഹിക്കുന്നു.</p>",
-                    "<h3>ഒന്നാം ഭാഗം: അല്ലാഹു അല്ലാതെ ആരാധ്യനില്ല</h3>",
-                    "<ul><li><strong>നിഷേധിക്കുന്നത്:</strong> വിഗ്രഹമോ മനുഷ്യനോ നക്ഷത്രമോ സ്വന്തം ഇച്ഛയോ, മറ്റൊന്നും ആരാധനയ്ക്ക് അർഹമല്ല.</li><li><strong>സ്ഥിരീകരിക്കുന്നത്:</strong> സ്നേഹത്തോടെയും പ്രതീക്ഷയോടെയും ഭയഭക്തിയോടെയും അല്ലാഹുവിനെ മാത്രം ആരാധിക്കുന്നു.</li></ul>",
-                    "<h3>രണ്ടാം ഭാഗം: മുഹമ്മദ് അവന്റെ ദൂതനാണ്</h3>",
-                    "<p>നബി(സ) പറഞ്ഞുതന്നത് നാം വിശ്വസിക്കുന്നു, ആവശ്യപ്പെട്ടത് ചെയ്യുന്നു, വിലക്കിയത് ഉപേക്ഷിക്കുന്നു, കാണിച്ചുതന്ന രീതിയിൽ അല്ലാഹുവിനെ ആരാധിക്കുന്നു. നബിയെ നാം സ്നേഹിക്കുന്നു, ആരാധിക്കുന്നില്ല. അദ്ദേഹം ദാസനും ദൂതനുമാണ്.</p>",
-                    "<h3>അത് സാധുവാകുന്നത്</h3>",
-                    "<ul><li>പറയുന്നത് എന്താണെന്ന് അറിയണം.</li><li>അതിൽ ഉറപ്പുണ്ടാകണം.</li><li>ആത്മാർഥമായും സ്വതന്ത്രമായും പറയണം. വിശ്വാസം നിർബന്ധിച്ച് ഉണ്ടാക്കാനാവില്ല.</li><li>അതനുസരിച്ച് ജീവിക്കാൻ ശ്രമിക്കണം.</li></ul>",
+                    "<h3>ഒന്നാം സ്തംഭം</h3>",
+                    "<p>ഇസ്‌ലാം അഞ്ച് കാര്യങ്ങളിൽ പടുത്തുയർത്തപ്പെട്ടിരിക്കുന്നു; ഒന്നാമത്തേത് അല്ലാഹുവല്ലാതെ ഒരു ദൈവവുമില്ലെന്നും മുഹമ്മദ് അല്ലാഹുവിന്റെ ദൂതനാണെന്നും സാക്ഷ്യം വഹിക്കലാണ് (ബുഖാരി 8).</p>",
+                    "<p>അശ്ഹദു അൻ ലാ ഇലാഹ ഇല്ലല്ലാഹ്, വ അശ്ഹദു അന്ന മുഹമ്മദൻ റസൂലുല്ലാഹ്.</p>",
+                    "<h3>ആദ്യ പകുതി: അല്ലാഹുവല്ലാതെ ദൈവമില്ല</h3>",
+                    "<p>അല്ലാഹുവല്ലാതെ ഒരു ദൈവവുമില്ലെന്ന് അറിയുക (ഖുർആൻ 47:19). താനല്ലാതെ ഒരു ദൈവവുമില്ലെന്ന് അല്ലാഹു സാക്ഷ്യം വഹിക്കുന്നു, മലക്കുകളും അറിവുള്ളവരും (ഖുർആൻ 3:18). മറ്റൊന്നും ആരാധനയ്ക്ക് അർഹമല്ലെന്ന് അത് നിഷേധിക്കുന്നു; അല്ലാഹു മാത്രമാണ് ആരാധിക്കപ്പെടേണ്ടതെന്ന് സ്ഥാപിക്കുന്നു.</p>",
+                    "<h3>രണ്ടാം പകുതി: മുഹമ്മദ് അവന്റെ ദൂതനാണ്</h3>",
+                    "<p>മുഹമ്മദ് അല്ലാഹുവിന്റെ ദൂതനാണ് (ഖുർആൻ 48:29). പറയുക: നിങ്ങൾ അല്ലാഹുവിനെ സ്നേഹിക്കുന്നുവെങ്കിൽ എന്നെ പിന്തുടരുക, അല്ലാഹു നിങ്ങളെ സ്നേഹിക്കും (ഖുർആൻ 3:31). അവിടുന്ന് പറഞ്ഞത് നാം വിശ്വസിക്കുന്നു, കൽപിച്ചത് ചെയ്യുന്നു, വിലക്കിയത് ഉപേക്ഷിക്കുന്നു, അവിടുന്ന് കാണിച്ചതുപോലെ അല്ലാഹുവിനെ ആരാധിക്കുന്നു.</p>",
+                    "<h3>ഹൃദയത്തിൽ നിന്ന്</h3>",
+                    "<ul><li>മതത്തിൽ ബലപ്രയോഗമില്ല (ഖുർആൻ 2:256).</li><li>ഹൃദയത്തിൽ നിന്ന് ആത്മാർഥമായി ലാ ഇലാഹ ഇല്ലല്ലാഹ് എന്ന് പറയുന്നവനാണ് എന്റെ ശുപാർശ കൊണ്ട് ഏറ്റവും സൗഭാഗ്യവാൻ (ബുഖാരി 99).</li><li>അല്ലാഹുവല്ലാതെ ഒരു ദൈവവുമില്ലെന്ന് അറിഞ്ഞുകൊണ്ട് മരിക്കുന്നവൻ സ്വർഗത്തിൽ പ്രവേശിക്കും (മുസ്‌ലിം 26).</li></ul>",
                     "<h3>ഇസ്‌ലാമിലേക്കുള്ള പ്രവേശനം</h3>",
-                    "<p>മുസ്‌ലിമാകാൻ ആഗ്രഹിക്കുന്നയാൾ ഹൃദയത്തിൽ ഇത് വിശ്വസിക്കുകയും രണ്ട് വാക്യങ്ങളും പറയുകയും ചെയ്യുന്നു. ചടങ്ങോ പ്രത്യേക സ്ഥലമോ ആവശ്യമില്ല. മറ്റുള്ളവർക്ക് സഹായിക്കാൻ കഴിയുന്നതിനാൽ പലരും പള്ളിയിൽ വെച്ച് ചെയ്യുന്നു. സംസാരിക്കാൻ കഴിയാത്തയാൾക്ക് പറയുന്നതിൽ ഇളവുണ്ട്.</p>",
-                    "<p>ഈ സമയത്തെ കുളിയെക്കുറിച്ച് (<em>ഗുസ്ൽ</em>) മദ്ഹബുകൾക്ക് വ്യത്യസ്ത അഭിപ്രായമുണ്ട്:</p>",
-                    "<ul><li><strong>ഹനഫീ, ശാഫിഈ:</strong> അഭികാമ്യം. വലിയ അശുദ്ധിയുള്ളയാളാണെങ്കിൽ നിർബന്ധം.</li><li><strong>മാലികീ, ഹൻബലീ:</strong> നിർബന്ധം.</li></ul>",
-                    "<p>പിന്നെ പുതിയ മുസ്‌ലിം പടിപടിയായി നമസ്കാരം പഠിക്കുന്നു.</p>",
-                    "<h3>നിത്യജീവിതത്തിൽ</h3>",
-                    "<p>ബാങ്കിൽ നാം ശഹാദത്ത് കേൾക്കുന്നു, എല്ലാ നമസ്കാരത്തിലും പറയുന്നു. മനസ്സാന്നിധ്യത്തോടെ ഇടയ്ക്കിടെ അത് പുതുക്കുന്നത് നല്ലതാണ്.</p>"
+                    "<p>മുസ്‌ലിമാകാൻ ആഗ്രഹിക്കുന്നയാൾ ഇത് ഹൃദയത്തിൽ വിശ്വസിക്കുകയും രണ്ട് വാക്യങ്ങളും പറയുകയും ചെയ്യുന്നു. അതിന് ചടങ്ങോ പ്രത്യേക സ്ഥലമോ വേണ്ട. ഖൈസു ബ്നു ആസ്വിം(റ) ഇസ്‌ലാം സ്വീകരിച്ചപ്പോൾ വെള്ളവും ഇലന്തയിലയും കൊണ്ട് കുളിക്കാൻ നബി(സ) അദ്ദേഹത്തോട് പറഞ്ഞു (അബൂദാവൂദ് 355). ഈ കുളി നിർബന്ധമാണോ സുന്നത്താണോ എന്നതിൽ പണ്ഡിതന്മാർ വ്യത്യസ്ത അഭിപ്രായക്കാരാണ്.</p>"
                 ],
                 "key_notes": [
-                    "ശഹാദത്ത് ഒന്നാമത്തെ സ്തംഭവും ഇസ്‌ലാമിലേക്കുള്ള വാതിലുമാണ്.",
-                    "ഒന്നാം ഭാഗം വ്യാജദൈവങ്ങളെ നിഷേധിക്കുകയും അല്ലാഹുവിനെ മാത്രം സ്ഥിരീകരിക്കുകയും ചെയ്യുന്നു.",
-                    "രണ്ടാം ഭാഗത്തിന്റെ അർത്ഥം നബിയെ പിന്തുടരുക എന്നാണ്, ആരാധിക്കുക എന്നല്ല.",
-                    "അറിവും ഉറപ്പും ആത്മാർഥതയും വേണം.",
-                    "ഇസ്‌ലാമിലേക്ക് പ്രവേശിക്കാൻ ചടങ്ങ് ആവശ്യമില്ല."
+                    "അഞ്ച് സ്തംഭങ്ങളിൽ ഒന്നാമത്തേതാണ് ശഹാദത്ത്.",
+                    "അല്ലാഹുവല്ലാതെ ദൈവമില്ല: ആരാധന അവനു മാത്രം.",
+                    "മുഹമ്മദ് അവന്റെ ദൂതനാണ്: നാം അവിടുത്തെ പിന്തുടരുന്നു.",
+                    "ബലപ്രയോഗമില്ലാതെ ഹൃദയത്തിൽ നിന്ന് ആത്മാർഥമായി അത് പറയുന്നു.",
+                    "പുതിയ മുസ്‌ലിം അത് പറയുന്നു; ഒരാളോട് കുളിക്കാൻ നബി(സ) പറഞ്ഞു."
                 ]
             },
             "references": [
                 {
                     "title": { "en": "The first of the five", "ml": "അഞ്ചിൽ ഒന്നാമത്തേത്" },
                     "text": {
-                        "en": "Islam is built on five, and the shahadah comes first.",
-                        "ml": "ഇസ്‌ലാം അഞ്ചിന്മേൽ പണിതിരിക്കുന്നു; ശഹാദത്താണ് ആദ്യം."
+                        "en": "Islam is built on five.",
+                        "ml": "ഇസ്‌ലാം അഞ്ചിൽ പടുത്തുയർത്തപ്പെട്ടു."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/2/100080", "words": "Islam is based on" }]
                 },
                 {
-                    "title": { "en": "No god but Allah", "ml": "അല്ലാഹു അല്ലാതെ ആരാധ്യനില്ല" },
+                    "title": { "en": "No god but Allah", "ml": "അല്ലാഹുവല്ലാതെ ദൈവമില്ല" },
                     "text": {
-                        "en": "Know it, as the angels and people of knowledge bear witness to it.",
-                        "ml": "അത് അറിയുക; മലക്കുകളും അറിവുള്ളവരും അതിന് സാക്ഷ്യം വഹിക്കുന്നു."
+                        "en": "The first half of the testimony.",
+                        "ml": "സാക്ഷ്യത്തിന്റെ ആദ്യ പകുതി."
                     },
                     "quran": [
                         { "at": "47:19", "words": "there is no deity save God" },
                         { "at": "3:18", "words": "all who are endowed with knowledge" }
-                    ],
-                    "hadith": [
-
                     ]
                 },
                 {
                     "title": { "en": "The Messenger of Allah", "ml": "അല്ലാഹുവിന്റെ ദൂതൻ" },
                     "text": {
-                        "en": "Whoever loves Allah follows His Messenger.",
-                        "ml": "അല്ലാഹുവിനെ സ്നേഹിക്കുന്നയാൾ അവന്റെ ദൂതനെ പിന്തുടരുന്നു."
+                        "en": "The second half, and following him.",
+                        "ml": "രണ്ടാം പകുതിയും അവിടുത്തെ പിന്തുടരലും."
                     },
                     "quran": [
                         { "at": "48:29", "words": "full of mercy towards one another" },
                         { "at": "3:31", "words": "follow me" }
-                    ],
-                    "hadith": [
-
                     ]
                 },
                 {
                     "title": { "en": "From the heart", "ml": "ഹൃദയത്തിൽ നിന്ന്" },
                     "text": {
-                        "en": "Knowledge and sincerity, and no force in faith.",
-                        "ml": "അറിവും ആത്മാർഥതയും; വിശ്വാസത്തിൽ നിർബന്ധമില്ല."
+                        "en": "No compulsion, sincerity, and its reward.",
+                        "ml": "ബലപ്രയോഗമില്ലായ്മ, ആത്മാർഥത, അതിന്റെ പ്രതിഫലം."
                     },
                     "quran": [{ "at": "2:256", "words": "no coercion in matters of faith" }],
                     "hadith": [
@@ -111,8 +93,8 @@
                 {
                     "title": { "en": "The bath of a new Muslim", "ml": "പുതിയ മുസ്‌ലിമിന്റെ കുളി" },
                     "text": {
-                        "en": "The Prophet told Qays ibn Asim to take a bath.",
-                        "ml": "ഖൈസ് ഇബ്‌നു ആസിമിനോട്(റ) കുളിക്കാൻ നബി(സ) പറഞ്ഞു."
+                        "en": "What Qays ibn Asim was told.",
+                        "ml": "ഖൈസു ബ്നു ആസ്വിമി(റ)നോട് പറഞ്ഞത്."
                     },
                     "hadith": [{ "at": "sunnah/abudawud/1/903550", "words": "He commanded me to take a bath" }]
                 }
@@ -121,158 +103,149 @@
                 {
                     "correct": 1,
                     "en": {
-                        "question": "What does the first half of the shahadah deny?",
-                        "options": ["That there were prophets", "That anyone besides Allah is worthy of worship", "That people make mistakes"],
-                        "explanation": "And it confirms that Allah alone is worshipped."
+                        "question": "Which is the first of the five pillars?",
+                        "options": ["Salah", "The shahadah", "Zakah"],
+                        "explanation": "The hadith is in al-Bukhari (8)."
                     },
                     "ml": {
-                        "question": "ശഹാദത്തിന്റെ ഒന്നാം ഭാഗം എന്താണ് നിഷേധിക്കുന്നത്?",
-                        "options": ["നബിമാർ ഉണ്ടായിരുന്നു എന്നത്", "അല്ലാഹു അല്ലാത്തവർ ആരാധനയ്ക്ക് അർഹരാണ് എന്നത്", "മനുഷ്യർ തെറ്റു ചെയ്യുന്നു എന്നത്"],
-                        "explanation": "അല്ലാഹുവിനെ മാത്രം ആരാധിക്കണമെന്ന് അത് സ്ഥിരീകരിക്കുന്നു."
+                        "question": "അഞ്ച് സ്തംഭങ്ങളിൽ ഒന്നാമത്തേത് ഏത്?",
+                        "options": ["നമസ്കാരം", "ശഹാദത്ത്", "സകാത്ത്"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (8)."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What does Quran 2:256 say about faith?",
+                        "options": ["There is no compulsion in religion", "It must be forced", "It is only for Arabs"],
+                        "explanation": "No compulsion in religion."
+                    },
+                    "ml": {
+                        "question": "വിശ്വാസത്തെക്കുറിച്ച് ഖുർആൻ 2:256 എന്തു പറയുന്നു?",
+                        "options": ["മതത്തിൽ ബലപ്രയോഗമില്ല", "അത് നിർബന്ധിച്ച് നൽകണം", "അത് അറബികൾക്ക് മാത്രം"],
+                        "explanation": "മതത്തിൽ ബലപ്രയോഗമില്ല."
                     }
                 },
                 {
                     "correct": 2,
                     "en": {
-                        "question": "What does the second half ask of us?",
-                        "options": ["To worship the Prophet", "To travel to his city", "To follow the Prophet"],
-                        "explanation": "He is a servant and messenger of Allah."
+                        "question": "Who is happiest with the Prophet's intercession?",
+                        "options": ["The richest", "The one who prays most at night only", "The one who says la ilaha illallah sincerely from his heart"],
+                        "explanation": "The hadith is in al-Bukhari (99)."
                     },
                     "ml": {
-                        "question": "രണ്ടാം ഭാഗം നമ്മോട് എന്ത് ആവശ്യപ്പെടുന്നു?",
-                        "options": ["നബിയെ ആരാധിക്കാൻ", "നബിയുടെ നഗരത്തിലേക്ക് യാത്ര ചെയ്യാൻ", "നബിയെ പിന്തുടരാൻ"],
-                        "explanation": "അദ്ദേഹം അല്ലാഹുവിന്റെ ദാസനും ദൂതനുമാണ്."
-                    }
-                },
-                {
-                    "correct": 0,
-                    "en": {
-                        "question": "What does a person need to enter Islam?",
-                        "options": ["Belief in the heart and both sentences of the shahadah", "A certificate and a ceremony", "A new family"],
-                        "explanation": "Help from a mosque is good, but not a condition."
-                    },
-                    "ml": {
-                        "question": "ഇസ്‌ലാമിൽ പ്രവേശിക്കാൻ എന്താണ് വേണ്ടത്?",
-                        "options": ["ഹൃദയത്തിലെ വിശ്വാസവും ശഹാദത്തിന്റെ രണ്ട് വാക്യങ്ങളും", "സർട്ടിഫിക്കറ്റും ചടങ്ങും", "പുതിയ കുടുംബം"],
-                        "explanation": "പള്ളിയുടെ സഹായം നല്ലതാണ്, ശർത്തല്ല."
-                    }
-                },
-                {
-                    "correct": 0,
-                    "en": {
-                        "question": "Which schools call the bath of every new Muslim a duty?",
-                        "options": ["Maliki and Hanbali", "Hanafi and Shafi'i", "None"],
-                        "explanation": "The other two recommend it, unless there is major impurity."
-                    },
-                    "ml": {
-                        "question": "പുതിയ മുസ്‌ലിം ആരായാലും കുളി നിർബന്ധമെന്ന് പറയുന്ന മദ്ഹബുകൾ ഏവ?",
-                        "options": ["മാലികീ, ഹൻബലീ", "ഹനഫീ, ശാഫിഈ", "ഒന്നുമില്ല"],
-                        "explanation": "മറ്റു രണ്ടും വലിയ അശുദ്ധിയില്ലെങ്കിൽ അഭികാമ്യമെന്ന് പറയുന്നു."
+                        "question": "നബി(സ)യുടെ ശുപാർശ കൊണ്ട് ഏറ്റവും സൗഭാഗ്യവാൻ ആര്?",
+                        "options": ["ഏറ്റവും ധനികൻ", "രാത്രി ഏറ്റവും കൂടുതൽ നമസ്കരിക്കുന്നവൻ മാത്രം", "ഹൃദയത്തിൽ നിന്ന് ആത്മാർഥമായി ലാ ഇലാഹ ഇല്ലല്ലാഹ് പറയുന്നവൻ"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (99)."
                     }
                 },
                 {
                     "correct": 1,
                     "en": {
-                        "question": "May someone be forced to say the shahadah?",
-                        "options": ["Yes, by the family", "No, faith cannot be forced", "Yes, by a court"],
-                        "explanation": "The Quran says this in 2:256."
+                        "question": "What does Quran 3:31 say love of Allah requires?",
+                        "options": ["Nothing", "Following the Prophet", "Leaving the world"],
+                        "explanation": "If you love Allah, follow me."
                     },
                     "ml": {
-                        "question": "ശഹാദത്ത് പറയാൻ ഒരാളെ നിർബന്ധിക്കാമോ?",
-                        "options": ["കുടുംബത്തിന് ആകാം", "പാടില്ല, വിശ്വാസത്തിൽ നിർബന്ധമില്ല", "കോടതിക്ക് ആകാം"],
-                        "explanation": "2:256-ൽ ഖുർആൻ ഇത് പറയുന്നു."
+                        "question": "അല്ലാഹുവിനോടുള്ള സ്നേഹത്തിന് എന്തു വേണമെന്നാണ് ഖുർആൻ 3:31 പറയുന്നത്?",
+                        "options": ["ഒന്നുമില്ല", "നബി(സ)യെ പിന്തുടരൽ", "ലോകം ഉപേക്ഷിക്കൽ"],
+                        "explanation": "നിങ്ങൾ അല്ലാഹുവിനെ സ്നേഹിക്കുന്നുവെങ്കിൽ എന്നെ പിന്തുടരുക."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What did the Prophet tell Qays ibn Asim when he accepted Islam?",
+                        "options": ["To bathe with water and lote leaves", "To travel to Makkah", "To change his clothes only"],
+                        "explanation": "The hadith is in Abu Dawud (355)."
+                    },
+                    "ml": {
+                        "question": "ഇസ്‌ലാം സ്വീകരിച്ചപ്പോൾ ഖൈസു ബ്നു ആസ്വിമി(റ)നോട് നബി(സ) എന്തു പറഞ്ഞു?",
+                        "options": ["വെള്ളവും ഇലന്തയിലയും കൊണ്ട് കുളിക്കാൻ", "മക്കയിലേക്ക് യാത്ര ചെയ്യാൻ", "വസ്ത്രം മാറ്റാൻ മാത്രം"],
+                        "explanation": "ഹദീസ് അബൂദാവൂദിലുണ്ട് (355)."
                     }
                 }
             ],
             "check": [
-                "Entering Islam by belief and both testimonies, and the excuse of someone who cannot speak: Kuwaiti encyclopedia of fiqh, volume 4, pages 267 to 270: https://shamela.ws/book/11430/2529 to https://shamela.ws/book/11430/2533.",
-                "The bath on entering Islam: volume 31, page 206: https://shamela.ws/book/11430/19815 and https://shamela.ws/book/11430/19816.",
-                "The old text calls the bath a duty without naming a school. The lesson shows both views.",
-                "The four points under \"How it counts\" are a short form of what is often taught as conditions of the shahadah. No page was read for this list."
+                "Taken out: the school views on the bath of a new Muslim. It is given with Abu Dawud 355 and \"Scholars differ\". The four conditions of the shahadah were taken out (no source was linked for them)."
             ]
         },
         "salah": {
             "en": {
-                "desc": "Why the five daily prayers are the second pillar, what they give us, and how to begin.",
+                "desc": "The second pillar: the five daily prayers and why they matter.",
                 "notes": [
                     "<h3>The second pillar</h3>",
-                    "<p><strong>Salah</strong> is the prayer that a Muslim performs five times a day with fixed words and movements: standing, bowing and prostrating. It is the direct link between a person and Allah, without anyone in between.</p>",
+                    "<p>Keep up the prayer (Quran 2:43). The prayer is a duty on the believers at fixed times (Quran 4:103). Pray to remember Me (Quran 20:14).</p>",
                     "<h3>The gift of a special night</h3>",
-                    "<p>The prayer was made a duty on the night journey, when the Prophet (peace and blessings be upon him) was taken up through the heavens. First there were fifty prayers a day. They were reduced to five, and the reward of fifty remained.</p>",
+                    "<p>The prayer was made a duty on the night journey. At first there were fifty prayers a day; they were reduced to five, with the reward of fifty (al-Bukhari 349).</p>",
                     "<h3>The five prayers</h3>",
-                    "<ul><li><strong>Fajr:</strong> 2 rak'ahs, from dawn until sunrise</li><li><strong>Zuhr:</strong> 4 rak'ahs, after midday</li><li><strong>Asr:</strong> 4 rak'ahs, in the afternoon</li><li><strong>Maghrib:</strong> 3 rak'ahs, after sunset</li><li><strong>Isha:</strong> 4 rak'ahs, at night</li></ul>",
-                    "<p>Every Muslim who is adult and sane must pray. Menstruating women and women with bleeding after birth do not pray during this time and do not make it up. Children learn it step by step.</p>",
+                    "<p>Fajr, Dhuhr, Asr, Maghrib and Isha, each at its time. Aisha said the prayer was first made two rakahs; it stayed so on journeys and was made longer for those at home (al-Bukhari 350). The Fiqh course explains the times and the number of rakahs.</p>",
                     "<h3>What it gives</h3>",
-                    "<ul><li>It reminds us of Allah in the middle of the day.</li><li>It keeps us away from shameful and wrong deeds.</li><li>It washes away small sins, like someone who bathes five times a day in a river at the door.</li><li>It gives the day an order and the heart rest.</li></ul>",
+                    "<ul><li>Prayer keeps one away from indecency and wrong (Quran 29:45).</li><li>The five prayers are like a river at a person's door in which he bathes five times a day: no dirt is left on him (al-Bukhari 528).</li></ul>",
                     "<h3>How serious it is</h3>",
-                    "<p>The prayer is the first deed about which we will be asked. Whoever denies that it is a duty, although they know it, leaves the faith. Someone who believes in it and leaves it out of laziness commits a very great sin. Most scholars do not call such a person an unbeliever. A view in the Hanbali school does.</p>",
-                    "<p>So do not judge others. Help them, and begin again yourself if you stopped. Allah accepts those who return.</p>",
-                    "<h3>How to begin</h3>",
-                    "<p>Learn wudu and Al-Fatihah, pray with others, and start with the prayers at their times. The Fiqh course explains each step in the chapter on Salah.</p>"
+                    "<p>The first deed a servant is called to account for is his prayer (at-Tirmidhi 413). Between a man and shirk and disbelief is leaving the prayer (Muslim 82). The covenant between us and them is the prayer; whoever leaves it has disbelieved (at-Tirmidhi 2621). Scholars have said different things about one who believes it is a duty but leaves it out of laziness; all agree it is a very great sin.</p>",
+                    "<p>So do not judge others. Help them, and begin again yourself if you stopped. Allah accepts those who return.</p>"
                 ],
                 "key_notes": [
-                    "The five daily prayers are the second pillar of Islam.",
-                    "They were given on the night journey: five with the reward of fifty.",
-                    "Prayer reminds us of Allah and keeps us from wrong.",
-                    "It is the first deed we will be asked about.",
-                    "Leaving it is a very great sin, and the way back is open."
+                    "Salah is a duty at fixed times.",
+                    "Five prayers with the reward of fifty.",
+                    "It keeps one away from indecency and wrong.",
+                    "It washes away sins like a river at the door.",
+                    "It is the first deed one is asked about."
                 ]
             },
             "ml": {
-                "desc": "അഞ്ചു നേരത്തെ നമസ്കാരം രണ്ടാമത്തെ സ്തംഭമാകുന്നത് എന്തുകൊണ്ട്, അത് നമുക്ക് നൽകുന്നത്, എങ്ങനെ തുടങ്ങാം.",
+                "desc": "രണ്ടാം സ്തംഭം: അഞ്ച് നേരത്തെ നമസ്കാരങ്ങളും അവയുടെ പ്രാധാന്യവും.",
                 "notes": [
-                    "<h3>രണ്ടാമത്തെ സ്തംഭം</h3>",
-                    "<p>നിശ്ചിത വാക്കുകളും ചലനങ്ങളുമായി (നിൽക്കൽ, കുനിയൽ, സുജൂദ്) മുസ്‌ലിം ദിവസവും അഞ്ചു നേരം നിർവഹിക്കുന്ന ആരാധനയാണ് <strong>നമസ്കാരം</strong>. ഇടയിൽ ആരുമില്ലാതെ മനുഷ്യനും അല്ലാഹുവും തമ്മിലുള്ള നേരിട്ടുള്ള ബന്ധമാണത്.</p>",
-                    "<h3>ഒരു വിശേഷ രാത്രിയുടെ സമ്മാനം</h3>",
-                    "<p>നബി(സ)യെ ആകാശങ്ങളിലൂടെ ഉയർത്തിയ രാത്രിയാത്രയിലാണ് നമസ്കാരം നിർബന്ധമാക്കിയത്. ആദ്യം ദിവസം അമ്പത് നമസ്കാരമായിരുന്നു. അത് അഞ്ചായി കുറച്ചു; അമ്പതിന്റെ പ്രതിഫലം നിലനിന്നു.</p>",
-                    "<h3>അഞ്ചു നമസ്കാരങ്ങൾ</h3>",
-                    "<ul><li><strong>സുബ്ഹ്:</strong> 2 റക്അത്ത്, പ്രഭാതം മുതൽ സൂര്യോദയം വരെ</li><li><strong>ളുഹ്ർ:</strong> 4 റക്അത്ത്, ഉച്ചകഴിഞ്ഞ്</li><li><strong>അസ്വ്‌ർ:</strong> 4 റക്അത്ത്, വൈകുന്നേരം</li><li><strong>മഗ്‌രിബ്:</strong> 3 റക്അത്ത്, സൂര്യാസ്തമയശേഷം</li><li><strong>ഇശാ:</strong> 4 റക്അത്ത്, രാത്രി</li></ul>",
-                    "<p>പ്രായപൂർത്തിയും ബുദ്ധിയുമുള്ള എല്ലാ മുസ്‌ലിമും നമസ്കരിക്കണം. ആർത്തവമുള്ളവരും പ്രസവരക്തമുള്ളവരും ആ കാലത്ത് നമസ്കരിക്കുന്നില്ല, പിന്നീട് വീട്ടുന്നുമില്ല. കുട്ടികൾ പടിപടിയായി പഠിക്കുന്നു.</p>",
-                    "<h3>അത് നൽകുന്നത്</h3>",
-                    "<ul><li>തിരക്കിനിടയിലും അല്ലാഹുവിനെ ഓർമിപ്പിക്കുന്നു.</li><li>നീചവും തെറ്റുമായ പ്രവൃത്തികളിൽ നിന്ന് അകറ്റുന്നു.</li><li>വാതിൽക്കലെ പുഴയിൽ ദിവസവും അഞ്ചു തവണ കുളിക്കുന്നതുപോലെ ചെറുപാപങ്ങൾ കഴുകിക്കളയുന്നു.</li><li>ദിവസത്തിന് ചിട്ടയും ഹൃദയത്തിന് ആശ്വാസവും നൽകുന്നു.</li></ul>",
-                    "<h3>അതിന്റെ ഗൗരവം</h3>",
-                    "<p>നമ്മോട് ആദ്യം ചോദിക്കപ്പെടുന്ന കർമം നമസ്കാരമാണ്. അറിഞ്ഞുകൊണ്ട് അത് നിർബന്ധമല്ലെന്ന് നിഷേധിക്കുന്നയാൾ വിശ്വാസത്തിൽ നിന്ന് പുറത്തുപോകുന്നു. വിശ്വസിച്ചുകൊണ്ടു തന്നെ അലസതയാൽ ഉപേക്ഷിക്കുന്നയാൾ വളരെ വലിയ പാപം ചെയ്യുന്നു. മിക്ക പണ്ഡിതന്മാരും അയാളെ അവിശ്വാസി എന്നു വിളിക്കുന്നില്ല. ഹൻബലീ മദ്ഹബിലെ ഒരു അഭിപ്രായം അങ്ങനെ വിളിക്കുന്നു.</p>",
-                    "<p>അതിനാൽ മറ്റുള്ളവരെ വിധിക്കരുത്. അവരെ സഹായിക്കുക; നിർത്തിപ്പോയെങ്കിൽ സ്വയം വീണ്ടും തുടങ്ങുക. മടങ്ങിവരുന്നവരെ അല്ലാഹു സ്വീകരിക്കുന്നു.</p>",
-                    "<h3>എങ്ങനെ തുടങ്ങാം</h3>",
-                    "<p>വുളൂഉം ഫാത്തിഹയും പഠിക്കുക, മറ്റുള്ളവരോടൊപ്പം നമസ്കരിക്കുക, സമയത്തു തന്നെ നമസ്കരിച്ചു തുടങ്ങുക. ഫിഖ്ഹ് കോഴ്സിലെ നമസ്കാരം എന്ന അധ്യായം ഓരോ പടിയും വിശദീകരിക്കുന്നു.</p>"
+                    "<h3>രണ്ടാം സ്തംഭം</h3>",
+                    "<p>നമസ്കാരം നിലനിർത്തുക (ഖുർആൻ 2:43). നമസ്കാരം വിശ്വാസികൾക്ക് നിശ്ചിത സമയങ്ങളിൽ നിർബന്ധമാണ് (ഖുർആൻ 4:103). എന്നെ ഓർക്കാൻ വേണ്ടി നമസ്കരിക്കുക (ഖുർആൻ 20:14).</p>",
+                    "<h3>ഒരു പ്രത്യേക രാവിന്റെ സമ്മാനം</h3>",
+                    "<p>ഇസ്‌റാഇന്റെ രാവിലാണ് നമസ്കാരം നിർബന്ധമാക്കപ്പെട്ടത്. ആദ്യം ദിവസം അമ്പത് നമസ്കാരങ്ങളായിരുന്നു; അമ്പതിന്റെ പ്രതിഫലത്തോടെ അവ അഞ്ചായി കുറച്ചു (ബുഖാരി 349).</p>",
+                    "<h3>അഞ്ച് നമസ്കാരങ്ങൾ</h3>",
+                    "<p>സുബ്ഹ്, ളുഹ്ർ, അസ്ർ, മഗ്‌രിബ്, ഇശാ, ഓരോന്നും അതിന്റെ സമയത്ത്. നമസ്കാരം ആദ്യം രണ്ട് റക്അത്തായി നിർബന്ധമാക്കപ്പെട്ടുവെന്നും യാത്രയിൽ അത് അങ്ങനെ തുടർന്നുവെന്നും നാട്ടിലുള്ളവർക്ക് ദീർഘിപ്പിച്ചുവെന്നും ആഇശ(റ) പറഞ്ഞു (ബുഖാരി 350). സമയങ്ങളും റക്അത്തുകളുടെ എണ്ണവും ഫിഖ്ഹ് കോഴ്സ് വിശദീകരിക്കുന്നു.</p>",
+                    "<h3>അത് എന്തു നൽകുന്നു</h3>",
+                    "<ul><li>നമസ്കാരം നീചവൃത്തികളിൽ നിന്നും തിന്മയിൽ നിന്നും തടയുന്നു (ഖുർആൻ 29:45).</li><li>അഞ്ച് നമസ്കാരങ്ങൾ ഒരാളുടെ വാതിൽക്കലുള്ള ഒരു പുഴ പോലെയാണ്; അതിൽ ദിവസം അഞ്ചു തവണ കുളിക്കുന്നു: അവന്റെ മേൽ ഒരു അഴുക്കും ബാക്കിയാകില്ല (ബുഖാരി 528).</li></ul>",
+                    "<h3>അത് എത്ര ഗൗരവമുള്ളതാണ്</h3>",
+                    "<p>ദാസൻ ആദ്യം വിചാരണ ചെയ്യപ്പെടുന്ന കർമം അവന്റെ നമസ്കാരമാണ് (തിർമിദി 413). ഒരാൾക്കും ശിർക്കിനും കുഫ്‌റിനുമിടയിലുള്ളത് നമസ്കാരം ഉപേക്ഷിക്കലാണ് (മുസ്‌ലിം 82). നമുക്കും അവർക്കുമിടയിലുള്ള കരാർ നമസ്കാരമാണ്; അത് ഉപേക്ഷിക്കുന്നവൻ അവിശ്വസിച്ചു (തിർമിദി 2621). അത് നിർബന്ധമാണെന്ന് വിശ്വസിച്ചുകൊണ്ട് മടി കാരണം ഉപേക്ഷിക്കുന്നവനെക്കുറിച്ച് പണ്ഡിതന്മാർ വ്യത്യസ്തമായി പറഞ്ഞിട്ടുണ്ട്; അത് വളരെ വലിയ പാപമാണെന്ന് എല്ലാവരും യോജിക്കുന്നു.</p>",
+                    "<p>അതിനാൽ മറ്റുള്ളവരെ വിധിക്കരുത്. അവരെ സഹായിക്കുക; നിർത്തിയിട്ടുണ്ടെങ്കിൽ സ്വയം വീണ്ടും തുടങ്ങുക. മടങ്ങിവരുന്നവരെ അല്ലാഹു സ്വീകരിക്കുന്നു.</p>"
                 ],
                 "key_notes": [
-                    "അഞ്ചു നേരത്തെ നമസ്കാരം ഇസ്‌ലാമിന്റെ രണ്ടാമത്തെ സ്തംഭമാണ്.",
-                    "രാത്രിയാത്രയിലാണ് അത് നൽകിയത്: അഞ്ച് നമസ്കാരം, അമ്പതിന്റെ പ്രതിഫലം.",
-                    "നമസ്കാരം അല്ലാഹുവിനെ ഓർമിപ്പിക്കുന്നു, തെറ്റിൽ നിന്ന് അകറ്റുന്നു.",
-                    "ആദ്യം ചോദിക്കപ്പെടുന്ന കർമം അതാണ്.",
-                    "അത് ഉപേക്ഷിക്കൽ വളരെ വലിയ പാപമാണ്; മടങ്ങിവരാനുള്ള വഴി തുറന്നിരിക്കുന്നു."
+                    "നമസ്കാരം നിശ്ചിത സമയങ്ങളിൽ നിർബന്ധമാണ്.",
+                    "അമ്പതിന്റെ പ്രതിഫലത്തോടെ അഞ്ച് നമസ്കാരങ്ങൾ.",
+                    "അത് നീചവൃത്തികളിൽ നിന്നും തിന്മയിൽ നിന്നും തടയുന്നു.",
+                    "വാതിൽക്കലെ പുഴ പോലെ അത് പാപങ്ങൾ കഴുകിക്കളയുന്നു.",
+                    "ആദ്യം ചോദിക്കപ്പെടുന്ന കർമം അതാണ്."
                 ]
             },
             "references": [
                 {
-                    "title": { "en": "Prayer at its times", "ml": "സമയബന്ധിതമായ നമസ്കാരം" },
+                    "title": { "en": "Prayer at its times", "ml": "സമയത്തെ നമസ്കാരം" },
                     "text": {
-                        "en": "The command to pray, and its purpose.",
-                        "ml": "നമസ്കരിക്കാനുള്ള കൽപനയും അതിന്റെ ലക്ഷ്യവും."
+                        "en": "Keep it up, at its times, to remember Allah.",
+                        "ml": "നിലനിർത്തുക, സമയത്ത്, അല്ലാഹുവിനെ ഓർക്കാൻ."
                     },
                     "quran": [
                         { "at": "2:43", "words": "be constant in prayer" },
                         { "at": "4:103", "words": "linked to particular times" },
                         { "at": "20:14", "words": "so as to remember Me" }
-                    ],
-                    "hadith": [
-
                     ]
                 },
                 {
-                    "title": { "en": "Five with the reward of fifty", "ml": "അഞ്ച് നമസ്കാരം, അമ്പതിന്റെ പ്രതിഫലം" },
+                    "title": { "en": "Five with the reward of fifty", "ml": "അമ്പതിന്റെ പ്രതിഫലത്തോടെ അഞ്ച്" },
                     "text": {
-                        "en": "The hadith of the night journey.",
-                        "ml": "രാത്രിയാത്രയുടെ ഹദീസ്."
+                        "en": "The night journey, and two rakahs at first.",
+                        "ml": "ഇസ്‌റാഉം ആദ്യത്തെ രണ്ട് റക്അത്തും."
                     },
-                    "hadith": [{ "at": "sunnah/bukhari/8/103500", "words": "fifty prayers" }]
+                    "hadith": [
+                        { "at": "sunnah/bukhari/8/103500", "words": "fifty prayers" },
+                        { "at": "sunnah/bukhari/8/103510", "words": "two rak`at" }
+                    ]
                 },
                 {
-                    "title": { "en": "It keeps from wrong", "ml": "തെറ്റിൽ നിന്ന് അകറ്റുന്നു" },
+                    "title": { "en": "It keeps from wrong", "ml": "അത് തിന്മയിൽ നിന്ന് തടയുന്നു" },
                     "text": {
-                        "en": "Prayer protects and washes sins away.",
-                        "ml": "നമസ്കാരം കാത്തുരക്ഷിക്കുന്നു, പാപങ്ങൾ കഴുകിക്കളയുന്നു."
+                        "en": "The verse, and the river at the door.",
+                        "ml": "ആയത്തും വാതിൽക്കലെ പുഴയും."
                     },
                     "quran": [{ "at": "29:45", "words": "prayer restrains" }],
                     "hadith": [{ "at": "sunnah/bukhari/9/105270", "words": "a river at the door" }]
@@ -280,16 +253,16 @@
                 {
                     "title": { "en": "The first question", "ml": "ആദ്യത്തെ ചോദ്യം" },
                     "text": {
-                        "en": "Prayer comes first in the reckoning.",
-                        "ml": "വിചാരണയിൽ ആദ്യം നമസ്കാരമാണ്."
+                        "en": "Called to account for the prayer.",
+                        "ml": "നമസ്കാരത്തെക്കുറിച്ച് വിചാരണ."
                     },
                     "hadith": [{ "at": "sunnah/tirmidhi/2/704150", "words": "called to account" }]
                 },
                 {
                     "title": { "en": "A warning", "ml": "ഒരു താക്കീത്" },
                     "text": {
-                        "en": "Strong words about leaving the prayer. The scholars explain them in different ways.",
-                        "ml": "നമസ്കാരം ഉപേക്ഷിക്കുന്നതിനെക്കുറിച്ചുള്ള ശക്തമായ വാക്കുകൾ. പണ്ഡിതന്മാർ അവയെ വ്യത്യസ്തമായി വിശദീകരിക്കുന്നു."
+                        "en": "Leaving the prayer.",
+                        "ml": "നമസ്കാരം ഉപേക്ഷിക്കൽ."
                     },
                     "hadith": [
                         { "at": "sunnah/muslim/1/302570", "words": "the abandonment of salat" },
@@ -299,75 +272,73 @@
             ],
             "questions": [
                 {
-                    "correct": 2,
+                    "correct": 1,
                     "en": {
-                        "question": "How many prayers were first commanded on the night journey?",
-                        "options": ["Five", "Ten", "Fifty"],
-                        "explanation": "They became five, with the reward of fifty."
+                        "question": "How many prayers were first made a duty on the night journey?",
+                        "options": ["Five", "Fifty", "Ten"],
+                        "explanation": "Reduced to five with the reward of fifty (al-Bukhari 349)."
                     },
                     "ml": {
-                        "question": "രാത്രിയാത്രയിൽ ആദ്യം എത്ര നമസ്കാരമാണ് കൽപിച്ചത്?",
-                        "options": ["അഞ്ച്", "പത്ത്", "അമ്പത്"],
-                        "explanation": "അത് അഞ്ചായി, അമ്പതിന്റെ പ്രതിഫലത്തോടെ."
+                        "question": "ഇസ്‌റാഇന്റെ രാവിൽ ആദ്യം എത്ര നമസ്കാരങ്ങളാണ് നിർബന്ധമാക്കപ്പെട്ടത്?",
+                        "options": ["അഞ്ച്", "അമ്പത്", "പത്ത്"],
+                        "explanation": "അമ്പതിന്റെ പ്രതിഫലത്തോടെ അഞ്ചായി കുറച്ചു (ബുഖാരി 349)."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "Which prayer has three rak'ahs?",
-                        "options": ["Maghrib", "Fajr", "Asr"],
-                        "explanation": "It is prayed after sunset."
+                        "question": "What are the five prayers like, as al-Bukhari 528 says?",
+                        "options": ["A river at the door in which one bathes five times a day", "A heavy load", "A long journey"],
+                        "explanation": "No dirt is left on him."
                     },
                     "ml": {
-                        "question": "മൂന്ന് റക്അത്തുള്ള നമസ്കാരം ഏത്?",
-                        "options": ["മഗ്‌രിബ്", "സുബ്ഹ്", "അസ്വ്‌ർ"],
-                        "explanation": "സൂര്യാസ്തമയശേഷമാണ് അത് നമസ്കരിക്കുന്നത്."
-                    }
-                },
-                {
-                    "correct": 1,
-                    "en": {
-                        "question": "With what did the Prophet compare the five prayers?",
-                        "options": ["With a mountain", "With a river at the door", "With a lamp"],
-                        "explanation": "Whoever bathes in it five times a day stays clean."
-                    },
-                    "ml": {
-                        "question": "നബി(സ) അഞ്ചു നമസ്കാരത്തെ എന്തിനോടാണ് ഉപമിച്ചത്?",
-                        "options": ["പർവതത്തോട്", "വാതിൽക്കലെ പുഴയോട്", "വിളക്കിനോട്"],
-                        "explanation": "ദിവസവും അഞ്ചു തവണ അതിൽ കുളിക്കുന്നയാൾ വൃത്തിയുള്ളവനായിരിക്കും."
-                    }
-                },
-                {
-                    "correct": 1,
-                    "en": {
-                        "question": "What do most scholars say about a believer who leaves the prayer out of laziness?",
-                        "options": ["They did nothing wrong", "It is a very great sin, but they are not an unbeliever", "They may never pray again"],
-                        "explanation": "One view in the Hanbali school is stricter."
-                    },
-                    "ml": {
-                        "question": "വിശ്വസിച്ചുകൊണ്ടുതന്നെ അലസതയാൽ നമസ്കാരം ഉപേക്ഷിക്കുന്നയാളെക്കുറിച്ച് മിക്ക പണ്ഡിതന്മാരും എന്തു പറയുന്നു?",
-                        "options": ["തെറ്റൊന്നും ചെയ്തില്ല", "വളരെ വലിയ പാപമാണ്, എന്നാൽ അവിശ്വാസിയല്ല", "ഇനി ഒരിക്കലും നമസ്കരിക്കാൻ പാടില്ല"],
-                        "explanation": "ഹൻബലീ മദ്ഹബിലെ ഒരു അഭിപ്രായം കൂടുതൽ കർശനമാണ്."
+                        "question": "ബുഖാരി 528 പറയുന്നതുപോലെ അഞ്ച് നമസ്കാരങ്ങൾ എന്തുപോലെയാണ്?",
+                        "options": ["ദിവസം അഞ്ചു തവണ കുളിക്കുന്ന വാതിൽക്കലെ പുഴ", "ഒരു വലിയ ഭാരം", "ഒരു നീണ്ട യാത്ര"],
+                        "explanation": "അവന്റെ മേൽ ഒരു അഴുക്കും ബാക്കിയാകില്ല."
                     }
                 },
                 {
                     "correct": 2,
                     "en": {
-                        "question": "What does 29:45 say about prayer?",
-                        "options": ["It brings wealth", "It is only for men", "It restrains from shameful and wrong deeds"],
-                        "explanation": "That is a sign to look for in our own prayer."
+                        "question": "What is the first deed a servant is called to account for?",
+                        "options": ["Charity", "Fasting", "The prayer"],
+                        "explanation": "The hadith is in at-Tirmidhi (413)."
                     },
                     "ml": {
-                        "question": "29:45 നമസ്കാരത്തെക്കുറിച്ച് എന്തു പറയുന്നു?",
-                        "options": ["സമ്പത്ത് കൊണ്ടുവരുന്നു", "പുരുഷന്മാർക്കു മാത്രമാണ്", "നീചവും തെറ്റുമായ പ്രവൃത്തികളിൽ നിന്ന് തടയുന്നു"],
-                        "explanation": "സ്വന്തം നമസ്കാരത്തിൽ നാം അന്വേഷിക്കേണ്ട അടയാളമാണത്."
+                        "question": "ദാസൻ ആദ്യം വിചാരണ ചെയ്യപ്പെടുന്ന കർമം ഏത്?",
+                        "options": ["ദാനം", "നോമ്പ്", "നമസ്കാരം"],
+                        "explanation": "ഹദീസ് തിർമിദിയിലുണ്ട് (413)."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "What does prayer keep one away from, as Quran 29:45 says?",
+                        "options": ["Work", "Indecency and wrong", "Family"],
+                        "explanation": "Prayer restrains from indecency and wrong."
+                    },
+                    "ml": {
+                        "question": "ഖുർആൻ 29:45 പറയുന്നതുപോലെ നമസ്കാരം എന്തിൽ നിന്ന് തടയുന്നു?",
+                        "options": ["ജോലി", "നീചവൃത്തിയും തിന്മയും", "കുടുംബം"],
+                        "explanation": "നമസ്കാരം നീചവൃത്തികളിൽ നിന്നും തിന്മയിൽ നിന്നും തടയുന്നു."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "How many rakahs was the prayer first made, as Aisha said?",
+                        "options": ["Two", "Four", "Three"],
+                        "explanation": "The hadith is in al-Bukhari (350)."
+                    },
+                    "ml": {
+                        "question": "ആഇശ(റ) പറഞ്ഞതുപോലെ നമസ്കാരം ആദ്യം എത്ര റക്അത്തായാണ് നിർബന്ധമാക്കപ്പെട്ടത്?",
+                        "options": ["രണ്ട്", "നാല്", "മൂന്ന്"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (350)."
                     }
                 }
             ],
             "check": [
-                "Leaving the prayer: Kuwaiti encyclopedia of fiqh, volume 27, pages 54 and 55: https://shamela.ws/book/11430/16713 and https://shamela.ws/book/11430/16714. The worldly punishments discussed there are left out on purpose.",
-                "The old text calls prayer the sign that separates believer and unbeliever. The hadith is linked, and the lesson adds how the schools understand it.",
-                "Times and the details of each prayer are in the Fiqh course, chapter Salah."
+                "Taken out: the view of one school on the one who leaves the prayer out of laziness. It is given as \"Scholars have said different things\", with Muslim 82 and at-Tirmidhi 2621. The times and rakah counts now point to the Fiqh course."
             ]
         },
         "zakah": {

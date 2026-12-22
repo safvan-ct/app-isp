@@ -122,7 +122,14 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body p-4">
-                        <div class="d-flex align-items-center justify-content-between gap-3 pb-3">
+                        <div class="form-check pb-3">
+                            <input class="form-check-input" type="checkbox" id="importReplace" name="replace" value="1" data-choice-extra>
+                            <label class="form-check-label" for="importReplace">
+                                <span class="fw-semibold text-dark">Replace published texts</span>
+                                <span class="d-block text-muted small">Lessons whose file changed and that nobody on staff edited are replaced, and go back to review (offline).</span>
+                            </label>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between gap-3 py-3 border-top">
                             <span class="text-muted small">All courses, one after the other</span>
                             <button type="button" class="btn btn-sm btn-outline-primary text-nowrap" data-after="{{ route('cms.import-logs.index') }}"
                                 onclick="importAll(this)">Import all</button>

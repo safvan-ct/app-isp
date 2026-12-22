@@ -199,3 +199,51 @@ it('needs the permission to add lessons', function () {
 
     ($this->import)()->assertForbidden();
 });
+
+it('replaces a published lesson whose file changed, and puts it back to review', function () {
+    ($this->import)();
+    LmsLessonContent::query()->update(['status' => true, 'reviewed_at' => now()]);
+    DB::table('lms_lesson_translations')->update(['status' => true]);
+    changeLessonFile(function (array $lesson) {
+        $lesson['en']['notes'] = ['<p>Islam is built on five (al-Bukhari 8).</p>'];
+        $lesson['ml']['notes'] = ['<p>അഞ്ചിന്മേൽ (ബുഖാരി 8).</p>'];
+
+        return $lesson;
+    });
+
+    ($this->import)()->assertOk()->assertJson(['updated_count' => 0, 'skipped_count' => 1]); // without the choice: kept
+    $this->postJson(route('cms.courses.import'), ['course' => 'test-course', 'replace' => 1])->assertOk()->assertJson(['updated_count' => 1]);
+
+    $lesson = LmsLesson::where('slug', 'written')->first()->load('allTranslations', 'allContents');
+    expect(LmsLessonContent::where('lang', 'en')->value('notes'))->toContain('(al-Bukhari 8)')
+        ->and(LmsLessonContent::whereNotNull('reviewed_at')->count())->toBe(0)
+        ->and($lesson->state('en')->value)->toBe('review')
+        ->and(LmsLessonReference::count())->toBe(1)
+        ->and(LmsLessonQuestion::count())->toBe(3);
+});
+
+it('does not replace an unchanged lesson or one that staff edited', function () {
+    ($this->import)();
+    LmsLessonContent::query()->update(['status' => true, 'reviewed_at' => now()]);
+    $replace = fn() => $this->postJson(route('cms.courses.import'), ['course' => 'test-course', 'replace' => 1]);
+
+    $replace()->assertOk()->assertJson(['updated_count' => 0]);
+    expect(LmsLessonContent::where('status', true)->count())->toBe(2);
+
+    LmsLessonContent::where('lang', 'en')->update(['notes' => '<p>Staff</p>', 'origin' => LmsLessonContent::ORIGIN_STAFF]);
+    changeLessonFile(fn(array $lesson) => array_replace_recursive($lesson, ['ml' => ['notes' => ['<p>പുതിയത്</p>']]]));
+
+    $replace()->assertOk()->assertJson(['updated_count' => 0]);
+    expect(LmsLessonContent::where('lang', 'en')->value('notes'))->toBe('<p>Staff</p>')
+        ->and(LmsLessonContent::where('status', true)->count())->toBe(2);
+});
+
+it('refuses a citation that is not in the references, uneven citations and school names', function (array $en, array $ml, string $reason) {
+    changeLessonFile(fn(array $lesson) => array_replace_recursive($lesson, ['en' => ['notes' => $en], 'ml' => ['notes' => $ml]]));
+
+    expect(implode(' ', ($this->import)()->assertStatus(500)->json('warnings')))->toContain($reason);
+})->with([
+    'not referenced' => [['<p>Wash (Quran 5:6).</p>'], ['<p>കഴുകുക (ഖുർആൻ 5:6).</p>'], 'which is not in the references'],
+    'uneven'         => [['<p>Five (al-Bukhari 8).</p>'], ['<p>അഞ്ച്.</p>'], 'do not cite the same'],
+    'school'         => [['<p>The Hanafi view.</p>'], ['<p>അഭിപ്രായം.</p>'], 'names a school'],
+]);

@@ -414,6 +414,13 @@ function toggleRow(input, url, token) {
  * data-import: the endpoint. data-choice: what to import (JSON). data-after: the page that opens next.
  * data-confirm: a question to ask first (optional).
  */
+// The data-choice of an import button, with the ticked [data-choice-extra] boxes of its window (name: value)
+function importChoice(button) {
+    const choice = JSON.parse(button.dataset.choice || "{}");
+    $(button).closest(".modal").find("[data-choice-extra]:checked").each((_, box) => (choice[box.name] = box.value));
+    return choice;
+}
+
 async function runImport(button) {
     if (button.dataset.confirm && !(await ask({ title: button.textContent.trim() + "?", text: button.dataset.confirm, button: "Import" }))) return;
 
@@ -424,7 +431,7 @@ async function runImport(button) {
     button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Starting...';
 
     $.post(button.dataset.import, {
-        ...JSON.parse(button.dataset.choice || "{}"),
+        ...importChoice(button),
         _token: $('meta[name="csrf-token"]').attr("content"),
     })
         .done(function (response) {
@@ -505,7 +512,7 @@ async function importAll(button) {
         el.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
         try {
             await $.post(el.dataset.import, {
-                ...JSON.parse(el.dataset.choice || "{}"),
+                ...importChoice(el),
                 _token: $('meta[name="csrf-token"]').attr("content"),
             });
             el.textContent = "Done";

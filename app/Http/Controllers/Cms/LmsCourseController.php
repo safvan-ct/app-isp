@@ -84,7 +84,7 @@ class LmsCourseController extends Controller implements HasMiddleware
     /** Lessons from the files of one course, as texts to review */
     public function import(ImportRequest $request): JsonResponse
     {
-        $result = $this->importService->import($request->validated('course'));
+        $result = $this->importService->import($request->validated('course'), $request->boolean('replace'));
 
         return response()->json($result, $result['status'] ? 200 : 500);
     }

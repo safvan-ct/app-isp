@@ -2,105 +2,92 @@
     "lessons": {
         "meaning-of-iman": {
             "en": {
-                "desc": "What iman is, its six pillars and its many branches, and how it grows.",
+                "desc": "What iman is, its six pillars, its branches, and how it grows.",
                 "notes": [
                     "<h3>The word</h3>",
-                    "<p><strong>Iman</strong> means to believe and to trust. In Islam it is to accept with firm conviction what the Prophet (peace and blessings be upon him) brought from Allah, and to give oneself to it.</p>",
+                    "<p>Iman means to believe and to trust: to accept with firm conviction what the Prophet (peace and blessings be upon him) brought from Allah, and to give oneself to it. The believers are those who believe in Allah and His Messenger and then have no doubt (Quran 49:15).</p>",
                     "<h3>The six pillars of iman</h3>",
-                    "<p>When Jibril asked the Prophet about iman, he named these:</p>",
-                    "<ol><li>belief in Allah</li><li>belief in His angels</li><li>belief in His books</li><li>belief in His messengers</li><li>belief in the Last Day</li><li>belief in the divine decree (<em>qadar</em>)</li></ol>",
-                    "<p>Each of them has its own lesson in this chapter.</p>",
-                    "<h3>Heart, tongue and deeds</h3>",
-                    "<p>Many early scholars said: iman is conviction in the heart, words on the tongue and deeds of the body. Other scholars, among them many Hanafis, said: iman itself is the conviction and its confession, and deeds are its fruit. Both agree that a believer must do good deeds, and that a Muslim does not leave the faith by a sin.</p>",
+                    "<p>When Jibril asked the Prophet about iman, he said: that you believe in Allah, His angels, His books, His messengers and the Last Day, and that you believe in the decree, its good and its bad (Muslim 8). Each of them has its own lesson in this chapter.</p>",
                     "<h3>The branches</h3>",
-                    "<p>Iman is like a tree with more than sixty branches. The highest is to say <em>la ilaha illallah</em>. The lowest is to take something harmful off the road. Modesty is a branch of it too. So faith reaches from the greatest truth to the smallest kindness.</p>",
+                    "<p>Iman has more than sixty branches. The highest is to say la ilaha illallah, the lowest is to remove something harmful from the road, and modesty is a branch of iman (Muslim 35). So faith reaches from the greatest truth to the smallest kindness, and deeds belong to it.</p>",
+                    "<p>Scholars have described this in two ways: some say iman is belief in the heart, words on the tongue and deeds of the body; others say it is the belief and its confession, and deeds are its fruit. Both say that a believer must do good deeds, and that a Muslim does not leave the faith by a sin.</p>",
                     "<h3>How it grows</h3>",
-                    "<p>The Quran says that faith becomes stronger when the verses of Allah are recited. What helps it grow:</p>",
-                    "<ul><li>reading the Quran and thinking about it</li><li>remembering Allah</li><li>looking at creation with open eyes</li><li>good deeds and good company</li></ul>",
-                    "<p>Sins and carelessness make it weak. Questions and passing doubts are no reason for despair. Look for an answer and ask a person of knowledge.</p>",
+                    "<p>The believers are those whose hearts tremble when Allah is mentioned, and whose faith increases when His verses are recited to them (Quran 8:2). Reading the Quran, remembering Allah and good deeds make it grow; sins and carelessness make it weak.</p>",
                     "<h3>How you notice it</h3>",
-                    "<p>Someone with iman loves Allah and His Messenger more than anything else, and wishes for others what they wish for themselves.</p>"
+                    "<ul><li>Whoever has three things tastes the sweetness of faith: Allah and His Messenger are dearer to him than anything else, he loves a person only for Allah, and he hates to return to disbelief as he hates to be thrown into fire (al-Bukhari 16).</li><li>None of you believes until he wants for his brother what he wants for himself (al-Bukhari 13).</li></ul>"
                 ],
                 "key_notes": [
-                    "Iman is firm conviction about what the Prophet brought from Allah.",
-                    "It has six pillars: Allah, angels, books, messengers, the Last Day and qadar.",
-                    "It has more than sixty branches, from the shahadah to clearing the road.",
-                    "Faith grows with the Quran, remembrance and good deeds.",
-                    "A sin does not take a Muslim out of the faith."
+                    "Iman is firm belief in what the Prophet brought.",
+                    "Its six pillars are in the hadith of Jibril.",
+                    "It has more than sixty branches, from la ilaha illallah to removing harm.",
+                    "It grows with the Quran and good deeds and weakens with sins.",
+                    "Love of Allah and His Messenger, and wanting good for others, are its signs."
                 ]
             },
             "ml": {
-                "desc": "എന്താണ് ഈമാൻ, അതിന്റെ ആറ് അടിസ്ഥാനങ്ങളും ശാഖകളും, അത് എങ്ങനെ വളരുന്നു.",
+                "desc": "ഈമാൻ എന്താണ്, അതിന്റെ ആറ് സ്തംഭങ്ങൾ, ശാഖകൾ, അത് വളരുന്ന വിധം.",
                 "notes": [
                     "<h3>വാക്ക്</h3>",
-                    "<p>വിശ്വസിക്കുക, ഭരമേൽപിക്കുക എന്നെല്ലാമാണ് <strong>ഈമാൻ</strong> എന്നതിന്റെ അർത്ഥം. നബി(സ) അല്ലാഹുവിൽ നിന്ന് കൊണ്ടുവന്നത് ഉറച്ച ബോധ്യത്തോടെ സ്വീകരിക്കുകയും അതിന് സ്വയം സമർപ്പിക്കുകയും ചെയ്യലാണ് ഇസ്‌ലാമിൽ ഈമാൻ.</p>",
-                    "<h3>ഈമാനിന്റെ ആറ് അടിസ്ഥാനങ്ങൾ</h3>",
-                    "<p>ജിബ്‌രീൽ(അ) ഈമാനിനെക്കുറിച്ച് ചോദിച്ചപ്പോൾ നബി(സ) ഇവ എണ്ണിപ്പറഞ്ഞു:</p>",
-                    "<ol><li>അല്ലാഹുവിലുള്ള വിശ്വാസം</li><li>മലക്കുകളിലുള്ള വിശ്വാസം</li><li>വേദഗ്രന്ഥങ്ങളിലുള്ള വിശ്വാസം</li><li>ദൂതന്മാരിലുള്ള വിശ്വാസം</li><li>അന്ത്യദിനത്തിലുള്ള വിശ്വാസം</li><li>അല്ലാഹുവിന്റെ വിധിയിലുള്ള (<em>ഖദ്‌ർ</em>) വിശ്വാസം</li></ol>",
-                    "<p>ഓരോന്നിനും ഈ അധ്യായത്തിൽ പ്രത്യേക പാഠമുണ്ട്.</p>",
-                    "<h3>ഹൃദയം, നാവ്, കർമം</h3>",
-                    "<p>ആദ്യകാല പണ്ഡിതന്മാരിൽ പലരും പറഞ്ഞു: ഹൃദയത്തിലെ ബോധ്യവും നാവുകൊണ്ടുള്ള പ്രഖ്യാപനവും ശരീരം കൊണ്ടുള്ള കർമവുമാണ് ഈമാൻ. ഹനഫീ പണ്ഡിതന്മാരിൽ പലരും ഉൾപ്പെടെ മറ്റു ചിലർ പറഞ്ഞു: ബോധ്യവും അതിന്റെ പ്രഖ്യാപനവുമാണ് ഈമാൻ; കർമങ്ങൾ അതിന്റെ ഫലമാണ്. വിശ്വാസി സൽകർമങ്ങൾ ചെയ്യണമെന്നതിലും പാപം കൊണ്ട് മുസ്‌ലിം വിശ്വാസത്തിൽ നിന്ന് പുറത്തുപോകില്ലെന്നതിലും ഇരുകൂട്ടരും യോജിക്കുന്നു.</p>",
+                    "<p>ഈമാൻ എന്നാൽ വിശ്വസിക്കലും ഭരമേൽപിക്കലുമാണ്: നബി(സ) അല്ലാഹുവിൽ നിന്ന് കൊണ്ടുവന്നത് ഉറച്ച ബോധ്യത്തോടെ സ്വീകരിക്കുകയും അതിന് സ്വയം സമർപ്പിക്കുകയും ചെയ്യൽ. അല്ലാഹുവിലും അവന്റെ ദൂതനിലും വിശ്വസിച്ച്, പിന്നെ സംശയിക്കാത്തവരാണ് വിശ്വാസികൾ (ഖുർആൻ 49:15).</p>",
+                    "<h3>ഈമാന്റെ ആറ് സ്തംഭങ്ങൾ</h3>",
+                    "<p>ജിബ്‌രീൽ(അ) ഈമാനിനെക്കുറിച്ച് ചോദിച്ചപ്പോൾ നബി(സ) പറഞ്ഞു: അല്ലാഹുവിലും അവന്റെ മലക്കുകളിലും ഗ്രന്ഥങ്ങളിലും ദൂതന്മാരിലും അന്ത്യദിനത്തിലും നീ വിശ്വസിക്കുക, വിധിയിൽ, അതിന്റെ നന്മയിലും തിന്മയിലും, വിശ്വസിക്കുക (മുസ്‌ലിം 8). ഓരോന്നിനും ഈ അധ്യായത്തിൽ സ്വന്തം പാഠമുണ്ട്.</p>",
                     "<h3>ശാഖകൾ</h3>",
-                    "<p>അറുപതിലധികം ശാഖകളുള്ള മരം പോലെയാണ് ഈമാൻ. ഏറ്റവും ഉയർന്നത് <em>ലാ ഇലാഹ ഇല്ലല്ലാഹ്</em> എന്നു പറയലാണ്. ഏറ്റവും താഴ്ന്നത് വഴിയിൽ നിന്ന് ഉപദ്രവമുള്ളത് നീക്കലാണ്. ലജ്ജയും അതിന്റെ ശാഖയാണ്. ഏറ്റവും വലിയ സത്യം മുതൽ ഏറ്റവും ചെറിയ നന്മ വരെ വിശ്വാസം വ്യാപിച്ചുകിടക്കുന്നു.</p>",
+                    "<p>ഈമാനിന് അറുപതിലധികം ശാഖകളുണ്ട്. ഏറ്റവും ഉയർന്നത് ലാ ഇലാഹ ഇല്ലല്ലാഹ് എന്ന് പറയലാണ്, ഏറ്റവും താഴ്ന്നത് വഴിയിൽ നിന്ന് ഉപദ്രവമുള്ളത് നീക്കലാണ്; ലജ്ജ ഈമാനിന്റെ ഒരു ശാഖയാണ് (മുസ്‌ലിം 35). അങ്ങനെ വിശ്വാസം ഏറ്റവും വലിയ സത്യം മുതൽ ഏറ്റവും ചെറിയ നന്മ വരെ എത്തുന്നു; കർമങ്ങൾ അതിൽ പെടുന്നു.</p>",
+                    "<p>പണ്ഡിതന്മാർ ഇതിനെ രണ്ട് രീതിയിൽ വിവരിച്ചിട്ടുണ്ട്: ഈമാൻ ഹൃദയത്തിലെ വിശ്വാസവും നാവിലെ വാക്കും ശരീരത്തിന്റെ കർമവുമാണെന്ന് ചിലർ; അത് വിശ്വാസവും അതിന്റെ പ്രഖ്യാപനവുമാണ്, കർമങ്ങൾ അതിന്റെ ഫലമാണെന്ന് മറ്റു ചിലർ. വിശ്വാസി സൽകർമങ്ങൾ ചെയ്യണമെന്നും ഒരു പാപം കൊണ്ട് മുസ്‌ലിം വിശ്വാസത്തിൽ നിന്ന് പുറത്തുപോകില്ലെന്നും ഇരുകൂട്ടരും പറയുന്നു.</p>",
                     "<h3>അത് എങ്ങനെ വളരുന്നു</h3>",
-                    "<p>അല്ലാഹുവിന്റെ വചനങ്ങൾ ഓതിക്കേൾക്കുമ്പോൾ വിശ്വാസം ശക്തിപ്പെടുന്നുവെന്ന് ഖുർആൻ പറയുന്നു. അതിനെ വളർത്തുന്നവ:</p>",
-                    "<ul><li>ഖുർആൻ വായിച്ച് ചിന്തിക്കൽ</li><li>അല്ലാഹുവിനെ ഓർക്കൽ</li><li>സൃഷ്ടികളെ കണ്ണുതുറന്ന് നോക്കൽ</li><li>സൽകർമങ്ങളും നല്ല കൂട്ടുകെട്ടും</li></ul>",
-                    "<p>പാപങ്ങളും അശ്രദ്ധയും അതിനെ ദുർബലമാക്കുന്നു. ചോദ്യങ്ങളും വന്നുപോകുന്ന സംശയങ്ങളും നിരാശപ്പെടാനുള്ള കാരണമല്ല. ഉത്തരം അന്വേഷിക്കുക, അറിവുള്ളവരോട് ചോദിക്കുക.</p>",
-                    "<h3>അതിന്റെ അടയാളം</h3>",
-                    "<p>ഈമാനുള്ളയാൾ മറ്റെന്തിനെക്കാളും അല്ലാഹുവിനെയും ദൂതനെയും സ്നേഹിക്കുന്നു; തനിക്ക് ആഗ്രഹിക്കുന്നത് മറ്റുള്ളവർക്കും ആഗ്രഹിക്കുന്നു.</p>"
+                    "<p>അല്ലാഹുവിനെ സ്മരിക്കപ്പെടുമ്പോൾ ഹൃദയങ്ങൾ വിറയ്ക്കുകയും അവന്റെ ആയത്തുകൾ ഓതിക്കേൾപ്പിക്കപ്പെടുമ്പോൾ വിശ്വാസം വർധിക്കുകയും ചെയ്യുന്നവരാണ് വിശ്വാസികൾ (ഖുർആൻ 8:2). ഖുർആൻ പാരായണം, അല്ലാഹുവിനെ സ്മരിക്കൽ, സൽകർമങ്ങൾ എന്നിവ അതിനെ വളർത്തുന്നു; പാപങ്ങളും അശ്രദ്ധയും അതിനെ ദുർബലമാക്കുന്നു.</p>",
+                    "<h3>അത് എങ്ങനെ തിരിച്ചറിയാം</h3>",
+                    "<ul><li>മൂന്ന് കാര്യങ്ങളുള്ളവൻ വിശ്വാസത്തിന്റെ മാധുര്യം അനുഭവിക്കും: അല്ലാഹുവും അവന്റെ ദൂതനും അവന് മറ്റെന്തിനേക്കാളും പ്രിയപ്പെട്ടവരാകുക, ഒരാളെ അല്ലാഹുവിനു വേണ്ടി മാത്രം സ്നേഹിക്കുക, തീയിലെറിയപ്പെടുന്നത് വെറുക്കുന്നതുപോലെ അവിശ്വാസത്തിലേക്ക് മടങ്ങുന്നത് വെറുക്കുക (ബുഖാരി 16).</li><li>തനിക്ക് ഇഷ്ടപ്പെടുന്നത് തന്റെ സഹോദരനും ഇഷ്ടപ്പെടുന്നതുവരെ നിങ്ങളിലാരും വിശ്വാസിയാകില്ല (ബുഖാരി 13).</li></ul>"
                 ],
                 "key_notes": [
-                    "നബി(സ) അല്ലാഹുവിൽ നിന്ന് കൊണ്ടുവന്നതിലുള്ള ഉറച്ച ബോധ്യമാണ് ഈമാൻ.",
-                    "ആറ് അടിസ്ഥാനങ്ങൾ: അല്ലാഹു, മലക്കുകൾ, ഗ്രന്ഥങ്ങൾ, ദൂതന്മാർ, അന്ത്യദിനം, ഖദ്‌ർ.",
-                    "ശഹാദത്ത് മുതൽ വഴി വൃത്തിയാക്കൽ വരെ അറുപതിലധികം ശാഖകളുണ്ട്.",
-                    "ഖുർആൻ, ദിക്ർ, സൽകർമങ്ങൾ എന്നിവകൊണ്ട് വിശ്വാസം വളരുന്നു.",
-                    "പാപം കൊണ്ട് ഒരു മുസ്‌ലിം വിശ്വാസത്തിൽ നിന്ന് പുറത്തുപോകുന്നില്ല."
+                    "നബി(സ) കൊണ്ടുവന്നതിലുള്ള ഉറച്ച വിശ്വാസമാണ് ഈമാൻ.",
+                    "അതിന്റെ ആറ് സ്തംഭങ്ങൾ ജിബ്‌രീലി(അ)ന്റെ ഹദീസിലുണ്ട്.",
+                    "ലാ ഇലാഹ ഇല്ലല്ലാഹ് മുതൽ ഉപദ്രവം നീക്കൽ വരെ അതിന് അറുപതിലധികം ശാഖകളുണ്ട്.",
+                    "ഖുർആനും സൽകർമങ്ങളും കൊണ്ട് അത് വളരുന്നു, പാപങ്ങൾ കൊണ്ട് ദുർബലമാകുന്നു.",
+                    "അല്ലാഹുവിനോടും ദൂതനോടുമുള്ള സ്നേഹവും മറ്റുള്ളവർക്ക് നന്മ ആഗ്രഹിക്കലും അതിന്റെ അടയാളങ്ങളാണ്."
                 ]
             },
             "references": [
                 {
-                    "title": { "en": "The question of Jibril", "ml": "ജിബ്‌രീലിന്റെ ചോദ്യം" },
+                    "title": { "en": "The question of Jibril", "ml": "ജിബ്‌രീലി(അ)ന്റെ ചോദ്യം" },
                     "text": {
-                        "en": "The hadith that names the six pillars of iman.",
-                        "ml": "ഈമാനിന്റെ ആറ് അടിസ്ഥാനങ്ങൾ എണ്ണിപ്പറയുന്ന ഹദീസ്."
+                        "en": "The six pillars of iman.",
+                        "ml": "ഈമാന്റെ ആറ് സ്തംഭങ്ങൾ."
                     },
                     "hadith": [{ "at": "sunnah/muslim/1/301020", "words": "Divine Decree" }]
                 },
                 {
                     "title": { "en": "True believers", "ml": "യഥാർഥ വിശ്വാസികൾ" },
                     "text": {
-                        "en": "No doubt remains, and their faith grows with the verses of Allah.",
-                        "ml": "സംശയം ശേഷിക്കുന്നില്ല; അല്ലാഹുവിന്റെ വചനങ്ങൾ കൊണ്ട് വിശ്വാസം വളരുന്നു."
+                        "en": "No doubt, and faith that increases.",
+                        "ml": "സംശയമില്ലായ്മയും വർധിക്കുന്ന വിശ്വാസവും."
                     },
                     "quran": [
                         { "at": "49:15", "words": "have left all doubt behind" },
                         { "at": "8:2", "words": "whose hearts tremble with awe" }
-                    ],
-                    "hadith": [
-
                     ]
                 },
                 {
-                    "title": { "en": "The branches of iman", "ml": "ഈമാനിന്റെ ശാഖകൾ" },
+                    "title": { "en": "The branches of iman", "ml": "ഈമാന്റെ ശാഖകൾ" },
                     "text": {
-                        "en": "From the shahadah to clearing the road.",
-                        "ml": "ശഹാദത്ത് മുതൽ വഴിയിലെ തടസ്സം നീക്കൽ വരെ."
+                        "en": "From la ilaha illallah to removing harm.",
+                        "ml": "ലാ ഇലാഹ ഇല്ലല്ലാഹ് മുതൽ ഉപദ്രവം നീക്കൽ വരെ."
                     },
                     "hadith": [{ "at": "sunnah/muslim/1/301620", "words": "modesty is a branch of faith" }]
                 },
                 {
                     "title": { "en": "The sweetness of faith", "ml": "വിശ്വാസത്തിന്റെ മാധുര്യം" },
                     "text": {
-                        "en": "Three qualities that let a person taste it.",
-                        "ml": "അത് അനുഭവിക്കാൻ സഹായിക്കുന്ന മൂന്ന് ഗുണങ്ങൾ."
+                        "en": "Three things.",
+                        "ml": "മൂന്ന് കാര്യങ്ങൾ."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/2/100160", "words": "the sweetness" }]
                 },
                 {
-                    "title": { "en": "Wish for others", "ml": "മറ്റുള്ളവർക്കും ആഗ്രഹിക്കുക" },
+                    "title": { "en": "Wish for others", "ml": "മറ്റുള്ളവർക്ക് ആഗ്രഹിക്കുക" },
                     "text": {
-                        "en": "Faith shows in what you wish for your brother.",
-                        "ml": "സഹോദരനു വേണ്ടി ആഗ്രഹിക്കുന്നതിൽ വിശ്വാസം പ്രകടമാകുന്നു."
+                        "en": "What you want for yourself.",
+                        "ml": "നിനക്ക് ആഗ്രഹിക്കുന്നത്."
                     },
                     "hadith": [{ "at": "sunnah/bukhari/2/100130", "words": "what he likes for himself" }]
                 }
@@ -109,73 +96,71 @@
                 {
                     "correct": 1,
                     "en": {
-                        "question": "How many pillars does iman have in the hadith of Jibril?",
+                        "question": "How many pillars of iman did the Prophet name to Jibril?",
                         "options": ["Five", "Six", "Seven"],
-                        "explanation": "The five are the pillars of Islam."
+                        "explanation": "The hadith is in Muslim (8)."
                     },
                     "ml": {
-                        "question": "ജിബ്‌രീലിന്റെ ഹദീസിൽ ഈമാനിന് എത്ര അടിസ്ഥാനങ്ങൾ?",
+                        "question": "ജിബ്‌രീലി(അ)നോട് നബി(സ) ഈമാന്റെ എത്ര സ്തംഭങ്ങളാണ് പറഞ്ഞത്?",
                         "options": ["അഞ്ച്", "ആറ്", "ഏഴ്"],
-                        "explanation": "അഞ്ചെണ്ണം ഇസ്‌ലാമിന്റെ സ്തംഭങ്ങളാണ്."
-                    }
-                },
-                {
-                    "correct": 2,
-                    "en": {
-                        "question": "Which is the highest branch of iman?",
-                        "options": ["Modesty", "Clearing the road", "Saying la ilaha illallah"],
-                        "explanation": "Clearing the road is the lowest, modesty is another branch."
-                    },
-                    "ml": {
-                        "question": "ഈമാനിന്റെ ഏറ്റവും ഉയർന്ന ശാഖ ഏത്?",
-                        "options": ["ലജ്ജ", "വഴി വൃത്തിയാക്കൽ", "ലാ ഇലാഹ ഇല്ലല്ലാഹ് എന്നു പറയൽ"],
-                        "explanation": "വഴി വൃത്തിയാക്കൽ ഏറ്റവും താഴ്ന്നതും ലജ്ജ മറ്റൊരു ശാഖയുമാണ്."
+                        "explanation": "ഹദീസ് മുസ്‌ലിമിലുണ്ട് (8)."
                     }
                 },
                 {
                     "correct": 0,
                     "en": {
-                        "question": "What strengthens faith according to 8:2?",
-                        "options": ["Hearing the verses of Allah", "Much wealth", "A famous family"],
-                        "explanation": "That is why reading the Quran helps."
+                        "question": "What is the lowest branch of iman?",
+                        "options": ["Removing something harmful from the road", "Fasting a day", "Giving a coin"],
+                        "explanation": "The hadith is in Muslim (35)."
                     },
                     "ml": {
-                        "question": "8:2 അനുസരിച്ച് വിശ്വാസത്തെ ശക്തിപ്പെടുത്തുന്നത് എന്ത്?",
-                        "options": ["അല്ലാഹുവിന്റെ വചനങ്ങൾ കേൾക്കൽ", "ധാരാളം സമ്പത്ത്", "പ്രശസ്തമായ കുടുംബം"],
-                        "explanation": "അതുകൊണ്ടാണ് ഖുർആൻ പാരായണം സഹായിക്കുന്നത്."
-                    }
-                },
-                {
-                    "correct": 0,
-                    "en": {
-                        "question": "Does a Muslim leave the faith by a sin?",
-                        "options": ["No, but faith becomes weaker and they should repent", "Yes, by every sin", "Only if others see it"],
-                        "explanation": "This is the teaching of the Sunni scholars."
-                    },
-                    "ml": {
-                        "question": "പാപം കൊണ്ട് മുസ്‌ലിം വിശ്വാസത്തിൽ നിന്ന് പുറത്തുപോകുമോ?",
-                        "options": ["ഇല്ല; എന്നാൽ വിശ്വാസം ദുർബലമാകും, തൗബ ചെയ്യണം", "അതെ, എല്ലാ പാപം കൊണ്ടും", "മറ്റുള്ളവർ കണ്ടാൽ മാത്രം"],
-                        "explanation": "ഇതാണ് അഹ്‌ലുസ്സുന്നയുടെ നിലപാട്."
+                        "question": "ഈമാനിന്റെ ഏറ്റവും താഴ്ന്ന ശാഖ ഏത്?",
+                        "options": ["വഴിയിൽ നിന്ന് ഉപദ്രവമുള്ളത് നീക്കൽ", "ഒരു ദിവസം നോമ്പ്", "ഒരു നാണയം നൽകൽ"],
+                        "explanation": "ഹദീസ് മുസ്‌ലിമിലുണ്ട് (35)."
                     }
                 },
                 {
                     "correct": 2,
                     "en": {
-                        "question": "What should you do with a doubt?",
-                        "options": ["Hide it and despair", "Stop praying", "Look for an answer and ask someone who knows"],
-                        "explanation": "Passing doubts are no reason for despair."
+                        "question": "What happens to the faith of believers when Allah's verses are recited?",
+                        "options": ["It stays the same", "It weakens", "It increases"],
+                        "explanation": "Quran 8:2."
                     },
                     "ml": {
-                        "question": "സംശയം തോന്നിയാൽ എന്തു ചെയ്യണം?",
-                        "options": ["മറച്ചുവെച്ച് നിരാശപ്പെടുക", "നമസ്കാരം നിർത്തുക", "ഉത്തരം അന്വേഷിച്ച് അറിവുള്ളവരോട് ചോദിക്കുക"],
-                        "explanation": "വന്നുപോകുന്ന സംശയങ്ങൾ നിരാശയ്ക്ക് കാരണമല്ല."
+                        "question": "അല്ലാഹുവിന്റെ ആയത്തുകൾ ഓതിക്കേൾക്കുമ്പോൾ വിശ്വാസികളുടെ വിശ്വാസത്തിന് എന്തു സംഭവിക്കുന്നു?",
+                        "options": ["മാറ്റമില്ല", "ദുർബലമാകുന്നു", "വർധിക്കുന്നു"],
+                        "explanation": "ഖുർആൻ 8:2."
+                    }
+                },
+                {
+                    "correct": 1,
+                    "en": {
+                        "question": "Which is one of the three things that bring the sweetness of faith?",
+                        "options": ["Wealth", "Allah and His Messenger being dearer than anything else", "Fame"],
+                        "explanation": "The hadith is in al-Bukhari (16)."
+                    },
+                    "ml": {
+                        "question": "വിശ്വാസത്തിന്റെ മാധുര്യം നൽകുന്ന മൂന്ന് കാര്യങ്ങളിൽ ഒന്ന് ഏത്?",
+                        "options": ["സമ്പത്ത്", "അല്ലാഹുവും ദൂതനും മറ്റെന്തിനേക്കാളും പ്രിയപ്പെട്ടവരാകൽ", "പ്രശസ്തി"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (16)."
+                    }
+                },
+                {
+                    "correct": 0,
+                    "en": {
+                        "question": "What must a believer want for his brother?",
+                        "options": ["What he wants for himself", "Nothing", "Less than for himself"],
+                        "explanation": "The hadith is in al-Bukhari (13)."
+                    },
+                    "ml": {
+                        "question": "വിശ്വാസി തന്റെ സഹോദരന് എന്ത് ആഗ്രഹിക്കണം?",
+                        "options": ["തനിക്ക് ആഗ്രഹിക്കുന്നത്", "ഒന്നുമില്ല", "തനിക്കുള്ളതിനേക്കാൾ കുറവ്"],
+                        "explanation": "ഹദീസ് ബുഖാരിയിലുണ്ട് (13)."
                     }
                 }
             ],
             "check": [
-                "Meaning of iman, the two views on deeds and the place of sins: Kuwaiti encyclopedia of fiqh, volume 7, pages 314 to 317: https://shamela.ws/book/11430/4564, https://shamela.ws/book/11430/4566 and https://shamela.ws/book/11430/4568.",
-                "The encyclopedia speaks of \"some jurists\" for the second view. That many Hanafis hold it is generally known, but no page of a Hanafi book was read for it.",
-                "The old text has one or two sentences for each pillar of iman. The lessons of this chapter are written new around its verses."
+                "The two views on deeds are given as \"Scholars have said\", without naming a school. Source read for them: Kuwaiti encyclopedia of fiqh, volume 7, pages 314 to 317: https://shamela.ws/book/11430/4564, https://shamela.ws/book/11430/4566 and https://shamela.ws/book/11430/4568."
             ]
         },
         "belief-in-allah": {
